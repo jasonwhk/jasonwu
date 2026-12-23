@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=8';
-import {choose} from './style.js?v=8';
-import {MARKS,turn} from './marks.js?v=8';
+import {plan,pick,nameOf} from './plan.js?v=9';
+import {choose} from './style.js?v=9';
+import {MARKS,turn} from './marks.js?v=9';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -126,7 +126,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts;const[buf,[A0,AC]
  for(const b of B){const r0=b.P[0],cx=r0.reduce((s,p)=>s+p[0],0)/r0.length*TS,cz=r0.reduce((s,p)=>s+p[1],0)/r0.length*TS,id=round(cx*2)*.37+round(cz*2)*.73,r1=hash(id,1),r2=hash(id,2),r3=hash(id,3);Object.assign(b,{cx,cz,id,r1,r2,r3});
   if(b.h==5&&!b.m)b.h=b.a<45?3.1:b.a<110?min(md,lerp(5.5,9,r1)):b.a>4000?min(md,11):md*lerp(.78,1.12,r1);
   for(const R_ of b.P)for(let i=0;i<R_.length;i++){const k=ek(R_[i],R_[(i+1)%R_.length]);let q=EK.get(k);if(!q)EK.set(k,q=[]);q.push(b);}}
- for(const l of LM)for(const[x,z,w,d]of l.m.solid){const C=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>turn(l.m,x+i*w/2,z+j*d/2)),g=H(l.x,l.z);for(let i=0;i<4;i++){const a=C[i],e=C[(i+1)%4],L=hypot(e[0]-a[0],e[1]-a[1]);WL.push([l.x+a[0],l.z+a[1],l.x+e[0],l.z+e[1],(e[1]-a[1])/L,-(e[0]-a[0])/L,g-2,g+9]);}}
+ for(const l of LM)for(const[x,z,w,d]of l.m.solid){const C=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>turn(l.m,x+i*w/2,z+j*d/2)),g=H(l.x,l.z);for(let i=0;i<4;i++){const a=C[i],e=C[(i+1)%4],L=hypot(e[0]-a[0],e[1]-a[1]);const Q=t=>[l.x+lerp(a[0],e[0],t),l.z+lerp(a[1],e[1],t)];for(const[t0,t1,open]of gates(...Q(0),...Q(1))||WHOLE)if(!open)WL.push([...Q(t0),...Q(t1),(e[1]-a[1])/L,-(e[0]-a[0])/L,g-2,g+9]);}}
  // houses of worship, and the steep roofs of cities like Paris: a ring drawn in from the street side, straight up along the neighbours
  const at_=(x,z)=>{const u=x/TS,v=z/TS;return holy.find(q=>u>=q[1]&&u<=q[2]&&v>=q[3]&&v<=q[4]&&PIP([q[0]],u,v));},parted=new Set();for(const b of B){b.ch=at_(b.cx,b.cz);if(b.ch&&b.m)parted.add(b.ch);}
  const inset=(R_,D)=>{const n=R_.length,o=[],p=R_.map(q=>[q[0]*TS,q[1]*TS]),N_=p.map((a,i)=>{const e=p[(i+1)%n],l=hypot(e[0]-a[0],e[1]-a[1])||1;return[-(e[1]-a[1])/l,(e[0]-a[0])/l,l];});for(let i=0;i<n;i++){const j=(i+n-1)%n,a=N_[j],b=N_[i],d=a[0]*b[1]-a[1]*b[0],u=D[j],v=D[i];let x,z;if(abs(d)<.12){const w=max(u,v);x=b[0]*w;z=b[1]*w;}else{x=(u*b[1]-v*a[1])/d;z=(v*a[0]-u*b[0])/d;}if(hypot(x,z)>5)return null;o.push([p[i][0]+x,p[i][1]+z]);}for(let i=0;i<n;i++){const a=o[i],e=o[(i+1)%n];if((e[0]-a[0])*N_[i][1]-(e[1]-a[1])*N_[i][0]<(N_[i][2]>1?.15:-.05))return null;}return o;};
@@ -154,7 +154,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts;const[buf,[A0,AC]
    let from=yb,gone=false;const same=EK.get(ek(a,e));if(same.length>1)for(const q of same)if(q!=b&&q.m<=b.m&&(q.h>b.h||q.h==b.h&&(q.id<b.id||q.id==b.id&&B.indexOf(q)<B.indexOf(b))))gone=true;for(const q of EK.get(ek(e,a))||[])if(q!=b&&q.m<=b.m+.1)from=max(from,q.h>=b.h-.05&&(!q.mans||b.mans)?1e9:base+q.h-(q.mans?3.2:q.h<15&&q.a<420?2.6:0));if(gate)from=max(from,max(base,H((ax+ex)/2,(az+ez)/2))+4.7);if(gone||from>=top-.1)continue;if(b.m<3&&!pier&&!gate)WL.push([ax,az,ex,ez,nx,nz,yb,top]);
    const wall=(m,ya,y1,u0,u1,v0,v1)=>geo(m,ax,az).quad([ex,ya,ez],[ax,ya,az],[ax,y1,az],[ex,y1,ez],[nx,0,nz],[u0,v0,u1,v0,u1,v1,u0,v1],col);
    const small=l<1.7||shed||hh<2.2,u=small?.03:max(1,round(l/3.1))/4;let ys=max(yb,from);
-   if(!ch&&!small&&!b.m&&from<=yb&&l>2.4&&b.h>5.2){const shop=b.h>6&&shopNear((ax+ex)/2,(az+ez)/2),rd=(shop||b.h>ST.ground)&&roadNear((ax+ex)/2+nx*3,(az+ez)/2+nz*3,11);if(rd){const gy=max(H(ax,az),H(ex,ez)),n=max(1,round(l/4.2))/4;if(shop&&ST.sign&&l>3.4&&low-gy>8.6&&TOP.length<700){const q=hash(id,i+20);if(q<ST.sign)TOP.push([ax+(ex-ax)*.5,az+(ez-az)*.5,nx,nz,gy+4.1,min(4.6,low-gy-4.4),floor(q*97%8)]);}wall(shop?'S':'H',gy,gy+G,uo,uo+n,0,1);if(gy>yb+.05)wall('stone',yb,gy,0,l/4,0,.3);ys=gy+G;}}
+   if(!ch&&!small&&!b.m&&from<=yb&&l>2.4&&b.h>5.2){const shop=b.h>6&&shopNear((ax+ex)/2,(az+ez)/2),rd=(shop||b.h>ST.ground)&&roadNear((ax+ex)/2+nx*3,(az+ez)/2+nz*3,11);if(rd){const gy=max(H(ax,az),H(ex,ez)),n=max(1,round(l/4.2))/4;if(shop&&ST.sign&&l>3.4&&low-gy>8.6&&TOP.length<5000){const q=hash(id,i+20);if(q<ST.sign)TOP.push([ax+(ex-ax)*.5,az+(ez-az)*.5,nx,nz,gy+4.1,min(4.6,low-gy-4.4),floor(q*97%8)]);}wall(shop?'S':'H',gy,gy+G,uo,uo+n,0,1);if(gy>yb+.05)wall('stone',yb,gy,0,l/4,0,.3);ys=gy+G;}}
    if(eave-ys>.1){if(ch)wall(W,ys,eave,0,l/4,ys/4,eave/4);else{const by=from>yb?base:ys>yb+1?ys-G:base;wall(W,ys,eave,small?0:uo,(small?0:uo)+u,small?.01:vo+(ys-by-G)/12.8,small?.03:vo+(eave-by-G)/12.8);}}
    if(ridge&&!ridge.hip&&!t0&&i%2==ridge.s){const q=i==ridge.s?ridge.a:ridge.b,g=geo(W,AX,AZ),k=g.p.length/3;g.p.push(EX,eave,EZ,AX,eave,AZ,q[0],top,q[1]);for(let z=0;z<3;z++){g.n.push(nx,0,nz);g.c.push(...col);g.u.push(.01+z*.005,.02);}g.i.push(k,k+1,k+2);}}}
   const RC=shades(ST.roof),rcol=RC[floor(r1*RC.length)].map(v=>v*lerp(.8,1.1,r2)),brk=[.42,.2,.14].map(v=>v*lerp(.8,1.2,r3));
