@@ -1,6 +1,6 @@
 // Life on the streets: moving cars, parked cars and the pavements people walk on, for any network of streets.
 import * as THREE from 'three';
-import {pace} from './nav.js?v=6';
+import {pace} from './nav.js?v=7';
 const {hypot,atan2,min,max,abs,floor,sqrt,exp,sin,cos,PI,random}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const PAINTS=['#e8e4de','#15161b','#7d828c','#23426f','#b9bcc2','#f0f0f0','#7a1f2c','#2a5548','#c9c2b4','#33363d','#9aa0a8','#a8352c','#1d2f4a'],LEN={hatch:4.05,sedan:4.7,suv:4.55,van:5.3},AX={hatch:[-1.225,1.285],sedan:[-1.55,1.61],suv:[-1.475,1.535],van:[-1.72,1.6]};
 export function createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready,touch,side,wet}){
@@ -11,7 +11,7 @@ export function createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready
  const wm=inst(LK.bakeCar(glb.getObjectByName('wheelb')),COUNT*4,new Float32Array(COUNT*12));
  // ---------- which way next: mostly the bigger street, never back the same way unless it is the only one
  const wt=e=>e.r.k==0?.03:e.r.k==2?.5:e.r.l?.6:1;
- function next(e){const O=N[e.b].out.filter(q=>q.b!=e.a);if(!O.length)return N[e.b].out[0]||null;const A=N[e.a],M=N[e.b],wq=q=>{const C=N[q.b];return wt(q)*(((C.x-M.x)*(M.x-A.x)+(C.z-M.z)*(M.z-A.z))/(e.l*q.l)<-.5?.02:1);};let s=0;for(const q of O)s+=wq(q);s*=random();for(const q of O)if((s-=wq(q))<=0)return q;return O[0];}
+ function next(e){const O=N[e.b].out.filter(q=>q.b!=e.a&&!q.r.t);if(!O.length)return N[e.b].out.find(q=>!q.r.t)||null;const A=N[e.a],M=N[e.b],wq=q=>{const C=N[q.b];return wt(q)*(((C.x-M.x)*(M.x-A.x)+(C.z-M.z)*(M.z-A.z))/(e.l*q.l)<-.5?.02:1);};let s=0;for(const q of O)s+=wq(q);s*=random();for(const q of O)if((s-=wq(q))<=0)return q;return O[0];}
  const lane=(r,i)=>side()*(r.o?(r.w>8?(i%2?1:-1)*r.w/4:0):min(r.w/4,2.6)),speed=e=>min(31,pace(e)*(.86+.14*random()));
  const stopAt=n=>n.w/2+3.2,free=t=>{if(t.lock&&t.lock.lock==t)t.lock.lock=null;t.lock=null;};
  function place(t){free(t);for(let k=0;k<14;k++){const a=random()*2*PI,d=t.on?lerp(120,R-20,random()):lerp(30,R-20,sqrt(random())),x=S.x+cos(a)*d,z=S.z+sin(a)*d;if(!ready(x,z))continue;const L=nav.near(x,z);if(!L.length)continue;const e=pick(L);if(random()>wt(e)||e.l<4)continue;const A=N[e.a],B=N[e.b],u=random()*e.l,ux=(B.x-A.x)/e.l,uz=(B.z-A.z)/e.l,o=lane(e.r,t.i),X=A.x+ux*u-uz*o,Z=A.z+uz*u+ux*o,D=hypot(X-S.x,Z-S.z);if(D<(t.on?120:28)||t.on&&D<230&&(S.x-X)*sin(S.h)+(S.z-Z)*cos(S.h)>D*.45||!ready(X,Z)||TR.some(q=>q!=t&&q.e&&hypot(q.x-X,q.z-Z)<11))continue;
