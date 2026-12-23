@@ -60,6 +60,7 @@ input[type=range]{display:block;width:100%;height:46px;margin:4px 0 0;padding:0;
 h2{font-size:26px;margin:32px 0 6px}
 .check{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
 .check input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--brass)}
+#accentRow{margin-bottom:8px}
 .helper p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px 36px}
 #target{width:4em;text-align:center}
 .line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}

@@ -30,7 +30,8 @@ const LISTS = {
 };
 
 /* ---------- What is set, and keeping it ---------- */
-const s = { bpm: 100, time: '4/4', split: '1', levels: [2, 1, 1, 1], sound: 'wood', volume: 80, climb: false, step: 2, every: 4, target: 120, hush: false, loudBars: 2, quietBars: 2, limit: 0, pieces: [] };
+const s = { bpm: 100, time: '4/4', split: '1', levels: [2, 1, 1, 1], accent: true, sound: 'wood', volume: 80, climb: false, step: 2, every: 4, target: 120, hush: false, loudBars: 2, quietBars: 2, limit: 0, pieces: [] };
+const level = i => s.accent ? s.levels[i] : Math.min(s.levels[i], 1); // with the loud first beat off, no beat is louder than the rest
 const tempo = (x, or) => Number.isFinite(+x) && +x > 0 ? clamp(Math.round(+x), MIN, MAX) : or;
 function cleanRhythm(o, or) { // checks saved beats, for the settings and for each piece
   const time = Object.hasOwn(TIMES, o.time) ? o.time : or.time, [, unit, usual] = TIMES[time];
@@ -42,12 +43,13 @@ function cleanRhythm(o, or) { // checks saved beats, for the settings and for ea
 function load() {
   try {
     const old = JSON.parse(localStorage.getItem(OLD_STORE)), o = JSON.parse(localStorage.getItem(STORE)) || (old && { // settings from the first version of this page
-      bpm: old.bpm, time: old.beatsPerBar + '/4', sound: { digital: 'beep', wood: 'block', soft: 'soft' }[old.soundType],
+      bpm: old.bpm, time: old.beatsPerBar + '/4', sound: { digital: 'beep', wood: 'block', soft: 'soft' }[old.soundType], accent: old.strongBeatEnabled,
     });
     if (!o) return;
     Object.assign(s, cleanRhythm(o, s));
     if (SOUNDS.has(o.sound)) s.sound = o.sound;
     if (Number.isFinite(o.volume)) s.volume = clamp(o.volume, 0, 100);
+    s.accent = o.accent !== false;
     for (const k of ['climb', 'hush']) s[k] = o[k] === true;
     for (const k of ['step', 'every', 'loudBars', 'quietBars', 'limit']) if (LISTS[k].some(l => l[0] === o[k])) s[k] = o[k];
     s.target = tempo(o.target, s.target);
@@ -79,9 +81,9 @@ const VOICE = [null, 1, 0]; // from a beat's level to its sound
 let playing = false, plan = [], timer = 0, began = 0, climbFrom = { bpm: 0, bar: 0 }, ending = false;
 const length = () => 60 / s.bpm;
 function fill(beat, from) { // hands over the clicks of one beat that are still to come
-  const level = beat.hushed ? 0 : s.levels[beat.i];
-  if (!level) return;
-  if (beat.t >= from) beat.clicks.push(click(VOICE[level], beat.t));
+  const loud = beat.hushed ? 0 : level(beat.i);
+  if (!loud) return;
+  if (beat.t >= from) beat.clicks.push(click(VOICE[loud], beat.t));
   for (const part of SPLITS[s.split][1]) { const at = beat.t + part * beat.d; if (at > from) beat.clicks.push(click(2, at)); }
 }
 function add(t, n, bar, i) {
@@ -199,10 +201,10 @@ function show() {
   showTempo();
   $('note').innerHTML = SIGNS[unit]; $('mark').title = `Each beat is a ${NOTE[unit]}`;
   if ($('keys').children.length !== s.levels.length) $('keys').innerHTML = s.levels.map((_, i) => `<button data-i="${i}"><b>${i + 1}</b></button>`).join('');
-  s.levels.forEach((l, i) => { const k = $('keys').children[i]; k.dataset.level = l; k.setAttribute('aria-label', `Beat ${i + 1}, ${LEVEL[l]}`); });
+  s.levels.forEach((_, i) => { const l = level(i), k = $('keys').children[i]; k.dataset.level = l; k.setAttribute('aria-label', `Beat ${i + 1}, ${LEVEL[l]}`); });
   for (const id in LISTS) $(id).value = s[id];
   $('split').innerHTML = options(SPLITS_FOR[unit].map(id => [id, SPLITS[id][0]]), s.split);
-  $('volume').value = s.volume; $('target').value = s.target;
+  $('volume').value = s.volume; $('accent').checked = s.accent; $('target').value = s.target;
   for (const k of ['climb', 'hush']) { $(k).checked = s[k]; $(k + 'More').hidden = !s[k]; }
   document.body.classList.toggle('on', playing);
   $('start').querySelector('span').textContent = playing ? 'Stop' : 'Start';
@@ -277,11 +279,15 @@ for (const el of [$('grabPlate'), $('weight')]) {
 
 $('keys').addEventListener('click', e => {
   const k = e.target.closest('button'); if (!k) return;
-  const i = +k.dataset.i; change(() => { s.levels[i] = (s.levels[i] + 2) % 3; });
-  if (!playing) { say(`Beat ${i + 1} is ${LEVEL[s.levels[i]]}.`); if (s.levels[i]) { audio(); click(VOICE[s.levels[i]], ctx.currentTime); } }
+  const i = +k.dataset.i; change(() => { s.levels[i] = s.accent ? (s.levels[i] + 2) % 3 : s.levels[i] ? 0 : 1; });
+  if (!playing) { say(`Beat ${i + 1} is ${LEVEL[level(i)]}.`); if (level(i)) { audio(); click(VOICE[level(i)], ctx.currentTime); } }
 });
 for (const id in LISTS) $(id).innerHTML = options(LISTS[id], s[id]);
 $('time').addEventListener('change', e => change(() => Object.assign(s, cleanRhythm({ ...s, time: e.target.value, levels: null }, s))));
+$('accent').addEventListener('change', e => {
+  change(() => { s.accent = e.target.checked; if (s.accent && !s.levels.includes(2)) s.levels[0] = 2; });
+  if (!playing) say(s.accent ? 'The first beat is loud.' : 'Every beat sounds the same.');
+});
 $('split').addEventListener('change', e => change(() => { s.split = e.target.value; }));
 $('sound').addEventListener('change', e => {
   change(() => { s.sound = e.target.value; });
