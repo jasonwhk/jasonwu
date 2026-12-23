@@ -39,4 +39,7 @@ node ../scripts/validate-plates.js
 
 The script checks for unique codes, required fields, and valid coordinate ranges.
 
+Codes, districts and states were checked in December 2026 against the KBA list (via https://github.com/openpotato/kfz-kennzeichen)
+and FZV Anlage 2. Codes that are still on the road but not given out any more end in "no longer issued".
+
 Positions: GeoNames (CC BY 4.0) and OpenStreetMap contributors (ODbL).
