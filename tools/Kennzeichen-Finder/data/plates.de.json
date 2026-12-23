@@ -17,288 +17,288 @@
     "code": "A",
     "name": "Augsburg",
     "state": "Bayern",
-    "lat": 48.3705,
-    "lon": 10.8978
+    "lat": 48.3715,
+    "lon": 10.8985
   },
   {
     "code": "AA",
     "name": "Aalen Ostalbkreis",
     "state": "Baden-Württemberg",
-    "lat": 48.837,
-    "lon": 10.093
+    "lat": 48.8378,
+    "lon": 10.0933
   },
   {
     "code": "AB",
     "name": "Aschaffenburg",
     "state": "Bayern",
     "lat": 49.977,
-    "lon": 9.152
+    "lon": 9.1521
   },
   {
     "code": "ABG",
     "name": "Altenburg",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9876,
+    "lon": 12.4368
   },
   {
     "code": "ABI",
     "name": "Anhalt-Bitterfeld",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7518,
+    "lon": 11.9709
   },
   {
     "code": "AC",
     "name": "Aachen",
     "state": "Nordrhein-Westfalen",
-    "lat": 50.775,
-    "lon": 6.083
+    "lat": 50.7766,
+    "lon": 6.0834
   },
   {
     "code": "AE",
     "name": "Vogtlandkreis",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.5115,
+    "lon": 12.4008
   },
   {
     "code": "AH",
     "name": "Ahaus (Kreis Borken)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 52.0794,
+    "lon": 7.0134
   },
   {
     "code": "AIB",
     "name": "Bad Aibling",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.8638,
+    "lon": 12.0106
   },
   {
     "code": "AIC",
     "name": "Aichach-Friedberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.4575,
+    "lon": 11.1341
   },
   {
     "code": "AK",
     "name": "Altenkirchen (Westerwald)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.6859,
+    "lon": 7.6418
   },
   {
     "code": "ALF",
     "name": "Alfeld (Kreis Hildesheim)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.9838,
+    "lon": 9.8199
   },
   {
     "code": "ALZ",
     "name": "Alzenau in Unterfranken",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.0888,
+    "lon": 9.0646
   },
   {
     "code": "AM",
     "name": "Amberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.4429,
+    "lon": 11.8627
   },
   {
     "code": "AN",
     "name": "Ansbach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.3048,
+    "lon": 10.5931
   },
   {
     "code": "ANA",
     "name": "Annaberg-Buchholz",
-    "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "state": "Sachsen",
+    "lat": 50.5795,
+    "lon": 13.0063
   },
   {
     "code": "ANG",
     "name": "Angermünde",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.015,
+    "lon": 13.9992
   },
   {
     "code": "ANK",
     "name": "Anklam (Vorpommern-Greifswald)",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8564,
+    "lon": 13.6897
   },
   {
     "code": "AP",
     "name": "Apolda (Weimarer-Land)",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.0262,
+    "lon": 11.5164
   },
   {
     "code": "APD",
     "name": "Apolda (Weimarer Land)",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.0262,
+    "lon": 11.5164
   },
   {
     "code": "ARN",
     "name": "Arnstadt (Ilm-Kreis)",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8405,
+    "lon": 10.952
   },
   {
     "code": "ART",
     "name": "Artern (Kyffhäuserkreis)",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.3643,
+    "lon": 11.2917
   },
   {
     "code": "AS",
     "name": "Amberg-Sulzbach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.4429,
+    "lon": 11.8627
   },
   {
     "code": "ASL",
     "name": "Aschersleben (Salzlandkreis)",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7574,
+    "lon": 11.4608
   },
   {
     "code": "ASZ",
     "name": "Aue-Schwarzenberg",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.5903,
+    "lon": 12.7066
   },
   {
     "code": "AT",
     "name": "Altentreptow (Mecklenburgische Seenplatte)",
-    "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "state": "Mecklenburg-Vorpommern",
+    "lat": 53.6942,
+    "lon": 13.265
   },
   {
     "code": "AU",
     "name": "Aue (Erzgebirgskreis)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.5903,
+    "lon": 12.7066
   },
   {
     "code": "AUR",
     "name": "Aurich",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.4692,
+    "lon": 7.4823
   },
   {
     "code": "AW",
     "name": "Ahrweiler",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.5432,
+    "lon": 7.1113
   },
   {
     "code": "AZ",
     "name": "Alzey-Worms",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.7466,
+    "lon": 8.1151
   },
   {
     "code": "AZE",
     "name": "Anhalt-Zerbst",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.9662,
+    "lon": 12.0852
   },
   {
     "code": "AÖ",
     "name": "Altötting",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.2253,
+    "lon": 12.6767
   },
   {
     "code": "B",
     "name": "Berlin",
     "state": "Berlin",
-    "lat": 52.52,
-    "lon": 13.405
+    "lat": 52.5244,
+    "lon": 13.4105
   },
   {
     "code": "BA",
     "name": "Bamberg",
     "state": "Bayern",
-    "lat": 49.892,
-    "lon": 10.887
+    "lat": 49.8987,
+    "lon": 10.9007
   },
   {
     "code": "BAD",
     "name": "Baden-Baden",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.7606,
+    "lon": 8.2398
   },
   {
     "code": "BAR",
     "name": "Barnim",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.8349,
+    "lon": 13.8195
   },
   {
     "code": "BB",
     "name": "Böblingen",
     "state": "Baden-Württemberg",
-    "lat": 48.682,
-    "lon": 9.012
+    "lat": 48.6821,
+    "lon": 9.0117
   },
   {
     "code": "BBG",
     "name": "Bernburg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7946,
+    "lon": 11.7401
   },
   {
     "code": "BBL",
     "name": "Landesregierung Brandenburg",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.3989,
+    "lon": 13.0657
   },
   {
     "code": "BC",
     "name": "Biberach/Riss",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.0934,
+    "lon": 9.7905
   },
   {
     "code": "BCH",
     "name": "Buchen (Odenwald)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.5242,
+    "lon": 9.3229
   },
   {
     "code": "BD",
@@ -311,176 +311,176 @@
     "code": "BE",
     "name": "Beckum",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.7557,
+    "lon": 8.0407
   },
   {
     "code": "BED",
     "name": "Brand-Erbisdorf (Mittelsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8664,
+    "lon": 13.3229
   },
   {
     "code": "BER",
     "name": "Bernau (Berlin)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.6798,
+    "lon": 13.5871
   },
   {
     "code": "BF",
     "name": "Steinfurt",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 52.1504,
+    "lon": 7.3366
   },
   {
     "code": "BGD",
     "name": "Berchtesgadener Land",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.6324,
+    "lon": 13.0019
   },
   {
     "code": "BGL",
     "name": "Berchtesgadener Land",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.7295,
+    "lon": 12.8782
   },
   {
     "code": "BH",
     "name": "Bühl",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.6968,
+    "lon": 8.1352
   },
   {
     "code": "BI",
     "name": "Bielefeld",
     "state": "Nordrhein-Westfalen",
-    "lat": 52.03,
-    "lon": 8.532
+    "lat": 52.0333,
+    "lon": 8.5333
   },
   {
     "code": "BID",
     "name": "Biedenkopf (Marburg-Biedenkopf)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.9113,
+    "lon": 8.5302
   },
   {
     "code": "BIN",
     "name": "Bingen (Mainz-Bingen)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.9667,
+    "lon": 7.8992
   },
   {
     "code": "BIR",
     "name": "Birkenfeld/Nahe und Idar-Oberstein",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.6525,
+    "lon": 7.1667
   },
   {
     "code": "BIT",
     "name": "Bitburg-Prüm",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.9679,
+    "lon": 6.5273
   },
   {
     "code": "BIW",
     "name": "Bischofswerda (Bautzen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1277,
+    "lon": 14.1797
   },
   {
     "code": "BK",
     "name": "Backnang",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.9474,
+    "lon": 9.4372
   },
   {
     "code": "BKS",
     "name": "Bernkastel-Kues (Bernkastel-Wittlich)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.916,
+    "lon": 7.0766
   },
   {
     "code": "BL",
     "name": "Balingen (Zollernalbkreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.2752,
+    "lon": 8.8546
   },
   {
     "code": "BLB",
     "name": "Bad Berleburg (Siegen-Wittgenstein)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.0522,
+    "lon": 8.3923
   },
   {
     "code": "BLK",
     "name": "Burgenlandkreis",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.1499,
+    "lon": 11.8098
   },
   {
     "code": "BM",
     "name": "Bergheim (Erftkreis)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.9557,
+    "lon": 6.6399
   },
   {
     "code": "BN",
     "name": "Bonn",
     "state": "Nordrhein-Westfalen",
-    "lat": 50.7374,
-    "lon": 7.0982
+    "lat": 50.7344,
+    "lon": 7.0955
   },
   {
     "code": "BNA",
     "name": "Borna (Leipzig)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1242,
+    "lon": 12.4964
   },
   {
     "code": "BO",
     "name": "Bochum",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.4818,
-    "lon": 7.2162
+    "lat": 51.4817,
+    "lon": 7.2165
   },
   {
     "code": "BOH",
     "name": "Bocholt (Kreis Borken)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.8388,
+    "lon": 6.6153
   },
   {
     "code": "BOR",
     "name": "Borken (Ahaus)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.8438,
+    "lon": 6.8577
   },
   {
     "code": "BOT",
     "name": "Bottrop",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5239,
+    "lon": 6.9285
   },
   {
     "code": "BP",
@@ -493,71 +493,71 @@
     "code": "BRA",
     "name": "Brake (Wesermarsch)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.3333,
+    "lon": 8.4833
   },
   {
     "code": "BRB",
     "name": "Brandenburg",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.4167,
+    "lon": 12.55
   },
   {
     "code": "BRG",
     "name": "Burg (Magdeburg)",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.2715,
+    "lon": 11.8549
   },
   {
     "code": "BRK",
     "name": "Bad Brückenau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.3085,
+    "lon": 9.7898
   },
   {
     "code": "BRL",
     "name": "Braunlage (Goslar)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.7265,
+    "lon": 10.6109
   },
   {
     "code": "BRV",
     "name": "Bremervörde (Rotenburg / Wümme)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.4846,
+    "lon": 9.1431
   },
   {
     "code": "BS",
     "name": "Braunschweig",
     "state": "Niedersachsen",
-    "lat": 52.2689,
-    "lon": 10.5268
+    "lat": 52.2659,
+    "lon": 10.5267
   },
   {
     "code": "BT",
     "name": "Bayreuth",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.9478,
+    "lon": 11.5789
   },
   {
     "code": "BTF",
     "name": "Bitterfeld",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.6236,
+    "lon": 12.3239
   },
   {
     "code": "BUL",
     "name": "Burglengenfeld",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.2038,
+    "lon": 12.0445
   },
   {
     "code": "BW",
@@ -570,3753 +570,3753 @@
     "code": "BWL",
     "name": "Landesregierung Baden-Württemberg",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.7823,
+    "lon": 9.177
   },
   {
     "code": "BY",
     "name": "Landesregierung Bayern",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.1371,
+    "lon": 11.5754
   },
   {
     "code": "BYL",
     "name": "Bayern, Landesregierung und Landtag",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.1371,
+    "lon": 11.5754
   },
   {
     "code": "BZ",
     "name": "Bautzen",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1803,
+    "lon": 14.4349
   },
   {
     "code": "BÖ",
     "name": "Börde",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.2891,
+    "lon": 11.4098
   },
   {
     "code": "BÜD",
     "name": "Büdingen (Wetteraukreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.2901,
+    "lon": 9.1114
   },
   {
     "code": "BÜR",
     "name": "Büren",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5511,
+    "lon": 8.5596
   },
   {
     "code": "BÜS",
     "name": "Büsingen am Hochrhein",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.6964,
+    "lon": 8.6876
   },
   {
     "code": "BÜZ",
     "name": "Bützow (Rostock)",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8483,
+    "lon": 11.9826
   },
   {
     "code": "C",
     "name": "Chemnitz",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8357,
+    "lon": 12.9292
   },
   {
     "code": "CA",
     "name": "Calau (Oberspreewald-Lausitz)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.744,
+    "lon": 13.9533
   },
   {
     "code": "CAS",
     "name": "Castrop-Rauxel (Recklinghausen)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5566,
+    "lon": 7.3116
   },
   {
     "code": "CB",
     "name": "Cottbus",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.7577,
+    "lon": 14.3289
   },
   {
     "code": "CE",
     "name": "Celle",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.6226,
+    "lon": 10.0805
   },
   {
     "code": "CHA",
     "name": "Cham (Oberpfalz)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.2257,
+    "lon": 12.655
   },
   {
     "code": "CLP",
     "name": "Cloppenburg",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.8475,
+    "lon": 8.045
   },
   {
     "code": "CLZ",
     "name": "Clausthal-Zellerfeld (Goslar)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.8095,
+    "lon": 10.3382
   },
   {
     "code": "CO",
     "name": "Coburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.2594,
+    "lon": 10.9638
   },
   {
     "code": "COC",
     "name": "Cochem-Zell/Mosel",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.1451,
+    "lon": 7.1638
   },
   {
     "code": "COE",
     "name": "Coesfeld (Westfalen)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.9435,
+    "lon": 7.1681
   },
   {
     "code": "CR",
     "name": "Crailsheim",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.1344,
+    "lon": 10.0719
   },
   {
     "code": "CUX",
     "name": "Cuxhaven",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.8683,
+    "lon": 8.699
   },
   {
     "code": "CW",
     "name": "Calw",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.7142,
+    "lon": 8.7403
   },
   {
     "code": "D",
     "name": "Düsseldorf",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.2277,
-    "lon": 6.7735
+    "lat": 51.2217,
+    "lon": 6.7762
   },
   {
     "code": "DA",
     "name": "Darmstadt",
     "state": "Hessen",
-    "lat": 49.8728,
-    "lon": 8.6512
+    "lat": 49.8717,
+    "lon": 8.6503
   },
   {
     "code": "DAH",
     "name": "Dachau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.26,
+    "lon": 11.434
   },
   {
     "code": "DAN",
     "name": "Lüchow-Dannenberg",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.9681,
+    "lon": 11.154
   },
   {
     "code": "DAU",
     "name": "Daun",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.1972,
+    "lon": 6.8294
   },
   {
     "code": "DBR",
     "name": "Bad Doberan",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.1071,
+    "lon": 11.9005
   },
   {
     "code": "DD",
     "name": "Dresden",
     "state": "Sachsen",
-    "lat": 51.0504,
-    "lon": 13.7373
+    "lat": 51.0509,
+    "lon": 13.7383
   },
   {
     "code": "DE",
     "name": "Dessau",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.8386,
+    "lon": 12.2455
   },
   {
     "code": "DEG",
     "name": "Deggendorf",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.8409,
+    "lon": 12.9607
   },
   {
     "code": "DEL",
     "name": "Delmenhorst",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.0511,
+    "lon": 8.6309
   },
   {
     "code": "DGF",
     "name": "Dingolfing-Landau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.6424,
+    "lon": 12.4928
   },
   {
     "code": "DH",
     "name": "Diepholz",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.6078,
+    "lon": 8.3701
   },
   {
     "code": "DI",
     "name": "Dieburg (Darmstadt-Dieburg)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 49.8974,
+    "lon": 8.8461
   },
   {
     "code": "DIL",
     "name": "Dillkreis",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.7411,
+    "lon": 8.287
   },
   {
     "code": "DIN",
     "name": "Dinslaken",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5623,
+    "lon": 6.7434
   },
   {
     "code": "DIZ",
     "name": "Diez (Rhein-Lahn-Kreis)",
-    "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "state": "Rheinland-Pfalz",
+    "lat": 50.3742,
+    "lon": 8.0074
   },
   {
     "code": "DKB",
     "name": "Dinkelsbühl",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.0694,
+    "lon": 10.3199
   },
   {
     "code": "DL",
     "name": "Döbeln",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1221,
+    "lon": 13.1103
   },
   {
     "code": "DLG",
     "name": "Dillingen/Donau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.5815,
+    "lon": 10.4953
   },
   {
     "code": "DM",
     "name": "Demmin",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.9076,
+    "lon": 13.0314
   },
   {
     "code": "DN",
     "name": "Düren",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.8043,
+    "lon": 6.493
   },
   {
     "code": "DO",
     "name": "Dortmund",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.5136,
-    "lon": 7.4653
+    "lat": 51.5149,
+    "lon": 7.466
   },
   {
     "code": "DON",
     "name": "Donauwörth (Donau-Ries)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.718,
+    "lon": 10.7793
   },
   {
     "code": "DU",
     "name": "Duisburg",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.4344,
-    "lon": 6.7623
+    "lat": 51.4325,
+    "lon": 6.7652
   },
   {
     "code": "DUD",
     "name": "Duderstadt (Göttingen)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.5131,
+    "lon": 10.2595
   },
   {
     "code": "DW",
     "name": "Dippoldiswalde",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8962,
+    "lon": 13.6691
   },
   {
     "code": "DZ",
     "name": "Delitzsch",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.5255,
+    "lon": 12.3428
   },
   {
     "code": "DÜW",
     "name": "Bad Dürkheim",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.4618,
+    "lon": 8.1724
   },
   {
     "code": "E",
     "name": "Essen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.4556,
-    "lon": 7.0116
+    "lat": 51.4566,
+    "lon": 7.0123
   },
   {
     "code": "EA",
     "name": "Eisenach",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9807,
+    "lon": 10.3152
   },
   {
     "code": "EB",
     "name": "Eilenburg (Nordsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.4598,
+    "lon": 12.6334
   },
   {
     "code": "EBE",
     "name": "Ebersberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.0771,
+    "lon": 11.9706
   },
   {
     "code": "EBN",
     "name": "Ebern",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.0946,
+    "lon": 10.7935
   },
   {
     "code": "EBS",
     "name": "Ebermannstadt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7815,
+    "lon": 11.1817
   },
   {
     "code": "ECK",
     "name": "Eckernförde (Rendsburg)",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.4685,
+    "lon": 9.8382
   },
   {
     "code": "ED",
     "name": "Erding",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.306,
+    "lon": 11.9069
   },
   {
     "code": "EE",
     "name": "Elbe-Elster",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.6869,
+    "lon": 13.2202
   },
   {
     "code": "EF",
     "name": "Erfurt",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9787,
+    "lon": 11.0328
   },
   {
     "code": "EG",
     "name": "Eggenfelden",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.4051,
+    "lon": 12.7575
   },
   {
     "code": "EH",
     "name": "Eisenhüttenstadt",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.15,
+    "lon": 14.65
   },
   {
     "code": "EI",
     "name": "Eichstätt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.8885,
+    "lon": 11.1967
   },
   {
     "code": "EIC",
     "name": "Eichsfeld",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.3782,
+    "lon": 10.1374
   },
   {
     "code": "EIL",
     "name": "Eisleben (Mansfeld-Südharz)",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.5275,
+    "lon": 11.5483
   },
   {
     "code": "EIN",
     "name": "Einbeck (Northeim)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.8202,
+    "lon": 9.8696
   },
   {
     "code": "EIS",
     "name": "Eisenberg (Saale-Holzland-Kreis)",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9686,
+    "lon": 11.9021
   },
   {
     "code": "EL",
     "name": "Emsland (Meppen)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.6906,
+    "lon": 7.291
   },
   {
     "code": "EM",
     "name": "Emmendingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.121,
+    "lon": 7.8536
   },
   {
     "code": "EMD",
     "name": "Emden",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.3674,
+    "lon": 7.2078
   },
   {
     "code": "EMS",
     "name": "Bad Ems (Rhein-Lahn-Kreis)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.3354,
+    "lon": 7.7137
   },
   {
     "code": "EN",
     "name": "Ennepe-Ruhr-Kreis (Schwelm)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.2863,
+    "lon": 7.2939
   },
   {
     "code": "ER",
     "name": "Erlangen/Stadt",
     "state": "Bayern",
-    "lat": 49.5897,
-    "lon": 11.0119
+    "lat": 49.591,
+    "lon": 11.0078
   },
   {
     "code": "ERB",
     "name": "Erbach (Odenwaldkreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 49.6615,
+    "lon": 8.994
   },
   {
     "code": "ERH",
     "name": "Erlangen-Höchstadt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.591,
+    "lon": 11.0078
   },
   {
     "code": "ERK",
     "name": "Erkelenz",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.0795,
+    "lon": 6.3153
   },
   {
     "code": "ERZ",
     "name": "Erzgebirgskreis",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.5795,
+    "lon": 13.0063
   },
   {
     "code": "ES",
     "name": "Esslingen/Neckar",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.7396,
+    "lon": 9.3047
   },
   {
     "code": "ESB",
     "name": "Eschenbach in der Oberpfalz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7531,
+    "lon": 11.8295
   },
   {
     "code": "ESW",
     "name": "Eschwege (Werra-Meissner-Kreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.1839,
+    "lon": 10.0533
   },
   {
     "code": "EU",
     "name": "Euskirchen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.6606,
+    "lon": 6.7872
   },
   {
     "code": "EW",
     "name": "Eberswalde (Barnim)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.8349,
+    "lon": 13.8195
   },
   {
     "code": "F",
     "name": "Frankfurt/Main",
     "state": "Hessen",
-    "lat": 50.1109,
-    "lon": 8.6821
+    "lat": 50.1155,
+    "lon": 8.6842
   },
   {
     "code": "FB",
     "name": "Friedberg (Wetteraukreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.3374,
+    "lon": 8.7559
   },
   {
     "code": "FD",
     "name": "Fulda",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.5516,
+    "lon": 9.6752
   },
   {
     "code": "FDB",
     "name": "Friedberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.3569,
+    "lon": 10.9846
   },
   {
     "code": "FDS",
     "name": "Freudenstadt",
-    "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "state": "Baden-Württemberg",
+    "lat": 48.4669,
+    "lon": 8.4137
   },
   {
     "code": "FEU",
     "name": "Feuchtwangen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.1629,
+    "lon": 10.3385
   },
   {
     "code": "FF",
     "name": "Frankfurt/Oder",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.3471,
+    "lon": 14.5506
   },
   {
     "code": "FFB",
     "name": "Fürstenfeldbruck",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.179,
+    "lon": 11.2547
   },
   {
     "code": "FG",
     "name": "Freiberg (Sachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.9109,
+    "lon": 13.3388
   },
   {
     "code": "FI",
     "name": "Finsterwalde (Elbe-Elster)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.6339,
+    "lon": 13.7066
   },
   {
     "code": "FKB",
     "name": "Waldeck-Frankenberg",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.2756,
+    "lon": 8.873
   },
   {
     "code": "FL",
     "name": "Flensburg",
     "state": "Schleswig-Holstein",
-    "lat": 54.7937,
-    "lon": 9.4469
+    "lat": 54.7843,
+    "lon": 9.4396
   },
   {
     "code": "FLÖ",
     "name": "Flöha (Mittelsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8561,
+    "lon": 13.0741
   },
   {
     "code": "FN",
     "name": "Friedrichshafen (Bodenseekreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.6569,
+    "lon": 9.4755
   },
   {
     "code": "FO",
     "name": "Forchheim",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7175,
+    "lon": 11.0588
   },
   {
     "code": "FOR",
     "name": "Forst (Lausitz)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.7354,
+    "lon": 14.6397
   },
   {
     "code": "FR",
     "name": "Freiburg (Breisgau)",
     "state": "Baden-Württemberg",
-    "lat": 47.999,
-    "lon": 7.8421
+    "lat": 47.9959,
+    "lon": 7.8522
   },
   {
     "code": "FRG",
     "name": "Freyung-Grafenau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.8095,
+    "lon": 13.5477
   },
   {
     "code": "FRI",
     "name": "Friesland (Jever)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.5737,
+    "lon": 7.8981
   },
   {
     "code": "FRW",
     "name": "Bad Freienwalde (Oder)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.7873,
+    "lon": 14.0304
   },
   {
     "code": "FS",
     "name": "Freising",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.4035,
+    "lon": 11.7488
   },
   {
     "code": "FT",
     "name": "Frankenthal/Pfalz",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.5341,
+    "lon": 8.3536
   },
   {
     "code": "FTL",
     "name": "Freital (Sächsische Schweiz)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.0017,
+    "lon": 13.6488
   },
   {
     "code": "FZ",
     "name": "Fritzlar-Homberg",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.1318,
+    "lon": 9.2756
   },
   {
     "code": "FÜ",
     "name": "Fürth",
     "state": "Bayern",
-    "lat": 49.478,
-    "lon": 10.9887
+    "lat": 49.4759,
+    "lon": 10.9886
   },
   {
     "code": "FÜS",
     "name": "Füssen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.5714,
+    "lon": 10.7017
   },
   {
     "code": "G",
     "name": "Gera",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8803,
+    "lon": 12.0819
   },
   {
     "code": "GA",
     "name": "Gardelegen (Altmarkkreis Salzwedel)",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.5252,
+    "lon": 11.3952
   },
   {
     "code": "GAN",
     "name": "Bad Gandersheim (Northeim)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.8717,
+    "lon": 10.0254
   },
   {
     "code": "GAP",
     "name": "Garmisch-Partenkirchen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.4921,
+    "lon": 11.0958
   },
   {
     "code": "GC",
     "name": "Glauchau",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8199,
+    "lon": 12.5449
   },
   {
     "code": "GD",
     "name": "Schwäbisch Gmünd",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.7995,
+    "lon": 9.7981
   },
   {
     "code": "GDB",
     "name": "Gadebusch",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7014,
+    "lon": 11.1168
   },
   {
     "code": "GE",
     "name": "Gelsenkirchen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5051,
+    "lon": 7.0965
   },
   {
     "code": "GEL",
     "name": "Geldern",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5191,
+    "lon": 6.3236
   },
   {
     "code": "GEO",
     "name": "Gerolzhofen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.9002,
+    "lon": 10.3483
   },
   {
     "code": "GER",
     "name": "Germersheim",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.2231,
+    "lon": 8.3639
   },
   {
     "code": "GF",
     "name": "Gifhorn",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.4777,
+    "lon": 10.5511
   },
   {
     "code": "GG",
     "name": "Gross-Gerau",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 49.9214,
+    "lon": 8.4825
   },
   {
     "code": "GHA",
     "name": "Geithain (Leipzig)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.0553,
+    "lon": 12.6967
   },
   {
     "code": "GHC",
     "name": "Gräfenhainichen",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7289,
+    "lon": 12.4565
   },
   {
     "code": "GI",
     "name": "Giessen",
     "state": "Hessen",
-    "lat": 50.587,
-    "lon": 8.675
+    "lat": 50.5873,
+    "lon": 8.6755
   },
   {
     "code": "GK",
     "name": "Selfkantkreis Geilenkirchen-Heinsberg",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.9674,
+    "lon": 6.1176
   },
   {
     "code": "GL",
     "name": "Bergisch Gladbach",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.9856,
+    "lon": 7.133
   },
   {
     "code": "GLA",
     "name": "Gladbeck",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5708,
+    "lon": 6.9859
   },
   {
     "code": "GM",
     "name": "Gummersbach (Oberbergischer Kreis)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.0261,
+    "lon": 7.5647
   },
   {
     "code": "GMN",
     "name": "Grimmen",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.1121,
+    "lon": 13.0405
   },
   {
     "code": "GN",
     "name": "Gelnhausen",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.2016,
+    "lon": 9.1874
   },
   {
     "code": "GNT",
     "name": "Genthin",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.4067,
+    "lon": 12.1592
   },
   {
     "code": "GOA",
     "name": "St. Goar (Rhein-Hunsrück-Kreis)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.1488,
+    "lon": 7.7072
   },
   {
     "code": "GOH",
     "name": "St. Goarshausen (Rhein-Lahn-Kreis)",
-    "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "state": "Rheinland-Pfalz",
+    "lat": 50.1584,
+    "lon": 7.7137
   },
   {
     "code": "GP",
     "name": "Göppingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.7035,
+    "lon": 9.6521
   },
   {
     "code": "GR",
     "name": "Görlitz",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1552,
+    "lon": 14.9885
   },
   {
     "code": "GRA",
     "name": "Grafenau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.8577,
+    "lon": 13.3974
   },
   {
     "code": "GRH",
     "name": "Großenhain (Meißen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.2895,
+    "lon": 13.5335
   },
   {
     "code": "GRI",
     "name": "Griesbach im Rottal",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.4513,
+    "lon": 13.1931
   },
   {
     "code": "GRM",
     "name": "Grimma (Leipzig)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.2337,
+    "lon": 12.7196
   },
   {
     "code": "GRZ",
     "name": "Greiz",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.6578,
+    "lon": 12.1992
   },
   {
     "code": "GS",
     "name": "Goslar",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.9042,
+    "lon": 10.4277
   },
   {
     "code": "GT",
     "name": "Gütersloh (Rheda-Wiedenbrück)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.9069,
+    "lon": 8.3785
   },
   {
     "code": "GTH",
     "name": "Gotha",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9482,
+    "lon": 10.7019
   },
   {
     "code": "GUB",
     "name": "Guben",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.9499,
+    "lon": 14.7145
   },
   {
     "code": "GUN",
     "name": "Weißenburg-Gunzenhausen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.1166,
+    "lon": 10.7597
   },
   {
     "code": "GV",
     "name": "Grevenbroich",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.091,
+    "lon": 6.5827
   },
   {
     "code": "GVM",
     "name": "Grevesmühlen",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8634,
+    "lon": 11.1916
   },
   {
     "code": "GW",
     "name": "Greifswald",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.0931,
+    "lon": 13.3879
   },
   {
     "code": "GZ",
     "name": "Günzburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.456,
+    "lon": 10.2769
   },
   {
     "code": "GÖ",
     "name": "Göttingen",
     "state": "Niedersachsen",
-    "lat": 51.5413,
-    "lon": 9.9158
+    "lat": 51.5344,
+    "lon": 9.9323
   },
   {
     "code": "GÜ",
     "name": "Güstrow",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7972,
+    "lon": 12.1734
   },
   {
     "code": "H",
     "name": "Hannover",
     "state": "Niedersachsen",
-    "lat": 52.3759,
-    "lon": 9.732
+    "lat": 52.3705,
+    "lon": 9.7332
   },
   {
     "code": "HA",
     "name": "Hagen (Westfalen)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.3608,
+    "lon": 7.4717
   },
   {
     "code": "HAB",
     "name": "Hammelburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1163,
+    "lon": 9.8914
   },
   {
     "code": "HAL",
     "name": "Halle/Saale",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.4816,
+    "lon": 11.9795
   },
   {
     "code": "HAM",
     "name": "Hamm/Westfalen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.6803,
+    "lon": 7.8209
   },
   {
     "code": "HAS",
     "name": "Hassberge in Hassfurt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.0352,
+    "lon": 10.5156
   },
   {
     "code": "HB",
     "name": "Hansestadt Bremen",
     "state": "Bremen",
-    "lat": 53.0793,
-    "lon": 8.8017
+    "lat": 53.0758,
+    "lon": 8.8072
   },
   {
     "code": "HBN",
     "name": "Hildburghausen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.4255,
+    "lon": 10.7318
   },
   {
     "code": "HBS",
     "name": "Halberstadt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.8956,
+    "lon": 11.0562
   },
   {
     "code": "HC",
     "name": "Hainichen (Mittelsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.9704,
+    "lon": 13.1229
   },
   {
     "code": "HCH",
     "name": "Hechingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.3515,
+    "lon": 8.9632
   },
   {
     "code": "HD",
     "name": "Heidelberg (Rhein-Neckar-Kreis)",
     "state": "Baden-Württemberg",
-    "lat": 49.3988,
-    "lon": 8.6724
+    "lat": 49.4077,
+    "lon": 8.6908
   },
   {
     "code": "HDH",
     "name": "Heidenheim/Brenz",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.678,
+    "lon": 10.1516
   },
   {
     "code": "HDL",
     "name": "Haldensleben",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.2891,
+    "lon": 11.4098
   },
   {
     "code": "HE",
     "name": "Helmstedt",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.2279,
+    "lon": 11.0099
   },
   {
     "code": "HEB",
     "name": "Hersbruck",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.5108,
+    "lon": 11.4315
   },
   {
     "code": "HEF",
     "name": "Bad Hersfeld-Rotenburg",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.872,
+    "lon": 9.7089
   },
   {
     "code": "HEI",
     "name": "Heide in Dithmarschen/Holstein",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.1958,
+    "lon": 9.0988
   },
   {
     "code": "HEL",
     "name": "Landesregierung Hessen",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.0826,
+    "lon": 8.2493
   },
   {
     "code": "HER",
     "name": "Herne",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5388,
+    "lon": 7.2257
   },
   {
     "code": "HET",
     "name": "Hettstedt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.6503,
+    "lon": 11.5115
   },
   {
     "code": "HF",
     "name": "Herford in Kirchlengern",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 52.1146,
+    "lon": 8.6734
   },
   {
     "code": "HG",
     "name": "Bad Homburg (Hochtaunuskreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.2268,
+    "lon": 8.6182
   },
   {
     "code": "HGN",
     "name": "Hagenow (Ludwigslust-Parchim)",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.4313,
+    "lon": 11.1916
   },
   {
     "code": "HGW",
     "name": "Hansestadt Greifswald",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.0931,
+    "lon": 13.3879
   },
   {
     "code": "HH",
     "name": "Hansestadt Hamburg",
     "state": "Hamburg",
-    "lat": 53.5511,
-    "lon": 9.9937
+    "lat": 53.5507,
+    "lon": 9.993
   },
   {
     "code": "HHM",
     "name": "Hohenmölsen",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.1577,
+    "lon": 12.1
   },
   {
     "code": "HI",
     "name": "Hildesheim",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.1508,
+    "lon": 9.9511
   },
   {
     "code": "HIG",
     "name": "Heiligenstadt",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.3782,
+    "lon": 10.1374
   },
   {
     "code": "HIP",
     "name": "Hilpoltstein",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.1905,
+    "lon": 11.1906
   },
   {
     "code": "HK",
     "name": "Heidekreis",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.8664,
+    "lon": 9.6956
   },
   {
     "code": "HL",
     "name": "Hansestadt Lübeck",
     "state": "Schleswig-Holstein",
-    "lat": 53.8655,
-    "lon": 10.6866
+    "lat": 53.8689,
+    "lon": 10.6873
   },
   {
     "code": "HM",
     "name": "Hameln-Pyrmont",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.104,
+    "lon": 9.3562
   },
   {
     "code": "HMÜ",
     "name": "Hann. Münden (Göttingen)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.4151,
+    "lon": 9.6505
   },
   {
     "code": "HN",
     "name": "Heilbronn/Neckar",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.1399,
+    "lon": 9.2205
   },
   {
     "code": "HO",
     "name": "Hof",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.313,
+    "lon": 11.9126
   },
   {
     "code": "HOG",
     "name": "Hofgeismar",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.4961,
+    "lon": 9.385
   },
   {
     "code": "HOH",
     "name": "Hofheim in Unterfranken",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1367,
+    "lon": 10.5232
   },
   {
     "code": "HOL",
     "name": "Holzminden",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.828,
+    "lon": 9.4455
   },
   {
     "code": "HOM",
     "name": "Homburg/Saar (Saar-Pfalz-Kreis)",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.3264,
+    "lon": 7.3387
   },
   {
     "code": "HOR",
     "name": "Horb",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.4442,
+    "lon": 8.6913
   },
   {
     "code": "HOT",
     "name": "Hohenstein-Ernstthal (Zwickau)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8006,
+    "lon": 12.7129
   },
   {
     "code": "HP",
     "name": "Bergstrasse in Heppenheim",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 49.6414,
+    "lon": 8.6321
   },
   {
     "code": "HR",
     "name": "Homberg (Schwalm-Eder-Kreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.0299,
+    "lon": 9.4026
   },
   {
     "code": "HRO",
     "name": "Hansestadt Rostock",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.0887,
+    "lon": 12.1405
   },
   {
     "code": "HS",
     "name": "Heinsberg",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.0636,
+    "lon": 6.0998
   },
   {
     "code": "HSK",
     "name": "Hochsauerlandkreis",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.3502,
+    "lon": 8.2833
   },
   {
     "code": "HST",
     "name": "Hansestadt Stralsund",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.3091,
+    "lon": 13.0818
   },
   {
     "code": "HU",
     "name": "Hanau",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.1342,
+    "lon": 8.9142
   },
   {
     "code": "HV",
     "name": "Havelberg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.8309,
+    "lon": 12.0755
   },
   {
     "code": "HVL",
     "name": "Havelland",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.6066,
+    "lon": 12.337
   },
   {
     "code": "HWI",
     "name": "Hansestadt Wismar",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8931,
+    "lon": 11.4529
   },
   {
     "code": "HX",
     "name": "Höxter",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.775,
+    "lon": 9.3816
   },
   {
     "code": "HY",
     "name": "Hoyerswerda",
-    "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "state": "Sachsen",
+    "lat": 51.4379,
+    "lon": 14.2355
   },
   {
     "code": "HZ",
     "name": "Landkreis Harz",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.8956,
+    "lon": 11.0562
   },
   {
     "code": "HÖS",
     "name": "Höchstadt an der Aisch",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7062,
+    "lon": 10.8133
   },
   {
     "code": "IGB",
     "name": "St. Ingbert",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.277,
+    "lon": 7.1167
   },
   {
     "code": "IK",
     "name": "Ilm-Kreis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8405,
+    "lon": 10.952
   },
   {
     "code": "IL",
     "name": "Ilmenau",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.6832,
+    "lon": 10.9186
   },
   {
     "code": "ILL",
     "name": "Illertissen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.2234,
+    "lon": 10.1035
   },
   {
     "code": "IN",
     "name": "Ingolstadt/Donau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.7651,
+    "lon": 11.4237
   },
   {
     "code": "IZ",
     "name": "Itzehoe",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 53.921,
+    "lon": 9.5153
   },
   {
     "code": "J",
     "name": "Jena",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9288,
+    "lon": 11.5899
   },
   {
     "code": "JE",
     "name": "Jessen (Elster)",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7934,
+    "lon": 12.9576
   },
   {
     "code": "JL",
     "name": "Jerichower Land",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.2715,
+    "lon": 11.8549
   },
   {
     "code": "JÜL",
     "name": "Jülich",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.9215,
+    "lon": 6.3627
   },
   {
     "code": "K",
     "name": "Köln",
     "state": "Nordrhein-Westfalen",
-    "lat": 50.9375,
-    "lon": 6.9603
+    "lat": 50.9333,
+    "lon": 6.95
   },
   {
     "code": "KA",
     "name": "Karlsruhe",
     "state": "Baden-Württemberg",
-    "lat": 49.0069,
-    "lon": 8.4037
+    "lat": 49.0094,
+    "lon": 8.4044
   },
   {
     "code": "KB",
     "name": "Korbach (Waldeck-Frankenberg)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.2756,
+    "lon": 8.873
   },
   {
     "code": "KC",
     "name": "Kronach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.2396,
+    "lon": 11.3331
   },
   {
     "code": "KE",
     "name": "Kempten/Allgäu",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.7267,
+    "lon": 10.3139
   },
   {
     "code": "KEH",
     "name": "Kelheim",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.9173,
+    "lon": 11.8862
   },
   {
     "code": "KEL",
     "name": "Kehl",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.573,
+    "lon": 7.8152
   },
   {
     "code": "KEM",
     "name": "Kemnath",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.8701,
+    "lon": 11.8908
   },
   {
     "code": "KF",
     "name": "Kaufbeuren",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.8824,
+    "lon": 10.6219
   },
   {
     "code": "KG",
     "name": "Bad Kissingen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.2023,
+    "lon": 10.0778
   },
   {
     "code": "KH",
     "name": "Bad Kreuznach",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.8414,
+    "lon": 7.8671
   },
   {
     "code": "KI",
     "name": "Kiel",
     "state": "Schleswig-Holstein",
-    "lat": 54.3233,
-    "lon": 10.1228
+    "lat": 54.3213,
+    "lon": 10.1349
   },
   {
     "code": "KIB",
     "name": "Kirchheimbolanden",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.6625,
+    "lon": 8.0151
   },
   {
     "code": "KK",
     "name": "Kempen-Krefeld",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.3643,
+    "lon": 6.4186
   },
   {
     "code": "KL",
     "name": "Kaiserslautern",
     "state": "Rheinland-Pfalz",
-    "lat": 49.444,
-    "lon": 7.768
+    "lat": 49.443,
+    "lon": 7.7716
   },
   {
     "code": "KLE",
     "name": "Kleve",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.7883,
+    "lon": 6.1387
   },
   {
     "code": "KLZ",
     "name": "Klötze",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.6272,
+    "lon": 11.1642
   },
   {
     "code": "KM",
     "name": "Kamenz",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.268,
+    "lon": 14.0937
   },
   {
     "code": "KN",
     "name": "Konstanz",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.6603,
+    "lon": 9.1758
   },
   {
     "code": "KO",
     "name": "Koblenz",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.3536,
+    "lon": 7.5788
   },
   {
     "code": "KR",
     "name": "Krefeld",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.3364,
+    "lon": 6.5538
   },
   {
     "code": "KRU",
     "name": "Krumbach (Schwaben)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.2418,
+    "lon": 10.3632
   },
   {
     "code": "KS",
     "name": "Kassel",
     "state": "Hessen",
-    "lat": 51.3127,
-    "lon": 9.4797
+    "lat": 51.3167,
+    "lon": 9.5
   },
   {
     "code": "KT",
     "name": "Kitzingen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7397,
+    "lon": 10.1507
   },
   {
     "code": "KU",
     "name": "Kulmbach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1007,
+    "lon": 11.4503
   },
   {
     "code": "KUS",
     "name": "Kusel",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.5377,
+    "lon": 7.4047
   },
   {
     "code": "KW",
     "name": "Königs Wusterhausen (Dahme-Spreewald)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.3014,
+    "lon": 13.633
   },
   {
     "code": "KY",
     "name": "Kyritz",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.9421,
+    "lon": 12.397
   },
   {
     "code": "KYF",
     "name": "Kyffhäuserkreis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.3697,
+    "lon": 10.8701
   },
   {
     "code": "KÖN",
     "name": "Königshofen im Grabfeld",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.3008,
+    "lon": 10.4689
   },
   {
     "code": "KÖT",
     "name": "Köthen",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7518,
+    "lon": 11.9709
   },
   {
     "code": "KÖZ",
     "name": "Kötzting",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.1765,
+    "lon": 12.8552
   },
   {
     "code": "KÜN",
     "name": "Künzelsau (Hohenlohe-Kreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.2818,
+    "lon": 9.6835
   },
   {
     "code": "L",
     "name": "Leipzig",
     "state": "Sachsen",
-    "lat": 51.3397,
-    "lon": 12.3731
+    "lat": 51.3396,
+    "lon": 12.3713
   },
   {
     "code": "LA",
     "name": "Landshut",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.5296,
+    "lon": 12.1618
   },
   {
     "code": "LAN",
     "name": "Landau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.6725,
+    "lon": 12.6932
   },
   {
     "code": "LAU",
     "name": "Lauf/Pegnitz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.5139,
+    "lon": 11.2825
   },
   {
     "code": "LB",
     "name": "Ludwigsburg",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.8973,
+    "lon": 9.1916
   },
   {
     "code": "LBS",
     "name": "Lobenstein",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.4522,
+    "lon": 11.6393
   },
   {
     "code": "LBZ",
     "name": "Lübz (Ludwigslust-Parchim)",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.4626,
+    "lon": 12.0292
   },
   {
     "code": "LC",
     "name": "Luckau (Dahme-Spreewald)",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.8524,
+    "lon": 13.7073
   },
   {
     "code": "LD",
     "name": "Landau i. d. Pfalz",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.1984,
+    "lon": 8.1169
   },
   {
     "code": "LDK",
     "name": "Lahn-Dill-Kreis",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.5611,
+    "lon": 8.5049
   },
   {
     "code": "LDS",
     "name": "Dahme-Spreewald",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.9381,
+    "lon": 13.8883
   },
   {
     "code": "LEO",
     "name": "Leonberg",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.8,
+    "lon": 9.0167
   },
   {
     "code": "LER",
     "name": "Leer/Ostfriesland",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.2316,
+    "lon": 7.461
   },
   {
     "code": "LEV",
     "name": "Leverkusen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.0303,
+    "lon": 6.9843
   },
   {
     "code": "LF",
     "name": "Laufen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.9357,
+    "lon": 12.9286
   },
   {
     "code": "LG",
     "name": "Lüneburg",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.2509,
+    "lon": 10.4141
   },
   {
     "code": "LH",
     "name": "Lüdinghausen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.7683,
+    "lon": 7.4438
   },
   {
     "code": "LI",
     "name": "Lindau/Bodensee",
-    "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "state": "Bayern",
+    "lat": 47.5461,
+    "lon": 9.6843
   },
   {
     "code": "LIB",
     "name": "Bad Liebenwerda",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.5183,
+    "lon": 13.3946
   },
   {
     "code": "LIF",
     "name": "Lichtenfels",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1457,
+    "lon": 11.0593
   },
   {
     "code": "LIP",
     "name": "Lippe in Detmold",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.9385,
+    "lon": 8.8732
   },
   {
     "code": "LL",
     "name": "Landsberg/Lech",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.0482,
+    "lon": 10.8828
   },
   {
     "code": "LM",
     "name": "Limburg-Weilburg/Lahn",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.3836,
+    "lon": 8.0503
   },
   {
     "code": "LN",
     "name": "Lübben",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.9381,
+    "lon": 13.8883
   },
   {
     "code": "LOS",
     "name": "Landkreis Oder-Spree",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.1729,
+    "lon": 14.246
   },
   {
     "code": "LP",
     "name": "Lippstadt (Soest)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.6737,
+    "lon": 8.3448
   },
   {
     "code": "LR",
     "name": "Lahr",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.3404,
+    "lon": 7.8689
   },
   {
     "code": "LRO",
     "name": "Landkreis Rostock (Güstrow)",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7972,
+    "lon": 12.1734
   },
   {
     "code": "LSA",
     "name": "Landesregierung Sachsen-Anhalt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.1277,
+    "lon": 11.6292
   },
   {
     "code": "LSN",
     "name": "Landesregierung Sachsen",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.0509,
+    "lon": 13.7383
   },
   {
     "code": "LSZ",
     "name": "Bad Langensalza",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.1077,
+    "lon": 10.646
   },
   {
     "code": "LU",
     "name": "Ludwigshafen/Rhein",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.4812,
+    "lon": 8.4464
   },
   {
     "code": "LUP",
     "name": "Ludwigslust-Parchim",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.4263,
+    "lon": 11.8488
   },
   {
     "code": "LWL",
     "name": "Ludwigslust",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.3292,
+    "lon": 11.4971
   },
   {
     "code": "LÖ",
     "name": "Lörrach",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.615,
+    "lon": 7.6646
   },
   {
     "code": "LÖB",
     "name": "Löbau (Görlitz)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.0995,
+    "lon": 14.6674
   },
   {
     "code": "LÜN",
     "name": "Lünen (Unna)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.6163,
+    "lon": 7.5287
   },
   {
     "code": "M",
     "name": "München",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.1371,
+    "lon": 11.5754
   },
   {
     "code": "MA",
     "name": "Mannheim",
     "state": "Baden-Württemberg",
-    "lat": 49.4875,
-    "lon": 8.466
+    "lat": 49.4891,
+    "lon": 8.4669
   },
   {
     "code": "MAB",
     "name": "Marienberg (Erzgebirgskreis)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.6505,
+    "lon": 13.1612
   },
   {
     "code": "MAI",
     "name": "Mainburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.6418,
+    "lon": 11.7809
   },
   {
     "code": "MAK",
     "name": "Marktredwitz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.0044,
+    "lon": 12.0859
   },
   {
     "code": "MAL",
     "name": "Mallersdorf",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.7664,
+    "lon": 12.231
   },
   {
     "code": "MB",
     "name": "Miesbach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.789,
+    "lon": 11.8338
   },
   {
     "code": "MC",
     "name": "Malchin",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7399,
+    "lon": 12.7654
   },
   {
     "code": "MD",
     "name": "Magdeburg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.1277,
+    "lon": 11.6292
   },
   {
     "code": "ME",
     "name": "Mettmann",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.2504,
+    "lon": 6.9754
   },
   {
     "code": "MED",
     "name": "Süderdithmarschen",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.0918,
+    "lon": 9.0687
   },
   {
     "code": "MEG",
     "name": "Melsungen",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.1303,
+    "lon": 9.5524
   },
   {
     "code": "MEI",
     "name": "Meissen",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1616,
+    "lon": 13.4737
   },
   {
     "code": "MEK",
     "name": "Mittlerer Erzgebirgskreis",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.6505,
+    "lon": 13.1612
   },
   {
     "code": "MER",
     "name": "Merseburg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.3548,
+    "lon": 11.9892
   },
   {
     "code": "MET",
     "name": "Mellrichstadt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.4285,
+    "lon": 10.3033
   },
   {
     "code": "MG",
     "name": "Mönchengladbach",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.1854,
+    "lon": 6.4417
   },
   {
     "code": "MGH",
     "name": "Mergentheim",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.4925,
+    "lon": 9.7736
   },
   {
     "code": "MGN",
     "name": "Meiningen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.5679,
+    "lon": 10.4152
   },
   {
     "code": "MH",
     "name": "Mülheim/Ruhr",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.4322,
+    "lon": 6.8797
   },
   {
     "code": "MHL",
     "name": "Mühlhausen/Thüringen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.209,
+    "lon": 10.4527
   },
   {
     "code": "MI",
     "name": "Minden-Lübbecke/Westfalen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 52.2895,
+    "lon": 8.9146
   },
   {
     "code": "MIL",
     "name": "Miltenberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7045,
+    "lon": 9.2673
   },
   {
     "code": "MK",
     "name": "Märkischer Kreis (Lüdenscheid)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.2198,
+    "lon": 7.6273
   },
   {
     "code": "MKK",
     "name": "Main-Kinzig-Kreis",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.2016,
+    "lon": 9.1874
   },
   {
     "code": "ML",
     "name": "Mansfelder Land",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.5275,
+    "lon": 11.5483
   },
   {
     "code": "MM",
     "name": "Memmingen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.9837,
+    "lon": 10.1853
   },
   {
     "code": "MN",
     "name": "Unterallgäu in Mindelheim",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.0458,
+    "lon": 10.4922
   },
   {
     "code": "MO",
     "name": "Moers",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.4534,
+    "lon": 6.6326
   },
   {
     "code": "MOD",
     "name": "Marktoberdorf",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.7796,
+    "lon": 10.6171
   },
   {
     "code": "MOL",
     "name": "Märkisch-Oderland",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.5339,
+    "lon": 14.3813
   },
   {
     "code": "MON",
     "name": "Monschau",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.5546,
+    "lon": 6.24
   },
   {
     "code": "MOS",
     "name": "Mosbach (Neckar-Odenwald-Kreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.3536,
+    "lon": 9.1511
   },
   {
     "code": "MQ",
     "name": "Merseburg-Querfurt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.3548,
+    "lon": 11.9892
   },
   {
     "code": "MR",
     "name": "Marburg-Biedenkopf/Lahn",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.809,
+    "lon": 8.7707
   },
   {
     "code": "MS",
     "name": "Münster/Westfalen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.9607,
-    "lon": 7.6261
+    "lat": 51.9624,
+    "lon": 7.6257
   },
   {
     "code": "MSE",
     "name": "Mecklenburgische Seenplatte",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5641,
+    "lon": 13.2753
   },
   {
     "code": "MSH",
     "name": "Mansfeld-Südharz-Kreis",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.4722,
+    "lon": 11.2953
   },
   {
     "code": "MSP",
     "name": "Main-Spessart-Kreis (Karlstadt)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.9603,
+    "lon": 9.7724
   },
   {
     "code": "MST",
     "name": "Mecklenburg-Strelitz",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.3613,
+    "lon": 13.0729
   },
   {
     "code": "MTK",
     "name": "Main-Taunus-Kreis (Hofheim)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.0902,
+    "lon": 8.4493
   },
   {
     "code": "MTL",
     "name": "Muldentalkreis",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.2337,
+    "lon": 12.7196
   },
   {
     "code": "MVL",
     "name": "Landesreg. Mecklenburg-Vorpommern",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.6294,
+    "lon": 11.4132
   },
   {
     "code": "MW",
     "name": "Mittweida",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.9862,
+    "lon": 12.9754
   },
   {
     "code": "MY",
     "name": "Mayen",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.328,
+    "lon": 7.2228
   },
   {
     "code": "MYK",
     "name": "Mayen-Koblenz",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.328,
+    "lon": 7.2228
   },
   {
     "code": "MZ",
     "name": "Mainz-Bingen und Mainz",
     "state": "Rheinland-Pfalz",
-    "lat": 49.9929,
-    "lon": 8.2473
+    "lat": 49.9842,
+    "lon": 8.2791
   },
   {
     "code": "MZG",
     "name": "Merzig-Wadern",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.4433,
+    "lon": 6.6387
   },
   {
     "code": "MÜ",
     "name": "Mühldorf am Inn",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.2467,
+    "lon": 12.5215
   },
   {
     "code": "MÜB",
     "name": "Münchberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1895,
+    "lon": 11.7882
   },
   {
     "code": "MÜR",
     "name": "Müritz",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5204,
+    "lon": 12.6799
   },
   {
     "code": "N",
     "name": "Nürnberg",
     "state": "Bayern",
-    "lat": 49.4521,
-    "lon": 11.0767
+    "lat": 49.4542,
+    "lon": 11.0775
   },
   {
     "code": "NAB",
     "name": "Nabburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.4535,
+    "lon": 12.18
   },
   {
     "code": "NAI",
     "name": "Naila",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.3303,
+    "lon": 11.7046
   },
   {
     "code": "NAU",
     "name": "Nauen",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.607,
+    "lon": 12.8737
   },
   {
     "code": "NB",
     "name": "Neubrandenburg",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5641,
+    "lon": 13.2753
   },
   {
     "code": "ND",
     "name": "Neuburg-Schrobenhausen/Donau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.7322,
+    "lon": 11.1871
   },
   {
     "code": "NDH",
     "name": "Nordhausen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.5018,
+    "lon": 10.7957
   },
   {
     "code": "NE",
     "name": "Neuss",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.1981,
+    "lon": 6.685
   },
   {
     "code": "NEA",
     "name": "Neustadt-Bad Windsheim/Aisch",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.5795,
+    "lon": 10.6113
   },
   {
     "code": "NEB",
     "name": "Nebra",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.2881,
+    "lon": 11.5775
   },
   {
     "code": "NEC",
     "name": "Neustadt bei Coburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.3297,
+    "lon": 11.1206
   },
   {
     "code": "NEN",
     "name": "Neunburg vorm Wald",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.3478,
+    "lon": 12.3862
   },
   {
     "code": "NES",
     "name": "Bad Neustadt/Saale (Rhön-Grabfeld)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.3217,
+    "lon": 10.2067
   },
   {
     "code": "NEW",
     "name": "Neustadt/Waldnaab",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7329,
+    "lon": 12.1777
   },
   {
     "code": "NF",
     "name": "Nordfriesland (Husum)",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.4858,
+    "lon": 9.0524
   },
   {
     "code": "NH",
     "name": "Neuhaus am Rennweg",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.5101,
+    "lon": 11.1379
   },
   {
     "code": "NI",
     "name": "Nienburg/Weser",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.6461,
+    "lon": 9.2209
   },
   {
     "code": "NK",
     "name": "Neunkirchen/Saar",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.3445,
+    "lon": 7.1805
   },
   {
     "code": "NL",
     "name": "Landesregierung Niedersachsen",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.3705,
+    "lon": 9.7332
   },
   {
     "code": "NM",
     "name": "Neumarkt/Oberpfalz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.2803,
+    "lon": 11.4628
   },
   {
     "code": "NMB",
     "name": "Naumburg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.1499,
+    "lon": 11.8098
   },
   {
     "code": "NMS",
     "name": "Neumünster",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.0748,
+    "lon": 9.9819
   },
   {
     "code": "NOH",
     "name": "Nordhorn (Grafschaft Bentheim)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.4308,
+    "lon": 7.0683
   },
   {
     "code": "NOL",
     "name": "Niederschlesische Oberlausitz",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.2924,
+    "lon": 14.8211
   },
   {
     "code": "NOM",
     "name": "Northeim",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.7066,
+    "lon": 10
   },
   {
     "code": "NOR",
     "name": "Norden (Aurich)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.5955,
+    "lon": 7.2064
   },
   {
     "code": "NP",
     "name": "Neuruppin",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.9282,
+    "lon": 12.8031
   },
   {
     "code": "NR",
     "name": "Neuwied/Rhein",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.4336,
+    "lon": 7.4706
   },
   {
     "code": "NRW",
     "name": "Landesregierung NRW",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.2217,
+    "lon": 6.7762
   },
   {
     "code": "NT",
     "name": "Nürtingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.6257,
+    "lon": 9.342
   },
   {
     "code": "NU",
     "name": "Neu-Ulm",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.3928,
+    "lon": 10.0111
   },
   {
     "code": "NVP",
     "name": "Nordvorpommern",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.1121,
+    "lon": 13.0405
   },
   {
     "code": "NW",
     "name": "Neustadt/Weinstrasse",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.3501,
+    "lon": 8.1389
   },
   {
     "code": "NWM",
     "name": "Nordwestmecklenburg",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8931,
+    "lon": 11.4529
   },
   {
     "code": "NY",
     "name": "Niesky (Görlitz)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.2924,
+    "lon": 14.8211
   },
   {
     "code": "NZ",
     "name": "Neustrelitz",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.3613,
+    "lon": 13.0729
   },
   {
     "code": "NÖ",
     "name": "Nördlingen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.8512,
+    "lon": 10.4887
   },
   {
     "code": "OA",
     "name": "Oberallgäu (Sonthofen)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.5182,
+    "lon": 10.2826
   },
   {
     "code": "OAL",
     "name": "Ostallgäu (Marktoberdorf)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.7796,
+    "lon": 10.6171
   },
   {
     "code": "OB",
     "name": "Oberhausen/Rheinland",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.4781,
+    "lon": 6.8625
   },
   {
     "code": "OBG",
     "name": "Osterburg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.7872,
+    "lon": 11.753
   },
   {
     "code": "OC",
     "name": "Oschersleben",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.0304,
+    "lon": 11.229
   },
   {
     "code": "OCH",
     "name": "Ochsenfurt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.6643,
+    "lon": 10.0623
   },
   {
     "code": "OD",
     "name": "Bad Oldesloe (Stormarn)",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 53.8117,
+    "lon": 10.3742
   },
   {
     "code": "OE",
     "name": "Olpe",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.029,
+    "lon": 7.8514
   },
   {
     "code": "OF",
     "name": "Offenbach/Main",
     "state": "Hessen",
-    "lat": 50.0956,
-    "lon": 8.7761
+    "lat": 50.1006,
+    "lon": 8.7665
   },
   {
     "code": "OG",
     "name": "Offenburg (Ortenaukreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.4738,
+    "lon": 7.945
   },
   {
     "code": "OH",
     "name": "Ostholstein (Eutin)",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.1405,
+    "lon": 10.6075
   },
   {
     "code": "OHA",
     "name": "Osterode/Harz",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 51.7269,
+    "lon": 10.2509
   },
   {
     "code": "OHV",
     "name": "Oberhavel",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.7558,
+    "lon": 13.242
   },
   {
     "code": "OHZ",
     "name": "Osterholz-Scharmbeck",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.227,
+    "lon": 8.7953
   },
   {
     "code": "OK",
     "name": "Ohrekreis",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.2891,
+    "lon": 11.4098
   },
   {
     "code": "OL",
     "name": "Oldenburg",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.1412,
+    "lon": 8.2147
   },
   {
     "code": "OP",
     "name": "Opladen (Rhein-Wupper-Kreis)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.0686,
+    "lon": 7.0039
   },
   {
     "code": "OPR",
     "name": "Ostprignitz-Ruppin",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.9282,
+    "lon": 12.8031
   },
   {
     "code": "OS",
     "name": "Osnabrück",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.2726,
+    "lon": 8.0498
   },
   {
     "code": "OSL",
     "name": "Oberspreewald-Lausitz",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.5252,
+    "lon": 14.0016
   },
   {
     "code": "OTW",
     "name": "Neunkirchen/Saar",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.4013,
+    "lon": 7.1642
   },
   {
     "code": "OVI",
     "name": "Oberviechtach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.4581,
+    "lon": 12.4167
   },
   {
     "code": "OVL",
     "name": "Obervogtland (Vogtlandkreis)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.3596,
+    "lon": 12.4646
   },
   {
     "code": "OVP",
     "name": "Ostvorpommern",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8564,
+    "lon": 13.6897
   },
   {
     "code": "OZ",
     "name": "Oschatz (Nordsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.3,
+    "lon": 13.1098
   },
   {
     "code": "P",
     "name": "Potsdam",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.3989,
+    "lon": 13.0657
   },
   {
     "code": "PA",
     "name": "Passau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.5665,
+    "lon": 13.4312
   },
   {
     "code": "PAF",
     "name": "Pfaffenhofen/Ilm",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.5305,
+    "lon": 11.505
   },
   {
     "code": "PAN",
     "name": "Pfarrkirchen (Rottal-Inn)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.432,
+    "lon": 12.9381
   },
   {
     "code": "PAR",
     "name": "Parsberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.1607,
+    "lon": 11.7183
   },
   {
     "code": "PB",
     "name": "Paderborn",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.7191,
+    "lon": 8.7544
   },
   {
     "code": "PCH",
     "name": "Parchim",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.4263,
+    "lon": 11.8488
   },
   {
     "code": "PE",
     "name": "Peine",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.3193,
+    "lon": 10.2352
   },
   {
     "code": "PEG",
     "name": "Pegnitz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.7522,
+    "lon": 11.5419
   },
   {
     "code": "PF",
     "name": "Pforzheim (Enzkreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.8844,
+    "lon": 8.6989
   },
   {
     "code": "PI",
     "name": "Pinneberg",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 53.6673,
+    "lon": 9.7894
   },
   {
     "code": "PIR",
     "name": "Pirna",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.9584,
+    "lon": 13.937
   },
   {
     "code": "PL",
     "name": "Plauen",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.4973,
+    "lon": 12.1378
   },
   {
     "code": "PLÖ",
     "name": "Plön/Holstein",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.1624,
+    "lon": 10.4233
   },
   {
     "code": "PM",
     "name": "Potsdam-Mittelmark",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.1418,
+    "lon": 12.5927
   },
   {
     "code": "PN",
     "name": "Pößneck",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.6936,
+    "lon": 11.5923
   },
   {
     "code": "PR",
     "name": "Prignitz",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.0758,
+    "lon": 11.8574
   },
   {
     "code": "PRÜ",
     "name": "Prüm (Bitburg)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.2079,
+    "lon": 6.4202
   },
   {
     "code": "PS",
     "name": "Pirmasens/Südwestpfals",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.2015,
+    "lon": 7.6053
   },
   {
     "code": "PW",
     "name": "Pasewalk",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5063,
+    "lon": 13.99
   },
   {
     "code": "PZ",
     "name": "Prenzlau",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.3162,
+    "lon": 13.8626
   },
   {
     "code": "QFT",
     "name": "Querfurt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.3812,
+    "lon": 11.6005
   },
   {
     "code": "QLB",
     "name": "Quedlinburg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7884,
+    "lon": 11.1501
   },
   {
     "code": "R",
     "name": "Regensburg",
     "state": "Bayern",
-    "lat": 49.0134,
+    "lat": 49.0151,
     "lon": 12.1016
   },
   {
     "code": "RA",
     "name": "Rastatt",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.8585,
+    "lon": 8.2096
   },
   {
     "code": "RC",
     "name": "Reichenbach (Vogtlandkreis)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.1414,
+    "lon": 14.8027
   },
   {
     "code": "RD",
     "name": "Rendsburg-Eckernfoerde",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.3066,
+    "lon": 9.6631
   },
   {
     "code": "RDG",
     "name": "Ribnitz-Damgarten",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.2422,
+    "lon": 12.4567
   },
   {
     "code": "RE",
     "name": "Recklinghausen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.6138,
+    "lon": 7.1974
   },
   {
     "code": "REG",
     "name": "Regen (Bayr. Wald)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.9719,
+    "lon": 13.1282
   },
   {
     "code": "REH",
     "name": "Rehau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.2492,
+    "lon": 12.0342
   },
   {
     "code": "REI",
     "name": "Bad Reichenhall",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.7295,
+    "lon": 12.8782
   },
   {
     "code": "RG",
     "name": "Riesa-Großenhain",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.3078,
+    "lon": 13.2917
   },
   {
     "code": "RH",
     "name": "Roth/Rednitz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.2476,
+    "lon": 11.0911
   },
   {
     "code": "RI",
     "name": "Rinteln (Schaumburg)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.186,
+    "lon": 9.0792
   },
   {
     "code": "RID",
     "name": "Riedenburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.9638,
+    "lon": 11.6888
   },
   {
     "code": "RIE",
     "name": "Riesa (Meißen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.3078,
+    "lon": 13.2917
   },
   {
     "code": "RL",
     "name": "Rochlitz (Mittelsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.0501,
+    "lon": 12.7975
   },
   {
     "code": "RM",
     "name": "Röbel/Müritz",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.3755,
+    "lon": 12.6037
   },
   {
     "code": "RN",
     "name": "Rathenow",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.6066,
+    "lon": 12.337
   },
   {
     "code": "RO",
     "name": "Rosenheim",
     "state": "Bayern",
-    "lat": 47.856,
-    "lon": 12.128
+    "lat": 47.8564,
+    "lon": 12.1225
   },
   {
     "code": "ROD",
     "name": "Roding",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.1943,
+    "lon": 12.5196
   },
   {
     "code": "ROF",
     "name": "Rotenburg",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.9956,
+    "lon": 9.7284
   },
   {
     "code": "ROK",
     "name": "Rockenhausen",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.6297,
+    "lon": 7.8213
   },
   {
     "code": "ROL",
     "name": "Rottenburg an der Laaber",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.7023,
+    "lon": 12.0272
   },
   {
     "code": "ROS",
     "name": "Rostock",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.0887,
+    "lon": 12.1405
   },
   {
     "code": "ROT",
     "name": "Rothenburg ob der Tauber",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.3788,
+    "lon": 10.1871
   },
   {
     "code": "ROW",
     "name": "Rotenburg/Wümme",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.1112,
+    "lon": 9.4108
   },
   {
     "code": "RP",
     "name": "Rhein-Pfalz-Kreis",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.4812,
+    "lon": 8.4464
   },
   {
     "code": "RPL",
     "name": "Landesregierung Rheinland-Pfalz",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.9842,
+    "lon": 8.2791
   },
   {
     "code": "RS",
     "name": "Remscheid",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.1798,
+    "lon": 7.1925
   },
   {
     "code": "RSL",
     "name": "Roßlau (Elbe)",
-    "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "state": "Sachsen-Anhalt",
+    "lat": 51.8874,
+    "lon": 12.2419
   },
   {
     "code": "RT",
     "name": "Reutlingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.4914,
+    "lon": 9.2043
   },
   {
     "code": "RU",
     "name": "Rudolstadt",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.7204,
+    "lon": 11.3405
   },
   {
     "code": "RV",
     "name": "Ravensburg",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.782,
+    "lon": 9.6106
   },
   {
     "code": "RW",
     "name": "Rottweil",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.1678,
+    "lon": 8.6272
   },
   {
     "code": "RY",
     "name": "Rheydt",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.1675,
+    "lon": 6.4458
   },
   {
     "code": "RZ",
     "name": "Ratzeburg (Herzogtum Lauenburg)",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 53.6996,
+    "lon": 10.7726
   },
   {
     "code": "RÜD",
     "name": "Rüdesheim (Rheingau-Taunus-Kreis)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 49.9789,
+    "lon": 7.9244
   },
   {
     "code": "RÜG",
     "name": "Rügen",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.4182,
+    "lon": 13.4335
   },
   {
     "code": "S",
     "name": "Stuttgart",
     "state": "Baden-Württemberg",
-    "lat": 48.7758,
-    "lon": 9.1829
+    "lat": 48.7823,
+    "lon": 9.177
   },
   {
     "code": "SAB",
     "name": "Saarburg (Trier-Saarburg)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.6064,
+    "lon": 6.5437
   },
   {
     "code": "SAD",
     "name": "Schwandorf",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.3253,
+    "lon": 12.1098
   },
   {
     "code": "SAL",
     "name": "Landesregierung Saarland",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.2326,
+    "lon": 7.0098
   },
   {
     "code": "SAN",
     "name": "Stadtsteinach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1643,
+    "lon": 11.5035
   },
   {
     "code": "SAW",
     "name": "Salzwedel",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.8543,
+    "lon": 11.1525
   },
   {
     "code": "SB",
     "name": "Saarbrücken",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.2326,
+    "lon": 7.0098
   },
   {
     "code": "SBG",
     "name": "Strasburg",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5103,
+    "lon": 13.7451
   },
   {
     "code": "SBK",
     "name": "Schönebeck/Elbe",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.0168,
+    "lon": 11.7307
   },
   {
     "code": "SC",
     "name": "Schwabach",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.3305,
+    "lon": 11.0235
   },
   {
     "code": "SCZ",
     "name": "Schleiz",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.5787,
+    "lon": 11.8102
   },
   {
     "code": "SDH",
     "name": "Sondershausen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.3697,
+    "lon": 10.8701
   },
   {
     "code": "SDL",
     "name": "Stendal",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.6069,
+    "lon": 11.8587
   },
   {
     "code": "SDT",
     "name": "Schwedt",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.0596,
+    "lon": 14.2815
   },
   {
     "code": "SE",
     "name": "Bad Segeberg",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 53.9431,
+    "lon": 10.3021
   },
   {
     "code": "SEB",
     "name": "Sebnitz (Sächsische Schweiz)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.9754,
+    "lon": 14.2758
   },
   {
     "code": "SEE",
     "name": "Seelow",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.5339,
+    "lon": 14.3813
   },
   {
     "code": "SEF",
     "name": "Scheinfeld",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.6693,
+    "lon": 10.4655
   },
   {
     "code": "SEL",
     "name": "Selb",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.1706,
+    "lon": 12.1305
   },
   {
     "code": "SFA",
     "name": "Soltau-Fallingbostel",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.8664,
+    "lon": 9.6956
   },
   {
     "code": "SFB",
     "name": "Senftenberg",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.5252,
+    "lon": 14.0016
   },
   {
     "code": "SFT",
     "name": "Staßfurt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.8519,
+    "lon": 11.5851
   },
   {
     "code": "SG",
     "name": "Solingen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.1734,
+    "lon": 7.0845
   },
   {
     "code": "SGH",
     "name": "Sangerhausen",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.4722,
+    "lon": 11.2953
   },
   {
     "code": "SH",
     "name": "Landesregierung Schleswig-Holstein",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.3213,
+    "lon": 10.1349
   },
   {
     "code": "SHA",
     "name": "Schwäbisch Hall",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.1113,
+    "lon": 9.7391
   },
   {
     "code": "SHG",
     "name": "Stadthagen (Schaumburg)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.3233,
+    "lon": 9.2031
   },
   {
     "code": "SHK",
     "name": "Saale-Holzlandkreis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9686,
+    "lon": 11.9021
   },
   {
     "code": "SHL",
     "name": "Suhl",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.6091,
+    "lon": 10.694
   },
   {
     "code": "SI",
     "name": "Siegen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.8748,
+    "lon": 8.0243
   },
   {
     "code": "SIG",
     "name": "Sigmaringen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.0883,
+    "lon": 9.2303
   },
   {
     "code": "SIM",
     "name": "Simmern (Rhein-Hunsrück-Kreis)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.982,
+    "lon": 7.5235
   },
   {
     "code": "SK",
     "name": "Saalkreis in Halle",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.4816,
+    "lon": 11.9795
   },
   {
     "code": "SL",
     "name": "Schleswig-Flensburg",
     "state": "Schleswig-Holstein",
-    "lat": 54.3275,
-    "lon": 10.0854
+    "lat": 54.5216,
+    "lon": 9.5586
   },
   {
     "code": "SLE",
     "name": "Schleiden",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.529,
+    "lon": 6.4769
   },
   {
     "code": "SLF",
     "name": "Saalfeld",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.6483,
+    "lon": 11.3654
   },
   {
     "code": "SLK",
     "name": "Salzlandkreis",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.7946,
+    "lon": 11.7401
   },
   {
     "code": "SLN",
     "name": "Schmölln",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8968,
+    "lon": 12.3534
   },
   {
     "code": "SLS",
     "name": "Saarlouis",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.3137,
+    "lon": 6.7515
   },
   {
     "code": "SLZ",
     "name": "Bad Salzungen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8134,
+    "lon": 10.2361
   },
   {
     "code": "SLÜ",
     "name": "Schlüchtern",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.3489,
+    "lon": 9.5253
   },
   {
     "code": "SM",
     "name": "Schmalkalden",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.7214,
+    "lon": 10.4439
   },
   {
     "code": "SN",
     "name": "Schwerin",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.6294,
+    "lon": 11.4132
   },
   {
     "code": "SO",
     "name": "Soest",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5756,
+    "lon": 8.1062
   },
   {
     "code": "SOB",
     "name": "Schrobenhausen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.5607,
+    "lon": 11.2607
   },
   {
     "code": "SOG",
     "name": "Schongau",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.8124,
+    "lon": 10.8966
   },
   {
     "code": "SOK",
     "name": "Saale-Orla-Kreis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.5787,
+    "lon": 11.8102
   },
   {
     "code": "SON",
     "name": "Sonneberg",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.3592,
+    "lon": 11.1746
   },
   {
     "code": "SP",
     "name": "Speyer",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.3208,
+    "lon": 8.4311
   },
   {
     "code": "SPB",
     "name": "Spremberg",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.5715,
+    "lon": 14.3804
   },
   {
     "code": "SPN",
     "name": "Spree-Neisse",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 51.7354,
+    "lon": 14.6397
   },
   {
     "code": "SR",
     "name": "Straubing-Bogen",
     "state": "Bayern",
-    "lat": 49.2402,
-    "lon": 6.9969
+    "lat": 48.8813,
+    "lon": 12.5739
   },
   {
     "code": "SRB",
     "name": "Strausberg",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.5786,
+    "lon": 13.8874
   },
   {
     "code": "SRO",
     "name": "Stadtroda",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8568,
+    "lon": 11.7268
   },
   {
     "code": "ST",
     "name": "Steinfurt",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 52.1504,
+    "lon": 7.3366
   },
   {
     "code": "STA",
     "name": "Starnberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.0019,
+    "lon": 11.3442
   },
   {
     "code": "STB",
     "name": "Sternberg",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7124,
+    "lon": 11.8268
   },
   {
     "code": "STD",
     "name": "Stade",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.5934,
+    "lon": 9.4763
   },
   {
     "code": "STE",
     "name": "Staffelstein",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.102,
+    "lon": 11.0013
   },
   {
     "code": "STL",
     "name": "Stollberg",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.71,
+    "lon": 12.7803
   },
   {
     "code": "SU",
     "name": "Siegburg (Rhein-Sieg-Kreis)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 50.8002,
+    "lon": 7.2077
   },
   {
     "code": "SUL",
     "name": "Sulzbach-Rosenberg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.5013,
+    "lon": 11.746
   },
   {
     "code": "SW",
     "name": "Schweinfurt",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.0494,
+    "lon": 10.2218
   },
   {
     "code": "SWA",
     "name": "Untertaunuskreis",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.142,
+    "lon": 8.0696
   },
   {
     "code": "SZ",
     "name": "Salzgitter",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.157,
+    "lon": 10.4154
   },
   {
     "code": "SZB",
     "name": "Schwarzenberg (Erzgebirgskreis)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.5379,
+    "lon": 12.7852
   },
   {
     "code": "SÖM",
     "name": "Sömmerda",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.1591,
+    "lon": 11.1152
   },
   {
     "code": "SÜW",
     "name": "Südl. Weinstrasse (Landau)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.1984,
+    "lon": 8.1169
   },
   {
     "code": "TBB",
     "name": "Tauberbischofsheim",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.6247,
+    "lon": 9.6628
   },
   {
     "code": "TDO",
     "name": "Torgau Delitzsch - Oschatz",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.5602,
+    "lon": 12.9962
   },
   {
     "code": "TE",
     "name": "Tecklenburg",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 52.2196,
+    "lon": 7.8136
   },
   {
     "code": "TET",
     "name": "Teterow",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7754,
+    "lon": 12.5749
   },
   {
     "code": "TF",
     "name": "Teltow-Fläming",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 52.0903,
+    "lon": 13.1677
   },
   {
     "code": "TG",
     "name": "Torgau (Nordsachsen)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.5602,
+    "lon": 12.9962
   },
   {
     "code": "THL",
     "name": "Landesregierung Thüringen",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9787,
+    "lon": 11.0328
   },
   {
     "code": "THW",
@@ -4329,554 +4329,554 @@
     "code": "TIR",
     "name": "Tirschenreuth",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.8826,
+    "lon": 12.3311
   },
   {
     "code": "TO",
     "name": "Torgau-Oschatz",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.5602,
+    "lon": 12.9962
   },
   {
     "code": "TP",
     "name": "Templin",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.1187,
+    "lon": 13.5022
   },
   {
     "code": "TR",
     "name": "Trier-Saarburg",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7499,
-    "lon": 6.6371
+    "lat": 49.7557,
+    "lon": 6.6394
   },
   {
     "code": "TS",
     "name": "Traunstein",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.8683,
+    "lon": 12.6433
   },
   {
     "code": "TUT",
     "name": "Tuttlingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.9846,
+    "lon": 8.8177
   },
   {
     "code": "TÖL",
     "name": "Bad Tölz-Wolfratshausen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.7611,
+    "lon": 11.5589
   },
   {
     "code": "TÜ",
     "name": "Tübingen",
     "state": "Baden-Württemberg",
-    "lat": 48.5216,
-    "lon": 9.0576
+    "lat": 48.5227,
+    "lon": 9.0522
   },
   {
     "code": "UE",
     "name": "Uelzen",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.9657,
+    "lon": 10.5611
   },
   {
     "code": "UEM",
     "name": "Ueckermünde",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.7379,
+    "lon": 14.0447
   },
   {
     "code": "UER",
     "name": "Uecker-Randow",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5063,
+    "lon": 13.99
   },
   {
     "code": "UFF",
     "name": "Uffenheim",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.5442,
+    "lon": 10.2329
   },
   {
     "code": "UH",
     "name": "Unstrut-Hainich-Kreis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.209,
+    "lon": 10.4527
   },
   {
     "code": "UL",
     "name": "Ulm (Alb-Donau-Kreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.4011,
-    "lon": 9.9876
+    "lat": 48.3984,
+    "lon": 9.9916
   },
   {
     "code": "UM",
     "name": "Uckermark",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.3162,
+    "lon": 13.8626
   },
   {
     "code": "UN",
     "name": "Unna (Westfalen)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.538,
+    "lon": 7.6897
   },
   {
     "code": "USI",
     "name": "Usingen",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.3355,
+    "lon": 8.5369
   },
   {
     "code": "V",
     "name": "Vogtlandkreis",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.4973,
+    "lon": 12.1378
   },
   {
     "code": "VAI",
     "name": "Vaihingen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.9356,
+    "lon": 8.9604
   },
   {
     "code": "VB",
     "name": "Vogelsbergkreis (Lauterbach)",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.6356,
+    "lon": 9.3978
   },
   {
     "code": "VEC",
     "name": "Vechta",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.7263,
+    "lon": 8.286
   },
   {
     "code": "VER",
     "name": "Verden/Aller",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.9234,
+    "lon": 9.2349
   },
   {
     "code": "VG",
     "name": "Vorpommern-Greifswald",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.0931,
+    "lon": 13.3879
   },
   {
     "code": "VIB",
     "name": "Vilsbiburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.453,
+    "lon": 12.356
   },
   {
     "code": "VIE",
     "name": "Viersen",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.2544,
+    "lon": 6.3944
   },
   {
     "code": "VK",
     "name": "Völklingen",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.2516,
+    "lon": 6.8587
   },
   {
     "code": "VOH",
     "name": "Vohenstrauß",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.6238,
+    "lon": 12.3381
   },
   {
     "code": "VR",
     "name": "Vorpommern-Rügen",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.3091,
+    "lon": 13.0818
   },
   {
     "code": "VS",
     "name": "Villingen-Schwenningen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.0623,
+    "lon": 8.4936
   },
   {
     "code": "W",
     "name": "Wuppertal",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.2562,
-    "lon": 7.1508
+    "lat": 51.2563,
+    "lon": 7.1482
   },
   {
     "code": "WA",
     "name": "Waldeck",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.2062,
+    "lon": 9.0629
   },
   {
     "code": "WAF",
     "name": "Warendorf",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.9511,
+    "lon": 7.9876
   },
   {
     "code": "WAK",
     "name": "Wartburgkreis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.8134,
+    "lon": 10.2361
   },
   {
     "code": "WAN",
     "name": "Wanne-Eickel (Herne)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.5306,
+    "lon": 7.1343
   },
   {
     "code": "WAT",
     "name": "Wattenscheid (Bochum)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.4817,
+    "lon": 7.1357
   },
   {
     "code": "WB",
     "name": "Wittenberg",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.8661,
+    "lon": 12.6497
   },
   {
     "code": "WBS",
     "name": "Worbis",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 51.42,
+    "lon": 10.3633
   },
   {
     "code": "WDA",
     "name": "Werdau (Zwickau)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.736,
+    "lon": 12.3753
   },
   {
     "code": "WE",
     "name": "Weimar",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.9803,
+    "lon": 11.329
   },
   {
     "code": "WEL",
     "name": "Weilburg",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.4844,
+    "lon": 8.2625
   },
   {
     "code": "WEN",
     "name": "Weiden/Oberpfalz",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.6768,
+    "lon": 12.1561
   },
   {
     "code": "WER",
     "name": "Wertingen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.5631,
+    "lon": 10.6815
   },
   {
     "code": "WES",
     "name": "Wesel",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.6669,
+    "lon": 6.6204
   },
   {
     "code": "WF",
     "name": "Wolfenbüttel",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.1644,
+    "lon": 10.541
   },
   {
     "code": "WHV",
     "name": "Wilhelmshaven",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.53,
+    "lon": 8.1125
   },
   {
     "code": "WI",
     "name": "Wiesbaden",
     "state": "Hessen",
     "lat": 50.0826,
-    "lon": 8.2415
+    "lon": 8.2493
   },
   {
     "code": "WIL",
     "name": "Bernkastel-Wittlich/Mosel",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.986,
+    "lon": 6.8931
   },
   {
     "code": "WIS",
     "name": "Wismar",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.8931,
+    "lon": 11.4529
   },
   {
     "code": "WIT",
     "name": "Witten (Ennepe-Ruhr-Kreis)",
     "state": "Nordrhein-Westfalen",
-    "lat": 51.3464,
-    "lon": 7.1527
+    "lat": 51.4436,
+    "lon": 7.3526
   },
   {
     "code": "WIZ",
     "name": "Witzenhausen",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.341,
+    "lon": 9.8554
   },
   {
     "code": "WK",
     "name": "Wittstock/Dosse",
     "state": "Brandenburg",
-    "lat": 52.3906,
-    "lon": 13.0645
+    "lat": 53.1612,
+    "lon": 12.4829
   },
   {
     "code": "WL",
     "name": "Winsen/Luhe (Harburg)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.3575,
+    "lon": 10.2128
   },
   {
     "code": "WLG",
     "name": "Wolgast",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 54.0528,
+    "lon": 13.772
   },
   {
     "code": "WM",
     "name": "Weilheim (Schongau)",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.8415,
+    "lon": 11.1548
   },
   {
     "code": "WMS",
     "name": "Wolmirstedt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.2486,
+    "lon": 11.6295
   },
   {
     "code": "WN",
     "name": "Waiblingen (Rems-Murr-Kreis)",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.8324,
+    "lon": 9.3164
   },
   {
     "code": "WND",
     "name": "St. Wendel",
     "state": "Saarland",
-    "lat": 49.3964,
-    "lon": 7.022
+    "lat": 49.4663,
+    "lon": 7.1681
   },
   {
     "code": "WO",
     "name": "Worms",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.6328,
+    "lon": 8.3592
   },
   {
     "code": "WOB",
     "name": "Wolfsburg",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 52.4245,
+    "lon": 10.7815
   },
   {
     "code": "WOH",
     "name": "Wolfhagen",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 51.3261,
+    "lon": 9.1701
   },
   {
     "code": "WOL",
     "name": "Wolfach",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 48.2932,
+    "lon": 8.2158
   },
   {
     "code": "WOR",
     "name": "Wolfratshausen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 47.9129,
+    "lon": 11.4217
   },
   {
     "code": "WOS",
     "name": "Wolfstein",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.8095,
+    "lon": 13.5477
   },
   {
     "code": "WR",
     "name": "Wernigerode",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.8365,
+    "lon": 10.7822
   },
   {
     "code": "WRN",
     "name": "Waren (Müritz)",
     "state": "Mecklenburg-Vorpommern",
-    "lat": 53.6127,
-    "lon": 12.4296
+    "lat": 53.5204,
+    "lon": 12.6799
   },
   {
     "code": "WS",
     "name": "Wasserburg",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 48.0525,
+    "lon": 12.2234
   },
   {
     "code": "WSF",
     "name": "Weissenfels",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.2015,
+    "lon": 11.9684
   },
   {
     "code": "WST",
     "name": "Westerstede (Ammerland)",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.2568,
+    "lon": 7.9274
   },
   {
     "code": "WSW",
     "name": "Weißwasser (Görlitz)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.504,
+    "lon": 14.6402
   },
   {
     "code": "WT",
     "name": "Waldshut-Tiengen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 47.6232,
+    "lon": 8.2172
   },
   {
     "code": "WTM",
     "name": "Wittmund",
     "state": "Niedersachsen",
-    "lat": 52.062,
-    "lon": 10.0582
+    "lat": 53.5767,
+    "lon": 7.7784
   },
   {
     "code": "WUG",
     "name": "Weissenburg-Gunzenhausen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.0309,
+    "lon": 10.9722
   },
   {
     "code": "WUN",
     "name": "Wunsiedel",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 50.0392,
+    "lon": 12.0034
   },
   {
     "code": "WUR",
     "name": "Wurzen (Leipzig)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 51.3707,
+    "lon": 12.7394
   },
   {
     "code": "WW",
     "name": "Westerwald",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.4359,
+    "lon": 7.8232
   },
   {
     "code": "WZ",
     "name": "Wetzlar",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.5611,
+    "lon": 8.5049
   },
   {
     "code": "WZL",
     "name": "Wanzleben",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 52.0609,
+    "lon": 11.4408
   },
   {
     "code": "WÜ",
     "name": "Würzburg",
     "state": "Bayern",
-    "lat": 49.7913,
-    "lon": 9.9534
+    "lat": 49.7939,
+    "lon": 9.9512
   },
   {
     "code": "WÜM",
     "name": "Waldmünchen",
     "state": "Bayern",
-    "lat": 49.266,
-    "lon": 10.5194
+    "lat": 49.378,
+    "lon": 12.709
   },
   {
     "code": "X",
@@ -4896,70 +4896,70 @@
     "code": "Z",
     "name": "Zwickau",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.7272,
+    "lon": 12.4884
   },
   {
     "code": "ZE",
     "name": "Zerbst/Anhalt",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.9662,
+    "lon": 12.0852
   },
   {
     "code": "ZEL",
     "name": "Zell (Cochem-Zell)",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 50.0292,
+    "lon": 7.1823
   },
   {
     "code": "ZI",
     "name": "Zittau",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.8977,
+    "lon": 14.8076
   },
   {
     "code": "ZIG",
     "name": "Ziegenhain",
     "state": "Hessen",
-    "lat": 50.3436,
-    "lon": 8.7509
+    "lat": 50.9333,
+    "lon": 9.2167
   },
   {
     "code": "ZP",
     "name": "Zschopau (Erzgebirgskreis)",
     "state": "Sachsen",
-    "lat": 51.1951,
-    "lon": 13.0552
+    "lat": 50.7482,
+    "lon": 13.0769
   },
   {
     "code": "ZR",
     "name": "Zeulenroda",
     "state": "Thüringen",
-    "lat": 50.877,
-    "lon": 12.081
+    "lat": 50.6528,
+    "lon": 11.9838
   },
   {
     "code": "ZW",
     "name": "Zweibrücken",
     "state": "Rheinland-Pfalz",
-    "lat": 49.7289,
-    "lon": 7.5508
+    "lat": 49.2469,
+    "lon": 7.3698
   },
   {
     "code": "ZZ",
     "name": "Zeitz",
     "state": "Sachsen-Anhalt",
-    "lat": 52.0087,
-    "lon": 11.718
+    "lat": 51.0496,
+    "lon": 12.1369
   },
   {
     "code": "ÖHR",
     "name": "Öhringen",
     "state": "Baden-Württemberg",
-    "lat": 48.79,
-    "lon": 8.9686
+    "lat": 49.1988,
+    "lon": 9.5072
   }
 ]

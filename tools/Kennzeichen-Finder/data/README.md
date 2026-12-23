@@ -22,8 +22,9 @@ The JSON file is an array of entries with the following schema:
 - `name` (string, required): City/region name.
 - `state` (string, required): Bundesland.
 - `lat` / `lon` (number, optional): Coordinates used for the map. If a coordinate is
-  missing, set **both** to `null`. Some entries use state-level centroids when a more
-  precise location is not available yet.
+  missing, set **both** to `null`. Towns sit on the town itself, districts on their main
+  town, state governments on the state capital. Nationwide plates (`Bundesweit`) sit in
+  the middle of Germany.
 
 ## Updating the dataset
 
@@ -37,3 +38,5 @@ node ../scripts/validate-plates.js
 ```
 
 The script checks for unique codes, required fields, and valid coordinate ranges.
+
+Positions: GeoNames (CC BY 4.0) and OpenStreetMap contributors (ODbL).
