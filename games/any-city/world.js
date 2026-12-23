@@ -6,11 +6,11 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as LK from './looks.js?v=2';
-import {createGarage,CARS} from './garage.js?v=2';
-import {createNav,norm} from './nav.js?v=2';
-import {createStreets} from './streets.js?v=2';
-import {createPeople} from './people.js?v=2';
+import * as LK from './looks.js?v=3';
+import {createGarage,CARS} from './garage.js?v=3';
+import {createNav,norm} from './nav.js?v=3';
+import {createStreets} from './streets.js?v=3';
+import {createPeople} from './people.js?v=3';
 let nav=null,streets=null,people=null,fast=1,left=false;const side=()=>left?-1:1;let film=null,glb=null,paused=false,night=false,playing=false,camSnap=true;
 const $=id=>document.getElementById(id), V3=THREE.Vector3, {PI,sin,cos,hypot,atan2,abs,min,max,exp,floor,round}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, wrap=a=>atan2(sin(a),cos(a));
@@ -85,7 +85,7 @@ const mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.tan(lat*PI/180))/PI)/
 const LOAD=touch?620:1100,DROP=LOAD+700,near=(X,Y,x=S.x,z=S.z)=>{const a=(X-W.X)*W.ts-W.fx,b=(Y-W.Y)*W.ts-W.fy;return hypot(max(0,a-x,x-a-W.ts),max(0,b-z,z-b-W.ts));};
 const S={x:0,z:0,y:0,vy:0,h:0,vx:0,vz:0,steer:0,yaw:0,pitch:0,roll:0,sunk:0,shake:0,rev:0,slip:0},key_={up:0,down:0,left:0,right:0,hand:0};let ctl=key_;
 const tileAt=(x,z)=>T.get(floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y));
-function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=2',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
+function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=3',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
 const NR=new Map(),NQ=new Map();let nr=0;
 // the street network of a square, with or without its houses
 const addNet=(k,g)=>{const[X,Y]=k.split(',').map(Number);nav.add(k,g,(X-W.X)*W.ts-W.fx,(Y-W.Y)*W.ts-W.fy);};
@@ -219,11 +219,12 @@ function update(dt){TT+=dt;const wait=playing&&!tileAt(S.x,S.z)?.solid;if(wait!=
  if((tileT-=dt)<0&&W.url){tileT=.4;if(playing)stream();cull();}{const t=performance.now();while(jobs.length&&performance.now()-t<(touch?5:7))jobs.shift()();}if(playing){hud(dt);sound();}}
 function frame(t){requestAnimationFrame(frame);if(window.__stop)return;const raw=t-last;last=t;const dt=clamp(raw/1000,.001,.05);if(!playing&&!T.size)return;if(!playing){return;}update(dt);filmFrame();comp.render();if(raw<200){ft=lerp(ft,raw,.05);if(++ftN>90){ftN=0;const d=dpr;if(ft>24&&dpr>.75)dpr*=.85;else if(ft>27&&tier<2){tier++;if(tier==1){sun.shadow.mapSize.setScalar(1024);sun.shadow.map?.dispose();sun.shadow.map=null;}else{bloom.enabled=false;people.P.forEach((p,i)=>{if(i%2)p.off=1;});}}else if(ft<14&&dpr<min(devicePixelRatio,1.6)&&up++<3)dpr*=1.1;if(d!=dpr)size();}}}
 let up=0;const far=new THREE.Mesh(new THREE.CircleGeometry(9000,48).rotateX(-PI/2),new THREE.MeshStandardMaterial({color:0x6b625c,roughness:1}));far.renderOrder=-9.5;scene.add(far);
-async function boot(){const g=await Promise.all([fetch('car.json?v=2').then(r=>r.json()).then(s=>{const q=atob(s),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}),...['400 40px Shrikhand','600 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0))]);glb=g[0].scene;glb.children.forEach(o=>o.position.set(0,0,0));buildCar();
+async function boot(){const g=await Promise.all([fetch('car.json?v=3').then(r=>r.json()).then(s=>{const q=atob(s),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}),...['400 40px Shrikhand','600 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0))]);glb=g[0].scene;glb.children.forEach(o=>o.position.set(0,0,0));buildCar();
  TG={crown:LK.leafCrown(false,touch?26:40,1.6),leaf:LK.leafMaterial(),bark:new THREE.MeshStandardMaterial({color:0x4a3830,roughness:1}),trunk:new THREE.CylinderGeometry(.13,.26,4.8,6).translate(0,2.4,0)};
  const moving=[];nav=createNav({W,S,scene,H,surf,wallDist,net,note,chime,side,find,far:(x,z,k)=>floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y)!=k,TR:moving,cars:moving,onPick(){},onAuto:on=>{show('fast',on);if(!on)setFast(1);},onPlace:(x,z,y,h)=>{Object.assign(S,{x,z,y,h,vx:0,vz:0,vy:0,yaw:0,sunk:0});camSnap=true;},onOpen:o=>{paused=o;for(const k in key_)key_[k]=0;if(ac)o?ac.suspend():ac.resume();}});
  streets=createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready:(x,z)=>!!tileAt(x,z)?.solid,touch,side,wet:wetAt});people=createPeople({H,scene,S,nearRoad:nav.walkway,wallDist,TR:streets.TR,count:touch?64:130,sound:()=>0});streets.people=people.P;moving.push(...streets.TR);
  const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4});comp=new EffectComposer(renderer,rt);comp.addPass(new RenderPass(scene,cam));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.34,.65,1.05);comp.addPass(bloom);film=new ShaderPass(LK.filmShader);comp.addPass(film);setTime(false);size();addEventListener('resize',size);
  window.W_={get nav(){return nav;},get streets(){return streets;},get people(){return people;},get left(){return left;},setFast,find,wallDist,get film(){return film;},get comp(){return comp;},get bloom(){return bloom;},S,T,W,jobs,key_,update,scene,cam,renderer,go,stats,road,groundY,H,wetAt,WK,setTime,render(){filmFrame();comp.render();},snap(){camSnap=true;},cull,stream,get camMode(){return camMode;},set camMode(v){camMode=v;}};
- busy(false);$('msg').textContent='';requestAnimationFrame(t=>{last=t;frame(t);});const h=location.hash.slice(1).split('/');if(h.length>1&&isFinite(h[0])&&isFinite(h[1])&&abs(h[0])<80&&abs(h[1])<=180){let n='Here';try{n=decodeURIComponent(h[2]||'Here').slice(0,60);}catch{}$('last').hidden=false;$('last').textContent='Drive in '+n;$('last').onclick=()=>go(n,+h[0],+h[1],/^[a-z]{2}$|^-$/.test(h[3])?h[3]:'');}}
+ busy(false);$('msg').textContent='';requestAnimationFrame(t=>{last=t;frame(t);});const h=location.hash.slice(1).split('/');if(h.length>1&&isFinite(h[0])&&isFinite(h[1])&&abs(h[0])<80&&abs(h[1])<=180){let n='Here';try{n=decodeURIComponent(h[2]||'Here').slice(0,60);}catch{}$('last').hidden=false;$('last').textContent='Drive in '+n;$('last').onclick=()=>go(n,+h[0],+h[1],/^[a-z]{2}$|^-$/.test(h[3])?h[3]:'');}
+ {const q=(new URLSearchParams(location.search).get('q')||'').trim().slice(0,120);if(q&&h.length<2){$('q').value=q;$('form').requestSubmit();}}}
 busy(true);boot().catch(e=>{console.error(e);fail('Could not load. Reload to try again.');});
