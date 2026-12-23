@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Staff Reader</title>
+    <meta name="claude:search" content="A practice tool for reading sheet music. Tap or drag a note on the treble and bass staves to hear it on a sampled piano, see its name and see which key it is, with a line drawn from the note to the key. A chord mode writes chords on the staves with inversions and a left-hand bass note. White score with red and blue notes on a yellow ground. Also called a grand staff, note finder or sight-reading trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffc72e">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Staff Reader</h1>
+      <div id="mode" role="group" aria-label="What to show">
+        <button data-v="note">Note</button><button data-v="chord">Chord</button>
+      </div>
+      <a id="back" href="/tools/">Tools</a>
+    </header>
+
+    <main>
+      <div id="score"><svg id="staff" role="group" aria-label="Treble staff, bass staff and piano"></svg></div>
+
+      <div id="panel">
+        <div id="read">
+          <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z"/></svg></button>
+          <div role="status"><b id="name"></b><p id="about"></p></div>
+        </div>
+        <div id="nudge" role="group" aria-label="Move the note">
+          <button id="down" aria-label="One step down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 L12 16 L19 9"/></svg></button>
+          <button id="up" aria-label="One step up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 L12 8 L19 15"/></svg></button>
+          <button data-acc="-1" aria-label="Flat">♭</button>
+          <button data-acc="0" aria-label="Natural">♮</button>
+          <button data-acc="1" aria-label="Sharp">♯</button>
+        </div>
+        <div id="chords">
+          <div id="roots" role="group" aria-label="Root note"></div>
+          <div id="types" role="group" aria-label="Chord type"></div>
+          <div id="turns" role="group" aria-label="Which note is lowest"></div>
+          <label class="check"><input id="left" type="checkbox"> Add a bass note for the left hand</label>
+          <label class="check"><input id="spread" type="checkbox"> Play the notes one by one</label>
+        </div>
+        <div id="settings">
+          <label class="check"><input id="guide" type="checkbox"> Show names on the lines and spaces</label>
+          <label class="pick">Note names
+            <select id="names">
+              <option value="en">C D E F G A B</option>
+              <option value="de">C D E F G A H</option>
+              <option value="do">Do Re Mi Fa Sol La Si</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </main>
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened. Music symbols: Bravura by Steinberg.</footer>
+    <script src="glyphs.js"></script>
+    <script src="piano.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
