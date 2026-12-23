@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Deep Breath</title>
+    <meta name="claude:search" content="A submarine game that teaches buoyancy and water pressure. The player trims a small yellow submarine, steered by an otter, through pink caves by pumping water, raising a tower or filling a balloon. 19 dives plus open water. Covers weight, Archimedes' principle, density, salt and fresh water, pressure and Boyle's law.">
+    <meta name="description" content="Trim a submarine through caves by changing its weight and volume. 19 dives that teach why things float, sink or hover, and what deep water does to air.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff9a8c">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Deep Breath</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A submarine in an underwater cave"></canvas>
+      <p id="goals" aria-live="polite"></p>
+      <section id="card">
+        <h2 id="name"></h2>
+        <p id="msg" role="status"></p>
+        <p id="medal" hidden></p>
+        <div id="after" hidden><button id="next">Next dive</button><button id="again">Dive again</button></div>
+      </section>
+    </main>
+    <footer>
+      <dl id="gauges">
+        <div class="w"><dt>Weight</dt><dd id="gW"></dd></div>
+        <b id="sign" aria-hidden="true">=</b>
+        <div class="b"><dt>Buoyancy</dt><dd id="gB"></dd></div>
+        <div><dt>Depth</dt><dd id="gD"></dd></div>
+        <div><dt>Pressure</dt><dd id="gP"></dd></div>
+      </dl>
+      <div id="controls">
+        <div id="sliders"></div>
+        <div id="bottle" hidden><span>Air</span><div><i></i></div><b></b></div>
+        <div id="engine"><button id="left" aria-label="Engine left"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 7L11 20L27 33Z"/></svg></button><button id="right" aria-label="Engine right"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 7L29 20L13 33Z"/></svg></button></div>
+      </div>
+      <div id="tools"><button id="levelsB">Dives</button><button id="retry">Restart</button><button id="show" aria-pressed="false">Show me</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Dives</h2>
+      <div id="list"></div>
+      <p>A star means you got through without a hard bump.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>Why it floats</h2>
+      <svg viewBox="0 0 320 150" role="img" aria-label="Three submarines. One rises because buoyancy is larger, one hovers because weight and buoyancy are equal, one sinks because weight is larger.">
+        <rect width="320" height="150" rx="16" fill="#1e9fb9"/>
+        <g id="trio"></g>
+        <g font-size="17" font-weight="700" fill="#fff" text-anchor="middle"><text x="58" y="140">Rises</text><text x="160" y="140">Hovers</text><text x="262" y="140">Sinks</text></g>
+      </svg>
+      <ul>
+        <li><b class="r">Weight</b> pulls the sub down. Water in the tank and things you carry add to it.</li>
+        <li><b>Buoyancy</b> pushes the sub up. It is exactly as big as the weight of the water the sub pushes aside, so taking up more room gives you more of it.</li>
+        <li><b>The balance mark</b> on the slider shows where the two are equal right now. It moves when the water, the depth or your cargo changes.</li>
+        <li><b>Pressure</b> grows by one bar every ten metres. It squeezes the balloon, and it makes pushing water out cost more air.</li>
+        <li>The arrows on the sub leave out the first 17 tonnes, so small differences are easy to see.</li>
+        <li>On a keyboard, use the arrow keys, and W and S for a second slider.</li>
+      </ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
