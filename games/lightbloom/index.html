@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Lightbloom</title>
+    <meta name="claude:search" content="A light and mirror puzzle game that teaches optics. The player turns mirrors, half mirrors and prisms on a grid to bend, split and mix coloured beams until every flower gets light of its own colour. 22 levels with a short physics fact after each. Dark garden in a brass frame. Similar to laser, reflector or Chroma style puzzles.">
+    <meta name="description" content="Turn mirrors, split beams and mix colours of light until every flower opens. 22 puzzles that teach how light works.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#5c1f3a">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a id="back" href="/games/">Games</a>
+      <h1>Lightbloom</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main>
+      <svg id="board" role="group" aria-label="Puzzle board"></svg>
+    </main>
+    <footer>
+      <h2 id="name"></h2>
+      <p id="msg" role="status"></p>
+      <button id="next" hidden>Next level</button>
+      <div id="tools">
+        <button id="levelsB">Levels</button><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button><button id="helpB">Help</button>
+      </div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How light works here</h2>
+      <svg id="venn" viewBox="0 0 300 232" role="img" aria-label="Red and green make yellow, green and blue make cyan, red and blue make magenta, all three make white"></svg>
+      <ul id="parts"></ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
