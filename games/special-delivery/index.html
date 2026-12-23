@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Special Delivery</title>
+    <meta name="claude:search" content="A 3D bike courier game that teaches special relativity. In a small Dutch town light only does 30 km/h, so near that speed streets shrink, clocks disagree and red lamps turn green. The player taps a route on the map and sets a speed with a lever, then rides. 20 deliveries plus a free ride. Covers time dilation, length contraction, simultaneity, the twin paradox, the ladder paradox, the Doppler effect, adding speeds and energy. The picture can be switched between the rider's view and the town's view.">
+    <meta name="description" content="Deliver parcels by bike in a town where light only does 30 km/h. 20 rides through Einstein's relativity, from slow clocks and short streets to red lamps that turn green.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d3fa6">
+    <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Special Delivery</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main>
+      <canvas id="view" aria-hidden="true"></canvas>
+      <canvas id="over" role="img" aria-label="Map of the town. Tap a street to plan your ride."></canvas>
+      <div id="clocks">
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="handT" d="M20 23V9"/></svg><p><span>Town clock</span><b id="town">0.0</b></p></div>
+        <div class="mine"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 5v4M20 31v4M5 20h4M31 20h4"/><path id="handY" d="M20 23V9"/></svg><p><span>Your watch</span><b id="own">0.0</b></p></div>
+      </div>
+      <div id="stamp" hidden aria-hidden="true"></div>
+      <div id="chips"></div>
+    </main>
+    <footer>
+      <div id="brief"><h2 id="name"></h2><p id="msg" role="status"></p></div>
+      <div id="drive">
+        <div id="lever" role="slider" tabindex="0" aria-label="Speed in percent of the speed of light" aria-valuemin="0" aria-valuemax="99"><div id="track"><i id="fill"></i></div><div id="marks"></div><b id="knob"></b></div>
+        <div id="row"><button id="ride">Ride</button><button id="throw" hidden>Throw</button><button id="who" aria-pressed="false">Town's view</button></div>
+      </div>
+      <div id="end" hidden>
+        <table><thead><tr><td></td><th>For you</th><th>For the town</th></tr></thead><tbody id="sums"></tbody></table>
+        <p id="bonus"></p>
+        <div id="again"><button id="redo"></button><button id="next"></button></div>
+      </div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT"><h2 id="levelsT" tabindex="-1" autofocus>Deliveries</h2><div id="list"></div><button class="close">Close</button></dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to deliver</h2>
+      <ul>
+        <li><b>Tap the map</b> to plan your ride. Every tap adds a stretch, so tap corners to choose your own way. You can add more while you ride.</li>
+        <li><b>The lever</b> sets your speed. You can change it at any time.</li>
+        <li><b>Ride</b> starts your ride and both clocks. Press it again to brake.</li>
+        <li><b>Town's view</b> shows the same ride as the people in town measure it: the streets stay the same and your bike gets thin.</li>
+        <li><b>The clocks on the towers</b> show the town's time as it is for you. When you ride fast, the ones ahead are early and the ones behind are late.</li>
+        <li>An <b>Express</b> stamp is for reaching the extra goal.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>The speed of light is 30 km/h here. Real light is about 36 million times faster. Everything else follows Einstein's special relativity exactly: the clocks, the lengths, the colours of the lamps and the speeds of thrown parcels.</p>
+      <p>The picture shows where things are for you at this moment. Your eyes would show something else, because light from far away needs time to reach you. The blue and red tint of the houses is only a hint. The bike and the houses are drawn larger than life, and nobody could survive speeding up this quickly.</p>
+      <p class="keys">Keyboard: left and right arrows set the speed, space rides or brakes, V changes the view, T throws, R restarts.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

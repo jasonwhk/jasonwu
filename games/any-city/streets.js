@@ -1,6 +1,6 @@
 // Life on the streets: moving cars, parked cars and the pavements people walk on, for any network of streets.
 import * as THREE from 'three';
-import {pace} from './nav.js?v=7';
+import {pace} from './nav.js?v=9';
 const {hypot,atan2,min,max,abs,floor,sqrt,exp,sin,cos,PI,random}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const PAINTS=['#e8e4de','#15161b','#7d828c','#23426f','#b9bcc2','#f0f0f0','#7a1f2c','#2a5548','#c9c2b4','#33363d','#9aa0a8','#a8352c','#1d2f4a'],LEN={hatch:4.05,sedan:4.7,suv:4.55,van:5.3},AX={hatch:[-1.225,1.285],sedan:[-1.55,1.61],suv:[-1.475,1.535],van:[-1.72,1.6]};
 export function createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready,touch,side,wet}){

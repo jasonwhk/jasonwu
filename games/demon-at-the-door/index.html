@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Demon at the Door</title>
+    <meta name="claude:search" content="A game about heat and gases with Maxwell's demon. The player opens a small door between two rooms to sort fast and slow molecules, and one room gets hot while the other freezes. 20 levels plus a free house. Covers temperature, pressure, pistons, fridges, entropy, evaporation and the cost of erasing information.">
+    <meta name="description" content="Be Maxwell's demon: open a tiny door for fast and slow molecules and make one room hot and the other freezing. 20 levels about heat, pressure and entropy.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0e4a40">
+    <link rel="preload" href="grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a id="back" href="/games/">Games</a>
+      <h1>Demon at the Door</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage" tabindex="0" role="application" aria-label="House with two rooms. Left and right arrows move the demon, hold the space bar to open the door.">
+      <canvas id="view" aria-hidden="true"></canvas>
+    </main>
+    <footer>
+      <div id="info">
+        <h2 id="name"></h2>
+        <p id="msg" role="status"></p>
+        <ul id="checks"></ul>
+      </div>
+      <div id="speeds"><canvas aria-hidden="true"></canvas><p><span>Slow</span><span>Fast</span></p></div>
+      <div id="go"><button id="next" hidden>Next level</button><button id="erase" hidden></button><button id="slow" aria-pressed="false">Slow motion</button><button id="restart">Start over</button></div>
+      <div id="free" hidden><button data-do="more">Add</button><button data-do="less">Remove</button><button data-do="hot">Heat</button><button data-do="cold">Cool</button></div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <p>A star means you needed few molecules through the door.</p>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>The demon's trade</h2>
+      <canvas id="scale" role="img" aria-label="Molecules from slow and blue to fast and red"></canvas>
+      <ul>
+        <li><b>Colour is speed.</b> Blue molecules are slow and sleepy, red ones are fast.</li>
+        <li><b>Temperature</b> is the average energy of the molecules in a room. The big number shows it.</li>
+        <li><b>The door</b> opens where you press, for as long as you hold. Press just before a molecule arrives.</li>
+        <li><b>The dots below the house</b> show every molecule by its speed. Above the line are those upstairs, below it those in the cellar.</li>
+        <li><b>On a keyboard</b> the arrow keys move the demon and the space bar opens the door.</li>
+        <li>James Clerk Maxwell invented this demon in 1867 to ask if heat can be made to flow from cold to hot for free. It took about 100 years to find the catch, which is in the last levels.</li>
+      </ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
