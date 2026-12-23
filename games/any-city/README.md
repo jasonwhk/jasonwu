@@ -2,6 +2,8 @@
 
 Type a place and drive through its real streets. Everything is built in the browser: `worker.js` downloads the map squares around the car, turns them into buildings, streets, water and hills in the background, and `world.js` draws and drives. `nav.js` finds routes and drives by itself, `streets.js` runs the traffic and parked cars, `people.js` the people on the pavements.
 
+Local character: `style.js` says what houses look like from country to country, `local.js` paints the façades, signs and palms, `marks.js` holds the famous landmarks as simple shapes at their real places. Styles go by country (and a few cities), not by the single house.
+
 Road trips: `plan.js` finds the way over any distance on the small-scale map (a few MB), `trip.js` turns it into real streets a few kilometres at a time and sets the world up afresh every 60 km or so, which keeps memory level.
 
 - Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
