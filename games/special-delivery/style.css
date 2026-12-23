@@ -1,0 +1,94 @@
+@font-face { font-family: Bricolage; src: url(bricolage.woff2) format("woff2"); font-weight: 400 800; font-stretch: 75% 100%; font-display: swap; }
+:root { color-scheme: light; --blue: #1d3fa6; --deep: #14256b; --orange: #ff6a1f; --pale: #e4ebfb; --ink: #14204a; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html, body { height: 100%; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; min-height: 560px; background: #fff; color: var(--ink); font: 400 16px/1.35 Bricolage, "Trebuchet MS", sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button { border: 0; border-radius: 10px; font: 600 16px Bricolage, sans-serif; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: max(2px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 2px max(16px, env(safe-area-inset-left)); background: var(--blue); color: #fff; }
+h1 { font-size: clamp(21px, 6vw, 28px); font-weight: 800; font-stretch: 75%; line-height: 1; }
+header a, header button { min-height: 44px; display: flex; align-items: center; justify-self: start; padding: 0; background: none; color: inherit; font-weight: 500; text-decoration: none; }
+header button { justify-self: end; white-space: nowrap; }
+
+main { position: relative; flex: 1; min-height: 160px; overflow: hidden; background: #69b85e; }
+main > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#over { touch-action: none; }
+#clocks { position: absolute; inset: 10px max(10px, env(safe-area-inset-right)) auto max(10px, env(safe-area-inset-left)); display: flex; justify-content: space-between; pointer-events: none; }
+#clocks > div { display: flex; align-items: center; gap: 8px; min-width: 132px; padding: 6px 12px 6px 6px; border-radius: 12px; background: #fff; }
+#clocks .mine { background: var(--orange); }
+#clocks svg { flex: none; width: 42px; height: 42px; fill: #fff; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+#handT, #handY { stroke-width: 3.6; transform-origin: 20px 20px; }
+#clocks span { display: block; font-size: 14px; font-weight: 500; line-height: 1.1; white-space: nowrap; }
+#clocks b { display: block; font-size: 23px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#clocks b::after { content: " s"; font-size: 16px; }
+#chips { position: absolute; inset: auto max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left)); display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.chip { position: relative; flex: 0 1 auto; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 5px 11px 5px 7px; overflow: hidden; background: #fff; text-align: left; font-size: 14px; font-weight: 500; line-height: 1.15; pointer-events: auto; }
+.chip svg { flex: none; width: 30px; height: 30px; }
+.chip b { display: block; font-weight: 700; }
+.chip em { display: block; white-space: nowrap; font-style: normal; font-variant-numeric: tabular-nums; }
+.chip i { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--orange); transform-origin: 0 0; }
+.chip.ok { background: #1c7a4d; color: #fff; }
+.chip.bad { background: #c2261c; color: #fff; }
+#stamp { position: absolute; left: 50%; top: 45%; padding: 8px 20px 10px; border: 5px solid currentColor; border-radius: 12px; background: #fffffff0; color: var(--blue); font-size: 38px; font-weight: 800; font-stretch: 75%; line-height: 1; white-space: nowrap; transform: translate(-50%, -50%) rotate(-9deg); pointer-events: none; }
+#stamp.best { color: #d8460a; }
+#stamp.bad { color: #c2261c; }
+@media (prefers-reduced-motion: no-preference) { #stamp { animation: slam .22s cubic-bezier(.3, 0, .6, 1.4); } @keyframes slam { from { transform: translate(-50%, -50%) rotate(-3deg) scale(2.2); opacity: 0; } } }
+
+footer { min-height: 0; overflow-y: auto; padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+footer > * { max-width: 560px; margin-inline: auto; }
+h2 { font-size: 19px; font-weight: 800; line-height: 1.15; }
+#msg { min-height: 4.05em; margin-top: 3px; text-wrap: pretty; }
+.done #msg { min-height: 0; }
+#lever { position: relative; height: 62px; margin-top: 6px; touch-action: none; cursor: pointer; border-radius: 12px; }
+#track { position: absolute; left: 0; right: 0; top: 13px; height: 18px; border-radius: 9px; background: var(--pale); overflow: hidden; }
+#fill { display: block; height: 100%; width: 0; background: var(--blue); }
+#marks span { position: absolute; top: 45px; transform: translateX(-50%); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+#knob { position: absolute; top: 0; width: 62px; height: 42px; margin-left: -31px; display: grid; place-items: center; border-radius: 10px; background: var(--orange); font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 3px 0 #b8430a; }
+#row { display: flex; gap: 8px; margin-top: 10px; }
+#row button { flex: 1; min-height: 54px; background: var(--pale); }
+#row #ride { flex: 1.6; background: var(--blue); color: #fff; font-size: 20px; font-weight: 800; }
+#row #ride.off { background: #aebadd; color: var(--ink); }
+#row #throw { background: var(--orange); font-weight: 800; }
+#row button:disabled, #tools button:disabled { opacity: .45; cursor: default; }
+#who[aria-pressed="true"] { background: var(--ink) !important; color: #fff; }
+#end { margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 0; text-align: right; font-weight: 500; }
+tbody th { text-align: left; }
+tbody tr { border-top: 1px solid #c7d2ee; }
+tbody td { font-weight: 800; font-size: 18px; }
+thead th { font-size: 14px; }
+#bonus { margin-top: 6px; font-weight: 600; }
+#again { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; margin-top: 10px; }
+#again button { min-height: 54px; background: var(--pale); }
+#again #next { background: var(--blue); color: #fff; font-weight: 800; font-size: 18px; }
+#tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+#tools button { min-height: 44px; padding: 0 2px; background: none; box-shadow: inset 0 0 0 1.5px #b9c6ea; }
+
+dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); margin: auto; padding: 20px 18px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); overflow-y: auto; }
+dialog::backdrop { background: #14204ac9; }
+dialog h2 { font-size: 30px; font-stretch: 75%; outline: none; }
+dialog h3 { margin: 18px 0 6px; font-size: 18px; font-weight: 800; }
+dialog ul { padding-left: 20px; margin-top: 10px; }
+dialog li + li, dialog p + p { margin-top: 8px; }
+#list button { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; width: 100%; min-height: 46px; padding: 0 10px 0 6px; background: none; text-align: left; font-weight: 500; }
+#list button:hover { background: var(--pale); }
+#list [aria-current] { background: var(--blue) !important; color: #fff; }
+#list em { padding: 2px 8px; border: 2px solid; border-radius: 6px; font-size: 14px; font-style: normal; font-weight: 700; color: var(--blue); }
+#list em.best { color: #c23f08; }
+#list [aria-current] em { color: #fff; }
+.close { width: 100%; min-height: 50px; margin-top: 18px; background: var(--blue); color: #fff; }
+@media (max-height: 640px) and (orientation: portrait) { .done #tools { display: none; } .done main { min-height: 118px; } .done footer { font-size: 15px; } td, th { padding: 1px 0; } }
+@media (max-width: 460px) { #chips.many svg { display: none; } #chips.many .chip { padding-left: 11px; } }
+@media (hover: none) { .keys { display: none; } }
+
+@media (min-width: 900px), (orientation: landscape) and (max-height: 560px) {
+  body { display: grid; min-height: 0; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 34vw, 430px); }
+  header { grid-area: 1 / 1 / 2 / 3; }
+  main { min-height: 0; }
+  footer { display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto; }
+  footer > * { width: 100%; }
+}
+@media (orientation: landscape) and (max-height: 560px) { #msg { min-height: 0; } header a, header button { min-height: 40px; } #row { margin-top: 4px; } #row button { min-height: 46px; } }
