@@ -76,7 +76,7 @@ const groundMat=t=>{const m=new THREE.MeshStandardMaterial({roughness:1,polygonO
   vec3 c=mix(gr,pv,smoothstep(.3,.7,w.b)*(1.-step(.5,w.g)*step(w.b,w.g)));c=mix(c,sd,step(.6,w.g)*step(.6,w.b));diffuseColor.rgb*=c;`);};m.customProgramCacheKey=()=>'ground';return m;};
 
 // ---------- the world: squares of the map around the player
-const TILES='https://tiles.openfreemap.org/planet',DEM='https://elevation-tiles-prod-eu.s3.eu-central-1.amazonaws.com/terrarium/{z}/{x}/{y}.png';
+const TILES='https://tiles.openfreemap.org/planet',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const Z14=16384,W={ts:1541,X:0,Y:0,fx:0,fy:0,dem:null,url:null},T=new Map(),WK=[],jobs=[];let gen=0,TG={};
 const mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.tan(lat*PI/180))/PI)/2*Z14,lonOf=x=>(x/Z14)*360-180,latOf=y=>Math.atan(Math.sinh(PI*(1-2*y/Z14)))*180/PI;
 const LOAD=touch?620:1100,DROP=LOAD+700,near=(X,Y,x=S.x,z=S.z)=>{const a=(X-W.X)*W.ts-W.fx,b=(Y-W.Y)*W.ts-W.fy;return hypot(max(0,a-x,x-a-W.ts),max(0,b-z,z-b-W.ts));};
