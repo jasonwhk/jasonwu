@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Fieldwork</title>
+    <meta name="claude:search" content="A puzzle game about electric and magnetic fields. The player drags charges, charged plates and magnets around a dish to bend live beams of electrons and positrons into cups. Thousands of small seeds turn to show the electric field. 20 levels with a short physics fact after each, and a free table to experiment on. Yellow, black, red and blue, like an old physics textbook. Covers Coulomb's law, the Lorentz force, mass spectrometers and velocity selectors.">
+    <meta name="description" content="Steer beams of electrons with charges, plates and magnets. 20 puzzles that teach how electric and magnetic fields work.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffc62e">
+    <link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a id="back" href="/games/">Games</a>
+      <h1>Fieldwork</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main>
+      <div id="dish">
+        <canvas id="seeds" aria-hidden="true"></canvas>
+        <svg id="board" viewBox="-3 -3 106 118" role="group" aria-label="The dish"></svg>
+        <canvas id="beams" aria-hidden="true"></canvas>
+      </div>
+    </main>
+    <footer>
+      <h2 id="name"></h2>
+      <p id="msg" role="status"></p>
+      <div id="add" role="group" aria-label="Add to the dish" hidden>
+        <button data-add="q">+ Ball</button><button data-add="b">+ Magnet</button><button data-add="e">+ Plates</button><button data-add="gun">+ Gun</button>
+      </div>
+      <div id="tools">
+        <button id="levelsB">Levels</button><button id="next" hidden>Next level</button><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button><button id="forces" aria-pressed="false">Forces</button><button id="helpB">Help</button>
+      </div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button id="freeB">Free table: build your own</button>
+      <button class="close">Close</button>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>What is in the dish</h2>
+      <ul id="parts"></ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
