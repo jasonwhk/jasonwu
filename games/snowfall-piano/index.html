@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Snowfall Piano</title>
+    <meta name="claude:search" content="A Christmas rhythm game. Snowflakes fall onto piano keys and the player taps each key as the flake lands to play the tune of a carol, with a piano accompaniment. Every catch lights one lamp on a big Christmas tree in a snowy village at dusk. Six carols and three levels, for touch or keyboard. Similar to Piano Tiles or Guitar Hero.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d3140">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="view" role="img" aria-label="A snowy village with a big Christmas tree above a piano keyboard"></canvas>
+
+    <section id="menu">
+      <header>
+        <h1>Snowfall Piano</h1>
+        <a id="back" href="/games/">Games</a>
+      </header>
+      <p id="note" role="status">Catch the snowflakes on the keys and light the tree.</p>
+      <div id="pick">
+        <div id="levels" role="group" aria-label="Level"></div>
+        <div id="songs" role="group" aria-label="Carols"></div>
+      </div>
+    </section>
+
+    <section id="play" hidden>
+      <div id="top"><p id="count"></p><button id="pause">Pause</button></div>
+      <p id="words"></p>
+    </section>
+
+    <section id="end" hidden>
+      <h2 id="verdict"></h2>
+      <p id="detail"></p>
+      <div id="endButtons"></div>
+    </section>
+
+    <a id="credit" href="https://creativecommons.org/licenses/by/3.0/">Salamander Grand by Alexander Holm, CC BY 3.0, shortened</a>
+    <script src="songs.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
