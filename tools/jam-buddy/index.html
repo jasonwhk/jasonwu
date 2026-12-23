@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Jam Buddy</title>
+    <meta name="claude:search" content="A backing band for a chord progression. Three animals, a cat on keys, an octopus on drums and a bear on bass, play your chords in lo-fi, bossa, rock, swing, funk or reggae. Tap a player to mute it, change speed, key and how busy the band is, and save the result as audio. Bright cartoon stage with controls below. Similar to an auto-accompaniment or play-along app.">
+    <meta name="description" content="Give your chords a band: drums, bass and more in six styles.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2d2350">
+    <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body data-style="lofi">
+    <header><h1>Jam Buddy</h1><a id="back" href="/tools/">Tools</a></header>
+    <main>
+      <section id="stage" aria-label="The band">
+        <svg id="scene" viewBox="0 0 400 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <div id="players">
+          <button data-part="keys" aria-pressed="true"><span>Chords</span></button>
+          <button data-part="drums" aria-pressed="true"><span>Drums</span></button>
+          <button data-part="bass" aria-pressed="true"><span>Bass</span></button>
+        </div>
+      </section>
+
+      <div id="controls">
+        <section id="song" aria-label="Your song">
+          <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4 L20 12 L7 20Z"/></svg></button>
+          <ol id="cards"></ol>
+          <p id="say" role="status"></p>
+        </section>
+
+        <div id="styles" role="group" aria-label="Style"></div>
+        <div id="energy" class="seg" role="group" aria-label="How busy the band is">
+          <button data-e="0">Easy</button><button data-e="1">Steady</button><button data-e="2">Busy</button>
+        </div>
+
+        <div class="grid">
+          <label class="wide" for="bpm"><span class="row"><span>Speed <output id="bpmOut" for="bpm"></output></span><button id="suits" type="button"></button></span>
+            <input id="bpm" type="range" min="40" max="180" step="2"></label>
+          <div class="stepper" role="group" aria-label="Key">
+            <button id="down" aria-label="Half a step lower">−</button><span id="keyOut"></span><button id="up" aria-label="Half a step higher">+</button>
+          </div>
+          <select id="meter" aria-label="Beats in a bar"><option value="4">4 beats a bar</option><option value="3">3 beats a bar</option></select>
+          <label class="check"><input id="loop" type="checkbox"> Repeat</label>
+          <label class="check"><input id="count" type="checkbox"> Count in</label>
+        </div>
+
+        <h2>Volume</h2>
+        <div id="mix">
+          <label>Chords <input id="v-keys" data-v="keys" type="range" min="0" max="100"></label>
+          <label>Drums <input id="v-drums" data-v="drums" type="range" min="0" max="100"></label>
+          <label>Bass <input id="v-bass" data-v="bass" type="range" min="0" max="100"></label>
+          <label>Chords played on
+            <select id="voice"><option value="style">What suits the style</option><option value="piano">Piano</option></select></label>
+        </div>
+
+        <h2>Song</h2>
+        <div class="grid">
+          <a id="edit" class="btn wide" href="/tools/chord-composer/">Change the chords in Chord Composer</a>
+          <label class="wide">Type chords, or paste a Chord Composer link
+            <input id="paste" type="text" placeholder="Am F C G" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+          <label class="wide">Start from a progression <select id="starter"></select></label>
+        </div>
+
+        <h2 id="takeAway">Take it with you</h2>
+        <div class="grid">
+          <select id="times" aria-label="How much to save"><option value="1">Once through</option><option value="2" selected>Twice through</option><option value="4">Four times</option></select>
+          <button id="save">Save audio</button>
+          <button id="copyLink" class="wide">Copy link to this jam</button>
+        </div>
+      </div>
+    </main>
+    <footer>Band sounds: Fluid R3 by Frank Wen, <a href="sounds/CREDITS.txt">MIT license</a>. Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</footer>
+    <script src="theory.js"></script>
+    <script src="band.js"></script>
+    <script src="scene.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
