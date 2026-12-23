@@ -23,6 +23,7 @@ function Painter(w,h){const C=canvas(w,h),H=canvas(w,h),E=canvas(w,h),Q=canvas(w
 const LIT=['#ffc477','#ffd9a0','#ffb060','#ffcf8f','#ff9f7a','#bfe0ff'];
 function finish(P,k,o){const m=new THREE.MeshStandardMaterial({map:asTex(P.C),emissiveMap:asTex(P.E),emissive:0xffffff,roughnessMap:asTex(P.Q,false),roughness:1,normalMap:normalFrom(P.H,k),normalScale:new THREE.Vector2(1,1),vertexColors:true,...o});return m;}
 
+export{Painter,finish,speck,stain,LIT,asTex,canvas,R as chance,rr,pick};
 export function facade(kind){const S=1024,B=256,P=Painter(S,S),{c}=P;
  c.fillStyle=kind=='brick'?'#b9846e':kind=='modern'?'#d8d4cf':'#ece6dd';c.fillRect(0,0,S,S);
  if(kind=='brick'){for(let y=0;y<S;y+=8)for(let x=-16;x<S;x+=22){const v=rr(.78,1.12),o=(y/8%2)*11;c.fillStyle=`rgb(${176*v|0},${112*v|0},${90*v|0})`;c.fillRect(x+o,y,20.5,6.6);P.t.fillStyle='rgb(132,132,132)';P.t.fillRect(x+o,y,20.5,6.6);}}

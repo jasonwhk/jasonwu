@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Making Waves</title>
+    <meta name="claude:search" content="A physics puzzle game about wave interference. The player drags beach balls, shifts their timing and changes their wavelength in a simulated swimming pool, so that waves add up under surfing frogs and cancel under sleeping ducks. 21 levels on superposition, path difference, wavelength, noise cancelling, diffraction, double slit, echo, refraction and phased arrays, plus an open pool. Sunny yellow and turquoise. Similar to a ripple tank simulator.">
+    <meta name="description" content="Frogs want surf, ducks want to sleep. Make waves add up and cancel in a real water simulation. 21 puzzles about how waves work.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffc832">
+    <link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Making Waves</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main>
+      <div id="pool"><canvas id="water" aria-hidden="true"></canvas><svg id="top" viewBox="0 0 144 160" role="group" aria-label="Swimming pool"></svg></div>
+    </main>
+    <footer>
+      <h2 id="name"></h2>
+      <p id="msg" role="status"></p>
+      <div id="knobs"></div>
+      <div id="tools">
+        <button id="levelsB">Levels</button><button id="mapB" aria-pressed="false">Map</button><button id="hint">Hint</button><button id="reset">Reset</button><button id="helpB">Help</button>
+        <button id="next" hidden>Next level</button>
+      </div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How waves work here</h2>
+      <ul id="parts"></ul>
+      <p>The water is a real simulation at a scale of 14 by 16 metres. Two things are simpler than in a real pool: long and short waves travel at the same speed, and the rim swallows every wave.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="water.js"></script>
+    <script src="levels.js"></script>
+    <script src="view.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
