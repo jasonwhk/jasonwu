@@ -339,6 +339,7 @@ function render() {
   $('key').value = song.key; $('style').value = song.style; $('loop').checked = song.loop; $('click').checked = click;
   $('bpm').value = song.bpm; $('bpmOut').textContent = `${song.bpm} beats a minute`;
   $('copyText').disabled = !song.chords.length;
+  $('band').href = '/tools/jam-buddy/' + (song.chords.length ? '#' + encode() : '');
   try { localStorage.setItem(STORE, JSON.stringify({ code: encode(), click, quick })); } catch {}
 }
 
@@ -420,7 +421,7 @@ async function copy(text, done) {
 }
 $('copyText').onclick = () => copy(song.chords.map(c => name(c)).join(' | '), 'Chords copied as text.');
 $('copyLink').onclick = () => copy(location.href.split('#')[0] + '#' + encode(), 'Link copied. Whoever opens it gets this song.');
-if (self !== top) $('copyLink').hidden = $('back').hidden = true; // both need the page's own address
+if (self !== top) $('copyLink').hidden = $('back').hidden = $('band').hidden = true; // all need the page's own address
 
 const held = new Map(); // fingers on the piano keys
 const under = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('#keys div');
@@ -445,6 +446,10 @@ function open(code) { const s = decode(code); if (s) { song = s; current = { ...
 addEventListener('hashchange', () => { const s = decode(location.hash); if (s) { stop(); chosen = -1; change(() => open(location.hash)); } });
 let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE)); } catch {}
 if (saved) { click = !!saved.click; quick = !!saved.quick; }
-if (!open(location.hash) && saved) open(saved.code);
+if (!open(location.hash)) { if (saved) open(saved.code); }
+else { // a link replaces the song that was here: Undo brings that one back
+  const before = saved && saved.code !== encode() && decode(saved.code);
+  if (before?.chords.length) undo.push(JSON.stringify(before));
+}
 render();
 }

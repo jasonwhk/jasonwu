@@ -1,0 +1,81 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Bagel Fat One";src:url(fonts/bagel-fat-one.woff2) format("woff2");font-display:swap}
+/* The page takes its colours from the style that is playing. */
+body{--page:#2d2350;--ink:#fff;--octo:#ff8f7a;--cat:#f5e6d3;--bear:#a9714f;--kit:#ffcf5c;--guitar:#ffcf5c;--bassguitar:#5fc9c0}
+[data-style=bossa]{--page:#0b5c66;--octo:#ff7d5c;--cat:#fff7e8;--bear:#8a5236;--kit:#0b5c66;--guitar:#e8a04c;--bassguitar:#ff6f52}
+[data-style=rock]{--page:#8e1220;--octo:#ffc94d;--cat:#fff2dc;--bear:#c98a55;--kit:#36b8c4;--guitar:#23070d;--bassguitar:#fff2dc}
+[data-style=swing]{--page:#16307f;--octo:#ff5d8f;--cat:#33405e;--bear:#9a5f3c;--kit:#2146b8;--guitar:#ffcf5c;--bassguitar:#e08a3c}
+[data-style=funk]{--page:#f58220;--ink:#2b0f1e;--octo:#ff5470;--cat:#fff0cf;--bear:#a35a33;--kit:#7a1f4b;--guitar:#0f8c85;--bassguitar:#ffb526}
+[data-style=reggae]{--page:#ffc62e;--ink:#1f2410;--octo:#8d4fc4;--cat:#fff6da;--bear:#7a4627;--kit:#ea3d2f;--guitar:#ea3d2f;--bassguitar:#1d8a47}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;color-scheme:dark;--soft:color-mix(in srgb,var(--ink) 15%,var(--page))}
+[data-style=funk],[data-style=reggae]{color-scheme:light}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 16px;min-height:54px}
+h1{font:400 32px/1 "Bagel Fat One",Figtree,sans-serif;margin:0}
+h2{font:400 22px/1.1 "Bagel Fat One",Figtree,sans-serif;margin:28px 0 10px}
+a{color:inherit}header a{padding:12px 0 12px 16px}
+button,select,.btn,input[type=text]{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background-color:var(--soft);min-height:48px;border:0;border-radius:12px;padding:0 14px;touch-action:manipulation}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button:disabled{opacity:.45;cursor:default}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+select{appearance:none;-webkit-appearance:none;width:100%;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:7px 7px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
+option{color:#17131f;background:#fff}
+input[type=text]{display:block;width:100%;margin-top:5px}
+input::placeholder{color:var(--ink);opacity:.6}
+label select{display:block;margin-top:5px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+#stage{position:relative;aspect-ratio:400/290;overflow:hidden}
+#scene{display:block;width:100%;height:100%}
+.player .shut,.off .open{display:none}.off .shut{display:inline}
+#scene .withGuitar,.guitar .withKeys{display:none}#scene.guitar .withGuitar{display:inline}
+#players{position:absolute;inset:0;display:grid;grid-template-columns:33% 34% 33%}
+#players button{background:none;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding:0 0 9px;outline-offset:-4px}
+#players span{background:#fff;color:#1b1020;border-radius:99px;padding:6px 14px;font-weight:700}
+#players [aria-pressed=false] span{background:#1b1020;color:#fff;text-decoration:line-through}
+
+#controls{padding:0 16px 20px}
+#song{position:sticky;top:0;z-index:2;background:var(--page);display:flex;gap:10px;padding:12px 0 8px}
+#play{flex:none;width:72px;height:72px;border-radius:50%;background:var(--ink);padding:0}
+#play svg{width:34px;display:block;margin:auto;fill:var(--page)}
+#play.wait svg{opacity:.35}
+#cards{list-style:none;margin:0 -16px 0 0;padding:3px 16px 3px 3px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;position:relative}
+#cards::-webkit-scrollbar{display:none}
+#cards li{flex:none}
+.card{height:66px;padding:0 8px;border-radius:12px;color:#17131f;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.card b{font-size:19px;font-weight:700}
+.card i{display:flex;gap:3px}
+.card i span{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.28}
+.card i .on{opacity:1}
+.card.now{box-shadow:inset 0 -7px 0 #17131f}
+#say{position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--page);font-weight:600;overflow-wrap:anywhere}
+#say:empty{padding:0}
+
+#styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+#styles button{font:400 21px/1 "Bagel Fat One",Figtree,sans-serif;min-height:58px;padding:0 4px}
+[aria-pressed=true]:is(#styles *,.seg *){background:var(--ink);color:var(--page)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;margin-bottom:18px}
+.seg button{background:none}
+.grid,#mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mix{grid-template-columns:minmax(0,1fr)}
+#mix label:has([type=range]){display:grid;grid-template-columns:72px 1fr;align-items:center}
+.wide{grid-column:1/-1}
+label{font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row button{min-height:44px;font-size:15px}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;font-weight:600;white-space:nowrap}
+.stepper button{background:none;font-size:22px;width:44px;padding:0}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;background:var(--soft);border-radius:12px;padding:0 14px;cursor:pointer}
+.check input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ink)}
+footer{padding:0 16px 28px;font-size:14px}
+[hidden]{display:none!important}
+@media(min-width:900px){
+  header{padding:0 32px;min-height:76px}h1{font-size:42px}
+  main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+  #stage{position:sticky;top:0;max-height:100vh;border-radius:0 28px 28px 0}
+  #controls{padding:0 32px 32px}#song{padding-top:0}#cards{margin-right:-32px;padding-right:32px}
+  footer{padding:0 32px 32px}
+}
+@media(prefers-reduced-motion:no-preference){body,#song{transition:background-color .3s}}
