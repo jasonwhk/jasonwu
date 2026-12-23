@@ -5,17 +5,19 @@ const wrap=a=>atan2(Math.sin(a),Math.cos(a));
 export const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/str\b\.?/g,'strasse').replace(/[^a-z0-9]+/g,' ').trim();
 const key=(x,z)=>floor(x/60)*8192+floor(z/60);
 
+// metres a second on a stretch: the posted limit, and less on narrow country lanes
+export const pace=e=>{const v=e.lim,w=e.r.w;return v<0?(e.r.m?28:14):min(v?max(v,9)/3.6:36,e.r.m||w>9?36:w>7.2?25:19);};
 export function createNav({D,LM,S,scene,groundY,H,roadY,note,chime,onOpen,onPick,onAuto,TR,cars,signals,onPlace,wallDist}){
  // ---------- street graph
  const N=[],id=new Map(),E=[],cell=new Map();
  const node=p=>{const k=p[0]+','+p[1];if(!id.has(k)){id.set(k,N.length);N.push({x:p[0],z:p[1],y:p[2]??H(p[0],p[1]),out:[],inn:[],deg:new Set()});}return id.get(k);};
- for(const r of D.g)for(let i=0;i<r.p.length-1;i++){const a=node(r.p[i]),b=node(r.p[i+1]);if(a==b)continue;const l=hypot(N[a].x-N[b].x,N[a].z-N[b].z),v=r.m?28:r.b?15:r.l?13:r.w>8.5?13:8.5;
-  for(const[p,q]of r.o?[[a,b]]:[[a,b],[b,a]]){const e={a:p,b:q,l,t:l/v,r,i:E.length,st:signals.byEdge.get(N[p].x+','+N[p].z+'>'+N[q].x+','+N[q].z)};if(e.st)e.t+=5;E.push(e);N[p].out.push(e);N[q].inn.push(e);}
+ for(const r of D.g)for(let i=0;i<r.p.length-1;i++){const a=node(r.p[i]),b=node(r.p[i+1]);if(a==b)continue;const l=hypot(N[a].x-N[b].x,N[a].z-N[b].z),v0=r.v??-1;
+  for(const[p,q]of r.o?[[a,b]]:[[a,b],[b,a]]){const lm=p==a?v0:r.vb??v0,e={a:p,b:q,l,lim:lm,t:l/(pace({lim:lm,r})*.88),r,i:E.length,st:signals.byEdge.get(N[p].x+','+N[p].z+'>'+N[q].x+','+N[q].z)};if(e.st)e.t+=5;E.push(e);N[p].out.push(e);N[q].inn.push(e);}
   N[a].deg.add(b);N[b].deg.add(a);}
  // keep to the part of the network where every place can be reached and left again
  const hub=N.findIndex(n=>n.out.some(e=>e.r.b)),flood=(dir)=>{const seen=new Uint8Array(N.length),q=[hub];seen[hub]=1;while(q.length)for(const e of N[q.pop()][dir]){const t=dir=='out'?e.b:e.a;if(!seen[t]){seen[t]=1;q.push(t);}}return seen;};
  const F=flood('out'),B=flood('inn'),ok=i=>F[i]&&B[i];
- for(const e of E){if(!ok(e.a)||!ok(e.b))continue;const A=N[e.a],C=N[e.b],n=max(1,Math.ceil(e.l/40)),seen=new Set();for(let i=0;i<=n;i++){const k=key(A.x+(C.x-A.x)*i/n,A.z+(C.z-A.z)*i/n);if(!seen.has(k)){seen.add(k);(cell.get(k)??cell.set(k,[]).get(k)).push(e);}}}
+ const cellA=new Map();for(const e of E){const good=ok(e.a)&&ok(e.b),A=N[e.a],C=N[e.b],n=max(1,Math.ceil(e.l/40)),seen=new Set();for(let i=0;i<=n;i++){const k=key(A.x+(C.x-A.x)*i/n,A.z+(C.z-A.z)*i/n);if(!seen.has(k)){seen.add(k);for(const M of good?[cell,cellA]:[cellA])(M.get(k)??M.set(k,[]).get(k)).push(e);}}}
  const proj=(e,x,z)=>{const A=N[e.a],C=N[e.b],t=min(1,max(0,((x-A.x)*(C.x-A.x)+(z-A.z)*(C.z-A.z))/(e.l*e.l||1)));return{t,x:A.x+(C.x-A.x)*t,z:A.z+(C.z-A.z)*t,d:hypot(x-A.x-(C.x-A.x)*t,z-A.z-(C.z-A.z)*t)};};
  function snap(x,z,score){for(let R=1;R<14;R++){let best=null,bs=1e9;for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++)for(const e of cell.get(key(x+i*60,z+j*60))||[]){const p=proj(e,x,z),s=p.d+score(e,p);if(s<bs){bs=s;best={e,...p};}}if(best&&best.d<R*60)return best;}return null;}
 
@@ -26,7 +28,7 @@ export function createNav({D,LM,S,scene,groundY,H,roadY,note,chime,onOpen,onPick
   const goal=[g.e,...N[g.e.b].out.filter(e=>e.b==g.e.a&&e.r==g.e.r)].map(e=>({e,t:e==g.e?g.t:1-g.t})),start=[s.e,...N[s.e.b].out.filter(e=>e.b==s.e.a&&e.r==s.e.r)].map(e=>({e,t:e==s.e?s.t:1-s.t,pen:e==s.e?0:9}));
   let bestC=1e18,bestEnd=null;for(const a of start)for(const b of goal)if(a.e==b.e&&b.t>=a.t){const c=(b.t-a.t)*a.e.t+a.pen;if(c<bestC){bestC=c;bestEnd={direct:a.e};}}
   const cost=new Float64Array(N.length).fill(1e18),via=new Array(N.length),first=new Map(),H=[];
-  const hq=i=>hypot(N[i].x-g.x,N[i].z-g.z)/28,push=(f,i)=>{let c=H.length;H.push([f,i]);while(c){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p;}},pop=()=>{const r=H[0],e=H.pop();if(H.length){H[0]=e;let c=0;for(;;){let m=c;for(const k of[2*c+1,2*c+2])if(k<H.length&&H[k][0]<H[m][0])m=k;if(m==c)break;[H[m],H[c]]=[H[c],H[m]];c=m;}}return r;};
+  const hq=i=>hypot(N[i].x-g.x,N[i].z-g.z)/32,push=(f,i)=>{let c=H.length;H.push([f,i]);while(c){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p;}},pop=()=>{const r=H[0],e=H.pop();if(H.length){H[0]=e;let c=0;for(;;){let m=c;for(const k of[2*c+1,2*c+2])if(k<H.length&&H[k][0]<H[m][0])m=k;if(m==c)break;[H[m],H[c]]=[H[c],H[m]];c=m;}}return r;};
   for(const a of start){const c=(1-a.t)*a.e.t+a.pen;if(c<cost[a.e.b]){cost[a.e.b]=c;via[a.e.b]=a.e;first.set(a.e.b,a.e);push(c+hq(a.e.b),a.e.b);}}
   while(H.length){const[f,i]=pop();if(f>=bestC)break;const c=cost[i];if(f>c+hq(i)+1e-6)continue;for(const b of goal)if(b.e.a==i&&c+b.t*b.e.t<bestC){bestC=c+b.t*b.e.t;bestEnd={node:i,e:b.e};}
    const inE=via[i];for(const e of N[i].out){if(!ok(e.b))continue;let t=e.t;if(inE){if(e.b==inE.a)t+=25;else{const A=N[inE.a],M=N[i],C=N[e.b];const q=abs(wrap(atan2(C.x-M.x,C.z-M.z)-atan2(M.x-A.x,M.z-A.z)));if(q>.7)t+=2.5;}}if(c+t<cost[e.b]){cost[e.b]=c+t;via[e.b]=e;first.delete(e.b);push(c+t+hq(e.b),e.b);}}}
@@ -69,9 +71,12 @@ export function createNav({D,LM,S,scene,groundY,H,roadY,note,chime,onOpen,onPick
   if(k!=shown){shown=k;const far=dist>900&&m.k!='arrive';$('navA').setAttribute('d',ARROW[far?'straight':m.k]);$('navD').textContent=s[1];$('navT').textContent=far?'Continue'+(P[idx-1].e.r.n?' on '+P[idx-1].e.r.n:' straight on'):s[2];$('navR').textContent=`${s[3]} to go, ${s[4]} min`;}}
  function draw(g,k,z){if(!R)return;g.strokeStyle='#0c2b3a';g.lineCap=g.lineJoin='round';for(const[c,w]of[['#0b3346',7],['#46e6ff',4.2]]){g.strokeStyle=c;g.lineWidth=w/z*1.5;g.beginPath();const p=at(R.P,prog);g.moveTo((p.x-S.x)*k,(p.z-S.z)*k);for(let i=idx;i<R.P.length&&R.P[i].d<prog+1500;i++)g.lineTo((R.P[i].x-S.x)*k,(R.P[i].z-S.z)*k);g.stroke();}}
 
+ // the stretch of road under the car, seen in its direction of travel
+ function here(){let b=null,bs=1e9;const fx=-Math.sin(S.h),fz=-Math.cos(S.h),i0=floor(S.x/60),j0=floor(S.z/60),seen=new Set();for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const e of cellA.get((i0+i)*8192+j0+j)||[]){if(seen.has(e))continue;seen.add(e);const p=proj(e,S.x,S.z);if(p.d>e.r.w/2+2.5)continue;const A=N[e.a],B=N[e.b],dy=abs(roadY(e.r,A.y,B.y,p.t,p.x,p.z)-S.y);if(dy>4)continue;const s=p.d+dy*3+(1-((B.x-A.x)*fx+(B.z-A.z)*fz)/e.l)*6;if(s<bs){bs=s;b=e;}}return b;}
+
  // ---------- self-driving
  const K={up:0,down:0,left:0,right:0,hand:0},clamp=(v,a,b)=>min(b,max(a,v));let auto=false,park=0,slow=0,back=0,tries=0,wait=0,pass=0,lat=0,tryT=0,bside=1,pdir=-1,wl=0,jamR=null,jamP=0,jamT=0,jamN=0;
- const lane=r=>r.o?(r.w>8?r.w/4:0):min(r.w/4-(r.w<7.4?.28:.1),2.4),limit=r=>r.m?33:r.b?17:r.l?14:r.w>8.5?16:12.5;
+ const lane=r=>r.o?(r.w>8?r.w/4:0):min(r.w/4-(r.w<7.4?.28:.1),2.4);
  function setAuto(on,msg){if(on&&!R)return;if(auto!=on&&msg)note(on?'Self-driving':'You’re driving',msg,2.6);auto=on;park=0;slow=back=tries=wait=pass=0;for(const k in K)K[k]=0;$('auto').textContent=on?'Take over':'Self-drive';$('auto').classList.toggle('on',on);onAuto(on);}
  function pilot(dt){ // returns the controls for this frame
   K.up=K.down=K.left=K.right=K.hand=0;const v=S.vf||0;
@@ -81,8 +86,8 @@ export function createNav({D,LM,S,scene,groundY,H,roadY,note,chime,onOpen,onPick
   if(jamR!==R){jamR=R;jamP=prog;jamT=0;}if(prog>jamP+5){jamP=prog;jamT=0;jamN=0;}else jamT+=dt;
   if(jamT>18){jamT=6;jamN++;for(const c of cars)if(hypot(c.x-S.x,c.z-S.z)<16)c.r=null;if(jamN>1){jamN=0;const p=at(P,min(R.L-1,prog+7)),o=lane(p.e.r);onPlace(p.x-p.dz*o,p.z+p.dx*o,p.y,atan2(-p.dx,-p.dz));return K;}}
   // speed: the limit here, what the bends ahead allow, and stopping at the end
-  let tv=limit(at(P,prog).e.r);const hd=u=>{const p=at(P,u);return atan2(p.dx,p.dz);};
-  for(let u=0;u<min(left,18+sp*sp/11);u+=4){const q=at(P,prog+u),b=abs(wrap(hd(min(R.L-.1,prog+u+7))-hd(max(.1,prog+u-5)))),vc=b>.12?max(b>1.5?3.2:4.6,Math.sqrt(4*12/b)):99;tv=min(tv,Math.sqrt(vc*vc+11*max(0,u-3)),Math.sqrt(limit(q.e.r)**2+11*u));}
+  let tv=pace(at(P,prog).e);const hd=u=>{const p=at(P,u);return atan2(p.dx,p.dz);};
+  for(let u=0;u<min(left,18+sp*sp/7);u+=4){const q=at(P,prog+u),b=abs(wrap(hd(min(R.L-.1,prog+u+7))-hd(max(.1,prog+u-5)))),vc=b>.12?max(b>1.5?3.2:4.6,Math.sqrt(4*12/b)):99;tv=min(tv,Math.sqrt(vc*vc+11*max(0,u-3)),Math.sqrt(pace(q.e)**2+7*u));}
   tv=min(tv,Math.sqrt(9*max(0,left-12))+3.5);
   // signals on the way
   let red=false;for(let i=idx;i<P.length&&P[i-1].d<prog+70;i++){const e=P[i-1].e;if(!e.st)continue;const sd=(i==P.length-1?P[i-1].d:P[i].d-e.l)+e.st.pos,dd=sd-prog-2.9;if(sd<prog+1||i==1&&P.length>2&&false)continue;const m=signals.limit(e.st,dd,sp);if(m<tv){tv=m;if(m<3)red=true;}if(m<99)break;}
@@ -103,7 +108,7 @@ export function createNav({D,LM,S,scene,groundY,H,roadY,note,chime,onOpen,onPick
   if(red)wait=0;slow=sp<.8&&tv>2.5?slow+dt:0;tryT=max(0,tryT-dt);if(!tryT)tries=0;
   if(slow>1.6&&!back){back=1.5;slow=0;tries++;tryT=14;bside=e>0?-1:1;if(tries>2){const p=at(P,min(R.L,prog+3)),[x,z]=line(3);onPlace(x,z,p.y,atan2(-p.dx,-p.dz));tries=back=0;return K;}}
   if(back>0){back=max(0,back-dt);if(v>1)K.down=1;else K.down=1;st=bside;}
-  else if(v<tv-.4)K.up=1;else if(v>tv+(tv<4?.3:1.6))K.down=1;
+  else if(v<tv-.4)K.up=1;else if(v>tv+(tv<4?.3:.7))K.down=1;
   st>0?K.left=st:K.right=-st;return K;}
  $('auto').onclick=e=>{e.currentTarget.blur();setAuto(!auto,auto?'Self-driving is off':'Touch any control to take over');};
 
@@ -127,5 +132,5 @@ export function createNav({D,LM,S,scene,groundY,H,roadY,note,chime,onOpen,onPick
  function show(){open=true;onOpen(true);$('find').classList.remove('off');$('stopNav').hidden=!R;$('q').value='';list();$('q').focus();load().then(()=>open&&list()).catch(()=>{$('hits').textContent='The address list could not be loaded.';});}
  function close(){open=false;$('q').blur();$('find').classList.add('off');onOpen(false);}
  $('q').addEventListener('input',list);$('findForm').addEventListener('submit',e=>{e.preventDefault();choose(0);});$('find').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape')close();});$('find').addEventListener('pointerdown',e=>{if(e.target==$('find'))close();});$('findX').onclick=close;$('stopNav').onclick=()=>{stop();close();};$('navX').onclick=e=>{e.currentTarget.blur();stop();};
- return{pilot,setAuto,get auto(){return auto;},stats:()=>[N.length,N.filter((_,i)=>ok(i)).length],update,draw,show,close,stop,go,route,search,load,get open(){return open;},get active(){return R;},get dest(){return dest;},get prog(){return prog;},ahead:u=>at(R.P,max(0,min(R.L,prog+u))),norm};
+ return{here,nodes:N,edges:E,pilot,setAuto,get auto(){return auto;},stats:()=>[N.length,N.filter((_,i)=>ok(i)).length],update,draw,show,close,stop,go,route,search,load,get open(){return open;},get active(){return R;},get dest(){return dest;},get prog(){return prog;},ahead:u=>at(R.P,max(0,min(R.L,prog+u))),norm};
 }

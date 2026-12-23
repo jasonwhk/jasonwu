@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .hud{position:fixed;text-shadow:0 1px 6px #1a0620cc;pointer-events:none;transition:opacity .4s}
 .off{opacity:0;pointer-events:none!important}
 #map{left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:188px;height:188px;border-radius:50%;box-shadow:0 0 0 3px #1a0620aa,0 6px 24px #0008}
-#speed{right:calc(26px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));text-align:right;font-size:18px}#speed b{display:block;font-size:76px;line-height:.85;font-weight:700;font-variant-numeric:tabular-nums}
+#speed{right:calc(26px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));text-align:right;font-size:18px}#limit{position:absolute;right:0;bottom:calc(100% + 10px);width:72px;height:72px;transition:opacity .3s;filter:drop-shadow(0 2px 8px #1a0620aa)}.touch #limit{width:60px;height:60px}#speed b{display:block;font-size:76px;line-height:.85;font-weight:700;font-variant-numeric:tabular-nums}
 #street{left:calc(224px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));font-size:25px}#street small{display:block;font-size:16px;font-weight:500;opacity:.85}
 #card{top:calc(76px + env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 16px}#card b{display:block;font:400 clamp(30px,6vw,54px)/1.05 Shrikhand,Georgia,serif;color:var(--sun)}#card span{font-size:20px}
 #bar{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;gap:8px;transition:opacity .4s}
@@ -68,7 +68,7 @@ h1{margin:0;font:400 clamp(58px,13vw,150px)/.86 Shrikhand,Georgia,serif;color:va
 </style></head><body>
 <canvas id="view" aria-label="Driving view"></canvas>
 <div id="count" class="hud off"></div><canvas id="map" class="hud off" width="376" height="376"></canvas>
-<div id="street" class="hud off"></div><div id="speed" class="hud off"><b>0</b>km/h</div><div id="card" class="hud off"><b></b><span></span></div>
+<div id="street" class="hud off"></div><div id="speed" class="hud off"><b>0</b>km/h<canvas id="limit" class="off" role="img"></canvas></div><div id="card" class="hud off"><b></b><span></span></div>
 <div id="hold" class="off" role="status">Loading the streets ahead</div>
 <div id="nav" class="off" role="status"><svg viewBox="0 0 60 60" aria-hidden="true"><path id="navA" d=""/></svg><div><b id="navD"></b><span id="navT"></span><span id="navR"></span></div><button id="navX" aria-label="Stop navigation">×</button></div>
 <div id="drv"><button id="takeBus" class="off">Take the bus</button><button id="auto" class="off">Self-drive</button><div id="fast" class="off"><button data-x="2" aria-label="Double speed" aria-pressed="false">2×</button><button data-x="4" aria-label="Four times speed" aria-pressed="false">4×</button><button data-x="99" aria-label="As fast as possible" aria-pressed="false">Max</button></div></div>
