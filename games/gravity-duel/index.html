@@ -88,7 +88,7 @@ dialog ul{margin:0;padding-left:20px;display:grid;gap:5px}
 </style>
 <section id="home"><div>
   <h1>Gravity duel</h1>
-  <p>Take turns firing rockets. Planets bend every shot, and a rocket that swings around one hits twice as hard.</p>
+  <p>Take turns firing rockets. Planets bend every shot, and a rocket that swings around them hits twice as hard.</p>
   <button class="big b2" id="cont" hidden>Continue your duel</button>
   <div class="seg" id="lvl" role="group" aria-label="Computer level"></div>
   <button class="big a" id="solo">Play the computer</button>
@@ -99,7 +99,7 @@ dialog ul{margin:0;padding-left:20px;display:grid;gap:5px}
   <h2 id="mt">Paused</h2>
   <ul>
     <li>Drag back anywhere on the field to aim, fine-tune below, then fire.</li>
-    <li>A hit costs one hull bar. Swing 45° or more around a planet first and it costs two.</li>
+    <li>A hit costs one hull bar. Let planets bend the rocket by 45° or more in total and it costs two.</li>
     <li>Your last three tracks stay on screen, the newest boldest, with a cross where it ended. Tap Last shot to return to that aim.</li>
     <li>Moons only move while a rocket is flying.</li>
     <li>Boost speeds a rocket up mid-flight. Splitter breaks it into three. Tap the field when you want it to happen.</li>
@@ -123,14 +123,18 @@ const DT=1/180, W=1000, H=1400, SWING=Math.PI/4, HIT=40;
 const G=1500; // surface gravity shared by all planets: GM = G * r^2
 const pl=(x,y,r,k,c)=>({x,y,r,gm:G*r*r,k,c});
 const orb=(R,w,ph,r,k,c)=>({...pl(0,0,r,k,c),o:[R,w,ph]});
+// every map is point-symmetric around the centre, so neither side has the easier shot
+const pair=(x,y,r,k,c,k2=k,c2=c)=>[pl(x,y,r,k,c),pl(W-x,H-y,r,k2,c2)];
+const moons=(R,w,ph,r,k,c,c2=c)=>[orb(R,w,ph,r,k,c),orb(R,w,ph+Math.PI,r,k,c2)];
 const SECTORS=[
- ['The ringed giant',()=>[pl(500,700,135,'ring',0)]],
- ['Twin worlds',()=>[pl(285,640,98,'band',1),pl(715,760,98,'band',2)]],
- ['Two moons',()=>[pl(500,700,115,'land',3),orb(285,.55,.6,44,'moon',4),orb(285,.55,.6+Math.PI,44,'moon',4)]],
- ['The black hole',()=>[{...pl(500,700,46,'hole',0),gm:26e6},pl(200,500,58,'moon',4),pl(800,900,58,'moon',1)]],
- ['Stepping stones',()=>[pl(310,470,92,'land',2),pl(500,700,52,'moon',4),pl(690,930,92,'land',1)]],
- ['The waltz',()=>[orb(185,.7,.4,88,'band',0),orb(185,.7,.4+Math.PI,88,'band',3)]],
- ['The narrows',()=>[pl(170,700,84,'land',1),pl(500,700,72,'ring',2),pl(830,700,84,'land',3)]]
+ ['The ringed giant',()=>[pl(500,700,115,'ring',0),...pair(190,440,58,'land',3,'band',1),...pair(790,390,46,'moon',4,'moon',2)]],
+ ['Twin worlds',()=>[...pair(300,640,84,'band',1,'band',2),...pair(655,400,56,'land',0,'land',3),...pair(170,350,38,'moon',4)]],
+ ['Two moons',()=>[pl(500,700,98,'land',3),...moons(235,.55,.6,38,'moon',4),...pair(175,390,54,'band',0,'ring',2),...pair(800,350,42,'land',1,'moon',0)]],
+ ['The black hole',()=>[{...pl(500,700,44,'hole',0),gm:20e6},...pair(200,560,56,'land',1,'land',3),...pair(720,400,60,'ring',2,'band',0),...pair(330,310,36,'moon',4)]],
+ ['Stepping stones',()=>[pl(500,700,60,'ring',2),...pair(280,560,66,'land',2,'land',1),...pair(560,430,54,'band',0,'band',3),...pair(830,500,48,'moon',4),...pair(230,310,40,'moon',1)]],
+ ['The waltz',()=>[...moons(160,.7,.4,68,'band',0,3),...pair(170,430,54,'ring',1,'land',2),...pair(790,400,52,'land',3,'moon',4)]],
+ ['The narrows',()=>[pl(500,700,66,'ring',2),...pair(175,700,66,'land',1,'land',3),...pair(335,430,50,'moon',4,'band',0),...pair(680,390,50,'band',1,'moon',2)]],
+ ['The swarm',()=>[pl(500,700,48,'band',0),...pair(250,680,44,'moon',4),...pair(390,500,42,'land',3,'land',1),...pair(640,470,46,'moon',2,'ring',2),...pair(170,430,40,'band',1,'moon',0),...pair(840,360,44,'ring',0,'land',2),...pair(430,310,36,'moon',4)]]
 ];
 function pos(b,t){if(!b.o)return b;const a=b.o[2]+b.o[1]*t;b.x=500+Math.cos(a)*b.o[0];b.y=700+Math.sin(a)*b.o[0];return b}
 function launch(ships,o,ang,pw){const v=180+4.8*pw,c=Math.cos(ang),s=Math.sin(ang);return{x:ships[o].x+c*50,y:ships[o].y+s*50,vx:c*v,vy:s*v,o,age:0,turn:[],hot:false}}
@@ -142,8 +146,8 @@ function step(r,t,B,ships){
   const a=b.gm/(d2*d);ax+=dx*a;ay+=dy*a;
   const n=d/Math.sqrt(b.gm);if(n<nd){nd=n;near=i}}
  const ox=r.vx,oy=r.vy;r.vx+=ax*DT;r.vy+=ay*DT;
- if(nd*Math.sqrt(G)<3.4){const q=r.turn[near]=(r.turn[near]||0)+Math.atan2(ox*r.vy-oy*r.vx,ox*r.vx+oy*r.vy);
-  if(!r.hot&&!r.frag&&Math.abs(q)>SWING){r.hot=true;r.by=near}}
+ if(nd*Math.sqrt(G)<3.4){r.turn[near]=(r.turn[near]||0)+Math.atan2(ox*r.vy-oy*r.vx,ox*r.vx+oy*r.vy);
+  if(!r.hot&&!r.frag&&r.turn.reduce((a,q)=>a+Math.abs(q||0),0)>SWING)r.hot=true} // bends around several planets add up
  r.x+=r.vx*DT;r.y+=r.vy*DT;r.age+=DT;
  for(let i=0;i<2;i++){if(i===r.o&&r.age<.6)continue;const dx=ships[i].x-r.x,dy=ships[i].y-r.y;if(dx*dx+dy*dy<HIT*HIT)return 2+i}
  return r.x<-450||r.x>W+450||r.y<-450||r.y>H+450||r.age>14?4:0}
@@ -154,7 +158,7 @@ function plan(ships,o,B0,t0,skill,tries){
   if(c===3-o)hits.push([a,p,r.hot]);else if(m<bd&&c!==2+o){bd=m;best=[a,p]}}
  let pick=best||[to,60];
  if(hits.length){const h=hits.filter(x=>skill===2?x[2]:skill||!x[2]),l=h.length?h:hits;pick=l[Math.random()*l.length|0]}
- const n=[.24,.13,.05][skill]*Math.max(.45,Math.pow(.88,tries)),g=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.6;
+ const n=[.24,.075,.016][skill]*Math.max(.45,Math.pow(.88,tries)),g=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.6;
  return{a:pick[0]+g()*n,p:Math.max(5,Math.min(100,pick[1]+g()*n*70)),hits}}
 /*END*/
 
@@ -183,7 +187,7 @@ function startTurn(p,fresh){
  S.turn=p;phase='aim';ai=null;const s=S.ships[p];if(!s.left[s.ammo])s.ammo=0;
  if(S.mode!=='demo'){saved=pack();try{localStorage.gravityGame=JSON.stringify(saved)}catch(e){}}
  if(isAI(p))ai={t:now+(S.mode==='demo'?.5:.9)};
- if(S.mode!=='demo')toast(fresh?`${SECTORS[S.sector][0]}. ${p===0&&S.mode==='solo'?'You go':names()[p]+' goes'} first`:isAI(p)?'Computer is aiming':S.mode==='solo'?'Your turn':names()[p]+'’s turn',fresh&&!isAI(p)?0:1.6,fresh&&!isAI(p)?'Drag back anywhere to aim, then fire':'');
+ if(S.mode!=='demo')toast(fresh?`${SECTORS[S.sector][0]}. ${p===0&&S.mode==='solo'?'You go':names()[p]+' goes'} first`:isAI(p)?'Computer is aiming':S.mode==='solo'?'Your turn':names()[p]+'’s turn',fresh&&!isAI(p)?3.5:1.6,fresh&&!isAI(p)?'Drag back anywhere to aim, then fire':'');
  ui()}
 const pack=()=>JSON.parse(JSON.stringify(S,(k,v)=>v===1/0?-1:v));
 function unpack(d){S=d;S.tracks=S.tracks||[[],[]];S.ships.forEach(s=>s.left=s.left.map(v=>v<0?1/0:v));marks=[];rockets=[];sprites={};view('play');startTurn(S.turn)}
@@ -261,7 +265,7 @@ addEventListener('keydown',e=>{if(document.body.className!=='play'||document.que
  if(k){nudge(k[0],k[1]*(e.shiftKey?6:1));e.preventDefault()}else if(e.key===' '){$('fire').onclick();e.preventDefault()}});
 cv.onpointerdown=e=>{if(document.body.className!=='play')return;if(phase==='fly'&&!isAI(S.turn))return trigger();if(!myAim())return;cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY}};
 cv.onpointermove=e=>{if(!drag||e.pointerId!==drag.id||!myAim())return;drag.cx=e.clientX;drag.cy=e.clientY;const dx=drag.x-e.clientX,dy=drag.y-e.clientY,d=Math.hypot(dx,dy);
- if(d>12){const s=S.ships[S.turn];s.ang=Math.atan2(dy,dx)-rot();s.pow=Math.max(5,Math.min(100,(d-12)/1.6));nums();if(!toastT)hideToast()}};
+ if(d>12){const s=S.ships[S.turn];s.ang=Math.atan2(dy,dx)-rot();s.pow=Math.max(5,Math.min(100,(d-12)/1.6));nums();hideToast()}};
 cv.onpointerup=cv.onpointercancel=()=>{drag=null};
 function view(v){document.body.className=v;$('home').hidden=v!=='home';$('hud').hidden=$('panel').hidden=v!=='play';$('cont').hidden=!saved;hideToast();resize()}
 function home(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());view('home');round('demo',Math.random()*SECTORS.length|0,[0,0],0)}
