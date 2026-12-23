@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Birds on a Wire</title>
+    <meta name="claude:search" content="A music memory game. Coloured birds on telegraph wires sing a tune that grows by one note each round, and the player taps it back. Modes to watch, to play by ear only, and for two players taking turns on one device. Illustrated morning sky with hills. Similar to Simon or a call-and-response ear trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a id="back" href="/games/">Games</a>
+      <h1>Birds on a Wire</h1>
+      <p id="score"></p>
+    </header>
+    <div id="stage">
+      <svg id="scene" aria-hidden="true"></svg>
+      <div id="birds" role="group" aria-label="Birds, lowest note to highest"></div>
+    </div>
+    <footer>
+      <p id="msg" role="status"></p>
+      <div id="menu"></div>
+    </footer>
+    <script src="game.js"></script>
+  </body>
+</html>
