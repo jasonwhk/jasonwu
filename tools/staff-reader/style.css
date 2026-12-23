@@ -1,0 +1,76 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Abril Fatface";src:url(fonts/abril-fatface.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Score Signs";src:url(fonts/score-signs.woff2) format("woff2");unicode-range:U+266D-266F}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffc72e,#2b2205);--ink:light-dark(#17140c,#fff4d6);
+  --paper:light-dark(#fff,#13110b);--line:light-dark(#17140c,#b9b09a);--faint:light-dark(#6d675a,#a79f8b);
+  --btn:light-dark(#fff,#4a3c10);
+  --t:light-dark(#d92b12,#ff6a4d);--b:light-dark(#0a56d6,#5ba0ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 "Score Signs",Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:12px;padding:6px 16px;max-width:1240px;margin:auto}
+h1{font:400 23px/1.05 "Abril Fatface",Georgia,serif;margin:0 auto 0 0;white-space:nowrap}
+a{color:inherit}header a{padding:12px 0}
+button,select{font:600 16px/1.2 "Score Signs",Figtree,system-ui,sans-serif;color:var(--ink);background:var(--btn);min-height:44px;border:0;border-radius:8px;padding:0 6px;touch-action:manipulation}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#mode{display:flex;background:var(--btn);border-radius:8px}
+#mode button{background:none;padding:0 13px}
+#mode button[aria-pressed=true]{background:var(--ink)}
+
+#score{background:var(--paper);overflow:hidden}
+#staff{display:block;width:100%;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#staff:focus{outline:none}#staff:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#staff text{font-family:"Score Signs",Figtree,system-ui,sans-serif;font-weight:700}
+.ln{stroke:var(--line);stroke-width:1.2}
+.ink{fill:var(--line)}
+.t{--c:var(--t)}.b{--c:var(--b)}
+.t .g,.b .g{fill:var(--c)}
+.stem{stroke:var(--c);stroke-width:1.8}
+.led{stroke:var(--line);stroke-width:1.5}
+.twin{opacity:.3}
+.thread{fill:none;stroke:var(--c);stroke-width:2.2;opacity:.45}
+.lab{fill:var(--c);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.gd{fill:var(--faint);font-weight:600!important;text-anchor:middle}
+.gd.on{fill:var(--c);font-weight:900!important}
+#staff .sym{font-weight:400;font-family:"Score Signs","Abril Fatface",Georgia,serif;fill:var(--line)}
+.w{fill:#fffdf8;stroke:#17140c;stroke-width:1}
+.k{fill:#17140c}
+.w.on,.k.on{fill:var(--c)}
+.k.on{stroke:#17140c;stroke-width:1.5}
+.kn{text-anchor:middle;fill:light-dark(#fff,#13110b)}
+.mc{fill:#17140c;text-anchor:middle}
+
+#panel{padding:10px 16px 0;display:grid;gap:10px}
+#read{display:flex;gap:14px;align-items:center;min-height:76px}
+#play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);padding:0}
+#play svg{width:30px;display:block;margin:auto;fill:var(--bg)}
+#name{font:400 38px/1 "Score Signs","Abril Fatface",Georgia,serif;display:block}
+#about{margin:4px 0 0}
+#nudge,#roots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#nudge svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#nudge [data-acc]{font-size:24px}
+#chords{display:grid;gap:10px}
+#roots button{padding:0}
+#types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#types button{padding:0}
+#turns{display:flex;gap:6px}#turns button{flex:1 1 auto}
+#settings{display:grid;gap:4px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px}
+footer{font-size:14px;padding:18px 16px 28px;max-width:1240px;margin:auto}
+[hidden]{display:none!important}
+@media(min-width:900px){
+  h1{font-size:34px}header{padding:12px 32px;gap:24px}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 400px;max-width:1240px;margin:auto;padding:0 32px;gap:32px;align-items:start}
+  #score{border-radius:6px}
+  #panel{padding:0}#name{font-size:52px}
+  footer{padding-inline:32px}
+}
+/* On a phone the staves stay in view while you go through the chords. */
+@media(max-width:899px) and (min-height:640px){[data-mode=chord] #score{position:sticky;top:0;z-index:1}}
