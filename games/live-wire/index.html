@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Live Wire</title>
+    <meta name="claude:search" content="A puzzle game about electric circuits. The player draws cable along the streets of a dark city at night to connect houses, a cinema, a stadium and other buildings to a power station, without blowing the fuses. Buildings turn from dark blue to full colour as they light up. 20 levels with a short physics fact after each, and an empty city to build in. Covers series and parallel circuits, Ohm's law, fuses, batteries, resistors and transformers.">
+    <meta name="description" content="Wire up a dark city without blowing a fuse. 20 puzzles that teach how electric circuits work.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b2029">
+    <link rel="preload" href="overpass.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a id="back" href="/games/">Games</a>
+      <h1>Live Wire</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><canvas id="city" tabindex="0" role="application" aria-label="City map. Arrow keys move, Enter picks up or drops the cable, T taps the thing at the marker." aria-describedby="msg"></canvas></main>
+    <footer>
+      <div id="top"><h2 id="name"></h2><p id="spool"></p></div>
+      <p id="msg" role="status"></p>
+      <div id="add" role="group" aria-label="Add to the city" hidden>
+        <button data-add="load">Building</button><button data-add="src">Battery</button><button data-add="fuse">Fuse</button><button data-add="res">Resistor</button><button data-add="sw">Switch</button>
+      </div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="next" hidden>Next level</button><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button id="freeB">Empty city: build your own</button>
+      <button class="close">Close</button>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How the city works</h2>
+      <ul>
+        <li><b>Drag along a street</b> to lay cable. <b>Tap a cable</b> to cut it.</li>
+        <li><b>Every building has two ends.</b> Current has to come in at one and leave at the other.</li>
+        <li><b>Cables that meet are joined.</b> They cannot cross over each other.</li>
+        <li><b>The sign on a building</b> says what it needs. Amps (A) is how much current it takes, volts (V) how strong the push must be. Without a sign for volts it wants 240.</li>
+        <li><b>The colour of a cable</b> shows its voltage, from <span class="hi">red at plus</span> to <span class="lo">blue at minus</span>. Grey cable is dead.</li>
+        <li><b>The moving dots</b> are the current. Faster means more amps.</li>
+        <li><b>Tap a building, a fuse or the station</b> to read its volts and amps. Tap a switch to flip it.</li>
+        <li><b>A blown fuse</b> is replaced as soon as you change the cables.</li>
+      </ul>
+      <p>The dots move from plus to minus, the way engineers draw it. The electrons themselves go the other way. In a real city the current also swings back and forth 50 or 60 times a second, but the sums stay the same.</p>
+      <p>On a keyboard, click the city, move with the arrow keys and press Enter to start and stop laying cable. T taps what is at the marker.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
