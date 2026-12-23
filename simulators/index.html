@@ -1,39 +1,44 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulators - Jason's Homepage</title>
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-  <div class="page-wrapper">
-    <a href="#main" class="skip-to-main">Skip to main content</a>
-
-    <nav>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulators - Jason's Homepage</title>
+    <meta name="description" content="Simulators by Jason: find the tone in a noisy signal with a Fourier transform.">
+    <meta name="theme-color" content="#4b3fd6">
+    <link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+    <nav aria-label="Site">
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/games/">Games</a></li>
         <li><a href="/tools/">Tools</a></li>
-        <li><a href="/simulators/">Simulators</a></li>
+        <li><a href="/simulators/" aria-current="page">Simulators</a></li>
         <li><a href="/lab/">Lab</a></li>
       </ul>
     </nav>
 
     <main id="main">
-      <div class="container">
-        <h1>⚙️ Simulators</h1>
-        <p class="subtitle">Physics and system simulations</p>
-
-        <div class="items-grid">
-          <a href="/simulators/fft/" class="item-card">
-            <div class="item-title">FFT Simulator</div>
-            <p class="item-description">Generate a sine tone with Gaussian noise, run an FFT and view magnitude / phase.</p>
-            <span class="item-link">Open →</span>
-          </a>
+      <section class="lede">
+        <h1 class="wide">Find the hidden tone</h1>
+        <p>The top line is a tone buried in noise. The bars below show which frequencies are in it. Turn up the noise and see how long the tone still stands out.</p>
+      </section>
+      <section class="sim" id="sim">
+        <canvas role="img" aria-label="A noisy signal and its frequency spectrum"></canvas>
+        <div>
+          <label>Tone <input type="range" name="f" min="4" max="60" value="18"></label>
+          <label>Noise <input type="range" name="n" min="0" max="100" value="45"></label>
         </div>
+      </section>
+
+      <!-- To add something: put a picture in /img/ and copy one of these. c3 to c12 is its width out of 12. -->
+      <div class="wall">
+        <a class="item big c7" href="/simulators/fft/"><div class="shot"><img src="/img/spectrum.webp" alt="A spectrum with two sharp lines standing out of the noise"></div><h2>FFT Simulator</h2><p>The full version: choose the frequency, length, sample rate and noise, or paste your own data, and see magnitude and phase.</p></a>
       </div>
     </main>
-  </div>
-</body>
+    <script src="/js/tone.js"></script>
+  </body>
 </html>

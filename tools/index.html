@@ -4,73 +4,47 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tools - Jason's Homepage</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <meta name="description" content="Small tools by Jason: number plates, piano chords, metronome, translator, sand clock and more.">
+    <meta name="theme-color" content="#4b3fd6">
+    <link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
   </head>
   <body>
-    <div class="page-wrapper">
-      <a href="#main" class="skip-to-main">Skip to main content</a>
-      
-      <nav>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/games/">Games</a></li>
-          <li><a href="/tools/">Tools</a></li>
-          <li><a href="/simulators/">Simulators</a></li>
-          <li><a href="/lab/">Lab</a></li>
-        </ul>
-      </nav>
+    <a href="#main" class="skip">Skip to main content</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/games/">Games</a></li>
+        <li><a href="/tools/" aria-current="page">Tools</a></li>
+        <li><a href="/simulators/">Simulators</a></li>
+        <li><a href="/lab/">Lab</a></li>
+      </ul>
+    </nav>
 
-      <main id="main">
-        <div class="container">
-          <h1>🛠️ Tools</h1>
-          <p class="subtitle">Useful utilities and converters</p>
-          <a href="/tools/translator.html" class="category-card">
-            <div class="category-icon">🌐</div>
-            <div class="category-title">Translator</div>
-            <p class="category-description">Translate text between languages</p>
-          </a>
-          <a href="/tools/sand-clock/" class="category-card">
-            <div class="category-icon">⏳</div>
-            <div class="category-title">Sand Clock</div>
-            <p class="category-description">Animated hourglass timer</p>
-          </a>
-          <a href="/tools/solar-system/" class="category-card">
-            <div class="category-icon">🪐</div>
-            <div class="category-title">Solar System</div>
-            <p class="category-description">3D orbit map (work in progress)</p>
-          </a>
-          <a href="/tools/Kennzeichen-Finder/" class="category-card">
-            <div class="category-icon">🚗</div>
-            <div class="category-title">Kennzeichen-Finder</div>
-            <p class="category-description">Find German license plate regions fast</p>
-          </a>
-          <a href="/tools/wind-toy/" class="category-card">
-            <div class="category-icon">🌬️</div>
-            <div class="category-title">Wind Toy</div>
-            <p class="category-description">Paint breezes with your fingertips</p>
-          </a>
-          <a href="/tools/Meditation/" class="category-card">
-            <div class="category-icon">🧘</div>
-            <div class="category-title">Family Meditation</div>
-            <p class="category-description">Rainbow breathing and painting calm</p>
-          </a>
-          <a href="/tools/chord-composer/" class="category-card">
-            <div class="category-icon">🎹</div>
-            <div class="category-title">Chord Composer</div>
-            <p class="category-description">Find piano chords, build a song and play it back</p>
-          </a>
-          <a href="/tools/metronome/" class="category-card">
-            <div class="category-icon">🎵</div>
-            <div class="category-title">Metronome</div>
-            <p class="category-description">Accurate practice tempo with tap and accents</p>
-          </a>
-          <a href="https://github.com/jasonwhk/jasonwu/releases/download/fire-nfc-reader-v1.9/FireNfcReader-v1.9.apk" class="category-card">
-            <div class="category-icon">📱</div>
-            <div class="category-title">Fire NFC Reader</div>
-            <p class="category-description">Download v1.9 NFC Music Box — remove a tag to pause, replace it to resume at the same position</p>
-          </a>
+    <main id="main">
+      <section class="plate-hero">
+        <div>
+          <h1 class="wide">Where is that car from?</h1>
+          <p>Type the first letters of a German number plate.</p>
         </div>
-      </main>
-    </div>
+        <form action="/tools/Kennzeichen-Finder/" id="plate">
+          <div class="plate"><span aria-hidden="true">D</span><input name="code" maxlength="3" placeholder="BN" aria-label="First letters of the number plate" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"></div>
+          <output><a href="/tools/Kennzeichen-Finder/">Open the Kennzeichen-Finder</a></output>
+        </form>
+      </section>
+
+      <!-- To add something: put a picture in /img/ and copy one of these. c3 to c12 is its width out of 12. -->
+      <div class="wall">
+        <a class="item big c7" href="/tools/chord-composer/"><div class="shot"><img src="/img/chords.webp" alt="A colourful wheel of piano chords"></div><h2>Chord Composer</h2><p>Find piano chords, build a song and play it back.</p></a>
+        <a class="item big c5" href="/tools/solar-system/"><div class="shot"><img src="/img/solar.webp" alt="Planet orbits drawn around the sun"></div><h2>Solar System</h2><p>A 3D map of the planets and their orbits. Still in the works.</p></a>
+        <a class="item c3" href="/tools/metronome/"><div class="shot"><img src="/img/metronome.webp" alt="A swinging metronome at 100 beats a minute"></div><h2>Metronome</h2><p>Steady beats for practice. Tap to set the speed.</p></a>
+        <a class="item c6" href="/tools/wind-toy/"><div class="shot"><img src="/img/wind.webp" alt="Streams of wind painted across a dark sky"></div><h2>Wind Toy</h2><p>Paint breezes with your fingertips.</p></a>
+        <a class="item c3" href="/tools/sand-clock/"><div class="shot"><img src="/img/sand.webp" alt="An hourglass with sand running through"></div><h2>Sand Clock</h2><p>An hourglass from 5 seconds to 15 minutes.</p></a>
+        <a class="item c6" href="/tools/Meditation/"><div class="shot"><img src="/img/breathe.webp" alt="A glowing red circle that grows and shrinks"></div><h2>Family Meditation</h2><p>Breathe with the rainbow, or paint it.</p></a>
+        <a class="item c3" href="/tools/translator.html"><div class="shot words" aria-hidden="true"><b lang="de">Hallo</b><b lang="fr">Bonjour</b><b lang="ja">こんにちは</b><b lang="es">Hola</b><b lang="ko">안녕하세요</b></div><h2>Translator</h2><p>Turn a text into another language.</p></a>
+        <a class="item c3" href="https://github.com/jasonwhk/jasonwu/releases/download/fire-nfc-reader-v1.9/FireNfcReader-v1.9.apk"><div class="shot words tag" aria-hidden="true"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M12 22v16M22 16c4 8 4 20 0 28M33 11c6 11 6 27 0 38M44 6c8 14 8 34 0 48"/></svg></div><h2>Fire NFC Reader</h2><p>A music box for Android: put a tag down to play, lift it to pause. Downloads version 1.9.</p></a>
+      </div>
+    </main>
+    <script src="/js/plate.js"></script>
   </body>
 </html>

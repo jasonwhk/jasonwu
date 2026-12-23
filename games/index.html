@@ -6,60 +6,8 @@
     <title>Games - Jason's Homepage</title>
     <meta name="description" content="Free games by Jason that run in your browser: drive through any city, duel with rockets, copy a tune from the birds and more.">
     <meta name="theme-color" content="#4b3fd6">
-    <link rel="preload" href="/games/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-      @font-face { font-family: Gabarito; src: url(/games/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
-      :root { --indigo: #4b3fd6; --deep: #1c1157; --sun: #ffcf33; --mist: #dcd9ff; --pad: clamp(16px, 4vw, 56px); }
-      * { box-sizing: border-box; margin: 0; }
-      body { background: var(--indigo); color: #fff; font: 400 18px/1.4 Gabarito, "Trebuchet MS", sans-serif; }
-      a { color: inherit; text-decoration: none; }
-      img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
-
-      .skip { position: absolute; left: 0; top: -60px; z-index: 3; padding: 12px 18px; background: var(--sun); color: var(--deep); }
-      .skip:focus { top: 0; }
-      nav { padding: 0 calc(var(--pad) - 10px); }
-      nav ul { display: flex; list-style: none; padding: 0; overflow-x: auto; scrollbar-width: none; }
-      nav a { display: block; padding: 14px 10px; font-weight: 500; color: var(--mist); }
-      nav a:hover { color: #fff; }
-      nav [aria-current] { color: #fff; font-weight: 800; }
-
-      /* The first game starts right on this page: type a place and go. */
-      .drive { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; min-height: min(78vh, 760px); background: var(--deep); }
-      .drive picture { position: absolute; inset: 0; }
-      .drive::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1c115700 40%, #1c1157e6); }
-      .drive-in { position: relative; min-width: 0; z-index: 1; padding: 40px var(--pad) clamp(24px, 4vw, 48px); }
-      h1 { max-width: 12ch; font-size: clamp(46px, 8.4vw, 116px); font-weight: 900; line-height: .92; letter-spacing: -.025em; text-wrap: balance; }
-      .drive p { max-width: 46ch; margin: 16px 0 20px; font-size: clamp(18px, 1.6vw, 22px); }
-      form { display: flex; width: 100%; gap: 8px; max-width: 560px; }
-      input { flex: 1; min-width: 0; height: 60px; padding: 0 20px; border: 0; border-radius: 14px; background: #fff; color: var(--deep); font: 500 20px Gabarito, sans-serif; }
-      input::placeholder { color: #6a63a0; }
-      button { flex: none; height: 60px; padding: 0 28px; border: 0; border-radius: 14px; background: var(--sun); color: var(--deep); font: 800 20px Gabarito, sans-serif; cursor: pointer; }
-      button:active { transform: translateY(2px); }
-
-      /* Every other game is a window onto the game itself. */
-      .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; gap: clamp(28px, 3vw, 44px) clamp(14px, 1.8vw, 28px); padding: clamp(20px, 3vw, 44px) var(--pad) 72px; }
-      .game { display: flex; flex-direction: column; border-radius: 10px; }
-      .shot { height: var(--h, 300px); overflow: hidden; border-radius: 10px; background: var(--deep); }
-      .game:hover .shot, .game:focus-visible .shot { outline: 4px solid var(--sun); }
-      .game h2 { margin-top: 12px; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
-      .big h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 900; }
-      .game p { max-width: 44ch; margin-top: 4px; color: var(--mist); }
-      .c7 { grid-column: span 7; --h: 430px; } .c5 { grid-column: span 5; --h: 430px; }
-      .c6 { grid-column: span 6; --h: 340px; } .c3 { grid-column: span 3; --h: 340px; } .c8 { grid-column: span 8; } .c4 { grid-column: span 4; }
-
-      @media (max-width: 820px) {
-        .drive { min-height: calc(100svh - 110px); }
-        .drive::after { background: linear-gradient(#1c115700 38%, #1c1157f2 68%); }
-        input { padding: 0 14px; } button { padding: 0 22px; }
-        .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .c7, .c5, .c6 { grid-column: span 2; --h: min(56vw, 400px); }
-        .c3, .c4, .c8 { grid-column: span 1; --h: 44vw; }
-        .c3 h2, .c4 h2, .c8 h2 { font-size: 22px; }
-        .c3 p, .c4 p, .c8 p { font-size: 17px; line-height: 1.3; }
-      }
-      @media (max-height: 520px) { .drive { min-height: 0; padding-top: 90px; } h1 { font-size: 46px; max-width: none; } }
-    </style>
+    <link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
   </head>
   <body>
     <a href="#main" class="skip">Skip to main content</a>
@@ -74,9 +22,9 @@
     </nav>
 
     <main id="main">
-      <section class="drive">
+      <section class="hero">
         <picture><source media="(max-width: 820px)" srcset="/games/img/any-city-tall.webp"><img src="/games/img/any-city.webp" alt="A red sports car driving down a New York avenue at sunset" fetchpriority="high"></picture>
-        <div class="drive-in">
+        <div class="hero-in">
           <h1>Drive through any city</h1>
           <p>Any City Madness builds the real streets of the place you type, right in your browser. Drive yourself or let the car do it.</p>
           <form action="/games/any-city/">
@@ -88,16 +36,16 @@
 
       <!-- To add a game: put a picture in /games/img/ and copy one of these. c3 to c8 is its width out of 12. -->
       <div class="wall">
-        <a class="game big c7" href="/games/bonn-madness/"><div class="shot"><img src="/games/img/bonn.webp" alt="The red car on the lawn in front of Bonn's university palace"></div><h2>Bonn Madness</h2><p>The real Bonn in 3D, from Alfter to the Drachenfels. Drive, take the bus or get out and walk.</p></a>
-        <a class="game big c5" href="/games/birds-on-a-wire/"><div class="shot"><img src="/games/img/birds.webp" alt="Six colourful birds sitting on three wires"></div><h2>Birds on a Wire</h2><p>The birds sing a tune and you tap it back. Alone, or taking turns with a friend.</p></a>
-        <a class="game c3" href="/games/tetris/"><div class="shot"><img loading="lazy" style="object-position:50% 100%" src="/games/img/tetris.webp" alt="Coloured blocks stacked at the bottom of the board"></div><h2>Tetris</h2><p>Stack the blocks, clear the lines. With hold and a look at what comes next.</p></a>
-        <a class="game c6" href="/games/gravity-duel/"><div class="shot"><img loading="lazy" src="/games/img/gravity.webp" alt="A rocket's path bending around a black hole"></div><h2>Gravity Duel</h2><p>Planets bend every shot. Play the computer, or a friend on the same phone.</p></a>
-        <a class="game c3" href="/games/snake/"><div class="shot"><img loading="lazy" src="/games/img/snake.webp" alt="A green snake and an orange dot"></div><h2>Snake</h2><p>Swipe to steer, eat to grow, stay off the walls. Three speeds.</p></a>
-        <a class="game c6" href="/games/doomish/"><div class="shot"><img loading="lazy" src="/games/img/doomish.webp" alt="A brick corridor with a medical kit at the end"></div><h2>Doomish</h2><p>An old-school shooter in a brick maze with three levels. You need a keyboard for this one.</p></a>
-        <a class="game c3" href="/games/Sokoban/"><div class="shot"><img loading="lazy" src="/games/img/sokoban.webp" alt="A tiled puzzle room with two boxes"></div><h2>Sokoban <span lang="ja">倉庫番</span></h2><p>Push every box onto its target. Ten levels, and you can undo.</p></a>
-        <a class="game c3" href="/games/rocket/"><div class="shot"><img loading="lazy" src="/games/img/rocket.webp" alt="The number 4 inside a countdown ring"></div><h2>Save the Rocket!</h2><p>Tap the number before the ring runs out, and bring the rocket home.</p></a>
-        <a class="game c8" href="/games/flow/"><div class="shot"><img loading="lazy" src="/games/img/flow.webp" alt="Thousands of blue particles streaming across the screen"></div><h2>Particle Flow</h2><p>6,000 particles that follow your finger. Nothing to win.</p></a>
-        <a class="game c4" href="/games/dice/"><div class="shot"><img loading="lazy" src="/games/img/dice.webp" alt="A big die showing 17"></div><h2>Family Dice</h2><p>Lost the dice for your board game? Roll anything up to 20 here.</p></a>
+        <a class="item big c7" href="/games/bonn-madness/"><div class="shot"><img src="/games/img/bonn.webp" alt="The red car on the lawn in front of Bonn's university palace"></div><h2>Bonn Madness</h2><p>The real Bonn in 3D, from Alfter to the Drachenfels. Drive, take the bus or get out and walk.</p></a>
+        <a class="item big c5" href="/games/birds-on-a-wire/"><div class="shot"><img src="/games/img/birds.webp" alt="Six colourful birds sitting on three wires"></div><h2>Birds on a Wire</h2><p>The birds sing a tune and you tap it back. Alone, or taking turns with a friend.</p></a>
+        <a class="item c3" href="/games/tetris/"><div class="shot"><img loading="lazy" style="object-position:50% 100%" src="/games/img/tetris.webp" alt="Coloured blocks stacked at the bottom of the board"></div><h2>Tetris</h2><p>Stack the blocks, clear the lines. With hold and a look at what comes next.</p></a>
+        <a class="item c6" href="/games/gravity-duel/"><div class="shot"><img loading="lazy" src="/games/img/gravity.webp" alt="A rocket's path bending around a black hole"></div><h2>Gravity Duel</h2><p>Planets bend every shot. Play the computer, or a friend on the same phone.</p></a>
+        <a class="item c3" href="/games/snake/"><div class="shot"><img loading="lazy" src="/games/img/snake.webp" alt="A green snake and an orange dot"></div><h2>Snake</h2><p>Swipe to steer, eat to grow, stay off the walls. Three speeds.</p></a>
+        <a class="item c6" href="/games/doomish/"><div class="shot"><img loading="lazy" src="/games/img/doomish.webp" alt="A brick corridor with a medical kit at the end"></div><h2>Doomish</h2><p>An old-school shooter in a brick maze with three levels. You need a keyboard for this one.</p></a>
+        <a class="item c3" href="/games/Sokoban/"><div class="shot"><img loading="lazy" src="/games/img/sokoban.webp" alt="A tiled puzzle room with two boxes"></div><h2>Sokoban <span lang="ja">倉庫番</span></h2><p>Push every box onto its target. Ten levels, and you can undo.</p></a>
+        <a class="item c3" href="/games/rocket/"><div class="shot"><img loading="lazy" src="/games/img/rocket.webp" alt="The number 4 inside a countdown ring"></div><h2>Save the Rocket!</h2><p>Tap the number before the ring runs out, and bring the rocket home.</p></a>
+        <a class="item c8" href="/games/flow/"><div class="shot"><img loading="lazy" src="/games/img/flow.webp" alt="Thousands of blue particles streaming across the screen"></div><h2>Particle Flow</h2><p>6,000 particles that follow your finger. Nothing to win.</p></a>
+        <a class="item c4" href="/games/dice/"><div class="shot"><img loading="lazy" src="/games/img/dice.webp" alt="A big die showing 17"></div><h2>Family Dice</h2><p>Lost the dice for your board game? Roll anything up to 20 here.</p></a>
       </div>
     </main>
   </body>
