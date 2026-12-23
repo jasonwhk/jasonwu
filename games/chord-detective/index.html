@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Chord Detective</title>
+    <meta name="claude:search" content="An ear training game about chords. A sampled piano plays a mystery chord and the player finds it on a colour wheel arranged as the circle of fifths. Eight cases run from major or minor to all 24 chords, with chord types and short progressions between. Yellow pulp-cover look with a big magnifying glass and little suspects in hats.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6bd2b">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All cases</button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Chord Detective</h1>
+        <p>Hear a chord. Find it on the wheel.</p>
+        <svg id="gang" viewBox="0 0 400 150" aria-hidden="true"></svg>
+      </div>
+      <ol id="cases"></ol>
+    </main>
+
+    <main id="game" hidden>
+      <div id="desk">
+        <ol id="lineup" aria-label="Chords found so far"></ol>
+        <p id="msg" role="status"></p>
+        <div id="verdict" hidden></div>
+      </div>
+      <svg id="lens" viewBox="-216 -216 432 432" role="group" aria-label="Chord wheel"></svg>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</footer>
+    <script src="game.js"></script>
+  </body>
+</html>
