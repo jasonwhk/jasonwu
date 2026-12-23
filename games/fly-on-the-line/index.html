@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Fly on the Line</title>
+    <meta name="claude:search" content="A sight reading game for sheet music. A note with wings sits on the treble or bass staff, the player taps its piano key, and a frog on the keys catches it with its tongue. Eight levels run from five notes above middle C to ledger lines, sharps, flats and rows of four, plus a one minute race. Pink pond look with a green frog. Also called a note reading quiz or note trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ff9dbb">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All levels</button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Fly on the Line</h1>
+        <p>Read the note, tap its piano key, feed the frog.</p>
+        <svg id="poster" viewBox="0 0 400 236" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="settings">
+          <label class="check"><input id="keynames" type="checkbox"> Write the names on the piano keys</label>
+          <label class="pick">Note names
+            <select id="names">
+              <option value="en">C D E F G A B</option>
+              <option value="de">C D E F G A H</option>
+              <option value="do">Do Re Mi Fa Sol La Si</option>
+            </select>
+          </label>
+          <p id="reader">New to the staff? Look around in the <a href="/tools/staff-reader/">Staff Reader</a> first.</p>
+        </div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <div id="clock" hidden><i></i></div>
+      <p id="msg" role="status"></p>
+      <div id="stage"><svg id="pond" tabindex="0" role="group" aria-label="A staff and a piano. Left and right arrows choose a key, Enter plays it."></svg></div>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="-75 -112 150 116" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <ul id="hard"></ul>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened. Music symbols: Bravura by Steinberg.</footer>
+    <script src="glyphs.js"></script>
+    <script src="piano.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
