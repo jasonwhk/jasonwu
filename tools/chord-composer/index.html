@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Chord Composer</title>
+    <meta name="claude:search" content="A piano chord composer for phone, tablet and desktop. Find chords on a colour wheel arranged as the circle of fifths, hear them on a sampled grand piano, add them to a song strip and play the progression back in several styles with loop and speed. Works like a chord finder joined to a simple sequencer. Coloured chord tiles on a plain ground with a small keyboard.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header><h1>Chord Composer</h1><a id="back" href="/tools/">Tools</a></header>
+
+    <section id="song" aria-label="Your song">
+      <button id="play" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4 L20 12 L7 20Z"/></svg>
+      </button>
+      <ol id="cards"></ol>
+    </section>
+
+    <div id="bar"></div>
+
+    <main>
+      <div id="keys" aria-hidden="true"></div>
+      <div id="finder">
+        <svg id="wheel" viewBox="-200 -200 400 400" role="group" aria-label="Chord wheel"></svg>
+      </div>
+      <div id="side">
+        <div id="types" role="group" aria-label="Chord type"></div>
+        <div id="settings">
+          <label>Key <select id="key"></select></label>
+          <label>Playing style
+            <select id="style">
+              <option value="hold">Held chords</option>
+              <option value="roll">Rolled</option>
+              <option value="pulse">Steady beat</option>
+              <option value="broken">Broken chords</option>
+              <option value="pop">Pop rhythm</option>
+              <option value="waltz">Waltz (3 beats)</option>
+            </select>
+          </label>
+          <label class="wide"><span>Speed <output id="bpmOut" for="bpm"></output></span>
+            <input id="bpm" type="range" min="40" max="180" step="2">
+          </label>
+          <label class="check"><input id="loop" type="checkbox"> Repeat the song</label>
+          <label class="check"><input id="click" type="checkbox"> Count with a click</label>
+          <label class="wide">Start from a progression
+            <select id="starter"></select>
+          </label>
+          <button id="copyText">Copy chords</button>
+          <button id="copyLink">Copy link</button>
+        </div>
+      </div>
+    </main>
+    <p id="say" role="status"></p>
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
