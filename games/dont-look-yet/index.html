@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Don’t Look Yet</title>
+    <meta name="claude:search" content="A quantum physics puzzle game about hide and seek with a rabbit. While nobody looks, the rabbit is a wave that spreads, bounces, interferes and tunnels through thin hedges. Pressing Look finds it in one place, picked by chance. 20 levels on uncertainty, tunnelling, measurement, the double slit, the Zeno effect and atoms, and a free garden to draw in. Runs a real Schrodinger equation simulation on a phone.">
+    <meta name="description" content="Play hide and seek with a quantum rabbit. It is a wave until you look. 20 puzzles about tunnelling, chance, light and atoms.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#123b32">
+    <link rel="preload" href="caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Don’t Look Yet</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="garden">
+      <canvas id="ground" aria-hidden="true"></canvas>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <canvas id="top" tabindex="0" role="img" aria-label="The garden, seen from above"></canvas>
+    </main>
+    <footer>
+      <div id="text">
+        <h2 id="name"></h2>
+        <p id="msg" role="status"></p>
+        <div id="live" hidden><b id="now"></b><span id="nowL"></span></div>
+      </div>
+      <canvas id="chart" role="img" aria-label="Chance over time"></canvas>
+      <div id="knobs"></div>
+      <div id="act"><button id="side" hidden></button><button id="main"></button></div>
+      <div id="tools">
+        <button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button>
+      </div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><b>Drag</b> from the rabbit to aim. A longer arrow means a faster throw.</li>
+        <li><b>Go</b> lets the wave run. Where the pink is strong, the rabbit is likely to be.</li>
+        <li><b>Look</b> ends it. The wave is gone and the rabbit is in one place, picked by chance.</li>
+        <li><b>The chart</b> shows the chance of success over time. Look above the dashed line for three stars. The pale line is your last try.</li>
+        <li><b>Missed?</b> Even a good throw can miss. Try the same one again.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>The wave follows the Schrödinger equation, which your device solves as you play. The colours show the ripples of the wave, and the stripes get closer together the faster it goes.</p>
+      <p>Real rabbits are far too heavy to do this. Think of an electron in a garden about nine nanometres wide, slowed down some 300 trillion times.</p>
+      <p>The thin hedges are not walls but low hurdles of energy. The rabbit does not dig or jump. The game is flat, and the atoms are simple round hollows.</p>
+      <p class="keys">Keyboard: arrow keys aim and set the power, Space presses the pink button.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="view.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
