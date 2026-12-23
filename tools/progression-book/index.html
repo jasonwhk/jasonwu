@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Progression Book</title>
+    <meta name="claude:search" content="A book of sixteen chord progressions to read and play on a real piano, from three easy chords to blues and jazz. Each page shows both hands on treble and bass staves with chord names, Roman numerals and a small keyboard under every bar. Change the key and rhythm, or play along with a count-in and a click. White sheet music in a bright blue cover. Also called chord charts, lead sheets or piano chord practice.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2443d6">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav id="cover">
+      <header><h1>Progression Book</h1><a id="back" href="/tools/">Tools</a></header>
+      <div id="turn">
+        <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+        <select id="pick" aria-label="Progression"></select>
+        <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+      </div>
+      <div id="index"></div>
+    </nav>
+
+    <main>
+      <div id="head"><h2 id="name"></h2><p id="about"></p></div>
+      <div id="score"></div>
+      <div id="opts">
+        <div id="rhythm" role="group" aria-label="Rhythm">
+          <button data-v="whole">Whole notes</button><button data-v="beat">On the beat</button><button data-v="broken">Broken</button>
+        </div>
+        <label class="check"><input id="keys" type="checkbox"> Show the piano keys</label>
+        <label class="check"><input id="sound" type="checkbox"> Play the piano part</label>
+        <label class="check"><input id="tick" type="checkbox"> Click on every beat</label>
+        <button id="print">Print this page</button>
+        <a id="jam" href="/tools/jam-buddy/">Play it with a band in Jam Buddy</a>
+      </div>
+      <footer>Tap a bar to hear it. Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened. Music symbols: Bravura by Steinberg.</footer>
+      <div id="bar">
+        <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+        <div id="tempo" role="group" aria-label="Tempo">
+          <button id="slower" aria-label="Slower">−</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button>
+        </div>
+        <select id="key" aria-label="Key"></select>
+      </div>
+    </main>
+    <script src="glyphs.js"></script>
+    <script src="book.js"></script>
+    <script src="piano.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
