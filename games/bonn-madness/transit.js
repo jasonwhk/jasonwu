@@ -33,7 +33,7 @@ export function createSignals({T,scene}){
   // speed allowed by a signal `d` metres ahead for a car doing `v`
   limit(l,d,v){if(!l)return 99;const s=state(l);if(s==2||d<-.5)return 99;if(s==1&&d<v*v/11+1)return 99;return sqrt(9*max(0,d-.6));}};}
 
-export function createTrams({D,T,S,scene,glb,groundY,H,TR,signals,nearRoad,wallDist,sound,touch}){
+export function createTrams({D,T,S,scene,glb,groundY,H,TR,signals,nearRoad,wallDist,sound,touch,tow}){
  const LEN=[9.4,7.6,9.4],GAP=.55,TOTAL=LEN[0]+LEN[1]+LEN[2]+2*GAP,lines=T.lines.map(l=>{const c=[0];for(let i=1;i<l.p.length;i++)c.push(c[i-1]+hypot(l.p[i][0]-l.p[i-1][0],l.p[i][1]-l.p[i-1][1]));return{...l,c,L:c.at(-1)};});
  const at=(l,d)=>{const c=l.c;let a=0,b=c.length-1;while(b-a>1){const m=(a+b)>>1;c[m]<=d?a=m:b=m;}const p=l.p[a],q=l.p[b],k=c[b]-c[a]||1,t=(d-c[a])/k;return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,(q[0]-p[0])/k,(q[1]-p[1])/k,p[2]+(q[2]-p[2])*t];};
  // signals along each line, with the direction the tram takes through the junction
@@ -55,7 +55,7 @@ export function createTrams({D,T,S,scene,glb,groundY,H,TR,signals,nearRoad,wallD
   const s=l.s[t.si];if(s){const r=s[0]+9-t.d;if(r<-6)t.si++;else{lim=min(lim,sqrt(2.1*max(0,r))+.25);if(r<.7&&t.v<.7){t.wait=7;t.si++;t.v=0;return;}}}
   if(t.near||t.busy){for(const[d,c,h]of l.sg)if(d-t.d>-(TOTAL-6)&&d-t.d<65)signals.force(c,h);
    let blocked=null;const reach=8+t.v*t.v/2.4;for(let u=.5;u<reach&&!blocked;u+=2){const[x,z,,,y]=at(l,min(l.L,max(0,t.d+u)));if(!S.ride&&abs(S.y-y)<3&&hypot(S.x-x,S.z-z)<5&&[-1.7,0,1.7].some(q=>hypot(S.x-sin(S.h)*q-x,S.z-cos(S.h)*q-z)<2.05)){blocked=[u,S,true];break;}for(const c of TR){if(abs(c.x-x)<2.2&&abs(c.z-z)<2.2&&abs(c.y-y)<3&&hypot(c.x-x,c.z-z)<2.05){blocked=[u,c];break;}}if(!blocked&&t.stuck<12)for(const c of extra)if(abs(c.x-x)<2.4&&abs(c.z-z)<2.4&&abs(c.y-y)<3&&hypot(c.x-x,c.z-z)<2.3){blocked=[u,c];break;}if(!blocked&&t.stuck<12)for(const c of pts){if(c.tram!=t&&abs(c.x-x)<2.3&&abs(c.z-z)<2.3&&cos(c.h-atan2(-p0[2],-p0[3]))>-.4){blocked=[u,c];break;}}}
-   if(blocked){const[u,c,me]=blocked;lim=min(lim,sqrt(2.6*max(0,u-3.4)));if(me&&u<24&&(t.bell-=dt)<0){t.bell=1.4;sound(hypot(S.x-p0[0],S.z-p0[1]));}if(t.v<.4){t.stuck+=dt;if(t.stuck>7&&!me&&!c.tram&&!c.bus){c.r=null;t.stuck=0;}}}else t.stuck=max(0,t.stuck-dt);}
+   if(blocked){const[u,c,me]=blocked;lim=min(lim,sqrt(2.6*max(0,u-3.4)));if(me&&u<24&&(t.bell-=dt)<0){t.bell=1.4;sound(hypot(S.x-p0[0],S.z-p0[1]));}if(t.v<.4){t.stuck+=dt;if(t.stuck>7&&!me&&!c.tram&&!c.bus){c.parked?tow?.(c):c.r=null;t.stuck=0;}}}else t.stuck=max(0,t.stuck-dt);}
   t.v+=max(-3*dt,min(1.15*dt,lim-t.v));t.v=max(0,t.v);t.d+=t.v*dt;if(t.d>l.L+TOTAL+4){t.d=-2;t.v=9;t.si=0;t.who=l.who[floor(Math.random()*l.who.length)];const k=t.who.join();t.sign.material=sm[k]??=sign(...t.who);}}
  function update(dt){for(const t of A)drive(t,dt);pts.length=0;A.forEach((t,i)=>{place(t,i);if(t.near)for(const p of t.pts)pts.push(p);});cab.instanceMatrix.needsUpdate=mid.instanceMatrix.needsUpdate=true;}
  // ---------- wires, masts, stops

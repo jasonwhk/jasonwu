@@ -36,7 +36,7 @@ export function createCams({D,nav,S,scene,H,roadY,nearRoad,wallDist,renderer,hem
   const zap=$('zap');zap.getAnimations?.().forEach(a=>a.cancel());zap.animate?.([{opacity:matchMedia('(prefers-reduced-motion:reduce)').matches?.25:.85},{opacity:0}],{duration:420,easing:'ease-out'});burst(5200,.5,.09);
   $('tkA').textContent=`${round(v)} in a ${c.lim} zone`;$('tkB').textContent=`€${f[1]}`+(f[2]?`, ${f[2]} point${f[2]>1?'s':''}`:'')+(f[3]?`, ${f[3]}-month ban`:'');$('tkC').textContent=sum.n>1?`${sum.n} flashes so far, €${sum.e.toLocaleString('en')}`:'Your first flash';$('ticket').classList.remove('off');hide=6.5;}
  function update(dt){if(hide>0&&(hide-=dt)<=0)$('ticket').classList.add('off');for(const c of L)if(c.t>0)c.t-=dt;const ax=px_,az=pz_,mx=S.x-ax,mz=S.z-az,m=hypot(mx,mz);px_=S.x;pz_=S.z;if((near.t-=dt)<0){near.t=.5;near.L=L.filter(c=>c.up&&abs(c.x-S.x)<260&&abs(c.z-S.z)<260);}
-  if(S.ride||flying()||m>30||m<.01)return;const v=hypot(S.vx,S.vz)*3.6;for(const c of near.L){if(c.t>0||over(v,c.lim)<1)continue;
+  if(S.ride||S.foot||flying()||m>30||m<.01)return;const v=hypot(S.vx,S.vz)*3.6;for(const c of near.L){if(c.t>0||over(v,c.lim)<1)continue;
    // the line across the road eleven metres in front of the camera
    const gx=c.x-c.ux*11,gz=c.z-c.uz*11,a=(ax-gx)*c.ux+(az-gz)*c.uz,b=(S.x-gx)*c.ux+(S.z-gz)*c.uz;if(a>=0||b<0||abs(S.y-c.y)>3)continue;if(S.vx*c.ux+S.vz*c.uz<v/3.6*.6)continue;if(abs((S.x-gx)*-c.uz+(S.z-gz)*c.ux)>c.w/2+2)continue;flash(c,v);break;}}
  return{update,piece,L,photo,get sum(){return sum;}};}
