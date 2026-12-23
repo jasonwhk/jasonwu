@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Finger Drums</title>
+    <meta name="claude:search" content="Finger drum pads for phone, tablet and desktop. Tap nine big drums on a red rug, record a loop and add to it layer by layer while it plays. Each drum shows its own hits around its rim. Has four sets of sounds, ready-made beats, snapping, swing and undo. Similar to a drum machine, beat maker or looper.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#b4262c">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <section id="rug">
+      <header><h1>Finger Drums</h1><a id="back" href="/tools/">Tools</a></header>
+      <div id="pads" role="group" aria-label="Drum pads"></div>
+    </section>
+    <main>
+      <div id="transport">
+        <button id="rec"><i aria-hidden="true"></i><span>Record</span></button>
+        <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>Play</span></button>
+      </div>
+      <div id="layers" role="group" aria-label="Layers"></div>
+      <p id="say" role="status"></p>
+      <div id="tools">
+        <button id="undo">Undo</button>
+        <button id="redo">Redo</button>
+        <button id="erase" aria-pressed="false">Erase</button>
+        <button id="new">New loop</button>
+      </div>
+      <div id="settings">
+        <label>Sounds <select id="kit"></select></label>
+        <label>Start from a beat <select id="starter"></select></label>
+        <label>Loop length
+          <select id="bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option></select>
+        </label>
+        <label>Tidy up my timing
+          <select id="snap">
+            <option value="24">To quarter beats</option>
+            <option value="48">To half beats</option>
+            <option value="32">To triplets</option>
+            <option value="1">Off, as I play it</option>
+          </select>
+        </label>
+        <label>Speed <output id="bpmOut" for="bpm"></output><input id="bpm" type="range" min="50" max="180"></label>
+        <label>Swing <output id="swingOut" for="swing"></output><input id="swing" type="range" min="0" max="100" step="5"></label>
+        <label class="check"><input id="click" type="checkbox"> Click on every beat</label>
+        <button id="link">Copy link</button>
+        <button id="wav">Save as sound file</button>
+      </div>
+      <p id="hint">On a keyboard: Q W E, A S D and the three keys below them play the drums, R records, space plays.</p>
+    </main>
+    <script src="sounds.js"></script>
+    <script src="art.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
