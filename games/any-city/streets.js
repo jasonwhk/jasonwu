@@ -1,6 +1,6 @@
 // Life on the streets: moving cars, parked cars and the pavements people walk on, for any network of streets.
 import * as THREE from 'three';
-import {pace} from './nav.js?v=4';
+import {pace} from './nav.js?v=5';
 const {hypot,atan2,min,max,abs,floor,sqrt,exp,sin,cos,PI,random}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const PAINTS=['#e8e4de','#15161b','#7d828c','#23426f','#b9bcc2','#f0f0f0','#7a1f2c','#2a5548','#c9c2b4','#33363d','#9aa0a8','#a8352c','#1d2f4a'],LEN={hatch:4.05,sedan:4.7,suv:4.55,van:5.3},AX={hatch:[-1.225,1.285],sedan:[-1.55,1.61],suv:[-1.475,1.535],van:[-1.72,1.6]};
 export function createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready,touch,side,wet}){
@@ -24,7 +24,7 @@ export function createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready
    if(t.lock&&t.lock!=B&&hypot(t.x-t.lock.x,t.z-t.lock.z)>stopAt(t.lock)+1)free(t);
    if(B.deg.size>2){const st=stopAt(B);if(rem<st+4+t.v*t.v/8&&t.lock!=B){const o=B.lock;if(!o||!o.e||o.lock!=B||T-B.at>7||abs(cos(o.h-t.h))>.8){free(t);if(!o||!o.e||o.lock!=B||T-B.at>7){B.lock=t;B.at=T;}t.lock=B;t.wj=0;}else if(t.wj<7){if(rem>st-3)lim=min(lim,sqrt(8*max(0,rem-st)));if(t.v<1)t.wj+=dt;}}}
    const near=(x,z,r,y,w=2)=>{if(abs(y-t.y)>2.5)return false;const dx=x-t.x,dz=z-t.z,f=dx*ux+dz*uz;return f>0&&f<r&&abs(-dx*uz+dz*ux)<w;};
-   t.pass=max(0,(t.pass||0)-dt);t.lo=lerp(t.lo||0,t.pass?2.9:0,1-exp(-2.2*dt));if(t.pass)lim=min(lim,5);else if(near(S.x,S.z,6+t.v*1.1,S.y)){lim=0;if(!S.foot&&sv<.5&&t.v<.5&&(t.wt=(t.wt||0)+dt)>2.5){t.wt=0;t.pass=5;}}else if(sv>2&&near(S.x+S.vx*1.2,S.z+S.vz*1.2,7+t.v,S.y)&&hypot(S.x-t.x,S.z-t.z)>5)lim=min(lim,1);if(!t.pass)for(const q of PK)if(near(q.x,q.z,7+t.v*1.2,q.y)){lim=0;if(t.v<.5&&(t.wt=(t.wt||0)+dt)>2){t.wt=0;t.pass=6;}break;}
+   t.pass=max(0,(t.pass||0)-dt);t.lo=lerp(t.lo||0,t.pass?2.9:0,1-exp(-2.2*dt));if(t.pass)lim=min(lim,5);else if(!S.fly&&near(S.x,S.z,6+t.v*1.1,S.y)){lim=0;if(!S.foot&&sv<.5&&t.v<.5&&(t.wt=(t.wt||0)+dt)>2.5){t.wt=0;t.pass=5;}}else if(!S.fly&&sv>2&&near(S.x+S.vx*1.2,S.z+S.vz*1.2,7+t.v,S.y)&&hypot(S.x-t.x,S.z-t.z)>5)lim=min(lim,1);if(!t.pass)for(const q of PK)if(near(q.x,q.z,7+t.v*1.2,q.y)){lim=0;if(t.v<.5&&(t.wt=(t.wt||0)+dt)>2){t.wt=0;t.pass=6;}break;}
    if(people&&t.v>.2&&(t.wp||0)<4){for(const p of people)if(abs(p.x-t.x)<14&&abs(p.z-t.z)<14&&near(p.x,p.z,5+t.v*.7,t.y,1.5)){lim=0;break;}}t.wp=t.v<.5?(t.wp||0)+dt:max(0,(t.wp||0)-dt*2);
    for(const q of TR)if(q!=t&&q.e&&abs(q.x-t.x)<34&&abs(q.z-t.z)<34&&cos(q.h-t.h)>.3&&near(q.x,q.z,6+t.v*.7,q.y)&&!(t.i<q.i&&(t.x-q.x)*-sin(q.h)+(t.z-q.z)*-cos(q.h)>0)){lim=min(lim,q.v*.7);break;}
    // a knot that does not undo itself: start again elsewhere, out of sight
@@ -32,7 +32,7 @@ export function createStreets({S,scene,LK,glb,H,surf,nav,wallDist,road,hit,ready
    t.v+=clamp(lim-t.v,-14*dt,4*dt);t.t+=t.v*dt;t.roll+=t.v*dt;while(t.t>=e.l){if(!t.nx){t.e=null;break;}t.t-=e.l;e=t.e=t.nx;t.pc=speed(e);t.nx=next(e);}if(!t.e){place(t);continue;}
    const P=N[e.a],Q=N[e.b],vx=(Q.x-P.x)/e.l,vz=(Q.z-P.z)/e.l,o=lane(e.r,t.i)-side()*t.lo,k=1-exp(-5*dt),f=exp(-1.2*dt);t.px*=f;t.pz*=f;t.x=lerp(t.x,P.x+vx*t.t-vz*o+t.px,k);t.z=lerp(t.z,P.z+vz*t.t+vx*o+t.pz,k);t.h+=wrap(atan2(-vx,-vz)-t.h)*(1-exp(-4*dt));
    const fy=surf(e.r,t.x-sin(t.h)*1.3,t.z-cos(t.h)*1.3),by=surf(e.r,t.x+sin(t.h)*1.3,t.z+cos(t.h)*1.3);t.y=(fy+by)/2;t.tilt=lerp(t.tilt||0,clamp(atan2(fy-by,2.6),-.35,.35),1-exp(-9*dt));
-   if(!S.foot&&abs(S.x-t.x)<5&&abs(S.z-t.z)<5&&abs(S.y-t.y)<1.5)for(const p of[-1.2,1.2])for(const q of[-1.2,1.2]){const ex=S.x-sin(S.h)*p-(t.x-sin(t.h)*q),ez=S.z-cos(S.h)*p-(t.z-cos(t.h)*q),d=hypot(ex,ez);if(d<1.95&&d>.01){const im=max(0,-(S.vx*ex+S.vz*ez)/d);hit(ex/d,ez/d,(1.95-d)*.7,.15);t.px-=ex/d*im*.3;t.pz-=ez/d*im*.3;t.v*=.4;}}}}
+   if(!S.foot&&!S.fly&&abs(S.x-t.x)<5&&abs(S.z-t.z)<5&&abs(S.y-t.y)<1.5)for(const p of[-1.2,1.2])for(const q of[-1.2,1.2]){const ex=S.x-sin(S.h)*p-(t.x-sin(t.h)*q),ez=S.z-cos(S.h)*p-(t.z-cos(t.h)*q),d=hypot(ex,ez);if(d<1.95&&d>.01){const im=max(0,-(S.vx*ex+S.vz*ez)/d);hit(ex/d,ez/d,(1.95-d)*.7,.15);t.px-=ex/d*im*.3;t.pz-=ez/d*im*.3;t.v*=.4;}}}}
  const o=new THREE.Object3D(),w4=new THREE.Matrix4(),m4=new THREE.Matrix4();o.rotation.order='YXZ';
  function draw(){for(const t of TR){o.position.set(t.x,t.y,t.z);o.rotation.set(t.tilt||0,t.h,0);o.updateMatrix();for(const q of meshes)if(q.k==t.kind)q.m.setMatrixAt(t.slot,o.matrix);for(let j=0;j<4;j++){w4.makeRotationX(-t.roll/.345).setPosition(j%2?.84:-.84,.345,AX[t.kind][j>>1]);wm.setMatrixAt(t.i*4+j,m4.multiplyMatrices(o.matrix,w4));}}for(const q of meshes)q.m.instanceMatrix.needsUpdate=true;wm.instanceMatrix.needsUpdate=true;}
  // ---------- parked cars, worked out square by square
