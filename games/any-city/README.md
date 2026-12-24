@@ -6,6 +6,8 @@ Local character: `style.js` says what houses look like from country to country, 
 
 Road trips: `plan.js` finds the way over any distance on the small-scale map (a few MB), `trip.js` turns it into real streets a few kilometres at a time and sets the world up afresh every 60 km or so, which keeps memory level.
 
+Off-road: where no road connects, `plan.js` can bridge the gap across open country and water. `nav.js` steers around buildings there, and on such a trip the car floats.
+
 - Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
 - Map data © OpenStreetMap contributors (ODbL), served as vector tiles by OpenFreeMap © OpenMapTiles
 - Heights: Terrain Tiles on AWS (Mapzen, Linux Foundation)

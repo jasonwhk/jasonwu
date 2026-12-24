@@ -5,7 +5,7 @@ const wrap=a=>atan2(Math.sin(a),Math.cos(a));
 export const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/str\b\.?/g,'strasse').replace(/[^a-z0-9]+/g,' ').trim();
 const key=(x,z)=>floor(x/60)*8192+floor(z/60);
 // metres a second on a stretch of street, from its kind, since the map has no limits
-export const pace=e=>{const r=e.r,k=r.k;return(r.l?14:r.u?[5,7,8.3,13,13.4,13.9,20,29][k]:[6,8,12,18,21,23,27,34][k])*(r.w<6.2?.92:1);};
+export const pace=e=>{const r=e.r,k=r.k;if(r.wild)return 20;return(r.l?14:r.u?[5,7,8.3,13,13.4,13.9,20,29][k]:[6,8,12,18,21,23,27,34][k])*(r.w<6.2?.92:1);};
 // beyond this a destination is a new start instead of a drive, in metres
 export const FAR=15000;
 export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPlace,onPick,onFar,onOpen,onMystery,trip,TR,cars,side,find,far}){
@@ -28,6 +28,10 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPla
  function snaps(x,z,score,n){const o=new Map();for(let R=1;R<22;R++){for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++)for(const e of cell.get(key(x+i*60,z+j*60))||[]){if(o.has(e))continue;const p=proj(e,x,z);o.set(e,{e,...p,s:p.d+score(e,p)});}if(o.size>=n&&R*60>200)break;}return[...o.values()].sort((a,b)=>a.s-b.s).slice(0,n);}
  const roadY=(r,a,b,q,x,z)=>surf(r,x,z);
 
+ // open country: a straight line that is no street
+ const WR={k:3,w:8,o:1,n:'',wild:1},over=()=>({a:0,b:0,l:1,t:1/17,r:WR,i:-1});
+ function cross(a,b){const L=hypot(b.x-a.x,b.z-a.z)||.1,P=[{x:a.x,z:a.z,y:0,d:0,s:0,e:over()},{x:b.x,z:b.z,y:0,d:L,s:L/17,e:over(),end:1}];return{wild:1,P,L,T:L/17,M:maneuvers(P)};}
+
  // ---------- A*, fetching squares of the network as the search reaches them
  async function route(from,h,to,live,o){
   if(o)await Promise.all(o.line.map(([x,z])=>net(x,z).catch(()=>{})));await Promise.all([net(from.x,from.z),net(to.x,to.z)]);if(!o){const D=hypot(to.x-from.x,to.z-from.z),n=Math.ceil(D/W.ts*1.3);for(let i=1;i<n;i++)net(from.x+(to.x-from.x)*i/n,from.z+(to.z-from.z)*i/n).catch(()=>{});}
@@ -45,7 +49,8 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPla
 
  const at=(P,d)=>{let i=1;while(i<P.length-1&&P[i].d<d)i++;const a=P[i-1],b=P[i],q=min(1,max(0,(d-a.d)/(b.d-a.d||1)));const X=a.x+(b.x-a.x)*q,Z=a.z+(b.z-a.z)*q;return{x:X,z:Z,y:roadY(a.e.r,a.y,b.y,q,X,Z),e:a.e,dx:(b.x-a.x)/(b.d-a.d||1),dz:(b.z-a.z)/(b.d-a.d||1)};};
  function maneuvers(P){const M=[];for(let i=1;i<P.length-1;i++){const p=P[i],o=p.inn.r,n=p.e.r,nd=N[p.n];
-   if(n.r){if(!o.r){let k=i,x=0;while(k<P.length-1&&P[k].e.r.r){k++;if(k<P.length-1&&N[P[k].n].out.some(e=>!e.r.r))x++;}const nm=k<P.length-1?P[k].e.r.n:'';M.push({d:p.d,k:'round',x:max(1,x),n:nm});i=k-1;}continue;}
+   if(o.wild||n.wild){if(!o.wild!=!n.wild)M.push({d:p.d,k:'straight',t:n.wild?'Leave the road':'Back on the road'});continue;}
+   if(n.r){if(!o.r){let k=i,x=0;while(k<P.length-1&&P[k].e.r.r){k++;if(k<P.length-1&&N[P[k].n]?.out.some(e=>!e.r.r))x++;}const nm=k<P.length-1?P[k].e.r.n:'';M.push({d:p.d,k:'round',x:max(1,x),n:nm});i=k-1;}continue;}
    if(o.r||nd.deg.size<3)continue;const a=at(P,p.d-14),b=at(P,p.d+14),q=wrap(atan2(b.x-p.x,b.z-p.z)-atan2(p.x-a.x,p.z-a.z)),g=abs(q),side=q>0?'left':'right'; // x east, z south: positive turn is to the left
    if(o.m&&n.l){M.push({d:p.d,k:g<.12?'right':side,exit:1,n:nextName(P,i)});continue;}
    if(g>2.7)M.push({d:p.d,k:'uturn',n:n.n});else if(g>.55)M.push({d:p.d,k:side,g,n:n.n||nextName(P,i)});
@@ -64,38 +69,42 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPla
  let R=null,dest=null,prog=0,best=0,idx=1,off=0,shown='',paintD=-99,again=0;
  const fmt=m=>m>=1000?(m/1000).toFixed(1)+' km':(m>300?round(m/50)*50:max(10,round(m/10)*10))+' m';
  const ARROW={left:'M34 52V30H16M25 19 14 30l11 11',right:'M26 52V30h18M35 19l11 11-11 11',straight:'M30 52V12M18 24 30 11l12 13',uturn:'M40 52V26a10 10 0 0 0-20 0v16M11 33l9 10 9-10',round:'M30 54V42M30 42a12 12 0 1 1 11-8M46 24l-4 11-11-3',arrive:'M30 53S14 37 14 25a16 16 0 0 1 32 0c0 12-16 28-16 28ZM30 25h.01'};
- function say(m){if(m.k=='straight')return'Straight on';if(m.k=='arrive')return dest.name;if(m.k=='round')return`Roundabout, exit ${m.x}${m.n?': '+m.n:''}`;if(m.k=='uturn')return'Turn round';const s=m.exit?`Take the slip road${m.n?' to '+m.n:''}`:`${m.soft?'Keep':m.g>2?'Sharp':'Turn'} ${m.k}${m.n?(m.soft?' for ':' onto ')+m.n:''}`;return s;}
+ function say(m){if(m.t)return m.t;if(m.k=='straight')return'Straight on';if(m.k=='arrive')return dest.name;if(m.k=='round')return`Roundabout, exit ${m.x}${m.n?': '+m.n:''}`;if(m.k=='uturn')return'Turn round';const s=m.exit?`Take the slip road${m.n?' to '+m.n:''}`:`${m.soft?'Keep':m.g>2?'Sharp':'Turn'} ${m.k}${m.n?(m.soft?' for ':' onto ')+m.n:''}`;return s;}
  let job=0;async function go(to,quiet){if(quiet&&trip()?.on){trip().replan();return false;}{const d=hypot(to.x-S.x,to.z-S.z);if(d>FAR){note('Too far to drive',to.name+' is '+round(d/1000)+' km away. Use City to start there.',6);return false;}}const my=++job;if(!quiet)note('Finding the way',to.name,20);const r=await route(S,S.h,to,()=>my==job);if(my!=job)return false;if(!r){if(quiet)stop();note('No route found','That place can’t be reached by road from here');return false;}R=r;dest=to;prog=best=0;idx=1;off=0;shown='';paintD=-99;again=0;beam.position.set(to.x,S.y-3,to.z);beam.visible=true;$('nav').classList.remove('off');$('auto').classList.remove('off');document.body.classList.add('navon');if(!quiet)note(to.name,`${fmt(R.L)}, about ${max(1,round(R.T/60))} min`,3);return true;}
  // a long drive is laid out leg by leg: begin with one, then add the next to its end
  function begin(r,to){job++;R=r;dest=to;prog=best=0;idx=1;off=0;shown='';paintD=-99;again=0;beam.visible=false;$('nav').classList.remove('off');$('auto').classList.remove('off');document.body.classList.add('navon');}
- function extend(r){if(!R)return;const old=R.P,cut=max(0,idx-8),d0=R.L,t0=R.T;for(const p of r.P){p.d+=d0;p.s+=t0;}R.P=old.slice(cut,-1).concat(r.P.slice(1));idx=max(1,idx-cut);R.L=r.L+d0;R.T=r.T+t0;R.M=maneuvers(R.P);}
+ function extend(r){if(!R)return;const old=R.P,cut=max(0,idx-8),z=old.at(-1),f=r.P[0],seam=[];let d0=R.L,t0=R.T;
+  // where road and open country meet, the joint stays, with a straight piece across any gap
+  if(r.wild||z.e.r.wild){const g=hypot(f.x-z.x,f.z-z.z),e=g>3?over():f.e;seam.push({...z,end:0,n:0,inn:old.at(-2).e,e});if(g>3){d0+=g;t0+=g/17;seam.push({...f,n:0,inn:e,d:d0,s:t0});}}for(const p of r.P){p.d+=d0;p.s+=t0;}R.P=old.slice(cut,-1).concat(seam,r.P.slice(1));idx=max(1,idx-cut);R.L=r.L+d0;R.T=r.T+t0;R.M=maneuvers(R.P);}
  // shorten the way to end d metres ahead, when what lies behind that leads nowhere
  function trim(d){if(!R||R.L-prog<d+300)return false;const u=prog+d,p=at(R.P,u);let i=R.P.findIndex(q=>q.d>=u);if(i<1)return false;const a=R.P[i-1];R.P.length=i;R.P.push({x:p.x,z:p.z,y:0,e:a.e,end:1,d:u,s:a.s+(u-a.d)*a.e.t/a.e.l});R.L=u;R.T=R.P.at(-1).s;R.M=maneuvers(R.P);idx=min(idx,R.P.length-1);return true;}
  // the next tunnel on the way, as far as it is known
  function tube(d=prog,ahead=400){if(!R)return null;const P=R.P;for(let i=max(1,idx-1);i<P.length&&P[i-1].d<d+ahead;i++)if(P[i-1].e.r.t&&P[i].d>d){let a=i-1,b=i;while(a>0&&P[a-1].e.r.t)a--;while(b<P.length-1&&P[b].e.r.t)b++;return{a:P[a].d,b:P[b].d,open:b==P.length-1};}return null;}
  function goal(to){dest=to;beam.position.set(to.x,S.y-3,to.z);beam.visible=true;}
- const tail=()=>{const e=R.P.at(-1),q=e.e;return{x:e.x,z:e.z,edge:q};};
+ const tail=()=>{const e=R.P.at(-1),q=e.e.r.wild?null:e.e;return{x:e.x,z:e.z,edge:q};};
  function stop(){job++;R=dest=null;line.visible=beam.visible=false;$('nav').classList.add('off');$('auto').classList.add('off');document.body.classList.remove('navon');}
  let hop=0;function update(dt){if(!R)return;const P=R.P;let bd=1e9,bi=idx,bp=prog;if(hop){bd=0;bp=min(R.L,prog+hop);while(bi<P.length-1&&P[bi].d<bp)bi++;hop=0;}else for(let i=max(1,idx-6);i<P.length&&(i<idx+30||P[i-1].d<prog+120);i++){const a=P[i-1],b=P[i],l=b.d-a.d||1e-6,t=min(1,max(0,((S.x-a.x)*(b.x-a.x)+(S.z-a.z)*(b.z-a.z))/(l*l))),d=hypot(S.x-a.x-(b.x-a.x)*t,S.z-a.z-(b.z-a.z)*t)+abs(i-idx)*.02;if(d<bd){bd=d;bi=i;bp=a.d+l*t;}}
   idx=bi;prog=bp;best=max(best,prog);const left=R.L-prog;
   const tr=trip(),more=tr?.on&&!tr.last;if(left<700&&!more)beam.position.y=H(dest.x,dest.z)-1;if(!more&&(left<20&&bd<30||hypot(S.x-dest.x,S.z-dest.z)<16)){const to=dest,n=dest.name,w=hypot(S.x-dest.x,S.z-dest.z);stop();if(tr?.arrive(to)){chime();return;}note(n,w>60?`Closest road reached, ${fmt(w)} to go off the road`:'You have arrived',5);chime();return;}
-  off=(bd>32||prog<best-55)?off+dt:0;again-=dt;if(off>1.3&&again<=0){again=4;off=0;go(dest,true);return;}
+  off=(bd>(P[idx-1].e.r.wild?130:32)||prog<best-55)?off+dt:0;again-=dt;if(off>1.3&&again<=0){again=4;off=0;go(dest,true);return;}
   if(abs(prog-paintD)>1.5){paintD=prog;paint(R,prog);}
   let m=R.M.find(m=>m.d>prog+1)||R.M.at(-1);if(more&&m.k=='arrive')m={k:'straight',d:m.d+2000};const dist=m.d-prog,s=[m.k,fmt(dist),say(m),fmt(left),max(1,round((R.T-(P[idx-1].s+(P[idx].s-P[idx-1].s)*((prog-P[idx-1].d)/(P[idx].d-P[idx-1].d||1))))/60))],k=s.join('|')+(tr?.on?tr.line():'');
-  if(k!=shown){shown=k;const far=dist>900&&m.k!='arrive';$('navA').setAttribute('d',ARROW[far?'straight':m.k]);$('navD').textContent=s[1];$('navT').textContent=far?'Continue'+(P[idx-1].e.r.n?' on '+P[idx-1].e.r.n:' straight on'):s[2];$('navR').textContent=tr?.on?tr.line():`${s[3]} to go, ${s[4]} min`;}}
- function draw(g,k,z){if(!R)return;g.strokeStyle='#0c2b3a';g.lineCap=g.lineJoin='round';for(const[c,w]of[['#0b3346',7],['#46e6ff',4.2]]){g.strokeStyle=c;g.lineWidth=w/z*1.5;g.beginPath();const p=at(R.P,prog);g.moveTo((p.x-S.x)*k,(p.z-S.z)*k);for(let i=idx;i<R.P.length&&R.P[i].d<prog+1500;i++)g.lineTo((R.P[i].x-S.x)*k,(R.P[i].z-S.z)*k);g.stroke();}}
+  if(k!=shown){shown=k;const far=dist>900&&m.k!='arrive';$('navA').setAttribute('d',ARROW[far?'straight':m.k]);$('navD').textContent=s[1];$('navT').textContent=far?P[idx-1].e.r.wild?S.wet?'Straight across the water':'Straight across country':'Continue'+(P[idx-1].e.r.n?' on '+P[idx-1].e.r.n:' straight on'):s[2];$('navR').textContent=tr?.on?tr.line():`${s[3]} to go, ${s[4]} min`;}}
+ function draw(g,k,z){if(!R)return;g.strokeStyle='#0c2b3a';g.lineCap=g.lineJoin='round';for(const[c,w]of[['#0b3346',7],['#46e6ff',4.2]]){g.strokeStyle=c;g.lineWidth=w/z*1.5;g.beginPath();const p=at(R.P,prog);g.moveTo((p.x-S.x)*k,(p.z-S.z)*k);for(let i=idx;i<R.P.length&&(i==idx||R.P[i].d<prog+1500);i++)g.lineTo((R.P[i].x-S.x)*k,(R.P[i].z-S.z)*k);g.stroke();}}
 
  // ---------- self-driving
- const K={up:0,down:0,left:0,right:0,hand:0},clamp=(v,a,b)=>min(b,max(a,v));let auto=false,park=0,slow=0,back=0,tries=0,wait=0,pass=0,lat=0,tryT=0,bside=1,pdir=-1,wl=0,jamR=null,jamP=0,jamT=0,jamN=0;
+ const K={up:0,down:0,left:0,right:0,hand:0},clamp=(v,a,b)=>min(b,max(a,v));let auto=false,park=0,slow=0,back=0,tries=0,wait=0,pass=0,lat=0,tryT=0,bside=1,pdir=-1,wl=0,jamR=null,jamP=0,jamT=0,jamN=0,dodge=0,dodT=0;
  const lane=r=>side()*(r.o?(r.w>8?r.w/4:0):min(r.w/4-(r.w<7.4?.28:.1),2.4));
  function setAuto(on,msg){if(on&&!R)return;if(auto!=on&&msg)note(on?'Self-driving':'You’re driving',msg,2.6);auto=on;park=0;slow=back=tries=wait=pass=0;for(const k in K)K[k]=0;$('auto').textContent=on?'Take over':'Self-drive';$('auto').classList.toggle('on',on);onAuto(on);}
+ // open ground on the way, past anything built
+ const gap=u=>{for(let k=u;k<u+160&&k<R.L-1;k+=4){const p=at(R.P,k);if(wallDist(p.x,p.z)>2.6)return k;}return min(R.L-1,u);};
  function pilot(dt){ // returns the controls for this frame
   K.up=K.down=K.left=K.right=K.hand=0;const v=S.vf||0;
   if(!R){park+=dt;if(v>.6)K.down=1;else if(v<-.6)K.up=1;if(abs(v)<=.6||park>6){S.vx=S.vz=0;setAuto(false);}return K;}
   const P=R.P,left=R.L-prog,sp=abs(v);
   // no progress for a long time: a jam that will not clear by itself
   if(jamR!==R){jamR=R;jamP=prog;jamT=0;}if(prog>jamP+5){jamP=prog;jamT=0;jamN=0;}else jamT+=dt;
-  if(jamT>18){jamT=6;jamN++;for(const c of cars)if(hypot(c.x-S.x,c.z-S.z)<16)c.e=null;if(jamN>1){jamN=0;const p=at(P,min(R.L-1,prog+7)),o=lane(p.e.r);onPlace(p.x-p.dz*o,p.z+p.dx*o,p.y,atan2(-p.dx,-p.dz));return K;}}
+  if(jamT>18){jamT=6;jamN++;for(const c of cars)if(hypot(c.x-S.x,c.z-S.z)<16)c.e=null;if(jamN>1){jamN=0;const p=at(P,at(P,prog).e.r.wild?gap(prog+7):min(R.L-1,prog+7)),o=lane(p.e.r);onPlace(p.x-p.dz*o,p.z+p.dx*o,p.y,atan2(-p.dx,-p.dz));return K;}}
   // speed: the limit here, what the bends ahead allow, and stopping at the end
   let tv=pace(at(P,prog).e);const hd=u=>{const p=at(P,u);return atan2(p.dx,p.dz);};
   for(let u=0;u<min(left,18+sp*sp/7);u+=4){const q=at(P,prog+u),b=abs(wrap(hd(min(R.L-.1,prog+u+7))-hd(max(.1,prog+u-5)))),vc=b>.12?max(b>1.5?3.2:4.6,Math.sqrt(4*12/b)):99;tv=min(tv,Math.sqrt(vc*vc+11*max(0,u-3)),Math.sqrt(pace(q.e)**2+7*u));}
@@ -107,7 +116,10 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPla
    for(let u=3;u<reach;u+=2.5){const[x,z,dx,dz]=line(u);if(hypot(c.x-x,c.z-z)<2.3){sideC=(c.x-x)*-dz+(c.z-z)*dx;const f=max(0,(cx*dx+cz*dz)*c.v),lim=Math.sqrt(11*max(0,u-8.2))+f*.92;if(lim<tv){tv=lim;if(lim<3)block=true;}break;}
     if(wait<3.5&&c.v>1.5){const t=u/max(4,sp);if(t<2.6&&cx*dx+cz*dz>-.75&&hypot(c.x+cx*c.v*t-x,c.z+cz*c.v*t-z)<3){const lim=Math.sqrt(11*max(0,u-9.5))+max(0,cx*dx+cz*dz)*c.v*.8;if(lim<tv){tv=lim;if(lim<3)block=true;}break;}}}}
   wait=block&&sp<2?wait+dt:max(0,wait-dt*.5);if(wait>4.5&&!pass&&!back){pass=6.5;back=1.3;bside=0;wait=0;pdir=sideC>.6?-1:sideC<-.6?1:-1;}
-  pass=max(0,pass-dt);const e0=at(P,prog).e.r,want=pass>0?pdir*(pdir>0?2:3.2):0;lat+=clamp(want-lat,-dt*2.4,dt*1.8);if(pass>0)tv=clamp(tv,2,5.5);
+  pass=max(0,pass-dt);const e0=at(P,prog).e.r,wild=e0.wild;
+  // cross-country: look along a fan of parallel lines and take one with nothing built on it
+  if(wild){if((dodT-=dt)<0){dodT=.2;let e=idx;while(e<P.length-1&&P[e].e.r.wild)e++;const room=(P[e].d-prog)*.45;let bs=-1e9,b=0;for(let o=-72;o<=72;o+=6){if(abs(o)>room&&o)continue;let c=96;for(let u=4;u<96;u+=5){const p=at(P,min(R.L,prog+u));if(wallDist(p.x-p.dz*o,p.z+p.dx*o)<2.4){c=u;break;}}const s=c-abs(o)*.3-abs(o-dodge)*.15;if(s>bs){bs=s;b=o;}}dodge=b;}}else dodge=0;
+  const want=pass>0&&!wild?pdir*(pdir>0?2:3.2):dodge,q0=wild||abs(lat)>4?max(3,sp*.5):0;lat+=clamp(want-lat,-dt*max(q0,2.4),dt*max(q0,1.8));if(pass>0)tv=clamp(tv,2,5.5);
   // keep clear of walls beside the lane
   let away=0;for(const u of[2,5,8]){const[x,z,dx,dz]=line(u),y=at(P,min(R.L,prog+u)).y,open=H(x,z)-y<1.6,bank=s=>{if(open)for(const o of[.9,1.5,2.1])if(H(x-dz*s*(1.2+o),z+dx*s*(1.2+o))-y>.35+o*.45)return o-.3;return 99;},L=min(wallDist(x+dz*1.2,z-dx*1.2),bank(-1)),Q=min(wallDist(x-dz*1.2,z+dx*1.2),bank(1));if(min(L,Q)<2.1)away+=(Q<L?-1:1)*(2.1-min(L,Q))*.55;}wl+=clamp(clamp(away,-1.6,1.6)-wl,-dt*3,dt*3);
   // steer towards a point further along our lane
@@ -115,7 +127,7 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPla
   let st=clamp(Math.atan(2*2.72*Math.sin(clamp(e,-1.5,1.5))/dist)/(.62/(1+sp*.052)),-1,1);if(abs(e)>.75&&sp<5.6)st=clamp(st*1.5,-1.5,1.5);if(abs(e)>1.2){st=e>0?1.5:-1.5;tv=min(tv,3.6);}
   // stuck against something: back off, try again, and as a last resort return to the lane
   if(red)wait=0;slow=sp<.8&&tv>2.5?slow+dt:0;tryT=max(0,tryT-dt);if(!tryT)tries=0;
-  if(slow>1.6&&!back){back=1.5;slow=0;tries++;tryT=14;bside=e>0?-1:1;if(tries>2){const p=at(P,min(R.L,prog+3)),[x,z]=line(3);onPlace(x,z,p.y,atan2(-p.dx,-p.dz));tries=back=0;return K;}}
+  if(slow>1.6&&!back){back=1.5;slow=0;tries++;tryT=14;bside=e>0?-1:1;if(tries>2){let p=at(P,min(R.L,prog+3)),[x,z]=line(3);if(e0.wild){p=at(P,gap(prog+4));x=p.x;z=p.z;lat=dodge=0;}onPlace(x,z,p.y,atan2(-p.dx,-p.dz));tries=back=0;return K;}}
   if(back>0){back=max(0,back-dt);if(v>1)K.down=1;else K.down=1;st=bside;}
   else if(v<tv-.4)K.up=1;else if(v>tv+(tv<4?.3:.7))K.down=1;
   st>0?K.left=st:K.right=-st;return K;}
@@ -130,6 +142,6 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,onAuto,onPla
  function show(){open=true;onOpen(true);$('find').classList.remove('off');$('stopNav').hidden=!R;$('dq').value='';asked='';items=recent().filter(r=>r.k==W.key).slice(0,6);const t=trip();if(t?.paused)items.unshift({name:'Carry on with the road trip',sub:t.line(),run:()=>t.back()});if(!t?.live)items.push({name:'Surprise me',sub:'A road trip to a town you only find out about when you get there',run:onMystery});list(items.some(i=>i.x!=null)?'':'Type a street or a sight in '+W.name+', or any place on earth.');$('dq').focus();}
  function close(){open=false;$('dq').blur();$('find').classList.add('off');onOpen(false);}
  $('findForm').addEventListener('submit',e=>{e.preventDefault();look();});$('find').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Escape')close();});$('find').addEventListener('pointerdown',e=>{if(e.target==$('find'))close();});$('findX').onclick=close;$('stopNav').onclick=()=>{trip()?.leave();stop();close();};$('navX').onclick=e=>{e.currentTarget.blur();trip()?.leave();stop();};
- const put=q=>{const A=N[q.e.a],B=N[q.e.b],l=q.e.l||1,dx=(B.x-A.x)/l,dz=(B.z-A.z)/l,o=side()*(q.e.r.o?0:min(q.e.r.w/4,2.4));onPlace(q.x-dz*o,q.z+dx*o,surf(q.e.r,q.x,q.z),atan2(-dx,-dz));};
- return{tube,get R(){return R;},pace:()=>pace(at(R.P,prog).e),trim,net,place:put,advance(d){hop=d;},begin,extend,goal,tail,proj,near,walkway,pilot,setAuto,add,clear,has:k=>G.has(k),nodes:N,edges:E,squares:G,snaps,get auto(){return auto;},update,draw,show,close,stop,go,route,get open(){return open;},get active(){return R;},get dest(){return dest;},get prog(){return prog;},ahead:u=>at(R.P,max(0,min(R.L,prog+u))),norm};
+ const put=q=>{if(q.dir){onPlace(q.x,q.z,surf(WR,q.x,q.z),atan2(-q.dir[0],-q.dir[1]));return;}const A=N[q.e.a],B=N[q.e.b],l=q.e.l||1,dx=(B.x-A.x)/l,dz=(B.z-A.z)/l,o=side()*(q.e.r.o?0:min(q.e.r.w/4,2.4));onPlace(q.x-dz*o,q.z+dx*o,surf(q.e.r,q.x,q.z),atan2(-dx,-dz));};
+ return{tube,cross,get R(){return R;},pace:()=>pace(at(R.P,prog).e),trim,net,place:put,advance(d){hop=d;},begin,extend,goal,tail,proj,near,walkway,pilot,setAuto,add,clear,has:k=>G.has(k),nodes:N,edges:E,squares:G,snaps,get auto(){return auto;},update,draw,show,close,stop,go,route,get open(){return open;},get active(){return R;},get dest(){return dest;},get prog(){return prog;},ahead:u=>at(R.P,max(0,min(R.L,prog+u))),norm};
 }
