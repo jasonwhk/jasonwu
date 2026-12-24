@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=13';
-import {choose} from './style.js?v=13';
-import {MARKS,turn} from './marks.js?v=13';
+import {plan,pick,nameOf} from './plan.js?v=14';
+import {choose} from './style.js?v=14';
+import {MARKS,turn} from './marks.js?v=14';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -61,7 +61,17 @@ const load=(X,Y)=>fetch(CFG.tiles.replace('{z}',14).replace('{x}',X).replace('{y
 const dense=BF=>{let b=0;for(const f of BF)if(f.t==3)for(const r of f.g)b+=max(0,area(r));return b>.1;};
 // the small-scale map, for long drives
 const small=async(z,X,Y,want)=>{const r=await fetch(CFG.tiles.replace('{z}',z).replace('{x}',X).replace('{y}',Y));if(r.status==204||r.status==404)return{};if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer()),L=readTile(b,new Set(want));L.kb=b.length/1024;return L;};
-async function long(d){if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
+// one square of the world map: lines and names only
+const flat=G=>{const n=[],p=[];for(const r of G){if(r.length<2)continue;n.push(r.length);for(const c of r)p.push(c[0],c[1]);}return{p:Float32Array.from(p),n};};
+async function atlas(z,X,Y){const L=await small(z,X,Y,['water','boundary','transportation','place']),n=2**z,R=[[],[],[]],B=[[],[]],W=[],C={motorway:2,trunk:2,primary:1,secondary:1,tertiary:0,minor:0};for(const f of L.water||[])if(f.t==3&&f.p.brunnel!='tunnel')W.push(...f.g);
+ for(const f of L.boundary||[]){const a=+f.p.admin_level;if(f.t==2&&!+f.p.maritime&&a<=4)B[a<=2?0:1].push(...f.g);}for(const f of L.transportation||[]){const c=C[f.p.class];if(f.t==2&&c!=null)R[c].push(...f.g);}
+ const P=[];for(const f of L.place||[]){const p=f.g[0]?.[0],nm=nameOf(f.p),c=f.p.class;if(p&&nm&&/^(country|city|town|village|suburb)$/.test(c)&&p[0]>=0&&p[0]<1&&p[1]>=0&&p[1]<1)P.push({n:nm,c,r:f.p.rank??50,x:p[0],y:p[1],u:(X+p[0])/n,v:(Y+p[1])/n});}
+ return{water:flat(W),roads:R.map(flat),land:flat(B[0]),state:flat(B[1]),places:P};}
+// the nearest street a car can start on: first right here, then further and further away
+async function street(u,v){const seek=async(z,r)=>{const n=2**z,X=floor(u*n),Y=floor(v*n),A=[];let b=null,bd=1e9;for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)if(Y+j>=0&&Y+j<n)A.push([X+i,Y+j]);
+  await Promise.all(A.map(async([x,y])=>{const L=await small(z,((x%n)+n)%n,y,['transportation']);for(const f of L.transportation||[]){if(f.t!=2||f.p.brunnel||!/^(primary|secondary|tertiary|minor)$/.test(f.p.class)&&!(z<9&&f.p.class=='trunk'))continue;for(const g of f.g)for(let i=1;i<g.length;i++){const[a0,b0]=g[i-1],[a1,b1]=g[i],p=(a0+a1)/2,q=(b0+b1)/2;if(p<0||q<0||p>=1||q>=1)continue;const d=hypot(x+p-u*n,y+q-v*n);if(d<bd){bd=d;b=[(((x+p)/n)%1+1)%1,(y+q)/n];}}}}));return b;};
+ const u0=u,v0=v;if(await seek(14,0))return[u,v];let b=await seek(14,1);if(b)return b;for(const z of[11,8,6,4]){b=await seek(z,1);if(!b)continue;[u,v]=b;b=await seek(14,1);if(b)return b;[u,v]=[u0,v0];}return null;}
+async function long(d){if(d.url&&!CFG)CFG={tiles:d.url};if(d.atlas)return atlas(...d.atlas);if(d.street)return street(...d.street);if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
  // every town and village of one square
  const[z,X,Y]=d.towns,n=2**z,L=await small(z,X,Y,['place']);return(L.place||[]).filter(f=>/^(city|town|village)$/.test(f.p.class)&&nameOf(f.p)&&f.g[0]?.[0]).map(f=>({name:nameOf(f.p),c:f.p.class,u:(X+f.g[0][0][0])/n,v:(Y+f.g[0][0][1])/n}));}
 async function net(X,Y){const L=readTile(await load(X,Y),new Set(['building','transportation','transportation_name'])),F=k=>L[k]||[],s=streets(F,CFG.ts);return graph(s.roads.concat(s.deep),s.nameAt,CFG.ts,dense(F('building')),s.walk);}

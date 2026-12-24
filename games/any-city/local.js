@@ -1,7 +1,7 @@
 // Façades, roofs, signs and palms that belong to one part of the world. Painted when a place first needs them.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {Painter,finish,speck,stain,LIT,asTex,canvas,chance as R,rr,pick} from './looks.js?v=13';
+import {Painter,finish,speck,stain,LIT,asTex,canvas,chance as R,rr,pick} from './looks.js?v=14';
 const {PI,sin,cos,floor}=Math,S=1024,B=256;
 const lit=(p=.38)=>R()<p?pick(LIT):null;
 const sash=(P,col,n=1,m=2)=>(a,b,w,l)=>{P.bar(a,b,5,l,col);P.bar(a+w-5,b,5,l,col);P.bar(a,b,w,5,col);P.bar(a,b+l-6,w,6,col);for(let i=1;i<=n;i++)P.bar(a+w*i/(n+1)-2,b,4,l,col);for(let i=1;i<m;i++)P.bar(a,b+l*i/m-3,w,i*2==m?7:3,col);};

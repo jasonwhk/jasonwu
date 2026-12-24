@@ -8,10 +8,12 @@ Road trips: `plan.js` finds the way over any distance on the small-scale map (a 
 
 Off-road: where no road connects, `plan.js` can bridge the gap across open country and water. `nav.js` steers around buildings there, and on such a trip the car floats.
 
+World map: `atlas.js` is the map on which a start or a destination can be pinned ("Go to" and the start page). It draws the same map squares as plain lines and lets go of them when it closes. Naming a pin takes one Nominatim request.
+
 Off-road classics: `classics.js` holds the ready-made trips (start, line, time of day) and the places with bare ground, rock and snow instead of grass.
 
 - Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
 - Map data © OpenStreetMap contributors (ODbL), served as vector tiles by OpenFreeMap © OpenMapTiles
 - Heights: Terrain Tiles on AWS (Mapzen, Linux Foundation)
-- Place search: Nominatim, one or two requests per search, only when the player submits one
+- Place search: Nominatim, one or two requests per search and one per pin, only when the player asks for one
 - three.js (MIT), earcut (ISC), fonts Shrikhand and Barlow Condensed (OFL)
