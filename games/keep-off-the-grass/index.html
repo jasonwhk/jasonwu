@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Keep Off the Grass</title>
+    <meta name="claude:search" content="An alien invasion arcade shooter in the spirit of Space Invaders. Rows of alien tourists with hats, rubber rings, cameras and parasols march down on Mrs Moss's lawn, dropping litter, and she shoots them with a potato cannon on a red ride-on mower. Hedges cut like a duck, a cat, a squirrel and a teapot give cover and get chewed up. 12 waves in three gardens with three flying coaches as bosses, then endless harder rounds.">
+    <meta name="description" content="Alien tourists are marching on Mrs Moss's lawn. She has a ride-on mower and a potato cannon. 12 waves, three flying coaches.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffb49c">
+    <link rel="preload" href="passion-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="cabin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="view" tabindex="0" role="application" aria-label="The lawn. Left and right arrow keys drive the mower, Space fires a potato, P pauses."></canvas>
+    <header><a href="/games/">Games</a><p id="score" aria-label="Score"></p><button id="pause" hidden>Pause</button></header>
+    <div id="say" role="status"></div>
+    <section id="sign" aria-labelledby="title">
+      <h1 id="title" tabindex="-1">Keep Off the Grass</h1>
+      <p id="text"></p>
+      <button id="go">Play</button>
+      <div id="places" role="group" aria-label="Start in"></div>
+      <div id="more"><p id="best"></p><button id="sound" aria-pressed="true">Sound on</button></div>
+    </section>
+    <script src="levels.js"></script>
+    <script src="engine.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
