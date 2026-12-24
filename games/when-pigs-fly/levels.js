@@ -98,7 +98,7 @@ export function openSky(seed = Math.floor(Date.now() / 864e5)) {
   let q = seed * 7919 % 2147483647 || 1; const r = (a, b) => { q = q * 48271 % 2147483647; return a + q / 2147483647 * (b - a); };
   const land = [[-60, 60], [12, 60], [60, 16], [120, 4]], lifts = [], apples = [], things = [['barn', -30], ['cow', 150]]; let x = 120;
   for (let i = 0; i < 60; i++) {
-    const far = 230 + i * 5 + r(-20, 30), warm = x + r(60, 80); lifts.push({ x: warm, r: r(40, 48), w: r(3.8, 4.8), top: r(105, 145) }, { x: warm + r(105, 135), r: r(26, 36), w: -r(1.5, 2.5 + i * .06), top: 160 });
+    const far = 230 + i * 5 + r(-20, 30), warm = x + r(60, 80); lifts.push({ x: warm, r: r(34, 40), w: r(3.6, 4.4), top: r(105, 145) }, { x: warm + r(105, 135), r: r(42, 52), w: -r(2.8, 3.6 + i * .06), top: 160 });
     for (let k = 1; k <= 3; k++) land.push([x + far * k / 3, k === 3 ? r(0, 8) : r(0, k === 2 ? 26 : 8)]); apples.push([warm, r(45, 90)], [warm + far * .5, r(35, 60)]);
     things.push([['tree', 'cow', 'sheep', 'poplar'][i % 4], warm - 38], ['tree', x + far * .62, 0, r(.8, 1.4)], ['tree', x + far * .67, 0, r(.8, 1.4)], [['church', 'mill', 'barn'][i % 3], x + far * .84]); x += far;
   }
