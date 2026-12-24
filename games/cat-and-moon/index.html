@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>The Cat and the Moon</title>
+    <meta name="claude:search" content="An ear training game about tuning. The moon hums a note, the cat plays a fiddle string that is out of tune, and the player slides the string until the two match and the wobble between them stops. Six nights go from matching the same note to octaves, fifths and tuning from memory. Lilac nursery rhyme look with a black cat and a huge moon.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c9b2fb">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header><p id="where"></p><a id="out" href="/games/">Games</a><button id="leave" hidden>All nights</button></header>
+    <main id="menu">
+      <div id="cover">
+        <h1>The Cat and the Moon</h1>
+        <p>The moon hums a note. Slide the string until the cat plays it too.</p>
+        <svg id="poster" viewBox="0 0 400 230" aria-hidden="true"></svg>
+      </div>
+      <ol id="levels"></ol>
+    </main>
+    <main id="game" hidden>
+      <div>
+        <ol id="scores"></ol>
+        <p id="msg" role="status"></p>
+        <div id="end" hidden></div>
+      </div>
+      <div id="stage">
+        <svg id="cat" viewBox="0 0 400 232" aria-hidden="true"></svg>
+        <svg id="neck" viewBox="0 0 400 150" role="group" aria-label="Fiddle strings. Drag sideways, or use the left and right arrow keys."></svg>
+      </div>
+      <div id="keys">
+        <button id="less">Looser</button><button id="more">Tighter</button>
+        <button id="moon">Hear the moon alone</button>
+        <button id="lock">In tune</button>
+      </div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
