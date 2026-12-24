@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Raising a Stink</title>
+    <meta name="claude:search" content="A puzzle game in the spirit of Minesweeper, set in a garden. Skunks sleep in the tall grass and the player mows around them. A number in the cut grass says how many skunks touch that square, and pinwheels mark where they sleep. Three lawn sizes and a new lawn every day, and none of them needs a guess.">
+    <meta name="description" content="Mow the lawn, but let the skunks sleep. The numbers tell you where they are, and you never have to guess.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff8db5">
+    <link rel="preload" href="chango.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="game" hidden>
+      <header>
+        <button id="lawns">Lawns</button>
+        <p id="hud"><canvas id="wheel" aria-hidden="true"></canvas><b id="left"></b><span id="time"></span></p>
+        <button id="helpB">Help</button>
+      </header>
+      <main id="stage" tabindex="0" role="application" aria-label="The lawn. Arrow keys move, space mows, M marks a skunk, H gives a hint."><canvas id="view" aria-hidden="true"></canvas></main>
+      <footer>
+        <p id="msg" role="status"></p>
+        <div id="tools">
+          <div id="tool" role="group" aria-label="What a tap does"><button id="mow" aria-pressed="true">Mow</button><button id="flag" aria-pressed="false">Mark</button></div>
+          <button id="hint">Hint</button>
+        </div>
+        <div id="after" hidden><button id="next" class="main">New lawn</button><button id="nose">Hold your nose and go on</button></div>
+      </footer>
+    </div>
+
+    <section id="cover">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <a href="/games/">Games</a>
+      <div>
+        <h1>Raising a Stink</h1>
+        <p>Mow the lawn. Let the skunks sleep.</p>
+      </div>
+      <nav id="pick" aria-label="Pick a lawn"></nav>
+    </section>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><canvas data-k="tall"></canvas><p><b>Tap tall grass to mow it.</b> The first cut is always safe.</p></li>
+        <li><canvas data-k="number"></canvas><p><b>A number counts skunks</b> in the squares that touch it, corners too.</p></li>
+        <li><canvas data-k="wheel"></canvas><p><b>Hold to mark a skunk</b> with a pinwheel, or switch to Mark and tap. A marked square can’t be mown by accident.</p></li>
+        <li><canvas data-k="done"></canvas><p><b>All skunks around a number marked?</b> Tap the number to mow the rest around it.</p></li>
+        <li><canvas data-k="skunk"></canvas><p><b>Woke one up?</b> Start again, or hold your nose and go on. Only a lawn without a stink gets a best time.</p></li>
+      </ul>
+      <p>You never have to guess. If you are stuck, a hint shows where to look and adds 15 seconds.</p>
+      <p>If the lawn is bigger than your screen, drag to look around and pinch to zoom.</p>
+      <p class="keys">Keyboard: arrow keys move, space mows, M marks, H gives a hint. With a mouse, right click marks.</p>
+      <div class="two"><button id="sound" aria-pressed="true">Sound on</button><button id="again">New lawn</button></div>
+      <button class="main" id="close">Back to the lawn</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
