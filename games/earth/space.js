@@ -15,25 +15,30 @@ const vec3 BR=vec3(.0058,.0135,.0331);const float BM=.0035;
 // how much sunlight is left at height h (km), the sun standing at cosine c
 vec3 sunT(float h,float c){return exp(-(BR*8.*chap(RG/8.,h/8.,c)+BM*1.2*chap(RG/1.2,h/1.2,c)));}`;
 
+// Apple's graphics chips give broken numbers where others give zero; one such pixel, spread by the glow, blackens the whole picture
+const CLEAN=`vec3 clean(vec3 c){uvec3 b=floatBitsToUint(c)&0x7f800000u;return any(equal(b,uvec3(0x7f800000u)))?vec3(0.):clamp(c,0.,60.);}`;
+
 const tileVS=`attribute vec2 aB;attribute vec2 aT;varying vec2 vB,vT;varying vec3 vN,vP;varying vec3 vS;uniform vec3 uS;uniform vec3 uO;${SCATTER}
 void main(){vB=aB;vT=aT;vN=normalize(position+uO);vP=(modelViewMatrix*vec4(position,1.)).xyz;float c=dot(vN,uS);vS=sunT(.3,max(c,-.12));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const tileFS=`varying vec2 vB,vT;varying vec3 vN,vP,vS;uniform sampler2D tLand,tAux,tO,tOx,tA,tAx;uniform vec3 uS,uA,uV;uniform float uFo,uFa,uLite,uZ,uLow;uniform vec3 uTint,uHaze;
+${CLEAN}
 vec3 lin(vec3 c){return c*c*(c*.31+.69);}
-void main(){vec3 n=normalize(vN);vec3 land=texture2D(tLand,vB).rgb;land=pow(land,vec3(.9))*1.04;vec3 aux=texture2D(tAux,vB).rgb;
+void main(){vec3 n=normalize(vN);vec3 land=texture2D(tLand,vB).rgb;land=pow(max(land,vec3(1e-6)),vec3(.9))*1.04;vec3 aux=texture2D(tAux,vB).rgb;
  vec3 c=mix(land,vec3(.05,.13,.27),aux.g);float w=aux.g,sh=1.,gl=0.;
  if(uFa>0.){vec2 q=vT*uA.z+uA.xy;vec4 a=texture2D(tA,q),x=texture2D(tAx,q);c=mix(c,mix(land,a.rgb,a.a),uFa);sh=mix(sh,x.g*2.,uFa);gl=x.r*uFa;w=mix(w,x.b,uFa);}
  if(uFo>0.){vec4 a=texture2D(tO,vT),x=texture2D(tOx,vT);c=mix(c,mix(land,a.rgb,a.a),uFo);sh=mix(sh,x.g*2.,uFo);gl=mix(gl,x.r,uFo);w=mix(w,x.b,uFo);}
  c=lin(c);float d=dot(n,uS);float day=smoothstep(-.02,.5,d)*.35+.72*smoothstep(-.1,.12,d);
- vec3 light=pow(vS,vec3(.6))*vec3(1.,.97,.93)*2.*day*mix(1.,sh,.85)+vec3(.09,.13,.24)*(.4+.6*smoothstep(-.2,.2,d))*mix(1.,sh,.5);
+ vec3 light=pow(max(vS,vec3(1e-6)),vec3(.6))*vec3(1.,.97,.93)*1.7*day*mix(1.,sh,.85)+vec3(.09,.13,.24)*(1.+.5*smoothstep(-.2,.2,d))*mix(1.,sh,.5);
  vec3 o=c*light;
  // the sun on the water
- vec3 v=normalize(uV-vP*0.);vec3 h=normalize(uS+v);float sp=pow(max(dot(n,h),0.),190.)*1.1+pow(max(dot(n,h),0.),26.)*.12;o+=w*sp*vS*2.2*smoothstep(-.02,.15,d);
+ vec3 v=normalize(uV-vP*0.);vec3 h=normalize(uS+v);float sp=pow(max(dot(n,h),0.),260.)*.3+pow(max(dot(n,h),0.),26.)*.045;o+=w*sp*vS*2.2*smoothstep(-.02,.15,d);
  // cities and roads light up in the evening
  float night=1.-smoothstep(-.12,.16,d);float lights=max(aux.r*aux.r*1.6*uLite,gl*gl*1.25);o+=vec3(1.,.6,.24)*lights*night*1.5*(1.-w*.7);
- o=mix(o,mix(c*uTint*mix(1.,sh,.6),uHaze,.2),uLow);gl_FragColor=vec4(o,1.);}`;
+ o=mix(o,mix(c*uTint*mix(1.,sh,.6),uHaze,.2),uLow);gl_FragColor=vec4(clean(o),1.);}`;
 
 const airVS=`varying vec3 vD;uniform vec3 uRx,uRy,uRz;uniform vec2 uOff;void main(){vD=uRx*(position.x+uOff.x)+uRy*(position.y+uOff.y)-uRz;gl_Position=vec4(position.xy,1.,1.);}`;
 const airFS=`varying vec3 vD;uniform vec3 uC,uS,uHole;uniform float uLow,uH,uPix,uT,uHoleR,uCl,uSky;uniform sampler2D tAux;${SCATTER}
+${CLEAN}
 float hs(ivec3 p){uvec3 q=uvec3(p)*uvec3(1597334673u,3812015801u,2798796415u);uint n=(q.x^q.y^q.z)*1597334673u;n^=n>>16;n*=0x7feb352du;n^=n>>15;n*=0x846ca68bu;n^=n>>16;return float(n)*2.3283064e-10;}
 float ns(vec3 p){ivec3 i=ivec3(floor(p));vec3 f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0,1);return mix(mix(mix(hs(i),hs(i+ivec3(1,0,0)),f.x),mix(hs(i+ivec3(0,1,0)),hs(i+ivec3(1,1,0)),f.x),f.y),mix(mix(hs(i+ivec3(0,0,1)),hs(i+ivec3(1,0,1)),f.x),mix(hs(i+ivec3(0,1,1)),hs(i+ivec3(1,1,1)),f.x),f.y),f.z);}
 void main(){vec3 d=normalize(vD);float b=dot(uC,d),disc=b*b-uH*(2.*RG+uH);bool hit=disc>0.&&b<0.;float tg=hit?uH*(2.*RG+uH)/(-b+sqrt(disc)):1e9;
@@ -49,7 +54,7 @@ void main(){vec3 d=normalize(vD);float b=dot(uC,d),disc=b*b-uH*(2.*RG+uH);bool h
  vec3 add=S;float al=1.-dot(T,vec3(.333));
  if(!hit){float sd=smoothstep(.99985,.99993,mu)*40.+pow(max(mu,0.),900.)*1.2+pow(max(mu,0.),60.)*.05;add+=T*sd*vec3(1.,.93,.82)*(1.-ca);
   vec3 g=d*190.;ivec3 i=ivec3(floor(g));float h=hs(i);vec3 f=fract(g)-.5;float st=step(.985,h)*smoothstep(.22,.0,length(f-(vec3(hs(i+7),hs(i+13),hs(i+29))-.5)*.5));add+=T*st*(.25+2.*pow(fract(h*917.),6.))*mix(vec3(.75,.85,1.),vec3(1.,.86,.7),fract(h*331.))*max(0.,1.-dot(S,vec3(4.)))*(1.-ca);}
- add+=T*cc*ca;al=1.-(1.-al)*(1.-ca);gl_FragColor=vec4(add,al)*uSky;}`;
+ add+=T*cc*ca;al=1.-(1.-al)*(1.-ca);gl_FragColor=vec4(clean(add),clamp(al,0.,1.))*uSky;}`;
 
 export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElementById(id);
  const ps=new THREE.Scene(),pc=new THREE.PerspectiveCamera(58,1,1,1e8),K=new Map(),used=[];ps.matrixWorldAutoUpdate=true;
@@ -98,28 +103,34 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
   const low=built&&exp(ld)<NEARW,cap=touch?low?0:goal?10:20:low?24:90;let pics=0;const L=[];for(const n of K.values()){if(n.st=='load'||n.t>=frameN-1)continue;if(n.a)L.push(n);else if(n.s<frameN-60||n.m&&n.t<frameN-60)free(n);}pics=L.length;if(pics>cap){L.sort((a,b)=>a.t-b.t);for(const n of L){if(pics--<=cap)break;free(n);}}}
  // ---------- names on the globe
  const nc=$('names'),ng=nc.getContext('2d');let labels=[],nameT=0;
- function names(){const w=innerWidth,h=innerHeight,s=min(2,devicePixelRatio);if(nc.width!=round(w*s)||nc.height!=round(h*s)){nc.width=round(w*s);nc.height=round(h*s);}ng.setTransform(s,0,0,s,0,0);ng.clearRect(0,0,w,h);labels=[];if(mode!='free')return;const d=exp(ld),zz=Math.log2(CIRC*cos(la)/(2*d*tan(pc.fov*RAD/2)/h*512)),all=[],seen=new Set(),nodes=new Set();
+ // boxes of the words on the page, which names keep clear of
+ let howY=0,title=[0,0],words=[];
+ const rg=document.createRange(),box=(e,m)=>{let b=e.getBoundingClientRect();if(b.height&&/^(H1|P)$/.test(e.tagName)){rg.selectNodeContents(e);b=rg.getBoundingClientRect();}return b.height?[b.left-m,b.top-m,b.right+m,b.bottom+m]:null;};
+
+ function names(){const w=innerWidth,h=innerHeight,s=min(2,devicePixelRatio);if(nc.width!=round(w*s)||nc.height!=round(h*s)){nc.width=round(w*s);nc.height=round(h*s);}ng.setTransform(s,0,0,s,0,0);ng.clearRect(0,0,w,h);labels=[];if(mode!='free')return;{const a=box($('how'),0),t=box(document.querySelector('#title h1'),0);if(a)howY=a[1];if(t)title=[t[2],t[3]];words=[...document.querySelectorAll('#title>:is(h1,p,form),#spots>*,#wilds>*,#cont,#last,#pick')].map(e=>box(e,5)).filter(Boolean);}const d=exp(ld),zz=Math.log2(CIRC*cos(la)/(2*d*tan(pc.fov*RAD/2)/h*512)),all=[],seen=new Set(),nodes=new Set();
   for(const n of used){let p=n;while(p&&p.st!='ok')p=p.z>2?K.get(p.z-1+'/'+(p.x>>1)+'/'+(p.y>>1)):null;if(p)nodes.add(p);}const ho=R/P.length()+.03;
-  for(const n of nodes)for(const p of n.places){if(p.c=='country'&&(zz>6.5||p.r>zz+.4)||p.c=='city'&&(zz<3.2||p.r>zz*1.5+1)||p.c=='town'&&zz<8||p.c=='village'&&zz<11||p.c=='suburb')continue;const id=p.n+p.c;if(seen.has(id))continue;const a=latY(p.v),o=(p.u*2-1)*PI;upOf(a,o,q);if(q.dot(q2.copy(P).normalize())<ho)continue;q.multiplyScalar(R+gh).sub(P).project(pc);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;if(q.z>1||x<10||x>w-10||y<90||y>h-20)continue;seen.add(id);all.push({n:p.n,c:p.c,la:a,lo:o,x,y,o:(p.c=='country'?0:p.c=='city'?100:200)+p.r});}
-  all.sort((a,b)=>a.o-b.o);const B=[];ng.textAlign='center';ng.textBaseline='middle';ng.lineJoin='round';for(const p of all){const C=p.c=='country',t=C?p.n.toUpperCase():p.n;ng.font=`${C?600:700} ${C?14:16}px "Barlow Condensed",sans-serif`;const tw=ng.measureText(t).width/2+6,y=C?p.y:p.y-14,b=[p.x-tw,y-11,p.x+tw,y+11];if(B.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))continue;B.push(b);ng.strokeStyle='#0a0418a8';ng.lineWidth=3.5;ng.strokeText(t,p.x,y);ng.fillStyle=C?'#ffd9a0d8':'#fff6ee';ng.fillText(t,p.x,y);if(!C){ng.beginPath();ng.arc(p.x,p.y,2.8,0,7);ng.stroke();ng.fill();}labels.push({...p,b});}
+  for(const n of nodes)for(const p of n.places){if(p.c=='country'&&(zz>6.5||p.r>zz+.4)||p.c=='city'&&(zz<3.2||p.r>zz*1.5+1)||p.c=='town'&&zz<8||p.c=='village'&&zz<11||p.c=='suburb')continue;const id=p.n+p.c;if(seen.has(id))continue;const a=latY(p.v),o=(p.u*2-1)*PI;upOf(a,o,q);if(q.dot(q2.copy(P).normalize())<ho)continue;q.multiplyScalar(R+gh).sub(P).project(pc);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;if(q.z>1||x<10||x>w-10||y<20||y>h-20)continue;seen.add(id);all.push({n:p.n,c:p.c,la:a,lo:o,x,y,o:(p.c=='country'?0:p.c=='city'?100:200)+p.r});}
+  all.sort((a,b)=>a.o-b.o);const B=[];ng.textAlign='center';ng.textBaseline='middle';ng.lineJoin='round';for(const p of all){const C=p.c=='country',t=C?p.n.toUpperCase():p.n;ng.font=`${C?600:700} ${C?14:16}px "Barlow Condensed",sans-serif`;const tw=ng.measureText(t).width/2+6,y=C?p.y:p.y-14,b=[p.x-tw,y-11,p.x+tw,y+11];if([...B,...words].some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))continue;B.push(b);ng.strokeStyle='#0a0418a8';ng.lineWidth=3.5;ng.strokeText(t,p.x,y);ng.fillStyle=C?'#ffd9a0d8':'#fff6ee';ng.fillText(t,p.x,y);if(!C){ng.beginPath();ng.arc(p.x,p.y,2.8,0,7);ng.stroke();ng.fill();}labels.push({...p,b});}
   if(lastPick){upOf(lastPick.la,lastPick.lo,q);if(q.dot(q2.copy(P).normalize())>ho-.02){q.multiplyScalar(R+gh).sub(P).project(pc);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;ng.fillStyle='#ff3d81';ng.strokeStyle='#fff6ee';ng.lineWidth=2.4;ng.beginPath();ng.moveTo(x,y);ng.bezierCurveTo(x-5,y-13,x-15,y-19,x-15,y-30);ng.arc(x,y-30,15,PI,0);ng.bezierCurveTo(x+15,y-19,x+5,y-13,x,y);ng.fill();ng.stroke();ng.fillStyle='#fff6ee';ng.beginPath();ng.arc(x,y-30,5.4,0,7);ng.fill();}}}
  // where a finger points at
  function at(x,y){q.set(x/innerWidth*2-1,1-y/innerHeight*2,.5).unproject(pc).normalize();const b=P.dot(q),c=P.lengthSq()-R*R,D=b*b-c;if(D<0)return null;q.multiplyScalar(-b-sqrt(D)).add(P).normalize();return{la:asin(q.y),lo:atan2(-q.z,q.x)};}
  // ---------- the camera
- const orbitD=()=>innerWidth<innerHeight?1.9e7*clamp(innerHeight/innerWidth/2.1,.7,1.25):1.25e7;
+ // on an upright screen the whole Earth fills the room between the title and the words below it
+ const room=()=>{const h=innerHeight,a=title[1]||h*.13,b=howY||h*.6;return{r:min(innerWidth*.47,(b-a)*.49),y:(a+b)/2};};
+ const orbitD=()=>innerWidth<innerHeight?R/sin(Math.atan(room().r*2/innerHeight*tan(cam.fov*RAD/2)))-R:1.25e7;
  const tilt=d=>lerp(90,lerp(62,56,ls(3000,150,d)),ls(1.6e6,9000,d))*RAD;
- // the real sun of this moment, until the dive turns the clock to the hour of the game
- function realSun(){const t=Date.now()/864e5,day=(t-10957.5)%365.25,g=(357.5+.9856*day)*RAD,L=(280.46+.98565*day)*RAD+(1.915*sin(g)+.02*sin(2*g))*RAD,dec=asin(sin(23.44*RAD)*sin(L)),ra=atan2(cos(23.44*RAD)*sin(L),cos(L)),gm=(280.46+360.98564737*(t-10957.5))*RAD;return upOf(dec,ra-gm,sunL);}
+ // up here the sun stands over the shoulder of whoever looks, so that the land in view is always in daylight, with a little evening at the rim
+ const viewSun=()=>sunL.set(-.5,.78,.36).normalize().applyQuaternion(QM);
  const cur=new V3(),off=new V3(),bk=new V3(),fw=new V3(),uu=new V3(),rt=new V3(),bas=new THREE.Matrix4(),goff=new V3();
  function step(dt){tt+=dt;const d=exp(ld);
-  if(mode=='free'){lo=wrap(lo+(spin+vx)*dt*(spin&&!vx?1:1));la=clamp(la+vy*dt,-1.35,1.35);const k=exp(-3.2*dt);vx*=k;vy*=k;if(from!=null){ld+=(from-ld)*(1-exp(-6*dt));}v=0;hd*=exp(-2*dt);}
+  if(mode=='free'){lo=wrap(lo+(spin+vx)*dt*(spin&&!vx?1:1));la=clamp(la+vy*dt,-1.35,1.35);const k=exp(-3.2*dt);vx*=k;vy*=k;if(from!=null){ld+=((from=='far'?log(orbitD()):from)-ld)*(1-exp(-6*dt));}v=0;hd*=exp(-2*dt);}
   else{// where to: the way over the globe, and how high one has to be for it
    if(goal){if(built){const g=X.here();goal.la=g.la;goal.lo=g.lo;goal.gh=g.gh;}
     const A=upOf(la,lo,q),B=upOf(goal.la,goal.lo,q2),an=Math.acos(clamp(A.dot(B),-1,1)),need=an*R*(an>.02?1.05:2.2),low=built?end.d:HOLD,to=max(low,need>40?min(1.6e7,need):0),wantV=clamp(log(to/d)*1.5,-goal.fast,goal.fast);
     v+=clamp(wantV-v,-3.4*dt,3.4*dt);if(mode=='dive'&&d<2.5e4&&!built)v=max(v,-max(0,log(d/HOLD))*1.3);
     if(an>1e-9){const st=min(an,max(an*(1-exp(-1.7*dt)),0)*1,max(d/R*1.15*dt,1e-9)),f=st/an,sn=sin(an);if(sn>1e-5)cur.copy(A).multiplyScalar(sin((1-f)*an)/sn).addScaledVector(B,sin(f*an)/sn).normalize();else cur.copy(A).lerp(B,f).normalize();la=asin(clamp(cur.y,-1,1));lo=atan2(-cur.z,cur.x);if(an<2e-7){la=goal.la;lo=goal.lo;}}
     gh=lerp(gh,goal.gh??gh,1-exp(-2.5*dt));if(built&&d<4000){la=goal.la;lo=goal.lo;gh=goal.gh;}hd+=wrap((built?end.h:goal.h||0)-hd)*(1-exp(-(d<3e4?1.8:0)*dt))+(built?0:wrap(0-hd)*(1-exp(-1.2*dt)));}
-   else{v+=clamp(clamp(log(orbitD()/d)*1.3,0,2.3)-v,-3*dt,3*dt);if(d>3e4)hd+=wrap(0-hd)*(1-exp(-1.4*dt));if(d>orbitD()*.97){mode='free';from=log(orbitD());spin=.012;X.state('free');}}
+   else{v+=clamp(clamp(log(orbitD()/d)*1.3,0,2.3)-v,-3*dt,3*dt);if(d>3e4)hd+=wrap(0-hd)*(1-exp(-1.4*dt));if(d>orbitD()*.97){mode='free';from='far';spin=.012;X.state('free');}}
    ld+=v*dt;if(outs.length&&exp(ld)>NEARW*1.15){for(const f of outs)f();outs=[];}}
  }
  // the game's own camera, as distance, angle and heading from the car
@@ -130,11 +141,11 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
   if(end&&near>0){qa.slerp(end.q,ss(0,1,near));}
   P.copy(up).multiplyScalar(R+gh).add(q.copy(off).applyQuaternion(QM));pc.position.set(0,0,0);pc.quaternion.copy(QM).multiply(qa);pc.fov=cam.fov;pc.aspect=cam.aspect;H_=P.length()-R;const a=max(2,H_-gh);pc.near=max(.5,a*.08);pc.far=sqrt(2*R*max(a,10)+a*a)*1.15+3e5;pc.updateProjectionMatrix();
   // the globe makes room for the words beside it
-  {const k=mode=='free'?ls(2e6,9e6,d):0,wide=innerWidth>innerHeight*1.15;shift.x=lerp(shift.x,wide?-.36*k:0,.06);shift.y=lerp(shift.y,wide?0:-.2*k,.06);if(abs(shift.x)+abs(shift.y)>1e-4){pc.projectionMatrix.elements[8]=shift.x;pc.projectionMatrix.elements[9]=shift.y;pc.projectionMatrixInverse.copy(pc.projectionMatrix).invert();air.uOff.value.copy(shift);}else air.uOff.value.set(0,0);}pc.updateMatrixWorld(true);
-  // the sun moves from where it really is to where the game has it
-  realSun();const w=goal||mode=='rise'?ls(9e6,2.5e5,d):ls(4e5,3e4,d);q.copy(X.sun()).applyQuaternion(QM);if(w>0){const c=clamp(sunL.dot(q),-1,1),o=Math.acos(c);if(o>1e-4&&o<PI-.01)sunL.multiplyScalar(sin((1-w)*o)/sin(o)).addScaledVector(q,sin(w*o)/sin(o));else if(w>.5)sunL.copy(q);}sunv.copy(sunL).normalize();
+  {const k=mode=='free'?ls(2e6,9e6,d):0,wide=innerWidth>innerHeight*1.15;shift.x=lerp(shift.x,wide?-.36*k:0,.06);shift.y=lerp(shift.y,wide?0:(room().y*2/innerHeight-1)*k,.06);if(abs(shift.x)+abs(shift.y)>1e-4){pc.projectionMatrix.elements[8]=shift.x;pc.projectionMatrix.elements[9]=shift.y;pc.projectionMatrixInverse.copy(pc.projectionMatrix).invert();air.uOff.value.copy(shift);}else air.uOff.value.set(0,0);}pc.updateMatrixWorld(true);
+  // the sun moves from over the shoulder to where the game has it
+  viewSun();const w=goal||mode=='rise'?ls(9e6,2.5e5,d):ls(4e5,3e4,d);q.copy(X.sun()).applyQuaternion(QM);if(w>0){const c=clamp(sunL.dot(q),-1,1),o=Math.acos(c);if(o>1e-4&&o<PI-.01)sunL.multiplyScalar(sin((1-w)*o)/sin(o)).addScaledVector(q,sin(w*o)/sin(o));else if(w>.5)sunL.copy(q);}sunv.copy(sunL).normalize();
   U.uV.value.copy(P).normalize();air.uC.value.copy(P).multiplyScalar(.001);air.uH.value=max(.002,H_*.001);air.uT.value=tt;air.uPix.value=2*tan(pc.fov*RAD/2)/X.pixels();const ty=tan(pc.fov*RAD/2);m4.makeRotationFromQuaternion(pc.quaternion).extractBasis(air.uRx.value,air.uRy.value,air.uRz.value);air.uRx.value.multiplyScalar(ty*pc.aspect);air.uRy.value.multiplyScalar(ty);
-  const g=goal||{la,lo};upOf(g.la,g.lo,air.uHole.value).multiplyScalar(R*.001+6);air.uHoleR.value=mode=='free'?exp(ld)<6e5?exp(ld)*.0016:0:lerp(60,300,ls(3e4,3e6,d));
+  const g=goal||{la,lo};upOf(g.la,g.lo,air.uHole.value).multiplyScalar(R*.001+6);air.uCl.value+=((mode=='free'?.5:1)-air.uCl.value)*.05;air.uHoleR.value=mode=='free'?exp(ld)<6e5?exp(ld)*.0016:0:lerp(60,300,ls(3e4,3e6,d));
   // clouds one falls through
   const po=clamp(min((d-900)/1500,(9e4-d)/5e4),0,1)*(mode=='free'?0:1);upOf(g.la,g.lo,tE);const so=ss(-.1,.35,tE.dot(sunv));for(const m of puffs){m.visible=po>0;if(!m.visible)continue;const u=m.userData;q.set(u.x,u.h+gh,u.z).applyQuaternion(QM).addScaledVector(up,R).sub(P);m.position.copy(q);const D=q.length();m.material.opacity=po*.85*ss(250,1500,D);m.material.color.setRGB(lerp(.1,1.25,so),lerp(.1,.92,so),lerp(.17,.86,so));}
   $('names').style.opacity=mode=='free'?1:0;}
@@ -164,7 +175,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
  return{get on(){return on;},get mode(){return mode;},get built(){return built;},get d(){return exp(ld);},get v(){return v;},get live(){return live;},get K(){return K;},get used(){return used;},ps,pc,frame,pick,zoom,touchAt,sunv,
   set(o){if('la'in o){la=o.la;lo=o.lo;}if(o.d){ld=log(o.d);from=ld;}spin=0;vx=vy=0;},look:()=>({la,lo,d:exp(ld),th,hd,gh}),
   // the opening: in orbit, over the visitor's part of the world
-  open(){on=true;mode='free';built=false;end=goal=null;la=.62;lo=clamp(-new Date().getTimezoneOffset()/4*RAD,-PI,PI);ld=log(orbitD()*1.5);from=log(orbitD());spin=.03;X.state('free');return begin();},
+  open(){on=true;mode='free';built=false;end=goal=null;la=.62;lo=clamp(-new Date().getTimezoneOffset()/4*RAD,-PI,PI);ld=log(orbitD()*1.5);from='far';spin=.03;X.state('free');return begin();},
   // away from the street, up into orbit
   rise(){if(on)return;on=true;mode='rise';built=true;goal=null;const g=X.here();la=g.la;lo=g.lo;gh=g.gh;const e=measure();hd=e.h;ld=log(e.d*1.03);v=.2;from=null;X.state('rise');begin();},
   // to a place anywhere; the city is built on the way (world.js says so with ready())
