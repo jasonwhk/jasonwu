@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Monster Choir</title>
+    <meta name="claude:search" content="A musical memory and ear training game. A choir of monsters sings a melody that grows by one note each round, and the player taps the monsters to sing it back. In some shows the lights go out, so only the ear can help. Red theatre look with colourful monsters. Like Simon, with real melodies.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#b51f33">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header><p id="where"></p><a id="out" href="/games/">Games</a><button id="leave" hidden>All shows</button></header>
+    <main id="menu">
+      <div id="cover">
+        <h1>Monster Choir</h1>
+        <p>They sing. You sing it back. The song keeps growing.</p>
+        <svg id="poster" viewBox="0 0 400 210" aria-hidden="true"></svg>
+      </div>
+      <ol id="levels"></ol>
+    </main>
+    <main id="game" hidden>
+      <div>
+        <div id="row"><div id="beads" role="img"></div><div id="tomatoes" role="img"></div></div>
+        <p id="msg" role="status"></p>
+        <div id="end" hidden></div>
+      </div>
+      <svg id="scene" viewBox="0 0 400 460" role="group" aria-label="The choir"></svg>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

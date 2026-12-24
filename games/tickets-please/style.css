@@ -1,0 +1,66 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--wall:#2456d6;--dark:#173a9c;--ticket:#ffe06a;--ink:#17204a;--red:#e8372c;--pale:#dbe7ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--wall)}
+body{margin:0 auto;max-width:1120px;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px;background:var(--wall);color:#fff;font:500 17px/1.35 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,#where{font-family:"Alfa Slab One",Figtree,serif;font-weight:400;line-height:1;margin:0}
+p,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,select{font:inherit;color:inherit;border:0;min-height:44px;touch-action:manipulation}
+button{background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px}
+#where{font-size:22px}
+#out,#leave{margin-left:auto;font-weight:600;text-decoration:underline;padding:10px 0 10px 14px}
+footer{margin-top:auto;padding:16px 0;font-size:14px}
+
+#cover h1{font-size:clamp(46px,13.5vw,76px);line-height:.95}
+#cover p{font-size:19px;font-weight:600;margin-top:10px;text-wrap:balance}
+#poster{display:block;width:100%;overflow:visible;margin-top:8px}
+#lines li+li{margin-top:6px}
+#lines button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;text-align:left;padding:9px 16px 10px;background:var(--dark);color:#fff;border-radius:8px}
+#lines h2{font-size:20px}
+#lines span{line-height:1.3}
+#lines .got{grid-column:2;grid-row:1/3;display:flex;gap:4px}
+#lines .got i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+#lines .got i.on{background:currentColor}
+#lines .next{background:var(--ticket);color:var(--ink)}
+#settings{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding-top:12px}
+#settings button{text-decoration:underline;font-weight:600}
+select{background:var(--dark);border-radius:8px;padding:0 10px;margin-left:6px}
+
+#game{flex:1;display:flex;flex-direction:column;width:100%;max-width:620px;margin:0 auto}
+#game.live{cursor:pointer}
+#marks{display:flex;gap:6px;height:16px}
+#marks li{flex:1;border-radius:3px;background:var(--dark)}
+#marks .ok{background:var(--ticket)}
+#marks .slip{background:repeating-linear-gradient(135deg,var(--red) 0 6px,#fff 6px 9px)}
+#marks .now{box-shadow:0 0 0 3px #fff}
+#stage{display:block;width:100%;flex:1 1 300px;min-height:300px;max-height:min(116vw,720px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#msg{min-height:74px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;line-height:1.3;font-weight:600;text-wrap:balance}
+#act{display:grid;grid-template-columns:1fr auto;gap:10px;min-height:58px}
+#act button{min-height:58px;border-radius:8px;font-weight:700;font-size:18px;padding:0 20px;background:var(--red)}
+#act #second{background:var(--dark)}
+#act button:only-child,#act button[hidden]+button{grid-column:1/-1}
+.live #act button{visibility:hidden}
+
+#timing{width:min(420px,calc(100vw - 32px));border:0;border-radius:12px;padding:22px;background:#fff;color:var(--ink)}
+#timing::backdrop{background:#0b1a4acc}
+#timing h2{font-size:24px}
+#timing p{margin:12px 0;min-height:5.4em}
+#timingTap{width:100%;min-height:110px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:22px;touch-action:none}
+#timing div{display:flex;justify-content:space-between;margin-top:8px}
+#timing div button{text-decoration:underline;font-weight:600}
+#timing :focus-visible{outline-color:var(--ink)}
+
+@media(min-width:820px){
+  #menu{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;flex:1;padding-bottom:16px}
+  #lines h2{font-size:21px}
+}
+#stage text{font-family:"Alfa Slab One",Figtree,serif;fill:var(--ink)}
+#stage .missed{fill:var(--red);stroke:var(--red)}
+#third{grid-column:1/-1;background:none!important;text-decoration:underline;min-height:44px!important}
+@media(prefers-reduced-motion:no-preference){.hole path{animation:pop .12s ease-out}@keyframes pop{from{transform:scale(1.7)}}}
+#act button:has(+[hidden]){grid-column:1/-1}

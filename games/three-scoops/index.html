@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Three Scoops</title>
+    <meta name="claude:search" content="A music theory and sight reading game about spelling chords. An order such as D minor or C over E comes in, and the player places scoops of ice cream on the lines and spaces of the staff, with sharps and flats, to build that chord. Eleven levels from white key triads to seventh chords and inversions, and a ninety second rush. Turquoise ice cream parlour look with cherry red stripes.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#59d0c8">
+    <link rel="stylesheet" href="kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All levels</button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Three Scoops</h1>
+        <p>The order is a chord. Stack its notes on the staff and serve it.</p>
+        <svg id="poster" viewBox="0 0 400 270" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="settings">
+          <label class="check"><input id="oname" data-opt="labels" type="checkbox"> Write the note names on the scoops</label>
+          <label class="pick">Note names
+            <select id="names">
+              <option value="en">C D E F G A B</option>
+              <option value="de">C D E F G A H</option>
+              <option value="do">Do Re Mi Fa Sol La Si</option>
+            </select>
+          </label>
+          <p id="reader">New to the staff? Look around in the <a href="/tools/staff-reader/">Staff Reader</a> first.</p>
+        </div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <div id="clock" hidden><i></i></div>
+      <div id="order"><h2 id="wish"></h2><p id="msg" role="status"></p></div>
+      <div id="stage"><svg id="tile" tabindex="0" role="group" aria-label="A staff. Tap a line or space to put a scoop there. Up and down arrows move the scoop, Enter adds another."></svg></div>
+      <div id="tools">
+        <button data-acc="-1" aria-label="Flat">♭</button><button data-acc="0" aria-label="Natural">♮</button><button data-acc="1" aria-label="Sharp">♯</button>
+        <button id="bin">Remove</button><button id="serve">Serve</button>
+      </div>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="0 0 260 250" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <ul id="hard"></ul>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened. Music symbols: Bravura by Steinberg.</footer>
+    <script src="glyphs.js"></script>
+    <script src="piano.js"></script>
+    <script src="kit.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+:root{color-scheme:light;--bg:#1f6f78;--ink:#f3fbf4;--pale:#2f8a92;--strong:#f3fbf4;--onstrong:#0d3038;--good:#ff5a3c;--bad:#0d3038;--line:#0d3038;--round:12px}
+h1,#levels h2,#where{letter-spacing:.01em}
+#cover h1{font-size:clamp(66px,20vw,120px);padding-bottom:.08em}
+#levels h2{font-size:27px}
+#where{font-size:28px}
+select{background:#f3fbf4;color:#0d3038}
+.star{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.star.on .top{fill:#ff5a3c}
+#stage{flex:none;height:clamp(104px,19vh,150px);background:#8fb9b8}
+#msg{min-height:50px;font-size:16px}
+#cards{flex:1;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:7px;min-height:340px}
+#cards button{position:relative;border-radius:10px;background:#0d3038;overflow:hidden;min-height:0;color:#0d3038}
+#cards svg{position:absolute;inset:0;width:100%;height:100%}
+#cards .up{background:#fffdf4}
+#cards .up,#cards .out{animation:turn .2s ease-out}
+#cards .out{background:#4fa3a6;cursor:default}
+#cards .hit{box-shadow:0 0 0 4px #ff5a3c}
+@keyframes turn{from{transform:scaleX(.1)}to{transform:none}}
+#cards .nm{font-family:"Score Signs",Title,sans-serif;font-weight:400;fill:#0d3038}
+.w{fill:#fff;stroke:#0d3038;stroke-width:1.6}.k{fill:#0d3038}.lit{fill:#ff5a3c}
+@media(min-width:760px){#cards{gap:12px}#stage{height:clamp(210px,36vh,330px)}#msg{font-size:20px}#cover h1{font-size:clamp(90px,12vw,150px)}}
+@media(prefers-reduced-motion:reduce){#cards button{animation:none!important}}

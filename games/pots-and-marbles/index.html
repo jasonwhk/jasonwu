@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Pots and Marbles</title>
+    <meta name="claude:search" content="A musical marble run in a kitchen. A marble falls and bounces off pots, glasses and wooden spoons, and each one rings a note. In twelve puzzles the player turns and moves loose spoons so that the marble wakes every sleeping pot and lands in the jar. In the open kitchen anyone can hang up things and let marbles loop into a tune. Cobalt blue tiles and copper pans. Similar to a Rube Goldberg machine or a music sandbox.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2450c8">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="view" tabindex="0" role="application" aria-label="Kitchen wall. Tab picks the next loose thing, arrow keys move it, comma and full stop turn it, space drops the marble."></canvas>
+    <section id="menu">
+      <header><h1>Pots and Marbles</h1><a id="back" href="/games/">Games</a></header>
+      <p id="note">Turn the spoons so the marble wakes every pot and lands in the jar.</p>
+      <div id="pick"><div id="levels" role="group" aria-label="Puzzles"></div><button id="open">Open kitchen<small>Hang up anything, let it play in a loop</small></button></div>
+    </section>
+    <section id="play" hidden>
+      <div id="top"><p id="what" role="status"></p><button id="leave">Menu</button></div>
+      <div id="tools">
+        <div id="add" role="group" aria-label="Hang up"><button data-k="spoon">Spoon</button><button data-k="pot">Pot</button><button data-k="glass">Glass</button><button data-k="sponge">Sponge</button></div>
+        <div id="edit" role="group" aria-label="Chosen thing"><button id="lower" aria-label="Lower note">−</button><output id="pitch"></output><button id="higher" aria-label="Higher note">+</button><button id="bin">Remove</button></div>
+        <div id="loop" role="group" aria-label="Loop"><button id="many"></button><button id="pace"></button></div>
+      </div>
+      <button id="go">Drop the marble</button>
+    </section>
+    <section id="end" hidden><div id="card"><h2 id="verdict"></h2><p id="detail"></p><div id="endButtons"></div></div></section>
+    <script src="sound.js"></script>
+    <script src="physics.js"></script>
+    <script src="levels.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

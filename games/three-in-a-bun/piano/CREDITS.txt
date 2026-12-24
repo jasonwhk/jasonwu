@@ -1,0 +1,4 @@
+Piano recordings: Salamander Grand Piano V3 by Alexander Holm,
+licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Changes: a subset of notes, trimmed, faded, mixed to mono and re-encoded.
+Files are named by MIDI note number. Source: https://archive.org/details/SalamanderGrandPianoV3

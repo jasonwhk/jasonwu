@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Maestro, Please</title>
+    <meta name="claude:search" content="A conducting game. The player waves a baton with a finger or mouse and an orchestra of penguins follows: the speed of the beats sets the tempo, big beats play loud and small ones soft, and a beat towards a section brings it in. Four famous pieces by Beethoven, Strauss, Offenbach and Grieg. Red theatre with a golden stage. An orchestra conductor simulator for touch, mouse or keyboard.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#7d0f2b">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="view" role="img" aria-label="An orchestra of penguins on a theatre stage"></canvas>
+    <section id="menu">
+      <header><h1>Maestro, Please</h1><a id="back" href="/games/">Games</a></header>
+      <p id="note">Swing the baton down and up. The penguins follow every beat.</p>
+      <div id="pieces" role="group" aria-label="Pieces"></div>
+    </section>
+    <section id="play" hidden>
+      <div id="top"><p id="hint" role="status"></p><button id="leave">Stop</button></div>
+    </section>
+    <section id="end" hidden><div id="card"><h2 id="verdict"></h2><p id="gifts"></p><ul id="detail"></ul><div id="endButtons"></div></div></section>
+    <script src="sound.js"></script>
+    <script src="music.js"></script>
+    <script src="baton.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
