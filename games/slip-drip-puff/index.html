@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Slip, Drip, Puff</title>
+    <meta name="claude:search" content="A puzzle maze that teaches melting, boiling and latent heat. The player guides one kilogram of water through a house of blue and white Delft tiles, turning it into ice that slides, water that drips through grates and steam that floats up. Covers states of matter, heating curves, density and expansion.">
+    <meta name="description" content="Turn from ice to water to steam to get through a maze of Delft tiles. 22 puzzles about melting, boiling and latent heat.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2450c4">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Slip, Drip, Puff</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage"><canvas id="view" role="img" aria-label="A drop of water in a maze of blue and white tiles"></canvas></main>
+    <footer>
+      <section id="card"><h2 id="name"></h2><p id="msg" role="status"></p></section>
+      <div id="meter">
+        <svg viewBox="0 0 250 74" role="img" aria-label="Heating curve: 1 lump of heat melts the ice, 1 warms the water, 7 boil it">
+          <path id="curve" d="M8 50H44L80 18H227L243 8"/><path id="way" d="M8 50H44L80 18H227L243 8"/>
+          <g id="ticks"></g>
+          <text x="22" y="71">melt</text><text x="64" y="71">warm</text><text x="156" y="71">boil, 7 lumps</text>
+          <circle id="dot" r="8"/>
+        </svg>
+        <dl><div><dt>Temperature</dt><dd id="temp"></dd></div><div><dt>1 kg fills</dt><dd id="vol"></dd></div></dl>
+      </div>
+      <div id="pad">
+        <button id="left" aria-label="Go left"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20L26 32Z"/></svg></button>
+        <button id="right" aria-label="Go right"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8L28 20L14 32Z"/></svg></button>
+        <button id="cool"><span>Cool</span><b></b></button>
+        <button id="heat"><span>Heat</span><b></b></button>
+      </div>
+      <div id="after" hidden><button id="again">Play again</button><button id="next">Next puzzle</button></div>
+      <div id="tools"><button id="undo">Undo</button><button id="hint">Hint</button><button id="retry">Restart</button><button id="levelsB">Puzzles</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Puzzles</h2>
+      <div id="list"></div>
+      <p>A star means you used as few steps left and right as possible.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>Three ways to be water</h2>
+      <ul id="three">
+        <li><canvas data-ph="0"></canvas><b>Ice</b><span>Slides until a wall stops it. It floats on pools and cannot get through a grate.</span></li>
+        <li><canvas data-ph="1"></canvas><b>Water</b><span>Goes one tile at a time and always falls. It gets through grates and into cracks.</span></li>
+        <li><canvas data-ph="2"></canvas><b>Steam</b><span>Goes one tile at a time and always rises. It gets through grates and even cloth.</span></li>
+      </ul>
+      <h3>Heat</h3>
+      <p>Hold Heat or Cool. Each ember gives you one lump of heat, 334 kilojoules, and each frost crystal takes one away. Next to an orange stove tile heating is free, and next to a snowflake tile cooling is free.</p>
+      <p>For 1 kg, melting takes 1 lump. Warming from 0 to 100 °C takes 1¼ and boiling 6¾. The game rounds those to 1 and 7. The ice starts at 0 °C.</p>
+      <h3>Things in the maze</h3>
+      <ul id="things"></ul>
+      <p>On a keyboard, use left and right to move, up to heat, down to cool and Z to undo.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
