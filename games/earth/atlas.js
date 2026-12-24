@@ -1,0 +1,57 @@
+// The world map: drag, zoom and tap anywhere to pin a destination. Drawn from the same map squares as the game (OpenStreetMap), as plain lines, so it stays light on memory.
+const $=id=>document.getElementById(id),{hypot,min,max,floor,round,abs,log2,ceil}=Math,TS=512,MAXZ=17,MAXT=14,KEEP=36,wrap1=x=>x-floor(x);
+// width of each road class on the map in pixels, by how far one is zoomed in
+const ROADS=[[12.4,.5],[7.6,.9],[4.6,1.5]];
+export function createAtlas(X){const box=$('atlas'),cv=$('atlasC'),g=cv.getContext('2d'),K=new Map();let open=false,w=0,h=0,q=1,z=0,cx=.5,cy=.4,seen=false,raf=0,labels=[],pin=null,gen=0,timer=0,anim=null,stamp=0,ctx=null,busy=false,live=0;
+ const size=()=>TS*2**z,least=()=>min(1.4,log2(max(260,w)/TS)),at=(x,y)=>[cx+(x-w/2)/size(),cy+(y-h/2)/size()];
+ function clampView(){z=min(MAXZ,max(least(),z));cx=wrap1(cx);const r=h/2/size();cy=r>=.5?.5:min(1-r,max(r,cy));}
+ const draw=()=>{if(open&&!raf)raf=requestAnimationFrame(()=>{raf=0;paint();});};
+ // ---------- squares
+ function tile(tz,x,y,ask){const k=tz+'/'+x+'/'+y;let t=K.get(k);if(t){t.s=++stamp;if(t.st!='err'||!ask||performance.now()<t.again)return t;}if(!ask||live>=6)return t;const o=t||{k,n:0};o.st='load';o.s=++stamp;K.set(k,o);live++;X.long({atlas:[tz,x,y]}).then(r=>{live--;if(K.get(k)!=o)return draw();if(!r){o.st='err';o.again=performance.now()+1200*++o.n;setTimeout(draw,1300*o.n);}else{o.st='ok';o.water=shape(r.water,true);o.roads=r.roads.map(L=>shape(L));o.land=shape(r.land);o.state=shape(r.state);o.places=r.places;}draw();});return o;}
+ function shape({p,n},shut){if(!n.length)return null;const P=new Path2D();let i=0;for(const m of n){for(let j=0;j<m;j++,i+=2)j?P.lineTo(p[i],p[i+1]):P.moveTo(p[i],p[i+1]);if(shut)P.closePath();}return P;}
+ function tidy(){if(K.size<=KEEP)return;for(const t of[...K.values()].filter(t=>t.st!='load').sort((a,b)=>a.s-b.s).slice(0,K.size-KEEP))K.delete(t.k);}
+ // ---------- drawing
+ function paint(){if(!open)return;const S=size(),tz=min(MAXT,max(0,round(z))),n=2**tz,s=S/n,x0=(cx*S-w/2)/s,y0=(cy*S-h/2)/s,L=[];g.setTransform(q,0,0,q,0,0);g.fillStyle='#2b1747';g.fillRect(0,0,w,h);const north=h/2-cy*S,south=h/2+(1-cy)*S;g.fillStyle='#74416f';g.fillRect(0,max(0,north),w,min(h,south)-max(0,north));
+  let miss=false;const todo=[];for(let X_=floor(x0);X_<x0+w/s;X_++)for(let Y=max(0,floor(y0));Y<min(n,y0+h/s);Y++)todo.push([X_,Y,hypot((X_+.5-x0)*s-w/2,(Y+.5-y0)*s-h/2)]);todo.sort((a,b)=>a[2]-b[2]);
+  for(const[X_,Y]of todo){const x=((X_%n)+n)%n,sx=(X_-x0)*s,sy=(Y-y0)*s,t=tile(tz,x,Y,true);if(t?.st=='ok'){L.push([t,sx,sy,s,sx,sy,s]);continue;}miss=true;
+   // until it is there: the same piece of a coarser square
+   for(let u=1;u<=tz;u++){const p=K.get(tz-u+'/'+(x>>u)+'/'+(Y>>u));if(p?.st=='ok'){const f=2**u;L.push([p,sx-(x-(x>>u)*f)*s,sy-(Y-(Y>>u)*f)*s,s*f,sx,sy,s]);p.s=++stamp;break;}}}
+  const each=f=>{for(const[t,x,y,k,a,b,c]of L){g.save();if(k!=c){g.beginPath();g.rect(a,b,c,c);g.clip();}g.translate(x,y);g.scale(k,k);f(t,k);g.restore();}};g.lineCap=g.lineJoin='round';
+  each(t=>{if(t.water){g.fillStyle='#2b1747';g.fill(t.water);}});each((t,k)=>{if(t.state&&z>3.5){g.strokeStyle='#ffffff26';g.lineWidth=1/k;g.stroke(t.state);}});
+  ROADS.forEach(([from,wd],i)=>{if(z>=from)each((t,k)=>{if(!t.roads[i])return;g.strokeStyle=['#ffffff40','#ffffff66','#ffb45eb0'][i];g.lineWidth=wd*(1+max(0,z-from-2)*.32)/k;g.stroke(t.roads[i]);});});
+  each((t,k)=>{if(t.land){g.strokeStyle='#ffd9a0a8';g.lineWidth=(z<4?1:1.6)/k;g.stroke(t.land);}});
+  names(L);marks();$('atlasB').hidden=!miss;tidy();}
+ const RANKS={country:0,city:1,town:2,village:3,suburb:4};
+ function names(L){const all=[],had=new Set();for(const[t,x,y,k,a,b,c]of L)for(const p of t.places){const sx=x+p.x*k,sy=y+p.y*k;if(sx<a||sy<b||sx>=a+c||sy>=b+c||sx<-60||sx>w+60||sy<0||sy>h)continue;if(p.c=='country'&&(z>6.5||p.r>z+1)||p.c=='city'&&z<3||p.c=='town'&&z<7.5||p.c=='village'&&z<10.5||p.c=='suburb'&&z<11.5)continue;all.push({...p,sx,sy,o:RANKS[p.c]*100+p.r});}
+  all.sort((a,b)=>a.o-b.o);labels=[];const used=[];g.textBaseline='middle';g.lineJoin='round';for(const p of all){const id=p.n+round(p.u*4096)+','+round(p.sx/90);if(had.has(id))continue;const land=p.c=='country',fs=land?15:p.c=='city'?17:p.c=='town'?15:14,txt=land?p.n.toUpperCase():p.n;g.font=`${p.c=='city'||land?700:600} ${fs}px "Barlow Condensed",sans-serif`;const tw=g.measureText(txt).width,lx=land||p.c=='suburb'?p.sx-tw/2:p.sx+7,B=[lx-4,p.sy-fs/2-3,lx+tw+4,p.sy+fs/2+3];if(used.some(u=>B[0]<u[2]&&B[2]>u[0]&&B[1]<u[3]&&B[3]>u[1]))continue;had.add(id);used.push(B);g.lineWidth=3;g.strokeStyle='#2a1138c0';g.strokeText(txt,lx,p.sy);g.fillStyle=land?'#ffd9a0':'#fff6ee';g.fillText(txt,lx,p.sy);if(land)continue;if(p.c!='suburb'){g.beginPath();g.arc(p.sx,p.sy,p.c=='city'?3.6:2.8,0,7);g.fill();}labels.push({...p,B});}}
+ const copies=(u,v,f)=>{const S=size();for(let k=-1;k<=1;k++){const x=(u+k-cx)*S+w/2;if(x>-40&&x<w+40)f(x,(v-cy)*S+h/2);}};
+ function marks(){if(ctx.me)copies(...ctx.me,(x,y)=>{for(const[r,c]of[[9,'#1a0620'],[7,'#fff'],[4.4,'#46a6ff']]){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();}});
+  if(pin)copies(pin.u,pin.v,(x,y)=>{g.fillStyle='#1a062066';g.beginPath();g.ellipse(x,y,8,3.4,0,0,7);g.fill();g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x-5,y-13,x-15,y-19,x-15,y-30);g.arc(x,y-30,15,Math.PI,0);g.bezierCurveTo(x+15,y-19,x+5,y-13,x,y);g.fillStyle='#ff3d81';g.fill();g.lineWidth=2.4;g.strokeStyle='#fff6ee';g.stroke();g.fillStyle='#fff6ee';g.beginPath();g.arc(x,y-30,5.4,0,7);g.fill();});}
+ // ---------- the pin
+ // is there water under this spot? null while the map is not there yet
+ function wet(u,v){for(let tz=min(MAXT,max(0,round(z)));tz>=0;tz--){const n=2**tz,x=floor(u*n),y=floor(v*n),t=K.get(tz+'/'+x+'/'+y);if(t?.st!='ok')continue;if(!t.water)return false;g.save();g.setTransform(1,0,0,1,0,0);const r=g.isPointInPath(t.water,u*n-x,v*n-y);g.restore();return r;}return null;}
+ function tap(x,y){if(busy)return;const f=labels.map(l=>({l,d:hypot(max(0,l.B[0]-x,x-l.B[2]),max(0,l.B[1]-y,y-l.B[3])),e:hypot(l.sx-x,l.sy-y)})).filter(o=>o.d<7||o.e<16).sort((a,b)=>min(a.d,a.e)-min(b.d,b.e))[0]?.l;if(f)put(f.u,f.v,f);else{const[u,v]=at(x,y);if(v>.0005&&v<.9995)put(wrap1(u),v);}}
+ function put(u,v,town){const my=++gen;clearTimeout(timer);const lat=X.lat(v),lon=X.lon(u);pin={u,v,lat,lon,cc:'',name:'Your pin',sub:'',wet:town?false:wet(u,v)};if(town)pin.name=town.n;else{let b=null,bd=90;for(const l of labels){const d=hypot((l.u-u)*size(),(l.v-v)*size());if(d<bd){bd=d;b=l;}}if(b)pin.name='Near '+b.n;if(pin.wet)pin.name='Open water';}
+  pin.sub=far(pin);sheet();draw();timer=setTimeout(async()=>{let a;try{a=await X.name(lat,lon,town?10:z<10?10:z<13?14:17);}catch{return;}if(my!=gen||!pin||busy)return;if(a.cc)pin.cc=a.cc;if(a.name&&!town&&!pin.wet)pin.name=a.name;pin.sub=[a.sub&&a.sub!=pin.name?a.sub:'',far(pin)].filter(Boolean).join(', ');sheet();},700);}
+ const far=p=>{if(!ctx.me)return'';const m=X.dist(p.lat,p.lon);return m<950?round(m/10)*10+' m away':m<1e5?(m/1000).toFixed(1)+' km away':round(m/1000).toLocaleString('en')+' km away';};
+ function sheet(msg){const s=$('atlasS');s.children[0].textContent=pin?pin.name:ctx.title;s.children[1].textContent=msg||(pin?pin.sub:'')||(pin?.wet&&!ctx.me?'You need a road to start on. Move the pin onto land.':pin?'':'Tap the map to drop a pin. Pinch to zoom in.');const d=s.children[2];d.textContent='';if(pin&&!busy)for(const[n,f]of ctx.acts(pin)){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>f(pin);d.append(b);}
+  // the card must not hide the pin
+  if(pin&&!msg&&w<=560){const y=(pin.v-cy)*size()+h/2,lim=s.offsetTop-16;if(y>lim){cy+=(y-lim)/size();clampView();draw();}}}
+ // ---------- fingers, mouse and keys
+ const F=new Map();let moved=0,downT=0,lastTap=null,gap=0,mid=null;const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ const zoomAt=(nz,x,y)=>{const[u,v]=at(x,y);z=min(MAXZ,max(least(),nz));cx=u-(x-w/2)/size();cy=v-(y-h/2)/size();clampView();draw();};
+ function glide(nz,x=w/2,y=h/2){const a=z,b=min(MAXZ,max(least(),nz)),t0=performance.now(),me=anim={};const f=()=>{if(anim!=me||!open)return;const t=min(1,(performance.now()-t0)/240);zoomAt(a+(b-a)*t*(2-t),x,y);if(t<1)requestAnimationFrame(f);};f();}
+ const grip=()=>{const P=[...F.values()];mid=P.length?[P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length]:null;gap=P.length>1?hypot(P[0][0]-P[1][0],P[0][1]-P[1][1]):0;};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus({preventScroll:true});anim=null;try{cv.setPointerCapture(e.pointerId);}catch{}if(!F.size){moved=0;downT=performance.now();}else moved=99;F.set(e.pointerId,xy(e));grip();});
+ cv.addEventListener('pointermove',e=>{if(!F.has(e.pointerId))return;const m0=mid,g0=gap;F.set(e.pointerId,xy(e));grip();moved+=hypot(mid[0]-m0[0],mid[1]-m0[1]);if(moved<7)return;cx-=(mid[0]-m0[0])/size();cy-=(mid[1]-m0[1])/size();clampView();if(g0>8&&gap>8)zoomAt(z+log2(gap/g0),...mid);draw();});
+ const up=e=>{if(!F.has(e.pointerId))return;const p=F.get(e.pointerId);F.delete(e.pointerId);grip();if(F.size||e.type!='pointerup'||moved>=7||performance.now()-downT>700)return;const now=performance.now();if(lastTap&&now-lastTap.t<320&&hypot(p[0]-lastTap.p[0],p[1]-lastTap.p[1])<30){lastTap=null;glide(z+1.6,...p);return;}lastTap={t:now,p};tap(...p);};for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;zoomAt(z-e.deltaY*(e.deltaMode?.05:e.ctrlKey?.012:.0028),...xy(e));},{passive:false});
+ box.addEventListener('keydown',e=>{e.stopPropagation();const s=90/size();if(e.key=='Escape')return close();if(e.target!=cv)return;if(e.key=='+'||e.key=='=')glide(z+1);else if(e.key=='-')glide(z-1);else if(e.key=='ArrowLeft')cx-=s;else if(e.key=='ArrowRight')cx+=s;else if(e.key=='ArrowUp')cy-=s;else if(e.key=='ArrowDown')cy+=s;else if(e.key=='Enter')tap(w/2,h/2);else return;e.preventDefault();clampView();draw();});
+ $('atlasI').onclick=()=>glide(z+1.4);$('atlasO').onclick=()=>glide(z-1.4);$('atlasX').onclick=()=>close();$('atlasM').onclick=()=>{[cx,cy]=ctx.me;z=max(z,11);clampView();draw();};
+ function fit(){if(!open)return;w=cv.clientWidth;h=cv.clientHeight;q=min(2,devicePixelRatio||1);cv.width=round(w*q);cv.height=round(h*q);clampView();draw();}addEventListener('resize',fit);
+ // ---------- c: {title, me:[u,v] or null, acts(pin) -> [[label, what it does], ...]}
+ async function show(c){ctx=c;open=true;busy=false;pin=null;gen++;lastTap=null;F.clear();box.classList.remove('off');$('atlasM').hidden=!c.me;w=cv.clientWidth;if(!seen){seen=true;z=least();cy=.38;}fit();sheet();cv.focus({preventScroll:true});if(!await X.ready()&&open&&ctx==c)sheet('The map server is not answering. Close the map and try again in a moment.');draw();}
+ function close(){if(!open)return;open=false;busy=false;gen++;clearTimeout(timer);cancelAnimationFrame(raf);raf=0;box.classList.add('off');cv.width=cv.height=0;K.clear();labels=[];pin=null;ctx?.shut?.();}
+ // waits for something with the pin in place; false when the map was closed meanwhile
+ async function hold(msg,f){busy=true;sheet(msg);const my=gen;let r;try{r=await f();}catch{r=null;}if(!open||my!=gen)return false;busy=false;sheet();return r;}
+ return{show,close,hold,say:sheet,get open(){return open;},get pin(){return pin;},put,tap,get view(){return{z,cx,cy,w,h,tiles:K.size,labels,live};},look(u,v,nz){cx=u;cy=v;z=nz;clampView();draw();}};}
