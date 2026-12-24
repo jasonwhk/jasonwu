@@ -1,0 +1,5 @@
+@font-face { font-family: Chicle; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Chicle, "Trebuchet MS", sans-serif; --h1: 9vw; --bar: #3b1a78; --bar-ink: #ffe27a; --panel: #ffe27a; --ink: #3b1a78; --head: #c80f5c; --btn: #3b1a78; --btn-ink: #ffe27a; --go: #e01268; --go-ink: #fff; --sky: #2a5be0; --round: 16px; }
+#name { font-size: 25px; }
+#board .tool:hover .knob { stroke: #fff; }
+#controls { margin: 0; }

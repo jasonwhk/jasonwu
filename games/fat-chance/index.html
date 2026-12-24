@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Fat Chance</title>
+    <meta name="claude:search" content="A game about probability. Three well-fed hamsters race whenever their bet comes true: dice, coins, coloured balls, doors and cards. The player picks the hamster with the best chance or makes the race fair. 20 levels, from counting outcomes to the three doors problem, shared birthdays and false alarms.">
+    <meta name="description" content="Bet on the hamster with the best chance. 20 races with dice, coins and doors about probability and its surprises.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3a0a2a">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Fat Chance</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Hamster race"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>Every hamster has a <b>bet</b>. Each time it comes true, that hamster takes a step.</li>
+        <li><b>Tap</b> the hamster with the best chance, then press <b>Race</b>.</li>
+        <li>In some levels you change a number instead, with <b>+</b> and <b>−</b>.</li>
+        <li>After the race you see <b>all the ways</b> it could have gone, one square each. Count the colours.</li>
+      </ul>
+      <p>The dice really are random, so the best hamster can lose. You still win the level if your bet was the best one. A good bet and a lucky one are not the same thing.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

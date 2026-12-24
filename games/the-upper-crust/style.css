@@ -1,0 +1,6 @@
+@font-face { font-family: Elsie; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --h1: 6vw; --title: Elsie, Georgia, serif; --bar: #1d4a3b; --bar-ink: #ffe9e0; --panel: #ffe3da; --ink: #3b1420; --head: #b0103a; --btn: #1d4a3b; --btn-ink: #ffe9e0; --go: #b0103a; --go-ink: #fff; --sky: #8cc0a2; --round: 23px; }
+#knives { display: flex; gap: 8px; }
+#knives button { flex: 1; min-height: 54px; font-size: 19px; background: var(--go); color: #fff; }
+#board .piece { cursor: grab; outline: none; }
+#board .piece:focus-visible .edge, #board .guest:focus-visible .rim { stroke: #3b1420; stroke-width: 5; }

@@ -1,0 +1,5 @@
+@font-face { font-family: Fugaz; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --h1: 5.2vw; --title: Fugaz, "Trebuchet MS", sans-serif; --bar: #d92b2b; --bar-ink: #fff6dc; --panel: #fff0c9; --ink: #0c3240; --head: #c01f22; --btn: #0c3240; --btn-ink: #fff6dc; --go: #d92b2b; --go-ink: #fff; --sky: #18a5a7; }
+#board { cursor: crosshair; }
+#sum { min-height: 34px; font: 400 26px/34px var(--title); text-align: center; }
+#sum.no { color: #7a6a4a; }

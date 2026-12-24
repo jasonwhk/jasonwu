@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Burning Bridges</title>
+    <meta name="claude:search" content="A one-line drawing puzzle that teaches graph theory. A fox runs from island to island and every bridge burns behind her; the player has to find a walk that uses every bridge exactly once (an Euler path). 20 maps, including the seven bridges of Königsberg, one-way bridges, stone bridges and bridges to build.">
+    <meta name="description" content="A fox on the run burns every bridge behind her. Find the walk that crosses them all. 20 maps about networks.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#08262b">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Burning Bridges</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Map"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><b>Tap an island</b> to run there, or tap a bridge if there are several.</li>
+        <li>Every wooden bridge <b>burns</b> once she has crossed it. Burn them all.</li>
+        <li>If Rosa is not on the map yet, tap the island where she should start.</li>
+        <li><b>Arrows</b>: only that way. <b>Grey stone</b> bridges never burn, and they can be used again and again.</li>
+        <li>With planks she can <b>build</b> a bridge between any two islands before she runs.</li>
+        <li>A <b>flag</b> marks her den. If there is one, she has to end there.</li>
+      </ul>
+      <p>The signs count the bridges at each island. Odd or even makes all the difference.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

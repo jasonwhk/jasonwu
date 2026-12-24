@@ -5,7 +5,7 @@ Personal GitHub Pages site for Jason Wu. The site is a static collection of inte
 ## Sections
 
 - **Home**: Landing page with live data widgets and category links to the rest of the site.
-- **Games**: Interactive games like Sokoban, Doomish, and Family Dice.
+- **Games**: Interactive games like Sokoban, Doomish, and Family Dice, sorted into physics, math, music and arcade. The math games share `games/math-kit/`.
 - **Tools**: Utilities such as a number plate finder, sand clock, and solar system demo.
 - **Simulators**: Physics/system simulations like the FFT simulator.
 - **Lab**: Experimental projects, starting with temperature conversion dials.

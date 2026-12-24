@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Flip Flop</title>
+    <meta name="claude:search" content="A puzzle game about geometry and symmetry. The player brings lost flip-flops back into their footprints on a beach with mirrors (reflections), parasols (rotations) and waves (translations), without landing on a crab. 20 levels that show how flips, turns and slides combine.">
+    <meta name="description" content="Bring lost flip-flops back to their footprints with mirrors, parasols and waves. 20 puzzles about flips, turns and slides.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3b1a78">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Flip Flop</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Beach"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><b>Mirrors</b> flip the shoe to the other side. A left shoe becomes a right one.</li>
+        <li><b>Parasols</b> turn it around their middle. The arrow shows how far: a quarter or half a turn.</li>
+        <li><b>Waves</b> push it along by the number of squares on the badge.</li>
+        <li>The shoe has to fit the footprint: right place, right direction, and <b>L</b> on L or <b>R</b> on R.</li>
+      </ul>
+      <p>Tap a tool as often as you like. Shoes fly over crabs, but they must not land on one, or in the sea.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
