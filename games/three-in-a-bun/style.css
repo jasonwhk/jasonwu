@@ -1,6 +1,6 @@
 @font-face{font-family:Modak;src:url(fonts/modak.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--title:Modak;--bg:#a6e8d2;--ink:#4d0f2b;--pale:#fff;--onpale:#4d0f2b;--strong:#d3204c;--onstrong:#fff;--good:#d3204c;--bad:#4d0f2b}
-#cover h1{font-size:clamp(88px,26vw,124px);line-height:.68;color:#d3204c;padding-top:.12em}
+:root{color-scheme:light;--title:Modak;--bg:#ffcf47;--ink:#4d0f2b;--pale:#fff;--onpale:#4d0f2b;--strong:#d3204c;--onstrong:#fff;--good:#d3204c;--bad:#4d0f2b}
+#cover h1{font-size:clamp(78px,23vw,110px);line-height:.68;color:#d3204c;padding-top:.12em}
 #where{font-size:32px;color:#c01a43;padding-top:6px}
 #levels h2{font-size:29px;line-height:.9;padding-top:4px}
 #score{font-size:62px;line-height:.8;color:#d3204c;padding-top:.12em}
@@ -12,7 +12,7 @@
 #scene text{text-anchor:middle;fill:#4d0f2b;font-family:"Score Signs",Figtree,sans-serif;font-weight:800;pointer-events:none}
 #poster text,#full text{text-anchor:middle;fill:#4d0f2b;font-family:"Score Signs",Figtree,sans-serif;font-weight:800}
 #scene .order{font-family:"Score Signs",Modak,Figtree,sans-serif;font-weight:400}
-@media(min-width:760px){#cover h1{font-size:clamp(104px,12vw,158px)}#score{font-size:92px}}
+@media(min-width:760px){#cover h1{font-size:clamp(100px,11.500vw,150px)}#score{font-size:92px}}
 @media(prefers-reduced-motion:no-preference){
   .served{animation:serve .9s ease-in forwards}
   @keyframes serve{25%{transform:translateY(-16px)}100%{transform:translateY(-420px)}}
