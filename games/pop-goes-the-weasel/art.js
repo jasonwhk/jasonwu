@@ -46,12 +46,12 @@ export function court(g, id, x0, y0, x1, y1) {
 
 /* ---------- The players ---------- */
 const COAT = {
-  fritz: { body: '#8a4522', back: '#a45a30', paw: '#d99a5c', ear: '#5f2b14', snout: '#d99a5c', band: '#ffcf33', kind: 'dog' },
-  lotte: { body: '#33272b', back: '#4a3a3f', paw: '#d98d4e', ear: '#1f1619', snout: '#d98d4e', band: '#ff5c8a', kind: 'dog' },
+  wenzel: { body: '#a34a1c', back: '#bd6430', paw: '#fff1dc', ear: '#7d3411', snout: '#fff1dc', band: '#ffcf33', tip: '#3b1a12', kind: 'weasel' },
+  lotte: { body: '#f6f1ea', back: '#dfd3cb', paw: '#d8cbc4', ear: '#d3bfb8', snout: '#ffffff', band: '#ff3f78', tip: '#1f1619', kind: 'weasel', rim: '#4b2b3a' },
   bruno: { body: '#f3e6cf', back: '#6b4632', paw: '#fffaf0', ear: '#7b4a2e', snout: '#fffaf0', band: '#3f8be0', kind: 'dog', patch: true, big: 1.25 },
-  frieda: { body: '#a9836d', back: '#bf9b85', paw: '#e9ddd2', ear: '#7d5c4a', snout: '#f1e9e2', band: null, kind: 'dog', gran: true },
+  frieda: { body: '#8d7a86', back: '#a897a1', paw: '#eee6ea', ear: '#6b5a66', snout: '#f4eef1', band: null, tip: '#4a3b47', kind: 'weasel', gran: true },
   doris: { body: '#ffd23f', back: '#ffe27a', paw: '#7a3b9c', band: null, kind: 'grub' },
-  zip: { body: '#d7b48a', back: '#5d4232', paw: '#4a3327', ear: '#4a3327', snout: '#fff3e0', band: '#ff5c3d', kind: 'ferret' },
+  zip: { body: '#ff6f4a', back: '#ffd84d', paw: '#ff6f4a', snout: '#ff8a68', band: null, kind: 'gecko' },
   snapp: { body: '#4f8f3a', back: '#3c742c', paw: '#4f8f3a', snout: '#5fa247', band: null, kind: 'croc' },
   slim: { body: '#e0452f', back: '#ffd84d', snout: '#e0452f', band: null, kind: 'snake' },
   loaf: { body: '#f08a33', back: '#cf6a1c', paw: '#fff1de', ear: '#cf6a1c', snout: '#fff1de', band: null, kind: 'cat' },
@@ -60,10 +60,10 @@ export const colour = k => COAT[k].body;
 
 /* a: { len, f: 1 looks right, -1 left, bend: t => sideways shift, run: step phase, go: 0..1 how fast, look: angle to the ball, nap, full, glad, blink } */
 export function animal(g, k, a) {
-  const c = COAT[k], h = a.len / 2, bend = a.bend || (() => 0), f = a.f ?? 1, th = c.kind === 'snake' ? .74 : c.kind === 'ferret' ? .76 : .88, inner = h - .45;
+  const c = COAT[k], h = a.len / 2, bend = a.bend || (() => 0), f = a.f ?? 1, th = c.kind === 'snake' ? .74 : c.kind === 'gecko' ? .7 : c.kind === 'weasel' ? .8 : .88, inner = h - .45;
   for (const pass of ['shade', 'rim', 'paint']) {
     g.save(); if (pass === 'shade') g.translate(a.sx ?? 0, a.sy ?? .16);
-    const flat = pass === 'shade' ? '#1a0a2038' : pass === 'rim' ? CREAM : null, rim = pass === 'paint' ? 0 : .17; g.lineCap = g.lineJoin = 'round';
+    const flat = pass === 'shade' ? '#1a0a2038' : pass === 'rim' ? c.rim || CREAM : null, rim = pass === 'paint' ? 0 : .17; g.lineCap = g.lineJoin = 'round';
     const put = col => { g.fillStyle = flat || col; g.fill(); if (rim) { g.strokeStyle = flat || col; g.lineWidth = rim; g.stroke(); } };
     const el = (x, y, rx, ry, rot, col) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, T); put(col); };
     const line = (w, col, x0 = -inner, x1 = inner, dy = 0) => { g.beginPath(); for (let i = 0; i <= 18; i++) { const x = x0 + (x1 - x0) * i / 18, y = bend(x / h) + dy; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.lineWidth = w + rim; g.strokeStyle = flat || col; g.stroke(); };
@@ -72,15 +72,16 @@ export function animal(g, k, a) {
 
     /* tail */
     const tx = -f * (h - .3), wag = Math.sin(a.run * 1.3 + 1) * (.12 + .3 * (a.go || 0)) + (a.glad ? Math.sin(a.run * 3) * .3 : 0);
-    if (c.kind !== 'grub') { const l = { dog: .62, cat: 1.05, ferret: .72, croc: 1, snake: .7 }[c.kind], w = { dog: .17, cat: .26, ferret: .34, croc: .3, snake: .26 }[c.kind]; g.beginPath(); g.moveTo(tx, at(tx)); g.quadraticCurveTo(tx - f * l * .6, at(tx) + wag * .2, tx - f * l, at(tx) + wag + (c.kind === 'cat' ? .35 : 0)); g.strokeStyle = flat || (c.kind === 'ferret' ? c.back : c.body); g.lineWidth = w + rim; g.stroke(); }
+    if (c.kind !== 'grub') { const l = { dog: .62, cat: 1.05, weasel: .8, gecko: 1.05, croc: 1, snake: .7 }[c.kind], w = { dog: .17, cat: .26, weasel: .34, gecko: .2, croc: .3, snake: .26 }[c.kind]; g.beginPath(); g.moveTo(tx, at(tx)); g.quadraticCurveTo(tx - f * l * .6, at(tx) + wag * .2, tx - f * l, at(tx) + wag + (c.kind === 'cat' ? .35 : 0)); g.strokeStyle = flat || c.body; g.lineWidth = w + rim; g.stroke(); if (c.tip && fine) { g.beginPath(); g.moveTo(tx - f * l * .72, at(tx) + wag * .55); g.lineTo(tx - f * l, at(tx) + wag); g.strokeStyle = c.tip; g.stroke(); } }
     /* feet */
     if (c.kind === 'grub') for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const x = -h + .4 + (a.len - .8) * i / 6, sw = Math.sin(a.run + i * 1.2) * .1 * (a.go ? 1 : .2); el(x + sw, at(x) + s * .46, .1, .15, 0, c.paw); }
-    else if (c.paw) for (const [px, o] of [[-h + .62, 0], [h - .95, 2.4]]) for (const s of [-1, 1]) { const sw = Math.sin(a.run + o + (s > 0 ? Math.PI : 0)) * .24 * (a.go || 0), x = px * f + sw; el(x, at(px * f) + s * .5, .21, .17, 0, c.paw); if (fine && c.kind === 'croc') for (const q of [-.12, 0, .12]) el(x + f * .19, at(px * f) + s * .5 + q, .04, .035, 0, CREAM); }
+    else if (c.paw) for (const [px, o] of (c.kind === 'gecko' ? [[-h + .32, 0], [h - .78, 2.4]] : [[-h + .62, 0], [h - .95, 2.4]])) for (const s of [-1, 1]) { const sw = Math.sin(a.run + o + (s > 0 ? Math.PI : 0)) * .24 * (a.go || 0), x = px * f + sw; el(x, at(px * f) + s * .5, c.kind === 'gecko' ? .13 : .21, .17, 0, c.paw); if (c.kind === 'gecko') for (const q of [-.12, 0, .12]) el(x + q, at(px * f) + s * .7, .055, .07, 0, c.back); if (fine && c.kind === 'croc') for (const q of [-.12, 0, .12]) el(x + f * .19, at(px * f) + s * .5 + q, .04, .035, 0, CREAM); }
     /* body */
     if (c.kind === 'grub') { const n = Math.max(5, Math.round(a.len / .46)); for (let i = 0; i < n; i++) { const x = (-h + .42 + (a.len - .84) * i / (n - 1)) * f; el(x, at(x), .42, .44 + Math.sin(a.run - i * .9) * .03, 0, i & 1 ? '#f59a2e' : c.body); if (fine) el(x, at(x), .13, .3, 0, i & 1 ? '#ffb75a' : c.back); } }
     else { line(th, c.body); if (fine) {
       if (c.kind === 'dog') { line(c.patch ? .62 : .34, c.back, c.patch ? -inner * .62 : -inner * .9, c.patch ? inner * .25 : inner * .8); if (c.patch) line(.5, c.back, inner * .6, inner * .62); }
-      if (c.kind === 'ferret') line(.3, c.back, -inner, inner * .7);
+      if (c.kind === 'weasel') line(.28, c.back, -inner * .92, inner * .8);
+      if (c.kind === 'gecko') for (let i = 0, x = -inner; x < inner * .8; x += .27, i++) el(x, at(x) + (i & 1 ? .15 : -.15), .1, .085, 0, c.back);
       if (c.kind === 'croc') { for (let x = -inner; x <= inner * .75; x += .34) for (const s of [-.17, .17]) { g.beginPath(); g.moveTo(x - .11, at(x) + s - .09); g.lineTo(x + .13, at(x) + s); g.lineTo(x - .11, at(x) + s + .09); g.fillStyle = c.back; g.fill(); } }
       if (c.kind === 'snake') { const n = Math.floor(a.len / .52); for (let i = 0; i < n; i++) { const x = -inner + .1 + i * .5; if (x > inner - .3) break; g.beginPath(); g.moveTo(x - .19, at(x)); g.lineTo(x, at(x) - .23); g.lineTo(x + .19, at(x)); g.lineTo(x, at(x) + .23); g.fillStyle = c.back; g.fill(); } }
       if (c.kind === 'cat') { g.strokeStyle = c.back; g.lineWidth = .13; for (let x = -inner; x < inner * .6; x += .36) { g.beginPath(); g.moveTo(x, at(x) - .36); g.lineTo(x + .05, at(x) - .1); g.moveTo(x, at(x) + .36); g.lineTo(x + .05, at(x) + .1); g.stroke(); } }
@@ -93,13 +94,17 @@ export function animal(g, k, a) {
     const eye = (x, y, r = .13, col = INK) => { if (!fine) return; if (a.nap || a.blink || a.glad) { g.beginPath(); a.glad && !a.nap ? g.arc(x - .03, y, r * .8, -1.2, 1.2) : g.ellipse(x, y, .02, r, 0, 0, T); g.strokeStyle = INK; g.lineWidth = .065; g.stroke(); return; } el(x, y, r, r, 0, '#fff'); el(x + .04, y, r * .62, r * .62, 0, col); el(x + .07, y - .03, r * .2, r * .2, 0, '#fff'); };
     if (c.kind === 'dog') {
       const e = c.big || 1, flap = Math.sin(a.run) * .1 * (a.go || 0);
-      el(.17, 0, .42, .38, 0, c.body); el(.56, 0, .3, .21, 0, c.snout); if (c.patch) { if (fine) { el(.08, -.17, .26, .2, 0, c.back); el(.08, .17, .26, .2, 0, c.back); el(.2, 0, .3, .07, 0, c.body); } } else if (c.gran && fine) el(.2, 0, .26, .1, 0, c.snout);
+      el(.17, 0, .42, .38, 0, c.body); el(.56, 0, .3, .21, 0, c.snout); if (c.patch) { if (fine) { el(.08, -.17, .26, .2, 0, c.back); el(.08, .17, .26, .2, 0, c.back); el(.2, 0, .3, .07, 0, c.body); } }
       for (const s of [-1, 1]) el(-.04 - .06 * (e - 1), s * (.4 + .06 * (e - 1)), .33 * e, .18, s * (2.55 + flap), c.ear);
-      el(.83, 0, .1, .13, 0, INK); eye(.3, -.18); eye(.3, .18); if (fine && !c.patch && !c.gran) { el(.17, -.15, .06, .045, .4, c.paw); el(.17, .15, .06, .045, -.4, c.paw); }
-      if (c.gran && fine) { g.strokeStyle = '#7a2cc0'; g.lineWidth = .06; for (const s of [-1, 1]) { g.beginPath(); g.arc(.31, s * .19, .17, 0, T); g.stroke(); } el(-.12, 0, .24, .24, 0, '#efe8f5'); el(-.12, 0, .13, .13, 0, '#d9cde6'); }
+      el(.83, 0, .1, .13, 0, INK); eye(.3, -.18); eye(.3, .18); 
       if (c.patch && fine && !a.nap && !a.glad) for (const s of [-1, 1]) { g.beginPath(); g.ellipse(.3, s * .18, .14, .14, 0, Math.PI / 2, Math.PI * 1.5); g.fillStyle = c.back; g.fill(); }
-    } else if (c.kind === 'ferret') {
-      for (const s of [-1, 1]) el(-.02, s * .29, .14, .13, 0, c.snout); el(.16, 0, .4, .32, 0, c.snout); if (fine) el(.27, 0, .16, .3, 0, c.ear); el(.52, 0, .2, .14, 0, c.snout); el(.7, 0, .07, .08, 0, '#e8637a'); eye(.29, -.16, .11); eye(.29, .16, .11);
+    } else if (c.kind === 'weasel') {
+      for (const s of [-1, 1]) { el(-.06, s * .33, .17, .16, 0, c.ear); if (fine) el(-.03, s * .34, .09, .085, 0, '#ffb3a0'); }
+      el(.14, 0, .43, .37, 0, c.body); el(.52, 0, .25, .19, 0, c.snout); if (fine) for (const s of [-1, 1]) el(.3, s * .25, .2, .1, s * -.35, c.snout); el(.75, 0, .08, .1, 0, INK); eye(.27, -.17); eye(.27, .17);
+      if (fine) { g.strokeStyle = c.rim || CREAM; g.lineWidth = .03; for (const s of [-1, 1]) for (const q of [0, .2]) { g.beginPath(); g.moveTo(.56, s * .13); g.lineTo(.62 + q, s * (.46 - q * .5)); g.stroke(); } }
+      if (c.gran && fine) { g.strokeStyle = '#7a2cc0'; g.lineWidth = .06; for (const s of [-1, 1]) { g.beginPath(); g.arc(.28, s * .18, .17, 0, T); g.stroke(); } el(-.14, 0, .23, .23, 0, '#efe8f5'); el(-.14, 0, .12, .12, 0, '#d9cde6'); }
+    } else if (c.kind === 'gecko') {
+      el(.16, 0, .42, .32, 0, c.body); el(.44, 0, .27, .25, 0, c.snout); if (fine) { el(0, 0, .1, .1, 0, c.back); el(.63, -.07, .025, .025, 0, INK); el(.63, .07, .025, .025, 0, INK); } for (const s of [-1, 1]) { el(.2, s * .29, .17, .16, 0, c.body); eye(.22, s * .3, .14); }
     } else if (c.kind === 'cat') {
       for (const s of [-1, 1]) { g.beginPath(); g.moveTo(-.2, s * .1); g.lineTo(-.12, s * .56); g.lineTo(.3, s * .34); g.closePath(); put(c.ear); if (fine) { g.beginPath(); g.moveTo(-.08, s * .24); g.lineTo(-.05, s * .46); g.lineTo(.16, s * .33); g.closePath(); put('#ffb3a8'); } }
       el(.15, 0, .41, .41, 0, c.body); if (fine) { g.strokeStyle = c.back; g.lineWidth = .08; for (const s of [-.13, 0, .13]) { g.beginPath(); g.moveTo(-.18, s); g.lineTo(.04, s); g.stroke(); } el(.42, 0, .15, .2, 0, c.snout); el(.53, 0, .06, .07, 0, '#e8637a'); g.strokeStyle = CREAM; g.lineWidth = .03; for (const s of [-1, 1]) for (const q of [.1, .3]) { g.beginPath(); g.moveTo(.42, s * .14); g.lineTo(.5 + q * .6, s * (.56 - q * .3)); g.stroke(); } if (a.nap || a.glad || a.blink) { eye(.24, -.19); eye(.24, .19); } else for (const s of [-1, 1]) { el(.24, s * .2, .13, .14, 0, '#c8f25a'); el(.27, s * .2, .1, .04, 0, INK); } }
@@ -121,7 +126,7 @@ export function ball(g, x, y, r, spin, lift, sx, sy) {
 
 export function treat(g, k, x, y, t, sx, sy) {
   const s = Math.min(1, t * 5) * (1 + Math.sin(t * 5) * .05); g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#1a0a2038'; g.beginPath(); g.arc(sx, sy, .66, 0, T); g.fill(); g.fillStyle = CREAM; g.beginPath(); g.arc(0, 0, .66, 0, T); g.fill(); g.strokeStyle = INK; g.lineWidth = .05; g.stroke(); g.lineCap = 'round';
-  if (k === 'sausage') { for (const [w, c] of [[.34, '#a8321f'], [.24, '#d9513a']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-.33, .1); g.quadraticCurveTo(0, -.18, .33, .1); g.stroke(); } g.strokeStyle = '#ffd84d'; g.lineWidth = .06; g.beginPath(); g.moveTo(-.28, .02); g.lineTo(-.14, .06); g.lineTo(-.02, -.1); g.lineTo(.12, .04); g.lineTo(.27, .02); g.stroke(); }
+  if (k === 'bread') { for (const [w, c] of [[.36, '#a65a1c'], [.27, '#e8a548']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-.29, .17); g.lineTo(.29, -.17); g.stroke(); } g.strokeStyle = '#fff0c4'; g.lineWidth = .055; for (const q of [-.22, 0, .22]) { g.beginPath(); g.moveTo(q - .01, -q * .58 - .1); g.lineTo(q + .03, -q * .58 + .1); g.stroke(); } }
   else { ball(g, -.19, .08, .24, .5, 0, 0, 0); ball(g, .2, -.08, .24, 1.8, 0, 0, 0); }
   g.restore();
 }

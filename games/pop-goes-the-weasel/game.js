@@ -5,31 +5,31 @@ const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Ma
 const FOLK = {
   doris: { n: 'Doris', d: 'A caterpillar. She is slow, but she really tries.', w: 'Doris goes home to eat a lettuce.' },
   bruno: { n: 'Bruno', d: 'Long rallies make him sleepy.', w: 'Bruno did not mind. He was asleep for some of it.' },
-  zip: { n: 'Zip', d: 'A ferret. Short, and far too fast to aim well.', w: 'Zip has already run home.' },
+  zip: { n: 'Zip', d: 'A gecko. Short, and far too fast to aim well.', w: 'Zip is already up a wall.' },
   snapp: { n: 'Mrs. Snapp', d: 'She catches the ball in her mouth. Watch where her nose points.', w: 'Mrs. Snapp wants her ball back.' },
   slim: { n: 'Slim', d: 'A snake. All his shots bend.', w: 'Slim says the court was crooked.' },
   loaf: { n: 'Loaf', d: 'A cat on a roof. There is always a cloud in the way.', w: 'Loaf pretends she was not playing.' },
-  frieda: { n: 'Grandma', d: 'Fritz’s grandma. She gets longer with every point you score.', w: 'Grandma Frieda hands over the cup, and a biscuit.' },
-  lotte: { n: '2 players', d: 'Two dogs, one screen. Each of you moves the dog on your side.' },
+  frieda: { n: 'Grandma', d: 'Wenzel’s grandma. She gets longer with every point you score.', w: 'Grandma Frieda hands over the cup, and a biscuit.' },
+  lotte: { n: '2 players', d: 'A weasel and a stoat on one screen. Each of you moves the one on your side.' },
 }, IDS = Object.keys(FOLK), solo = id => id !== 'lotte', cup = () => RIVALS.every(r => save.won[r.id]);
 
 /* ---------- What is remembered on this device ---------- */
 let save = { won: {}, lost: {}, pick: 'doris', sound: true, best: 0 };
-try { save = { ...save, ...JSON.parse(localStorage.getItem('long-dog-rally') || '{}') }; } catch {}
+try { save = { ...save, ...JSON.parse(localStorage.getItem('pop-goes-the-weasel') || '{}') }; } catch {}
 if (!FOLK[save.pick]) save.pick = 'doris';
-const keep = () => { try { localStorage.setItem('long-dog-rally', JSON.stringify(save)); } catch {} };
+const keep = () => { try { localStorage.setItem('pop-goes-the-weasel', JSON.stringify(save)); } catch {} };
 
 /* ---------- Sound ---------- */
 let ac, noise;
 function wake() { if (!save.sound) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); if (!noise) { noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } } catch {} }
 function tone(f, at = 0, len = .2, type = 'triangle', vol = .15, to) { if (!ac || !save.sound) return; const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(vol, t + .006); v.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + len); }
 function puff(len, f, vol, at = 0) { if (!ac || !save.sound || !noise) return; const s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain(), t = ac.currentTime + at; s.buffer = noise; b.type = 'bandpass'; b.Q.value = .8; b.frequency.value = f; v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(b).connect(v).connect(ac.destination); s.start(t, Math.random() * .4); s.stop(t + len); }
-const bark = (f, at = 0) => { tone(f, at, .1, 'sawtooth', .11, f * .5); puff(.07, f * 3, .22, at); };
+const squeak = (f, at = 0) => { tone(f * 1.9, at, .09, 'triangle', .16, f * 3); tone(f * 3, at + .07, .07, 'sine', .1, f * 2.2); };
 const SOUND = {
   hit: e => { const f = (e.i ? 330 : 415) * (1 + (e.s - 8) * .03); tone(f, 0, .13, 'triangle', .32, f * .8); tone(f * 2.02, 0, .05, 'square', .05); puff(.04, 1500, .3); }, wall: () => { tone(230, 0, .07, 'triangle', .16); puff(.03, 700, .2); },
   serve: () => tone(520, 0, .1, 'triangle', .15), gulp: () => tone(300, 0, .22, 'sine', .3, 90), spit: () => { tone(110, 0, .16, 'sine', .35, 420); puff(.09, 900, .4); }, nap: () => { tone(120, .1, .5, 'sawtooth', .05, 75); tone(95, .8, .5, 'sawtooth', .05, 65); },
   treat: () => { tone(880, 0, .1, 'sine', .1); tone(1320, .08, .14, 'sine', .1); }, yum: () => { puff(.06, 2400, .4); puff(.06, 2000, .35, .11); tone(520, .16, .24, 'triangle', .18, 1040); },
-  point: e => e.i ? tone(280, 0, .35, 'triangle', .2, 130) : (bark(520), bark(600, .17)), win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .3, 'triangle', .22)); bark(560, .6); bark(640, .76); }, lose: () => [392, 349, 311, 262].forEach((f, i) => tone(f, i * .17, .3, 'triangle', .16)),
+  point: e => e.i ? tone(280, 0, .35, 'triangle', .2, 130) : (squeak(520), squeak(600, .17)), win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .3, 'triangle', .22)); squeak(560, .6); squeak(640, .76); }, lose: () => [392, 349, 311, 262].forEach((f, i) => tone(f, i * .17, .3, 'triangle', .16)),
 };
 
 /* ---------- The screen: upright on a phone, on its side when the window is wide ---------- */
@@ -51,9 +51,9 @@ function play(who) {
   id = save.pick = who; keep(); const r = RIVALS.find(q => q.id === who) || null; place = who; document.body.style.setProperty('--out', PLACES[place].out);
   m = new Match({ rival: r, extra: r ? Math.min(3, save.lost[who] || 0) * .28 : 0 }); mode = 'play'; look = [fresh(1), fresh(-1)]; bits = []; trail = []; pop = [0, 0]; glad = [0, 0]; mine = 0; endT = 0; drags.clear(); keys.clear();
   $('menu').hidden = $('card').hidden = true; bar(); size(); cv.focus({ preventScroll: true });
-  const touch = matchMedia('(hover: none)').matches; $('note').textContent = r ? (save.taught ? '' : touch ? 'Drag to move Fritz. His nose and tail hit at sharper angles.' : 'Move Fritz with the mouse or the arrow keys. His nose and tail hit at sharper angles.') : touch ? 'One finger each. First to five.' : 'Drag, or use W and S against the arrow keys. First to five.';
+  const touch = matchMedia('(hover: none)').matches; $('note').textContent = r ? (save.taught ? '' : touch ? 'Drag to move Wenzel. His nose and tail hit at sharper angles.' : 'Move Wenzel with the mouse or the arrow keys. His nose and tail hit at sharper angles.') : touch ? 'One finger each. First to five.' : 'Drag, or use W and S against the arrow keys. First to five.';
 }
-function bar() { const on = mode !== 'menu'; $('pause').hidden = !on; $('sound').hidden = on; $('pause').disabled = mode !== 'play'; $('vs').textContent = !on ? '' : solo(id) ? `Fritz – ${FOLK[id].n}` : 'Fritz – Lotte'; }
+function bar() { const on = mode !== 'menu'; $('pause').hidden = !on; $('sound').hidden = on; $('pause').disabled = mode !== 'play'; $('vs').textContent = !on ? '' : solo(id) ? `Wenzel – ${FOLK[id].n}` : 'Wenzel – Lotte'; }
 function menu() { mode = 'menu'; m = null; $('note').textContent = ''; document.body.style.setProperty('--out', PLACES.clay.out); $('card').hidden = true; $('menu').hidden = false; bar(); pick(save.pick); }
 
 const TICK = '<svg viewBox="0 0 24 24" role="img" aria-label="beaten"><circle cx="12" cy="12" r="11" fill="#e4f03a" stroke="#3b1a12" stroke-width="2"/><path d="M7 12.5l3.5 3.5L17.500 8.500" fill="none" stroke="#3b1a12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -63,22 +63,22 @@ function pick(k) {
   for (const b of $('who').children) { b.setAttribute('aria-pressed', b.dataset.k === k); b.querySelector('svg')?.remove(); if (save.won[b.dataset.k]) b.insertAdjacentHTML('beforeend', TICK); }
   $('about').textContent = FOLK[k].d; $('go').textContent = k === 'lotte' ? 'Play together' : `Play ${FOLK[k].n}`; faces();
 }
-function faces() { for (const b of $('who').children) { const [q, w, h] = fit(b.firstChild), k = b.dataset.k; q.fillStyle = PLACES[k].court; q.fillRect(0, 0, w, h); const s = h / 1.55; q.save(); q.translate(w * .5, h * .5); q.scale(s, s); if (k === 'lotte') { q.scale(.78, .78); for (const [n, y, f] of [['lotte', -.48, -1], ['fritz', .5, 1]]) { q.save(); q.translate(-f * .8, y); animal(q, n, { len: 3.4, f, run: 1, go: .5 }); q.restore(); } } else { q.translate(-1.75, .02); animal(q, k, { len: 4, run: 1.4, go: .5 }); } q.restore(); } }
+function faces() { for (const b of $('who').children) { const [q, w, h] = fit(b.firstChild), k = b.dataset.k; q.fillStyle = PLACES[k].court; q.fillRect(0, 0, w, h); const s = h / 1.55; q.save(); q.translate(w * .5, h * .5); q.scale(s, s); if (k === 'lotte') { q.scale(.78, .78); for (const [n, y, f] of [['lotte', -.48, -1], ['wenzel', .5, 1]]) { q.save(); q.translate(-f * .8, y); animal(q, n, { len: 3.4, f, run: 1, go: .5 }); q.restore(); } } else { q.translate(-1.75, .02); animal(q, k, { len: 4, run: 1.4, go: .5 }); } q.restore(); } }
 
-/* A dog that is too long for the poster */
+/* A weasel that is too long for the poster */
 function poster(t) {
-  const [q, w, h] = fit($('dog')); q.fillStyle = '#df6f3c'; q.fillRect(0, 0, w, h); q.fillStyle = CREAM; const th = clamp(h * .27, 44, 130), y = h - th * .88; q.globalAlpha = .9; q.fillRect(0, y - th * 1.02, w, 4); q.globalAlpha = 1; q.fillStyle = '#cf5f2f'; q.fillRect(0, y - th * 1.02 + 4, w, h);
+  const [q, w, h] = fit($('hero')); q.fillStyle = '#df6f3c'; q.fillRect(0, 0, w, h); q.fillStyle = CREAM; const th = clamp(h * .27, 44, 130), y = h - th * .88; q.globalAlpha = .9; q.fillRect(0, y - th * 1.02, w, 4); q.globalAlpha = 1; q.fillStyle = '#cf5f2f'; q.fillRect(0, y - th * 1.02 + 4, w, h);
   q.save(); q.translate((w - th * 3) / 2, y); q.scale(th, th); const len = w / th + 1, go = calm ? 0 : 1;
-  animal(q, 'fritz', { len, run: calm ? 1 : t * 11, go: .9, bend: u => go * Math.sin(u * 5 - t * 5) * .1, look: -.12 + go * Math.sin(t * 2.2) * .12, blink: t % 3.7 < .12 }); q.restore();
+  animal(q, 'wenzel', { len, run: calm ? 1 : t * 11, go: .9, bend: u => go * Math.sin(u * 5 - t * 5) * .1, look: -.12 + go * Math.sin(t * 2.2) * .12, blink: t % 3.7 < .12 }); q.restore();
   const hop = calm ? .5 : Math.abs(Math.sin(t * 2.9)); q.save(); q.translate(w - th * .5, y + th * .25 - hop * th * .75); q.scale(th, th); ball(q, 0, 0, .27, t * 4, hop * .5, 0, .12 + hop * .12); q.restore();
 }
 
 function card(kind) {
-  const p = m.p, won = p[0].score > p[1].score, n = FOLK[id].n, S1 = solo(id); let who = 'fritz', t, d, yes, next = null;
+  const p = m.p, won = p[0].score > p[1].score, n = FOLK[id].n, S1 = solo(id); let who = 'wenzel', t, d, yes, next = null;
   if (kind === 'pause') { t = 'Paused'; d = `${p[0].score} to ${p[1].score}`; yes = 'Play on'; who = null; }
-  else if (!S1) { who = won ? 'fritz' : 'lotte'; t = `${won ? 'Fritz' : 'Lotte'} wins`; d = `${Math.max(p[0].score, p[1].score)} to ${Math.min(p[0].score, p[1].score)}. Longest rally: ${m.best} hits.`; yes = 'Play again'; }
+  else if (!S1) { who = won ? 'wenzel' : 'lotte'; t = `${won ? 'Wenzel' : 'Lotte'} wins`; d = `${Math.max(p[0].score, p[1].score)} to ${Math.min(p[0].score, p[1].score)}. Longest rally: ${m.best} hits.`; yes = 'Play again'; }
   else if (won) { const first = !save.won[id], had = cup(); save.won[id] = true; save.lost[id] = 0; next = RIVALS[RIVALS.findIndex(r => r.id === id) + 1]?.id; if (!next || save.won[next]) next = RIVALS.find(r => !save.won[r.id])?.id || next; const all = cup() && !had; t = all ? 'You won the cup!' : 'You win'; d = `${p[0].score} to ${p[1].score}. ${FOLK[id].w}`; if (all && id !== 'frieda') d = `${p[0].score} to ${p[1].score}. That was the last of the seven.`; yes = next && (first || !cup()) ? `Next: ${FOLK[next].n}` : 'Play again'; if (yes === 'Play again') next = null; SOUND.win(); }
-  else { who = id; const more = (save.lost[id] || 0) < 3; save.lost[id] = (save.lost[id] || 0) + 1; t = `${n} wins`; d = `${p[1].score} to ${p[0].score}. ${more ? 'Fritz eats a sausage. He is a little longer for the next try.' : 'Fritz is as long as he can get. Try again?'}`; yes = 'Try again'; SOUND.lose(); }
+  else { who = id; const more = (save.lost[id] || 0) < 3; save.lost[id] = (save.lost[id] || 0) + 1; t = `${n} wins`; d = `${p[1].score} to ${p[0].score}. ${more ? 'Wenzel eats a baguette. He is a little longer for the next try.' : 'Wenzel is as long as he can get. Try again?'}`; yes = 'Try again'; SOUND.lose(); }
   if (kind !== 'pause') { if (m.best > save.best) { save.best = m.best; if (S1 && m.best >= 8) d += ` Your longest rally so far: ${m.best} hits.`; } keep(); }
   mode = kind === 'pause' ? 'pause' : 'over'; bar(); $('note').textContent = ''; $('card').hidden = false; $('cardT').textContent = t; $('cardP').textContent = d; $('yes').textContent = yes; $('again').hidden = kind !== 'pause'; $('all').textContent = S1 ? 'Pick a rival' : 'Back to the start';
   $('cardC').hidden = !who; if (who) star(who); $('yes').onclick = () => { wake(); kind === 'pause' ? on() : play(next || id); }; $('cardT').focus({ preventScroll: true });
@@ -133,7 +133,7 @@ function draw() {
   for (const i of [0, 1]) word(m.p[i].score, W / 2, i ? 5 : 12, 2.5 * (1 + pop[i] * .5), pop[i] > 0 ? CREAM : '#ffffffa6', !solo(id) && i && !flat ? Math.PI : 0);
   if (m.treat) treat(g, m.treat.k, m.treat.x, m.treat.y, m.treat.t, sx, sy);
   for (const i of [1, 0]) {
-    const p = m.p[i], l = look[i], up = i ? -1 : 1, k = i ? (solo(id) ? id : 'lotte') : 'fritz', f = l.f * up, b = m.balls.filter(q => !q.held).sort((a, c) => (c.y - a.y) * up)[0];
+    const p = m.p[i], l = look[i], up = i ? -1 : 1, k = i ? (solo(id) ? id : 'lotte') : 'wenzel', f = l.f * up, b = m.balls.filter(q => !q.held).sort((a, c) => (c.y - a.y) * up)[0];
     const hx = p.x + l.f * (p.len / 2 - .55); let tilt = 0; if (p.hold) tilt = -(Math.PI / 2 - Math.abs(p.hold.a)); else if (b && !p.nap) tilt = Math.atan2((b.y - LINE[i]) * up, Math.max(.8, (b.x - hx) * Math.sign(l.f || 1)));
     const kick = l.hitA * Math.exp(-l.hitT * 9) * Math.cos(l.hitT * 38) * 2.4, wave = l.go * .09 + (k === 'slim' ? .12 : 0) + (glad[i] ? .1 : 0);
     g.save(); g.translate(p.x, LINE[i]); if (i) g.rotate(Math.PI); animal(g, k, { len: p.len, f, run: l.run, go: l.go, look: tilt, nap: p.nap > 0, full: !!p.hold, glad: glad[i] > 0, blink: l.blink < 0, sx: sx * up, sy: sy * up, bend: u => { const d = (u - l.hitAt * up) / .4; return kick * Math.exp(-d * d) + Math.sin(u * 3.4 * f - l.run * .8) * wave; } }); g.restore();

@@ -71,10 +71,10 @@ export class Match {
   point(i, b) { const p = this.p[i]; p.score++; this.toward = 1 - i; this.say('point', { i, x: b.x, hits: this.hits }); if (p.score >= this.goal) { this.over = i; this.balls = []; this.treat = null; this.say('over', { i }); } }
 
   snack(dt) {
-    if (!this.treat) { if (this.hits >= 3 && (this.treatT -= dt) <= 0) { this.treat = { k: this.rnd() < .6 || this.balls.length > 1 ? 'sausage' : 'ball', x: 1.5 + this.rnd() * 7, y: 7 + this.rnd() * 3, t: 0 }; this.say('treat'); } return; }
+    if (!this.treat) { if (this.hits >= 3 && (this.treatT -= dt) <= 0) { this.treat = { k: this.rnd() < .6 || this.balls.length > 1 ? 'bread' : 'ball', x: 1.5 + this.rnd() * 7, y: 7 + this.rnd() * 3, t: 0 }; this.say('treat'); } return; }
     const q = this.treat; q.t += dt; const b = this.balls.find(b => !b.held && b.by >= 0 && Math.hypot(b.x - q.x, b.y - q.y) < .62 + R); if (!b) return;
     this.treat = null; this.treatT = 6; this.say('yum', { k: q.k, i: b.by, x: q.x, y: q.y });
-    if (q.k === 'sausage') this.p[b.by].long = 12; else { const n = { ...b, vx: Math.abs(b.vx) < 1.5 ? 4 : -b.vx, s: b.s, c: 0 }; this.balls.push(n); this.think(n); }
+    if (q.k === 'bread') this.p[b.by].long = 12; else { const n = { ...b, vx: Math.abs(b.vx) < 1.5 ? 4 : -b.vx, s: b.s, c: 0 }; this.balls.push(n); this.think(n); }
   }
 
   /* ---------- The rival ---------- */
