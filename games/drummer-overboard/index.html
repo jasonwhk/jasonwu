@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Drummer Overboard</title>
+    <meta name="claude:search" content="A steady beat game. A duck drums the pace on a dragon boat full of cats, falls into the river, and the player keeps the paddles going in silence by tapping. When the duck climbs back and drums again, the game shows how far the beat had drifted. Six rivers from slow to fast plus an open sea where the silence keeps growing. Also an inner clock or tempo trainer, like a metronome that drops out.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f9d9a">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All rivers</button>
+    </header>
+    <div id="view"><svg id="river" role="img" aria-label="Cats paddling a dragon boat. Tap anywhere to paddle."></svg><div id="title"><h1>Drummer Overboard</h1><p>The duck drums, the cats paddle. Then the duck falls in, and you keep the beat.</p></div></div>
+    <main id="menu">
+      <ol id="rivers"></ol>
+      <button id="timingOpen">Check my timing</button>
+    </main>
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <p id="msg" role="status"></p>
+      <svg id="wake" viewBox="0 0 360 92" aria-hidden="true"></svg>
+      <div id="act"><button id="main"></button><button id="second"></button></div>
+    </main>
+    <script src="beat.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
