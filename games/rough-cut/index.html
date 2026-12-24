@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Rough Cut</title>
+    <meta name="claude:search" content="An arcade space rocks shooter like Asteroids, for phones and keyboards. A mole in a little red ship cuts drifting rocks open along the path of each shot, and they are agate, malachite, amethyst and other stones inside. Collect the gems before a magpie takes them. Endless waves and a best score.">
+    <meta name="description" content="Slice drifting space rocks open, collect the gems inside and keep them from the magpie. An arcade shooter for thumbs or a keyboard.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#152347">
+    <link rel="preload" href="gotisch.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="grenze.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <p id="score" aria-label="Score">0</p>
+      <div><button id="sound"></button><button id="pause">Pause</button></div>
+    </header>
+    <main>
+      <canvas id="sky" role="img" aria-label="Space rocks drifting over a star chart"></canvas>
+      <div id="hud" hidden><span id="lives"></span><span id="gems"></span></div>
+      <p id="call" role="status"><b></b><span></span></p>
+    </main>
+    <div id="pads" hidden>
+      <div id="stick" aria-label="Steer"><i></i></div>
+      <button id="jump" aria-label="Jump to a random place">Jump</button>
+      <div id="fire" role="button" aria-label="Fire">Fire</div>
+    </div>
+    <section id="menu">
+      <div>
+        <h1 id="title" tabindex="-1">Rough Cut</h1>
+        <p id="text"></p>
+        <p id="keys"></p>
+        <button id="go">Play</button>
+        <button id="quit" hidden>End this game</button>
+      </div>
+    </section>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
