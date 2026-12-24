@@ -1,0 +1,56 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Chango;src:url(fonts/chango.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--left:#ffc93c;--right:#79c6f7;--ink:#2b1524;--pink:#d81e5b;--orange:#ff6a13;--fur:#b9431f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:linear-gradient(90deg,var(--left) 50%,var(--right) 50%) fixed}
+body{margin:0 auto;max-width:1104px;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px;color:var(--ink);font:500 17px/1.35 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,#where,#tricks b{font-family:Chango,Figtree,sans-serif;font-weight:400;line-height:1;margin:0}
+p,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,select{font:inherit;color:inherit;border:0;min-height:44px;touch-action:manipulation}
+button{background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px}
+#where{font-size:19px}
+#out,#leave{margin-left:auto;font-weight:600;text-decoration:underline;padding:10px 0 10px 14px}
+#cover h1{font-size:clamp(42px,12.4vw,66px);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#cover h1 span:first-child{text-align:right}
+#cover p{font-size:18px;font-weight:600;text-align:center;text-wrap:balance;background:#fff;border-radius:18px;padding:12px 16px}
+#poster{display:block;width:100%;max-height:44dvh;margin:4px auto -6px}
+#tricks{margin-top:10px;display:grid;gap:8px}
+#tricks button{width:100%;display:grid;grid-template-columns:52px 52px minmax(0,1fr) auto;align-items:center;background:#fff;border-radius:18px;overflow:hidden;text-align:left;min-height:62px}
+#tricks b{font-size:26px;align-self:stretch;display:grid;place-items:center;color:#fff;background:var(--pink)}
+#tricks b+b{background:var(--orange);color:var(--ink)}
+#tricks div{padding:8px 12px}
+#tricks h2{font-size:17px;line-height:1.1}
+#tricks span{font-size:15px;line-height:1.25;display:block;margin-top:2px}
+#tricks .got{display:flex;gap:2px;padding-right:12px;margin:0}
+#tricks svg{width:19px;fill:none;stroke:var(--ink);stroke-width:1.8}
+#tricks .on{fill:var(--orange)}
+#tricks .next{box-shadow:0 0 0 4px var(--ink)}
+#settings{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 0 18px}
+#settings>*{background:#fff;border-radius:18px;padding:0 14px;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600}
+select{background:none;font-weight:500}
+#game{flex:1;display:flex;flex-direction:column;align-items:center}
+#strip{width:100%;max-width:520px;background:#fff;border-radius:18px;font:700 14px Figtree,sans-serif}
+#msg{min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.25;font-weight:700;text-wrap:balance;padding:6px 0;max-width:30em}
+#stage{flex:1 1 320px;width:100%;min-height:300px;overflow:visible}
+#game,#stage{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.live,.live *{touch-action:none}
+#act{width:100%;max-width:520px;display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding-bottom:max(12px,env(safe-area-inset-bottom));box-sizing:content-box}
+#act.off{visibility:hidden}
+#act button{flex:1 1 auto;min-height:58px;border-radius:18px;padding:0 16px;font-weight:700;font-size:17px;background:#fff}
+#act #main{background:var(--ink);color:#fff;flex-basis:28%}
+@media(min-width:820px){
+  #menu{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  #cover h1{display:block;font-size:76px}#cover h1 span{display:block;text-align:left!important}
+  #tricks{margin:0}#tricks button{min-height:56px}
+}
+#timing{width:min(420px,calc(100vw - 32px));border:0;border-radius:24px;padding:22px;background:#fff;color:var(--ink)}
+#timing::backdrop{background:#2b1524d0}
+#timing h2{font-size:22px}
+#timing p{margin:12px 0;min-height:5.4em}
+#timingTap{width:100%;min-height:110px;border-radius:18px;background:var(--orange);font-weight:700;font-size:22px;touch-action:none}
+#timing div{display:flex;justify-content:space-between;margin-top:8px}
+#timing div button{text-decoration:underline;font-weight:600}
