@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>The Moth Picture Show</title>
+    <meta name="claude:search" content="A lens and light puzzle game that teaches refraction. The player runs a cinema for moths and slides lenses, prisms and water around a workbench until a blurry hidden picture comes into focus. 20 levels on focal length, Snell's law, total internal reflection, glasses, zoom and coloured edges. The 20 pictures together make a silent film about a moth who flies to the moon in a teapot.">
+    <meta name="description" content="Run a cinema for moths. Move lenses, prisms and water until the hidden picture is sharp. 20 puzzles that teach how glass bends light.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#35123f">
+    <link rel="preload" href="sansita.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>The Moth Picture Show</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main>
+      <canvas id="house" role="img" aria-label="The cinema screen, with moths watching"></canvas>
+      <canvas id="bench" role="img" aria-label="The workbench, seen from the side: lantern, glass and screen"></canvas>
+    </main>
+    <footer>
+      <div id="text"><h2 id="name"></h2><p id="msg" role="status"></p></div>
+      <div id="knobs"></div>
+      <div id="act" hidden><button id="next"></button></div>
+      <div id="tools"><button id="levelsB">Pictures</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+      <p id="heard" class="quiet" aria-live="polite"></p>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Pictures</h2>
+      <div id="list"></div>
+      <div class="pair"><button id="film">Watch the film so far</button><button id="free">Open bench</button></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>Running the show</h2>
+      <ul>
+        <li><b>Drag</b> any glass that has a yellow grip. The round knobs turn things.</li>
+        <li><b>The bench</b> shows the show from the side. Pink light comes from the top of the picture, yellow from the middle, blue from the bottom.</li>
+        <li><b>A sharp picture</b> needs all rays of one colour to meet again right on the screen. Pink should end up at the top.</li>
+        <li><b>Nearly there?</b> Let go and the last bit happens by itself.</li>
+        <li><b>A gold ring</b> on the screen shows where the picture has to be, and how big.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>Blocks, prisms and water bend each ray by Snell’s law. The blur is worked out from the rays that reach the screen.</p>
+      <p>The lenses are better than real ones: they have no blur of their own at the rim. The colour spread in “Coloured edges” is larger than in real glass, so that you can see it. The faint reflections that every glass surface makes are left out.</p>
+      <p class="keys">Keyboard: press Tab to pick a control, then use the arrow keys.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
