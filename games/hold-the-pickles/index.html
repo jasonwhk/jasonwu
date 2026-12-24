@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Hold the Pickles</title>
+    <meta name="claude:search" content="A classic barrel climbing arcade game for phones and keyboards. Olive, a cook in a paper hat, climbs ladders and jumps rolling pickle barrels to get a stolen sandwich back from Bruce the moose. Six stages with baguette ramps, soup on conveyor belts, dumbwaiter lifts, swinging hams and a giant club sandwich.">
+    <meta name="description" content="A moose has stolen lunch. Jump his pickle barrels, climb six stages and get the sandwich back.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#14342b">
+    <link rel="preload" href="sonsie-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Hold the Pickles</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <div id="hud">
+      <p>Score <b id="score">0</b></p>
+      <p>Bonus <b id="bonus">5000</b></p>
+      <p id="lives" role="img" aria-label="3 lives"></p>
+      <button id="pause">Pause</button>
+    </div>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="Olive the cook at the bottom of a tall kitchen, Bruce the moose at the top with a sandwich"></canvas>
+      <section id="card">
+        <h2 id="name" role="status"></h2>
+        <p id="msg"></p>
+        <button id="go">Start</button>
+        <div id="more"><button id="levelsB">Stages</button><button id="helpB">How to play</button></div>
+      </section>
+    </main>
+    <footer id="controls">
+      <div id="pad" aria-hidden="true"><svg viewBox="0 0 200 150"><path d="M75 4h50a9 9 0 0 1 9 9v32h53a9 9 0 0 1 9 9v42a9 9 0 0 1-9 9h-53v32a9 9 0 0 1-9 9H75a9 9 0 0 1-9-9v-32H13a9 9 0 0 1-9-9V54a9 9 0 0 1 9-9h53V13a9 9 0 0 1 9-9z"/><g><path data-d="up" d="M100 15l15 20H85z"/><path data-d="down" d="M100 135l15-20H85z"/><path data-d="left" d="M18 75l22-16v32z"/><path data-d="right" d="M182 75l-22-16v32z"/></g></svg></div>
+      <button id="jump" aria-label="Jump">Jump</button>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Stages</h2>
+      <div id="list"></div>
+      <p id="best"></p>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <p>Bruce the moose has taken table nine’s sandwich up to the roof. Climb up and touch it.</p>
+      <ul>
+        <li><b>Move</b> by sliding your thumb on the cross. Up and down climb the white ladders. Ladders with a gap are only good for barrels.</li>
+        <li><b>Jump</b> over barrels, soup and chilis for 100 points each.</li>
+        <li><b>The rolling pin</b> squashes everything for nine seconds. You can’t jump or climb while you swing it.</li>
+        <li><b>Snacks</b> are worth 500. The bonus shrinks while you wait, and 10,000 points earn an extra life.</li>
+        <li><b>Don’t fall</b> further than one floor.</li>
+        <li>On a keyboard, use the arrow keys, the space bar to jump and P to pause.</li>
+      </ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
