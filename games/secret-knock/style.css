@@ -1,0 +1,58 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#3a1a48;--deep:#27102f;--lamp:#ffd76a;--ink:#27102f;--wall:#a8435a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--night);color:#fff;font:500 17px/1.35 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,#where{font-family:Caprasimo,Figtree,serif;font-weight:400;line-height:1;margin:0}
+p,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;min-height:44px;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px;width:100%;max-width:1072px;margin:0 auto;padding:0 16px}
+#where{font-size:22px}
+#out,#leave{margin-left:auto;font-weight:600;text-decoration:underline;padding:10px 0 10px 14px}
+
+#menu{width:100%;max-width:1072px;margin:0 auto;padding:0 16px 20px}
+#menu h1{font-size:clamp(48px,13.5vw,84px);color:var(--lamp)}
+#menu>p{font-size:19px;font-weight:600;margin:10px 0 16px;text-wrap:balance}
+#street{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(150px,21%),1fr));gap:0;margin:0 -16px;background:var(--deep)}
+#street button{display:block;width:100%;text-align:center;padding:0 0 12px;background:var(--c)}
+#street svg{display:block;width:100%}
+#street h2{font-size:19px;padding:8px 6px 3px}
+#street span{font-size:15px;display:block;min-height:1.35em}
+#street button:focus-visible{outline-offset:-5px}
+#endless{width:100%;margin-top:14px;min-height:62px;border-radius:14px;background:var(--lamp);color:var(--ink);font-weight:700;font-size:18px}
+#endless small{display:block;font-size:15px;font-weight:500}
+#settings{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding-top:10px}
+#settings label{display:flex;align-items:center;gap:10px;min-height:44px}
+#settings input{width:22px;height:22px;margin:0;accent-color:var(--lamp)}
+#settings button{text-decoration:underline;font-weight:600}
+
+#game{flex:1;display:flex;flex-direction:column}
+#house{overflow:hidden;flex:1;min-height:320px;position:relative;background:var(--wall)}
+#door{overflow:visible;position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#door .pad{cursor:pointer}
+#door text{font-family:Caprasimo,serif}
+#door .glow{opacity:0;transition:opacity .18s}
+#door .on .glow{opacity:.75;transition:none}
+#foot{background:var(--deep);padding:8px max(16px,calc(50vw - 300px)) max(16px,env(safe-area-inset-bottom))}
+#strip{display:block;width:100%;max-width:560px;margin:0 auto}
+#msg{min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;line-height:1.3;font-weight:600;text-wrap:balance}
+#act{display:grid;grid-template-columns:1fr auto;gap:10px;min-height:56px}
+#act.off{visibility:hidden}
+#act button{min-height:56px;border-radius:14px;padding:0 20px;font-weight:700;font-size:18px;background:var(--lamp);color:var(--ink)}
+#act #second{background:var(--night);color:#fff}
+#act #second[hidden]~*,#act button:has(+[hidden]){grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){
+  #leafs{transition:transform .7s cubic-bezier(.5,0,.3,1);transform-origin:95px 0}
+  .bolt{transition:transform .25s}
+}
+#timing{width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:22px;background:#fff;color:var(--ink)}
+#timing::backdrop{background:#160819d0}
+#timing h2{font-size:26px}
+#timing p{margin:12px 0;min-height:5.4em}
+#timingTap{width:100%;min-height:110px;border-radius:14px;background:var(--lamp);font-weight:700;font-size:22px;touch-action:none}
+#timing div{display:flex;justify-content:space-between;margin-top:8px}
+#timing div button{text-decoration:underline;font-weight:600}
