@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=14';
-import {choose} from './style.js?v=14';
-import {MARKS,turn} from './marks.js?v=14';
+import {plan,pick,nameOf} from './plan.js?v=15';
+import {choose} from './style.js?v=15';
+import {MARKS,turn} from './marks.js?v=15';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -71,7 +71,18 @@ async function atlas(z,X,Y){const L=await small(z,X,Y,['water','boundary','trans
 async function street(u,v){const seek=async(z,r)=>{const n=2**z,X=floor(u*n),Y=floor(v*n),A=[];let b=null,bd=1e9;for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)if(Y+j>=0&&Y+j<n)A.push([X+i,Y+j]);
   await Promise.all(A.map(async([x,y])=>{const L=await small(z,((x%n)+n)%n,y,['transportation']);for(const f of L.transportation||[]){if(f.t!=2||f.p.brunnel||!/^(primary|secondary|tertiary|minor)$/.test(f.p.class)&&!(z<9&&f.p.class=='trunk'))continue;for(const g of f.g)for(let i=1;i<g.length;i++){const[a0,b0]=g[i-1],[a1,b1]=g[i],p=(a0+a1)/2,q=(b0+b1)/2;if(p<0||q<0||p>=1||q>=1)continue;const d=hypot(x+p-u*n,y+q-v*n);if(d<bd){bd=d;b=[(((x+p)/n)%1+1)%1,(y+q)/n];}}}}));return b;};
  const u0=u,v0=v;if(await seek(14,0))return[u,v];let b=await seek(14,1);if(b)return b;for(const z of[11,8,6,4]){b=await seek(z,1);if(!b)continue;[u,v]=b;b=await seek(14,1);if(b)return b;[u,v]=[u0,v0];}return null;}
-async function long(d){if(d.url&&!CFG)CFG={tiles:d.url};if(d.atlas)return atlas(...d.atlas);if(d.street)return street(...d.street);if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
+// the land as seen from an airplane: one square of zoom 12 as a painted picture, with coarse heights
+async function carpet(X,Y,R,soil){const L=await small(12,X,Y,['landcover','landuse','park','water','waterway','transportation','aeroway']),c=new OffscreenCanvas(R,R),g=c.getContext('2d'),k=R/512,path=G=>{g.beginPath();for(const r of G)r.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]*R,p[1]*R));},fill=(n,col)=>{for(const f of L[n]||[]){if(f.t!=3)continue;const q=col(f.p);if(!q)continue;path(f.g);g.fillStyle=q;g.fill();}};let s=X*7919+Y*104729+1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ const bare=soil?.a>.4,base=bare?'rgb('+soil.c.map(v=>round(255*min(1,v*1.05)**.4545)).join()+')':'#7c8650';g.fillStyle=base;g.fillRect(0,0,R,R);
+ // small blocks of roofs, streets between them
+ const P=new OffscreenCanvas(64,64),h=P.getContext('2d');h.fillStyle='#8d857c';h.fillRect(0,0,64,64);for(let y=0;y<64;y+=5)for(let x=0;x<64;x+=5){h.fillStyle=['#a5654c','#8f5a48','#b9ab9c','#6d6869','#d1c6b8','#77805a','#6c7a4e'][floor(rnd()*7)];h.fillRect(x+rnd()*1.5,y+rnd()*1.5,2+rnd()*2,2+rnd()*2);}const town=g.createPattern(P,'repeat');
+ if(!bare)fill('landcover',p=>({wood:'#4d6034',farmland:'#94935c',grass:'#73854a',wetland:'#66754c',sand:'#cbb88e',ice:'#e8eef4',rock:'#8b8379'})[p.class]);fill('park',()=>bare?null:'#6d824688');
+ fill('landuse',p=>/residential|suburb|quarter|neighbourhood|commercial|retail/.test(p.class)?town:/industrial|railway|military|bus_station/.test(p.class)?'#9b938b':/cemetery|pitch|playground|stadium/.test(p.class)?'#6f8a4a':null);
+ fill('water',p=>p.brunnel=='tunnel'?null:'#46647f');g.lineCap=g.lineJoin='round';const line=(n,f_)=>{for(const f of L[n]||[]){if(f.t!=2||f.p.brunnel=='tunnel')continue;const q=f_(f.p);if(!q)continue;path(f.g);g.strokeStyle=q[0];g.lineWidth=q[1]*k;g.stroke();}};line('waterway',p=>['#46647f',p.class=='river'?1.6:.8]);line('aeroway',p=>p.class=='runway'?['#6d6a6c',4]:['#7d7a7a',1.4]);
+ line('transportation',p=>({minor:['#8f8a86',.7],tertiary:['#8a8583',.9],secondary:['#827d7d',1.2],primary:['#7a7677',1.5],trunk:['#726e70',2],motorway:['#6b686b',2.6]})[p.class]||(p.class=='rail'?['#5f5752',.8]:null));
+ const N=32,H=new Float32Array((N+1)**2);if(CFG.dem){const d=await demTile(X,Y);for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)H[j*(N+1)+i]=d[min(255,j*8)*256+min(255,i*8)]-CFG.e0;}
+ return{img:c.transferToImageBitmap(),h:H};}
+async function long(d){if(d.url&&!CFG)CFG={tiles:d.url};if(d.carpet)return carpet(...d.carpet);if(d.atlas)return atlas(...d.atlas);if(d.street)return street(...d.street);if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
  // every town and village of one square
  const[z,X,Y]=d.towns,n=2**z,L=await small(z,X,Y,['place']);return(L.place||[]).filter(f=>/^(city|town|village)$/.test(f.p.class)&&nameOf(f.p)&&f.g[0]?.[0]).map(f=>({name:nameOf(f.p),c:f.p.class,u:(X+f.g[0][0][0])/n,v:(Y+f.g[0][0][1])/n}));}
 async function net(X,Y){const L=readTile(await load(X,Y),new Set(['building','transportation','transportation_name'])),F=k=>L[k]||[],s=streets(F,CFG.ts);return graph(s.roads.concat(s.deep),s.nameAt,CFG.ts,dense(F('building')),s.walk);}
@@ -199,6 +210,6 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,CN,trees:new Float32Array(tr),wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
  const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
 self.onmessage=async e=>{const d=e.data;if(d.cfg){CFG=d.cfg;dem.clear();return;}if(d.probe){try{const a=await demTile(floor(d.probe[0]),floor(d.probe[1]));postMessage({probe:a[floor(d.probe[1]%1*256)*256+floor(d.probe[0]%1*256)]});}catch(x){postMessage({probe:null});}return;}
- if(d.long){try{postMessage({long:d.long,r:await long(d)});}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
+ if(d.long){try{const r=await long(d);postMessage({long:d.long,r},r?.img?[r.img]:[]);}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
  if(d.net){try{const g=await net(d.X,d.Y);postMessage({net:d.net,g},[g.n.buffer,g.e.buffer]);}catch(x){postMessage({net:d.net,err:String(x)});}return;}
  try{const[o,t]=await build(d.X,d.Y);postMessage({id:d.id,o},t);}catch(x){postMessage({id:d.id,err:String(x.stack||x),X:d.X,Y:d.Y});}};
