@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Rain Check</title>
+    <meta name="claude:search" content="An arcade game in the spirit of Missile Command, set on a beach. Rain falls on six sandcastles and three crabs throw parasols that pop open in the sky. The player taps ahead of the drops, chains splashes for points and saves parasols. With drops that split, gulls with buckets and storm clouds that dodge. Endless waves and a best score.">
+    <meta name="description" content="Six sandcastles, three crabs and a lot of rain. Tap the sky to throw parasols and keep the castles dry.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#083f4b">
+    <link rel="preload" href="oi.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <p id="hud" hidden><b id="score">0</b><span id="where"></span></p>
+      <button id="pause" hidden>Pause</button>
+    </header>
+    <main>
+      <canvas id="view" tabindex="0" role="application" aria-label="The beach and the sky. Arrow keys move the target, space throws a parasol, 1, 2 and 3 pick a crab, P pauses."></canvas>
+      <p id="note" role="status"></p>
+      <section id="cover">
+        <h1 id="title">Rain Check</h1>
+        <p id="line">Keep the sandcastles dry.</p>
+        <p id="best"></p>
+        <button id="play" class="main">Play</button>
+        <button id="how">How to play</button>
+      </section>
+    </main>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <button id="resume" class="main">Keep playing</button>
+      <ul>
+        <li><canvas data-k="top"></canvas><p><b>Tap the sky</b> and the nearest crab throws a parasol there. It needs a moment to arrive, so tap ahead of the drop.</p></li>
+        <li><canvas data-k="drop"></canvas><p><b>Splashes count too.</b> A stopped drop can take others with it. Every catch in a row is worth more.</p></li>
+        <li><canvas data-k="crab"></canvas><p><b>Ten parasols per crab,</b> new ones after every shower. A soaked crab sits out the rest of it.</p></li>
+        <li><canvas data-k="big"></canvas><p><b>Fat drops split.</b> Get them while they are high.</p></li>
+        <li><canvas data-k="gull"></canvas><p><b>Gulls</b> tip out buckets on the way past.</p></li>
+        <li><canvas data-k="cloud"></canvas><p><b>Storm clouds dodge.</b> Open a parasol right on top of them.</p></li>
+      </ul>
+      <p>Dry castles and spare parasols give extra points. Collect enough and the crabs build a castle back up. When all six are gone, it’s over.</p>
+      <p class="keys">Keyboard: arrow keys move the target, space throws, 1, 2 and 3 pick the crab, P pauses.</p>
+      <div class="two"><button id="sound" aria-pressed="true">Sound on</button><button id="again">Start over</button></div>
+      <button id="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
