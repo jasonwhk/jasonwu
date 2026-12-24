@@ -1,11 +1,14 @@
 // The airplane: take off from any street, fly over the city, fly to any place on earth and land again.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=18';
 const $=id=>document.getElementById(id),{PI,sin,cos,atan2,asin,hypot,min,max,abs,exp,floor,round,sqrt,log2}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),RAD=PI/180;
-// speeds in m/s; beyond HOP metres a flight goes above the clouds and comes out near its destination
-const SLOW=30,CRUISE=62,FAST=135,CEIL=2600,HOP=15000,NEAR=3600;
-const km=d=>d<950?max(10,round(d/10)*10)+' m':d<9950?(d/1000).toFixed(1)+' km':round(d/1000).toLocaleString('en')+' km';
+// speeds in m/s; a flight of more than HOP metres is a trip with checkpoints, flown the whole way
+const SLOW=30,CRUISE=62,FAST=135,CEIL=2600,HOP=15000,NEAR=3600,WARP={1:135,2:270,4:540,99:1500},PASS={1:105,2:150,4:210,99:220};
+const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e;},KEY='city-flight';
+// daylight on a long flight, as parts of 1600 km
+const DAY=[[.4,'day'],[.55,'dusk'],[.72,'night'],[.82,'dawn'],[1,'day']];
 
 // ---------- the machine: a small float plane, nose towards -z, floats at y=0
 function build(paint,glow){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.5,...o}),cream=M('#f6ecdc'),dark=M('#23202a'),glass=M('#16202c',{metalness:.7,roughness:.12,envMapIntensity:1.8});
@@ -35,7 +38,7 @@ function build(paint,glow){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshStan
  g.userData={prop,pb,disc};g.rotation.order='YXZ';return g;}
 
 export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,wetAt,level,walls,surf,long,toW,toU,lat,lon,mx,my,note,chime,show,thud,go,fogBase}=X;
- let on=false,phase='',t=0,v=0,bank=0,pitch=0,dest=null,auto=false,ground=false,L=null,spin=0,bumpT=0,moving=false,fast=0,slow=0,told=false,hudT=0,shown='',warn=0,circ=0,cloud=0,calm=0;
+ let on=false,phase='',t=0,v=0,bank=0,pitch=0,dest=null,auto=false,ground=false,L=null,spin=0,bumpT=0,moving=false,fast=0,slow=0,told=false,hudT=0,shown='',warn=0,circ=0,calm=0,Tr=null,aim=null,warp=1,saveT=0,miniT=0,townT=0,shifting=false,plan=0,town='';const TW=new Map();
  let g=null;const blob=new THREE.Mesh(new THREE.PlaneGeometry(13,10).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:X.glow,color:0,transparent:true,depthWrite:false}));blob.renderOrder=3;blob.visible=false;scene.add(blob);
  const fx=()=>-sin(S.h),fz=()=>-cos(S.h);
  // ---------- the land further out: map squares of about six kilometres, painted flat, under and beyond the real streets
@@ -43,15 +46,17 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
  const cell=(x,z)=>[floor((W.X+(x+W.fx)/W.ts)/4),floor((W.Y+(z+W.fy)/W.ts)/4)];
  const org=c=>[(c.x*4-W.X)*W.ts-W.fx,(c.y*4-W.Y)*W.ts-W.fy];
  function carpetH(x,z){const[a,b]=cell(x,z),c=C.get(a+','+b);if(!c?.h)return null;const[ox,oz]=org(c),u=clamp((x-ox)/W.ts/4*N,0,N-.001),w=clamp((z-oz)/W.ts/4*N,0,N-.001),i=floor(u),j=floor(w),k=j*(N+1)+i,p=u-i,q=w-j;return lerp(lerp(c.h[k],c.h[k+1],p),lerp(c.h[k+N+1],c.h[k+N+2],p),q);}
- function carpet(){const ax=S.x+S.vx*14,az=S.z+S.vz*14,[a,b]=cell(ax,az),side=W.ts*4;for(const c of C.values()){const[ox,oz]=org(c),d=hypot(ox+side/2-S.x,oz+side/2-S.z);if(d>side*2.4){C.delete(c.k);free(c);}}
+ function carpet(){const la=min(14,9000/max(1,v)),ax=S.x+S.vx*la,az=S.z+S.vz*la,[a,b]=cell(ax,az),side=W.ts*4;for(const c of C.values()){const[ox,oz]=org(c),d=hypot(ox+side/2-S.x,oz+side/2-S.z);if(d>side*2.4){C.delete(c.k);free(c);}}
   let best=null,bd=1e9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const x=a+i,y=b+j,k=x+','+y;if(y<0||y>4095)continue;const o=C.get(k);if(o&&!(o.st=='err'&&performance.now()>o.again))continue;const[ox,oz]=org({x,y}),d=hypot(ox+side/2-ax,oz+side/2-az);if(d<bd){bd=d;best={k,x,y,n:o?.n||0};}}
-  if(best&&cbusy<2){const c=best,my_=cgen;C.set(c.k,c);cbusy++;long({carpet:[((c.x%4096)+4096)%4096,c.y,touch?512:1024,X.soil()]}).then(r=>{cbusy--;if(my_!=cgen||C.get(c.k)!=c){r?.img.close();return;}if(!r){c.st='err';c.n++;c.again=performance.now()+2000*c.n;return;}lay(c,r);});}
+  if(best&&cbusy<(v>300?4:2)){const c=best,my_=cgen;C.set(c.k,c);cbusy++;long({carpet:[((c.x%4096)+4096)%4096,c.y,touch?512:1024,X.soil()]}).then(r=>{cbusy--;if(my_!=cgen||C.get(c.k)!=c){r?.img.close();return;}if(!r){c.st='err';c.n++;c.again=performance.now()+2000*c.n;return;}lay(c,r);});}
   // where the real squares stand, the painted land makes room
   for(const c of C.values())if(c.m)for(let j=0;j<4;j++)for(let i=0;i<4;i++){const q=T.get(c.x*4+i+','+(c.y*4+j));c.mask[j*4+i]=q?.solid?1:0;}}
  function lay(c,r){c.h=r.h;c.low=r.h.reduce((a,b)=>min(a,b),1e9);const s=W.ts*4,P=new Float32Array((N+1)**2*3),U=new Float32Array((N+1)**2*2),I=[];for(let j=0,k=0;j<=N;j++)for(let i=0;i<=N;i++,k++){P.set([i/N*s,r.h[k]-2,j/N*s],k*3);U.set([i/N,j/N],k*2);if(i<N&&j<N)I.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2);}
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('uv',new THREE.BufferAttribute(U,2));q.setIndex(I);q.computeVertexNormals();const x=new THREE.Texture(r.img);x.flipY=false;x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;x.onUpdate=()=>{r.img.close();x.onUpdate=null;};x.needsUpdate=true;
-  c.mask=new Float32Array(16);const m=new THREE.MeshStandardMaterial({map:x,roughness:1});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uM[16];').replace('#include <map_fragment>','ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;\n#include <map_fragment>');};m.customProgramCacheKey=()=>'carpet';
+  c.mask=new Float32Array(16);c.s0=s;const m=new THREE.MeshStandardMaterial({map:x,roughness:1});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uM[16];').replace('#include <map_fragment>','ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;\n#include <map_fragment>');};m.customProgramCacheKey=()=>'carpet';
   c.m=new THREE.Mesh(q,m);const[ox,oz]=org(c);c.m.position.set(ox,0,oz);c.m.renderOrder=-9.2;c.m.matrixAutoUpdate=false;c.m.updateMatrix();c.x_=x;scene.add(c.m);c.st='ok';}
+ // the origin has moved: the painted land stays where it is on the globe
+ function relay(){for(const c of C.values())if(c.m){const[ox,oz]=org(c),k=W.ts*4/c.s0;c.mask.fill(0);c.m.scale.set(k,1,k);c.m.position.set(ox,0,oz);c.m.updateMatrix();}}
  function free(c){if(!c.m)return;scene.remove(c.m);c.m.geometry.dispose();c.m.material.dispose();c.x_.dispose();c.m=null;}
  function strip(){cgen++;for(const c of C.values())free(c);C.clear();}
  const low=()=>{let y=1e9;for(const c of C.values())if(c.low<y)y=c.low;return y;};
@@ -59,11 +64,11 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
  function gy(x,z){const q=X.tileAt(x,z);if(q?.HG&&q.o){const h=H(x,z);return wetAt(x,z)?level(q,h):h;}return carpetH(x,z)??(ground?S.y:min(S.y,X.last??0));}
 
  // ---------- up and away
- const legs=o=>{document.body.classList.toggle('fly',o);for(const i of['stick','fastB','slowB'])show(i,o);if(!o){fast=slow=0;for(const i of['fastB','slowB'])$(i).classList.remove('on');stick.x=stick.y=0;}};
+ const legs=o=>{document.body.classList.toggle('fly',o);for(const i of['stick','fastB','slowB'])show(i,o);document.body.classList.remove('airtrip','selfair');show('fast',false);if(!o){fast=slow=0;for(const i of['fastB','slowB'])$(i).classList.remove('on');stick.x=stick.y=0;}};
  function begin(){if(!g){g=build(X.paint(),X.glow);scene.add(g);}on=S.plane=S.fly=true;S.nr=null;S.wet=false;g.visible=blob.visible=true;X.car().visible=false;legs(true);bank=pitch=0;ground=false;L=null;X.snap();$('door').textContent='Land';show('door',true);$('street').firstChild.textContent='In the air';X.street('');}
  function launch(){if(on||moving||S.deep||S.foot||S.sunk)return false;const trip=X.trip(),was=trip.on;if(trip.live)trip.leave();nav.setAuto(false);nav.stop();X.setFast(1);begin();phase='up';t=0;v=max(9,abs(S.vf||0)*.8);auto=false;dest=null;thud(.5);if(!told||was){told=true;note('Up you go',was?'Your road trip waits. Carry on with it from Go to.':touch?'Stick: up climbs, down dives, sideways turns':'Up climbs, down dives, left and right turn. Shift is faster, Space slower',5);}return true;}
  // back to being a car, on the street where the plane has come down
- function end(){if(!on)return;on=S.plane=S.fly=false;phase='';auto=false;dest=null;legs(false);if(g)g.visible=false;blob.visible=false;X.car().visible=true;strip();X.fog(null);panel(false);$('auto').classList.remove('on');S.shake=0;S.vy=S.roll=S.pitch=S.yaw=S.steer=S.slip=0;X.snap();}
+ function end(){if(!on)return;if(Tr){save();Tr=null;show('over',false);document.body.classList.remove('tripping');}aim=null;mark_(1);on=S.plane=S.fly=false;phase='';auto=false;dest=null;legs(false);if(g)g.visible=false;blob.visible=false;X.car().visible=true;strip();X.fog(null);panel(false);$('auto').classList.remove('on');S.shake=0;S.vy=S.roll=S.pitch=S.yaw=S.steer=S.slip=0;X.snap();}
  function settle(q,sp=0){const e=q.e,A=nav.nodes[e.a],B=nav.nodes[e.b],l=e.l||1,ux=(B.x-A.x)/l,uz=(B.z-A.z)/l,o=X.side()*(e.r.o?0:min(e.r.w/4,2.4)),x=q.x-uz*o,z=q.z+ux*o;end();X.onStreet(x,z,surf(e.r,x,z),atan2(-ux,-uz),sp);}
  const spot=(x,z)=>nav.snaps(x,z,e=>e.r.t?1e5:e.r.b?500:e.r.k<2||e.r.k>5||e.r.l?120:0,3).find(q=>!q.e.r.t);
  function land(){if(!on||phase=='down'||moving)return;const near=dest&&hypot(dest.x-S.x,dest.z-S.z)<1500,q=(near&&spot(dest.x,dest.z))||(ground?spot(S.x,S.z):spot(S.x+fx()*250,S.z+fz()*250)||spot(S.x,S.z));
@@ -72,22 +77,22 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
   const A=nav.nodes[q.e.a],B=nav.nodes[q.e.b],l=q.e.l||1;let ux=(B.x-A.x)/l,uz=(B.z-A.z)/l,flip=false;if(!q.e.r.o&&ux*(q.x-S.x)+uz*(q.z-S.z)<0){ux=-ux;uz=-uz;flip=true;}const o=X.side()*(q.e.r.o?0:min(q.e.r.w/4,2.4)),x=q.x-uz*o,z=q.z+ux*o,y=surf(q.e.r,x,z),d=hypot(x-S.x,z-S.z),up=max(0,S.y-y),c=min(130,40+d*.3);
   const T_=clamp(max(d/50,up/45),3.4,15),k=clamp(v*T_/4.8,25,900);L={q,flip,ux,uz,p:[[S.x,S.y,S.z],[S.x+fx()*k,S.y+min(20,up*.1),S.z+fz()*k],[x-ux*c,y+min(max(40,up*.35),110),z-uz*c],[x,y,z]],T:T_,arrive:near?dest:null};phase='down';t=0;ground=false;if(near)panel(false);for(const c of streets.TR)if(hypot(c.x-x,c.z-z)<14)streets.lose(c);}
  function glide(dt){t+=dt;const k=min(1,t/L.T),u=1-(1-k)**1.6,m=1-u,[a,b,c,d]=L.p,f=i=>m*m*m*a[i]+3*m*m*u*b[i]+3*m*u*u*c[i]+u*u*u*d[i],ox=S.x,oy=S.y,oz=S.z;S.x=f(0);S.y=max(f(1),min(oy,(X.tileAt(S.x,S.z)?.HG?H(S.x,S.z):-1e9)+.1));S.z=f(2);const dx=S.x-ox,dz=S.z-oz,l=hypot(dx,dz);if(l>1e-4&&dt){const h=atan2(-dx,-dz),r=wrap(h-S.h);bank=lerp(bank,clamp(r/dt*.7,-.7,.7)*(1-u*u*u),1-exp(-5*dt));S.h+=r*(1-exp(-9*dt));v=l/dt;pitch=lerp(pitch,u>.93?.1:clamp(atan2(S.y-oy,l),-.6,.3)*.7,1-exp(-6*dt));S.vx=dx/dt;S.vz=dz/dt;}S.vf=v;pose(dt);
-  if(k>=1){const q=L.q,at=L.arrive;let e2=q.e;if(L.flip){const r=nav.nodes[e2.b].out.find(e=>e.b==e2.a&&e.r==e2.r);if(r)e2=r;}thud(.8);settle({...q,e:e2},min(12,v*.6));S.shake=.5;chime();note(at?at.name:'Down safe',at?'You have landed':S.nr?.n||'',4);}}
+  if(k>=1){const q=L.q,at=L.arrive,tr=at&&Tr;if(tr){Tr=null;forgetSaved();show('over',false);document.body.classList.remove('tripping');}let e2=q.e;if(L.flip){const r=nav.nodes[e2.b].out.find(e=>e.b==e2.a&&e.r==e2.r);if(r)e2=r;}thud(.8);settle({...q,e:e2},min(12,v*.6));S.shake=.5;chime();note(at?at.name:'Down safe',at?'You have landed':S.nr?.n||'',4);if(tr)sheet(tr);}}
  const nope=(a,b)=>{if(warn<=0){warn=4;note(a,b,2.5);}};
 
  // ---------- flying
  function step(dt){if(moving)return;warn-=dt;bumpT-=dt;if(phase=='down'){glide(dt);return;}t+=dt;
-  let l=clamp(key_.left-key_.right-stick.x,-1,1),u=clamp(key_.up-key_.down+stick.y,-1,1),want=CRUISE,G=gy(S.x,S.z);const f=fast||X.shift(),s=slow||key_.hand;
-  if(auto&&dest&&phase!='up'){if(abs(l)>.35||abs(u)>.35){auto=false;label();note('You’re flying',dest.name+' is still marked',2.6);}else{[l,u,want]=pilot(G);}}else if(phase!='up')want=f?FAST:s?SLOW:CRUISE;
+  let l=clamp(key_.left-key_.right-stick.x,-1,1),u=clamp(key_.up-key_.down+stick.y,-1,1),want=CRUISE,G=gy(S.x,S.z);const f=fast||X.shiftKey(),s=slow||key_.hand;
+  if(auto&&dest&&phase!='up'){if(abs(l)>.35||abs(u)>.35){auto=false;label();note('You’re flying',dest.name+' is still marked',2.6);}else if(aim){[l,u,want]=pilot(G);}else want=FAST;}else if(phase!='up')want=f?FAST:s?SLOW:CRUISE;
   if(phase=='up'){// straight up between the houses first, then forwards
    const k=min(1,t/4.2);v=lerp(v,8+54*k*k,1-exp(-3*dt));pitch=lerp(pitch,.42*(1-k*k*k)+.05,1-exp(-5*dt));bank=lerp(bank,l*.4*k,1-exp(-3*dt));S.vy=lerp(S.vy||0,30*sin(PI*min(1,k*.9+.1)),1-exp(-4*dt));S.y+=S.vy*dt;S.h+=bank*.5*dt;if(k>=1)phase='fly';move(dt,cos(pitch)*v);X.fog(S.y-G);pose(dt);return;}
   if(ground){// on the water or in a field
    want=f||u>.2||auto?48:s||u<-.2?0:v>16?0:0;v+=clamp(want-v,-(s||u<-.2?16:7)*dt,15*dt);bank=lerp(bank,0,1-exp(-6*dt));pitch=lerp(pitch,0,1-exp(-6*dt));S.h+=l*min(1,v/8)*.8*dt;move(dt,v);G=gy(S.x,S.z);if(G-S.y>2.2){bounce(null,G);}else S.y=G;if(v>27&&(u>.2||auto||f)){ground=false;pitch=.22;S.y+=.4;}pose(dt);return;}
-  v+=clamp(want-v,-26*dt,24*dt);bank=lerp(bank,l*1.02,1-exp(-3.4*dt));let climb=u*(u>0?.52:.6);const top=S.y-G;if(top>CEIL-300)climb=min(climb,(CEIL-top)/300*.5);pitch=lerp(pitch,climb,1-exp(-2.8*dt));
+  {const r=Tr&&auto||v>FAST+5?max(26,v*.16,warp>1?60:0):26;v+=clamp(want-v,-max(r,v>FAST+5&&!auto?220:0)*dt,r*dt);}if(Tr)Tr.flown+=v*dt/1000;bank=lerp(bank,l*1.02,1-exp(-3.4*dt));let climb=u*(u>0?.52:.6);const top=S.y-G;if(top>CEIL-300)climb=min(climb,(CEIL-top)/300*.5);pitch=lerp(pitch,climb,1-exp(-2.8*dt));
   S.h+=sin(bank)*.95*min(1.25,72/max(v,40))*dt;S.vy=sin(pitch)*v;S.y+=S.vy*dt;move(dt,cos(pitch)*v);
   G=gy(S.x,S.z);X.last=G;if(S.y<=G+.05){const n=gy(S.x+fx()*8,S.z+fz()*8);if(S.vy<-17||n-G>4)bounce(null,G);else{ground=true;S.y=G;S.vy=0;thud(.7);if(wetAt(S.x,S.z))X.splash();if(!calm){calm=1;note(wetAt(S.x,S.z)?'Splashdown':'Touchdown',touch?'Stick up takes off again':'Up takes off again',3.5);}}}
   X.fog(S.y-G);pose(dt);if(dest)towards(dt);}
- function move(dt,sp){const hit=phase=='fly'&&!auto,n=max(1,Math.ceil(sp*dt/1.6));for(let i=0;i<n;i++){S.x+=fx()*sp*dt/n;S.z+=fz()*sp*dt/n;if(hit&&crash())break;}S.vx=fx()*sp;S.vz=fz()*sp;S.vf=sp;S.spin=0;}
+ function move(dt,sp){const hit=phase=='fly'&&!auto,n=hit?max(1,Math.ceil(sp*dt/1.6)):1;for(let i=0;i<n;i++){S.x+=fx()*sp*dt/n;S.z+=fz()*sp*dt/n;if(hit&&crash())break;}S.vx=fx()*sp;S.vz=fz()*sp;S.vf=sp;S.spin=0;}
  // houses: bounce off the walls, hop over the roofs
  function crash(){let r=null;for(const o of[2.4,-1.5]){let bd=1e9,b=null;walls(S.x+fx()*o,S.z+fz()*o,(s,i,px,pz)=>{if(S.y>s[i+7]+.2||S.y+2.6<s[i+6])return;const dx=s[i+2]-s[i],dz=s[i+3]-s[i+1],l=hypot(dx,dz)||1,q=((px-s[i])*dx+(pz-s[i+1])*dz)/l,c=clamp(q,0,l),d=hypot(px-s[i]-dx/l*c,pz-s[i+1]-dz/l*c);if(d<bd){bd=d;b=[s[i+4],s[i+5],(px-s[i])*s[i+4]+(pz-s[i+1])*s[i+5],c==q,s[i+7]];}});if(b&&(b[2]>=0?bd<2.2:b[3]&&bd<18)){r=[...b,bd];break;}}
   if(!r)return false;const[nx,nz,sd,,roof]=r;if(roof-S.y<5||sd<-3){S.y=roof+.6;pitch=max(pitch,.18);knock(.35);return false;}const vn=fx()*nx+fz()*nz;S.x+=nx*(2.4-sd);S.z+=nz*(2.4-sd);if(vn<0){const a=fx()-1.7*vn*nx,b=fz()-1.7*vn*nz;S.h=atan2(-a,-b);v=max(SLOW,v*(1+vn*.5));}pitch=max(pitch,.35);knock(1);nope('Bump','Mind the houses');return true;}
@@ -96,52 +101,75 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
  function pose(dt){place_();spin+=dt*(ground&&v<2?9:34);const{prop,pb}=g.userData;prop.rotation.z=spin;pb.visible=true;}
  function place_(){g.position.set(S.x,S.y+(ground&&wetAt(S.x,S.z)?sin(X.time()*1.9)*.07-.25:0),S.z);g.rotation.set(pitch,S.h,bank);}
  // ---------- flying by itself
- function pilot(G){const dx=dest.x-S.x,dz=dest.z-S.z,d=hypot(dx,dz);let e=wrap(atan2(-dx,-dz)-S.h),hi=G;for(const q of[300,700,1200]){hi=max(hi,gy(S.x+fx()*q,S.z+fz()*q));}const far_=d>HOP,alt=hi+(far_?700:clamp(d*.16,190,460));if(d<650&&!far_){circ=1;}if(circ&&d<1100)e=wrap(atan2(-dx,-dz)-S.h-1.45*clamp(1-(d-420)/600,0,1));return[clamp(e*1.7,-1,1),clamp((alt-S.y)/70,-.8,1),far_?FAST:d<1500?46:d>5000?FAST:CRUISE];}
+ function pilot(G){const{x,z,d,cp}=aim,dx=x-S.x,dz=z-S.z;let e=wrap(atan2(-dx,-dz)-S.h),hi=G;for(const q of[300,700,1200,v*3,v*6])hi=max(hi,gy(S.x+fx()*q,S.z+fz()*q));
+  if(Tr&&(cp||d>HOP)){// over the checkpoints low and slow enough to see them, in between high and fast
+   const last=Tr.cps[Tr.i-1],off_=last&&!last.open?arc(here(),rad(last)).d:1e9,open=!cp||aim.open,edge=open?-1:3400,low_=!open&&d<edge+v*9||off_<2300,alt=hi+(low_?430:900);let w=WARP[warp];if(off_<2300)w=PASS[warp];if(!open)w=min(w,sqrt(PASS[warp]**2+max(0,d-edge)*2*max(20,v*.11)));
+   // no faster than the land ahead can be painted
+   if(w>150){let r=0;while(r<13500&&carpetH(S.x+fx()*(r+1500),S.z+fz()*(r+1500))!=null)r+=1500;w=min(w,140+r/8);}if(abs(e)>.3)w=min(w,FAST);return[clamp(e*1.7,-1,1),clamp((alt-S.y)/max(70,v*1.2),-.8,1),w];}
+  const alt=hi+clamp(d*.16,190,460);if(d<650)circ=1;if(circ&&d<1100)e=wrap(atan2(-dx,-dz)-S.h-1.45*clamp(1-(d-420)/600,0,1));return[clamp(e*1.7,-1,1),clamp((alt-S.y)/max(70,v*1.2),-.8,1),d<1500?46:Tr&&warp>1?min(PASS[warp],50+(d-1500)*.045):d>5000?FAST:CRUISE];}
  function set(it){let[x,z]=it.lat!=null?toW(mx(it.lon),my(it.lat)):[it.x,it.z];const[u,w]=toU(x,z);return{...it,x,z,lat:it.lat??lat(w),lon:it.lon??lon(u)};}
- function flyTo(it){if(moving)return;if(S.foot)X.pickCar();const d=set(it);if(!on&&!launch()){note('Not from here','Drive out into the open first',4);return;}if(phase=='down')phase='fly';dest=d;auto=true;circ=0;cloud=0;label();note('To '+d.name,far()>HOP?km(far())+' as the bird flies':'The plane flies by itself. Move the stick to take over.',4.5);}
- // the shortest way over the globe
- const here=()=>{const[u,w]=toU(S.x,S.z);return[lat(w)*RAD,lon(u)*RAD];};
- function arc(a,b){const[p,q]=a,[r,s]=b,d=2*asin(sqrt(min(1,sin((r-p)/2)**2+cos(p)*cos(r)*sin((s-q)/2)**2)));return{d:d*6371e3,at(f){if(d<1e-9)return[p,q];const A=sin((1-f)*d)/sin(d),B=sin(f*d)/sin(d),x=A*cos(p)*cos(q)+B*cos(r)*cos(s),y=A*cos(p)*sin(q)+B*cos(r)*sin(s),z=A*sin(p)+B*sin(r);return[atan2(z,hypot(x,y)),atan2(y,x)];}};}
- const far=()=>arc(here(),[dest.lat*RAD,dest.lon*RAD]).d;
- const course=(a,b)=>atan2(-sin(b[1]-a[1])*cos(b[0]),-(cos(a[0])*sin(b[0])-sin(a[0])*cos(b[0])*cos(b[1]-a[1])));
- function label(){$('auto').textContent=auto?'Take over':'Self-fly';$('auto').classList.toggle('on',auto);}
+ const here=()=>{const[u,w]=toU(S.x,S.z);return[lat(w)*RAD,lon(u)*RAD];},herePt=()=>{const[a,b]=here();return{lat:a/RAD,lon:wrap(b)/RAD};};
+ const G_={mx,my,lat,lon,long};
+ function flyTo(it,was){if(moving)return;if(S.foot)X.pickCar();const d=set(it);if(!on&&!launch()){note('Not from here','Drive out into the open first',4);return;}if(phase=='down')phase='fly';Tr=null;dest=d;auto=true;circ=0;aim=null;label();const D=arc(here(),rad(d)).d;if(D>HOP)embark(was);else note('To '+d.name,'The plane flies by itself. Move the stick to take over.',4.5);}
+ // ---------- a long flight: a trip through checkpoints
+ const save=()=>{if(!Tr||moving)return;const p=herePt();try{localStorage.setItem(KEY,JSON.stringify({v:1,to:Tr.to,from:Tr.from,flown:Tr.flown,skipped:Tr.skipped,seen:Tr.seen,left:left(),lat:p.lat,lon:p.lon,town}));}catch{}offer();},forgetSaved=()=>{try{localStorage.removeItem(KEY);}catch{}offer();};
+ const load=()=>{try{const c=JSON.parse(localStorage.getItem(KEY));return c&&c.v==1&&c.to&&isFinite(c.to.lat)&&isFinite(c.to.lon)&&isFinite(c.lat)&&isFinite(c.lon)?c:null;}catch{return null;}};
+ // kilometres still to go, from checkpoint to checkpoint
+ const left=()=>{let a=here(),s=0;for(const p of[...Tr.cps.slice(Tr.i),Tr.to]){const b=rad(p);s+=arc(a,b).d;a=b;}return s/1000;};
+ async function embark(was,quiet){const a=herePt(),{name,cc,street}=dest,to={name,lat:dest.lat,lon:dest.lon,cc:cc||'',street:street||''},t0=Tr={to,from:was?.from||X.place(),a,cps:[],i:0,flown:was?.flown||0,skipped:was?.skipped||0,seen:was?.seen||[],line:null,busy:true},my_=++plan;t0.line=line([a,to],G_);document.body.classList.add('airtrip');label();if(!quiet)note('To '+name,`${km(left()*1000)}. Looking for checkpoints`,8);let L=[];try{L=await checkpoints(a,to,G_);}catch(e){console.warn('checkpoints',e);}
+  t0.busy=false;if(my_!=plan||Tr!=t0)return;for(const c of L){c.u=mx(c.lon);c.v=my(c.lat);}t0.cps=L;t0.line=line([a,...L,to],G_);t0.i=0;pass(true);const n=L.length;if(!quiet)note('To '+name,`${km(left()*1000)}${n?`, ${n} checkpoint${n>1?'s':''}`:''}. ${touch?'Tap':'Press'} 2×, 4× or Max to go faster`,6);save();}
+ // checkpoints that already lie behind, when one has flown past by hand
+ function pass(){if(!Tr)return;const a=here(),b=rad(Tr.to),d=arc(a,b).d;while(Tr.i<Tr.cps.length&&arc(rad(Tr.cps[Tr.i]),b).d>d+(auto?25000:3000)){Tr.cps[Tr.i].done=1;Tr.i++;}}
+ function reach(){const c=Tr.cps[Tr.i],n=Tr.cps.length;c.done=1;Tr.i++;if(!c.open){Tr.seen.push(c.name);if(Tr.seen.length>200)Tr.seen.shift();town=c.name;$('street').lastChild.textContent=c.name;}chime();note(c.name,`Checkpoint ${Tr.i} of ${n}. ${km(left()*1000)} to ${Tr.to.name}`,4.5);save();miniT=0;}
+ const mePt=()=>{const p=herePt();return nearLine(Tr.line,mx(p.lon),my(p.lat));};
+ function mark_(x){warp=x;document.querySelectorAll('#fast button').forEach(b=>{const o=+b.dataset.x==x;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});}
+ function sheet(done){const R=done||Tr;if(!R)return;X.pause(true);const box=$('tripL'),H=$('tripH').firstElementChild,l=done?0:left(),close=()=>{show('tripBox',false);X.pause(false);};H.children[0].textContent=done?'You made it to '+R.to.name:'Flying to '+R.to.name;H.children[1].textContent=done?`${km(R.flown*1000)} flown from ${R.from}${R.skipped>1?', '+km(R.skipped*1000)+' skipped':''}.`:`${km(R.flown*1000)} flown, ${km(l*1000)} to go.`;box.textContent='';const cv=document.createElement('canvas');box.append(cv);
+  if(!done){box.append(el('h3',R.cps.length?'Checkpoints ahead':R.busy?'Looking for checkpoints':'No checkpoints on this flight'));let a=here(),s=0;[...R.cps.slice(R.i),R.to].forEach((c,j)=>{const b=rad(c);s+=arc(a,b).d;a=b;const r=el('div',null,'row'),t=el('div',c.name),q=el('button','Skip there');t.append(el('span','in '+km(s)));q.type='button';q.setAttribute('aria-label','Skip to '+c.name);q.disabled=s<9000;q.style.opacity=q.disabled?.4:1;q.onclick=()=>{close();skip(R.i+j);};r.append(t,q);box.append(r);});}
+  if(R.seen.length){box.append(el('h3','Flown over'));box.append(el('p',R.seen.slice().reverse().join(', ')));}
+  $('tripOn').textContent=done?'Look around':'Fly on';$('tripOn').onclick=$('tripX').onclick=close;const E=$('tripEnd');E.hidden=!!done;E.textContent='End the trip';let sure=false;E.onclick=()=>{if(!sure){sure=true;E.textContent='Really end it?';return;}close();forget();forgetSaved();};show('tripBox',true);
+  const P=R.line,m=done?{i:P.length-1,u:P.at(-1)[0],v:P.at(-1)[1]}:mePt();picture(cv,P,()=>m,R.cps,long,64);}
+ function forget(){if(Tr){save();Tr=null;plan++;show('over',false);document.body.classList.remove('tripping','airtrip');}dest=aim=null;auto=false;mark_(1);label();panel(false);}
+ for(const id of['over','tripB'])document.addEventListener('click',e=>{if(on&&Tr&&!moving&&e.target.closest?.('#'+id)){e.stopPropagation();e.preventDefault();$(id).blur();sheet();}},true);
+ // the flight that was broken off: from here if the plane is about, otherwise from where it was
+ async function resume(){const c=load();if(!c||moving)return;if(X.playing()){flyTo(c.to,c);return;}moving=true;const ok=await go(c.town||'On the way',c.lat,c.lon,'',{h:course(rad(c),rad(c.to)),air:600,sky:1});moving=false;if(!ok)return;up(course(rad(c),rad(c.to)));town=c.town||'';flyTo(c.to,c);}
+ const saved=()=>{const c=Tr?null:load();return c?{name:'Carry on flying to '+c.to.name,sub:km((c.left||0)*1000)+' to go',run:resume}:null;};
+ function offer(){const c=saved(),b=$('contAir');b.hidden=!c;if(c){b.textContent=c.name+', '+c.sub;b.onclick=resume;}}
+ // what lies below, by name
+ function below(){const[u,w]=toU(S.x,S.z),n=1024,k=((floor(u*n)%n)+n)%n+','+floor(w*n);if(!TW.has(k)){TW.set(k,[]);const[a,b]=k.split(',').map(Number);long({towns:[10,a,b]}).then(L=>{if(L)TW.set(k,L);else TW.delete(k);});if(TW.size>8)TW.delete(TW.keys().next().value);}let b=null,bs=1;for(const L of TW.values())for(const t of L){const[x,z]=toW(t.u,t.v),q=hypot(x-S.x,z-S.z)/{city:7000,town:4000,village:v>300?0:1800}[t.c];if(q<bs){bs=q;b=t;}}if(b&&b.name!=town){town=b.name;$('street').lastChild.textContent=town;}}
+ function label(){$('auto').textContent=auto?'Take over':'Self-fly';$('auto').classList.toggle('on',auto);const f=!!(auto&&Tr);show('fast',f);document.body.classList.toggle('selfair',f);if(!f)mark_(1);}
  function panel(o){show('nav',o);show('auto',o);document.body.classList.toggle('navon',o);shown='';if(!o)$('navA').style.transform='';}
- function towards(dt){const A=arc(here(),[dest.lat*RAD,dest.lon*RAD]),d=A.d,big=d>HOP;if(!big){const[x,z]=toW(mx(dest.lon),my(dest.lat));dest.x=x;dest.z=z;}else{const h=course(here(),A.at(.02));dest.x=S.x-sin(h)*d;dest.z=S.z-cos(h)*d;}
-  if((hudT-=dt)<0){hudT=.15;if(!shown)panel(true);$('navA').setAttribute('d','M30 52V12M18 24 30 11l12 13');$('navA').style.transformOrigin='30px 30px';$('navA').style.transform=`rotate(${-wrap(atan2(-(dest.x-S.x),-(dest.z-S.z))-S.h)/RAD}deg)`;const s=[km(d),dest.name,big?auto?'Climbing above the clouds':'Self-fly takes you there':auto?'The plane flies by itself':d<1500?'Press Land to go down here':'You are flying'].join('|');if(s!=shown){shown=s;const[a,b,c]=s.split('|');$('navD').textContent=a;$('navT').textContent=b;$('navR').textContent=c;}}
-  if(big&&auto){cloud+=dt;if(cloud>5&&S.y-gy(S.x,S.z)>240||cloud>16)hop();}
-  else if(!big&&auto&&d<1000){const q=spot(dest.x,dest.z);if(q&&q.d<1400&&X.tileAt(dest.x,dest.z)?.solid)land();else if(X.tileAt(dest.x,dest.z)?.done){nope(dest.name,'There is no street to land on. Take over and set it down on the water.');warn=20;}}}
- // ---------- above the clouds: the world is taken down here and set up again near the destination
- async function hop(){if(moving)return;const it=dest,a=here(),b=[it.lat*RAD,it.lon*RAD],A=arc(a,b),p=A.at(1-NEAR/A.d),h=course(p,b);moving=true;if(X.space()){// up over the globe and down again, without a cut
-   show('post',false);const ok=await go(it.name,p[0]/RAD,p[1]/RAD,it.cc||'',{h,air:430,at:[it.lat,it.lon],sky:1});moving=false;if(!ok)return;up(h);dest=set(it);dest.cc=it.cc;auto=true;circ=cloud=0;label();panel(true);return;}
-  const t0=performance.now();card(it.name,`${km(A.d)} through the air`);const done=picture(A,()=>clamp((performance.now()-t0)/5200,0,1));
-  const ok=await go(it.name,p[0]/RAD,p[1]/RAD,it.cc||'',{h,air:430,at:[it.lat,it.lon]});await new Promise(r=>setTimeout(r,max(0,5400-performance.now()+t0)));done();show('post',false);moving=false;if(!ok){lost();return;}
-  up(h);dest=set(it);dest.cc=it.cc;auto=true;circ=cloud=0;label();panel(true);note(it.name,'Coming down through the clouds',4);}
+ // where a place on the globe lies from here: exactly when near, otherwise as a direction
+ function locate(p){const a=here(),b=rad(p),A=arc(a,b),d=A.d;if(d<HOP){let u=mx(p.lon);const[u0]=toU(S.x,S.z);u+=round(u0-u);const[x,z]=toW(u,my(p.lat));return{x,z,d};}const h=course(a,A.at(min(.5,3e4/d)));return{x:S.x-sin(h)*d,z:S.z-cos(h)*d,d};}
+ function towards(dt){const c=Tr?.cps[Tr.i],q=locate(c||dest);aim={...q,cp:!!c,open:c?.open,name:(c||dest).name};const d=aim.d;if(c){const o=locate(dest);dest.x=o.x;dest.z=o.z;}else{dest.x=q.x;dest.z=q.z;}
+  if(c&&d<max(c.open?3000:900,v*1.3)){reach();return;}
+  if((hudT-=dt)<0){hudT=.15;if(!shown)panel(true);if(Tr&&!auto)pass();const big=d>HOP;$('navA').setAttribute('d','M30 52V12M18 24 30 11l12 13');$('navA').style.transformOrigin='30px 30px';$('navA').style.transform=`rotate(${-wrap(atan2(-(aim.x-S.x),-(aim.z-S.z))-S.h)/RAD}deg)`;const s=[km(d),aim.name,Tr&&c?km(left()*1000)+' to '+dest.name:auto?'The plane flies by itself':d<1500?'Press Land to go down here':big?'Self-fly takes you there':'You are flying'].join('|');if(s!=shown){shown=s;const[a,b,e]=s.split('|');$('navD').textContent=a;$('navT').textContent=b;$('navR').textContent=e;}}
+  if(!c&&auto&&d<1000){const q=spot(dest.x,dest.z);if(q&&q.d<1400&&X.tileAt(dest.x,dest.z)?.solid)land();else if(X.tileAt(dest.x,dest.z)?.done){nope(dest.name,'There is no street to land on. Take over and set it down on the water.');warn=20;}}}
+ // ---------- skipping ahead: the world is taken down here and set up again a little before the checkpoint
+ async function skip(i){if(moving||!Tr)return;const tr=Tr,it=tr.cps[i]||tr.to,w=warp,a=here(),b=rad(it),A=arc(a,b),p=A.at(max(0,1-NEAR/A.d)),h=course(p,b),d0=dest,l0=left();plan++;moving=true;
+  const land_=ok=>{if(!ok)return false;up(h);tr.cps.forEach((c,k)=>{if(k<i)c.done=1;});tr.i=min(i,tr.cps.length);Tr=tr;tr.busy=false;dest=set({...tr.to});auto=true;circ=0;aim=null;town='';document.body.classList.add('airtrip');label();mark_(w);panel(true);tr.skipped+=max(0,l0-left());save();note(it.name,tr.cps[i]?'Next checkpoint, straight ahead':'Straight ahead',4);return true;};
+  // up over the globe and down again, without a cut
+  if(X.space()){show('post',false);const ok=await go(it.name,p[0]/RAD,p[1]/RAD,it.cc||'',{h,air:430,at:[it.lat,it.lon],sky:1});moving=false;land_(ok);return;}
+  const t0=performance.now(),P=line([{lat:a[0]/RAD,lon:a[1]/RAD},it],G_),cv=$('post').children[1];card(it.name,`Skipping ${km(A.d)}`);const f=()=>{const e=clamp((performance.now()-t0)/2600,0,1)*(P.length-1),k=min(P.length-2,floor(e));return{i:k,u:lerp(P[k][0],P[k+1][0],e-k),v:lerp(P[k][1],P[k+1][1],e-k)};},done=picture(cv,P,f,[],long);
+  const ok=await go(it.name,p[0]/RAD,p[1]/RAD,it.cc||'',{h,air:430,at:[it.lat,it.lon]});await new Promise(r=>setTimeout(r,max(0,2800-performance.now()+t0)));done();show('post',false);moving=false;if(!land_(ok))lost();}
  function up(h){begin();phase='fly';t=0;v=CRUISE;S.h=h;S.vy=0;S.vx=fx()*v;S.vz=fz()*v;X.fog(400);place_();}
  function lost(){on||begin();end();X.title();}
- // far from where the city was set up, numbers get coarse and memory fills: set up again right here
- async function anew(){if(moving||phase!='fly')return;const[la,lo]=here(),h=S.h,it=dest,a=auto,alt=max(120,S.y-gy(S.x,S.z));moving=true;card('Through a cloud','Looking for what lies below');$('post').children[1].style.display='none';const ok=await go('Below the clouds',la/RAD,lo/RAD,'',{h,air:alt});show('post',false);moving=false;if(!ok)return lost();up(h);if(it){dest=set(it);auto=a;label();panel(true);}}
+ // far from where the city was set up, numbers get coarse and memory fills: move the origin here while flying on
+ async function rebase(){if(shifting||moving||phase!='fly'||ground)return;shifting=true;const p=herePt();let r=null;try{r=await X.region(p.lat,p.lon);}catch{}if(!on||moving||phase!='fly'||ground){shifting=false;return;}const had=T.size>0&&v<300;try{if(await X.shift(r,town)){relay();carpet();aim=null;if(dest)panel(true);label();if(had)$('zap')?.animate([{opacity:.85},{opacity:0}],{duration:1400,easing:'ease-out'});if(r?.abroad&&Tr)note(r.country,'You have crossed the border',4);}}finally{shifting=false;}}
  function card(a,b){const p=$('post');p.children[0].textContent=a;p.children[1].style.display='';p.children[2].textContent=b;show('post',true);}
- // the flight on a small map of the world, drawn while the city is being built
- function picture(A,f){const cv=$('post').children[1],w=cv.clientWidth||320,h=cv.clientHeight||300,q=min(2,devicePixelRatio),P=[];cv.width=w*q;cv.height=h*q;const c=cv.getContext('2d');let last=null;for(let i=0;i<=64;i++){const[a,o]=A.at(i/64);let u=mx(o/RAD);const v_=my(clamp(a/RAD,-84,84));if(last!=null){while(u-last>.5)u--;while(u-last<-.5)u++;}last=u;P.push([u,v_]);}
-  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=min(...xs),x1=max(...xs),y0=min(...ys),y1=max(...ys),k=min((w-70)/(x1-x0||1e-9),(h-70)/(y1-y0||1e-9),256*2**11),ox=w/2-(x0+x1)/2*k,oy=h/2-(y0+y1)/2*k,z=clamp(floor(log2(k/300)),0,10),n=2**z,s=k/n,sea=[],line=[];let live=true;
-  for(let x=floor(-ox/s);x<(w-ox)/s;x++)for(let y=max(0,floor(-oy/s));y<min(n,(h-oy)/s);y++)long({atlas:[z,((x%n)+n)%n,y]}).then(r=>{if(!live||!r)return;const path=({p,n:m},shut)=>{const q=new Path2D();let i=0;for(const l of m){for(let j=0;j<l;j++,i+=2)j?q.lineTo(p[i],p[i+1]):q.moveTo(p[i],p[i+1]);if(shut)q.closePath();}return q;};sea.push([x,y,path(r.water,true),path(r.land)]);});
-  const pt=([u,v_])=>[ox+u*k,oy+v_*k],dot=([x,y],r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();};
-  const draw=()=>{if(!live)return;requestAnimationFrame(draw);c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,w,h);c.save();c.beginPath();c.roundRect(0,0,w,h,22);c.clip();c.fillStyle='#74416f';c.fillRect(0,0,w,h);for(const[x,y,a,b]of sea){c.save();c.beginPath();c.rect(ox+x*s-.3,oy+y*s-.3,s+.6,s+.6);c.clip();c.translate(ox+x*s,oy+y*s);c.scale(s,s);c.fillStyle='#2b1747';c.fill(a);c.strokeStyle='#ffd9a060';c.lineWidth=1/s;c.stroke(b);c.restore();}
-   c.lineCap='round';c.setLineDash([2,8]);c.strokeStyle='#fff6ee';c.lineWidth=2.6;c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](...pt(p)));c.stroke();c.setLineDash([]);const e=f(),i=min(63,floor(e*64)),g_=e*64-i,m=[lerp(P[i][0],P[i+1][0],g_),lerp(P[i][1],P[i+1][1],g_)],M=pt(m);c.strokeStyle='#ffb45e';c.lineWidth=3.6;c.beginPath();for(let j=0;j<=i;j++)c[j?'lineTo':'moveTo'](...pt(P[j]));c.lineTo(...M);c.stroke();dot(pt(P[0]),5,'#ffb45e');dot(pt(P[64]),7,'#ff3d81');
-   c.translate(...M);c.rotate(atan2(P[i+1][1]-P[i][1],P[i+1][0]-P[i][0])+PI/2);icon(c,1.25);c.restore();};draw();return()=>{live=false;sea.length=0;};}
- // seen from above, nose up
- const icon=(c,k)=>{c.save();c.scale(k,k);c.beginPath();c.moveTo(0,-15);c.quadraticCurveTo(3,-13,3,-7);c.lineTo(17,-5);c.lineTo(17,0);c.lineTo(3,1);c.lineTo(1.8,10);c.lineTo(7,12);c.lineTo(7,15);c.lineTo(-7,15);c.lineTo(-7,12);c.lineTo(-1.8,10);c.lineTo(-3,1);c.lineTo(-17,0);c.lineTo(-17,-5);c.lineTo(-3,-7);c.quadraticCurveTo(-3,-13,0,-15);c.closePath();c.strokeStyle='#1a0620';c.lineWidth=4;c.lineJoin='round';c.stroke();c.fillStyle='#fff';c.fill();c.restore();};
  // the destination on the round map: at the rim while it is further away
- function mark(c,z){if(!dest)return;const dx=dest.x-S.x,dz=dest.z-S.z,d=hypot(dx,dz)||1,k=min(1,130/z/d);c.strokeStyle='#46e6ff';c.lineWidth=4/z;c.setLineDash([8/z,10/z]);c.beginPath();c.moveTo(0,0);c.lineTo(dx*k,dz*k);c.stroke();c.setLineDash([]);c.fillStyle='#46e6ff';c.beginPath();c.arc(dx*k,dz*k,9/z,0,7);c.fill();}
+ function mark(c,z){if(!aim)return;const dx=aim.x-S.x,dz=aim.z-S.z,d=hypot(dx,dz)||1,k=min(1,130/z/d);c.strokeStyle='#46e6ff';c.lineWidth=4/z;c.setLineDash([8/z,10/z]);c.beginPath();c.moveTo(0,0);c.lineTo(dx*k,dz*k);c.stroke();c.setLineDash([]);c.fillStyle='#46e6ff';c.beginPath();c.arc(dx*k,dz*k,9/z,0,7);c.fill();}
  // ---------- every frame, after the step
  const cp=new THREE.Vector3(),ct=new THREE.Vector3(),cl=new THREE.Vector3(),off=new THREE.Vector3();let roll=0,ca=0;
  function camera(cam,dt,mode,snap,orbit){const k=snap?1:1-exp(-4.2*dt);ca+=wrap(S.h-ca)*k;const a=ca+orbit;g.userData.disc.visible=mode!=2;if(mode==2){g.updateMatrixWorld();cp.set(0,2.95,-1.55).applyMatrix4(g.matrixWorld);ct.set(-sin(orbit)*40,2.2,-1.55-cos(orbit)*40).applyMatrix4(g.matrixWorld);cam.position.copy(cp);cam.up.set(0,1,0).applyQuaternion(g.quaternion);cam.lookAt(ct);cam.up.set(0,1,0);return;}
   const D=(mode?24:15.5)*(cam.aspect<1?1.18:1),cz=mode?8:5.2;cp.set(sin(a)*D,cz-sin(pitch)*D*.55,cos(a)*D);off.y=lerp(off.y,cp.y,k);off.x=cp.x;off.z=cp.z;cam.position.set(S.x+off.x,S.y+off.y,S.z+off.z);const G=gy(cam.position.x,cam.position.z)+2;if(cam.position.y<G)cam.position.y=G;ct.set(-sin(a)*14,1.6+sin(pitch)*9,-cos(a)*14);cl.set(ct.x,lerp(cl.y,ct.y,k),ct.z);roll=lerp(roll,bank*.28*cos(orbit),k);cam.up.set(0,1,0);cam.lookAt(S.x+cl.x,S.y+cl.y,S.z+cl.z);cam.rotateZ(roll);}
  function draw(){if(!on)return;const G=gy(S.x,S.z),h=S.y-G;blob.position.set(S.x,G+.25,S.z);blob.rotation.y=S.h;blob.material.opacity=.6*clamp(1-h/160,0,1);blob.visible=h<160;blob.scale.setScalar(1+h/90);g.visible=true;}
- function tick(){if(!on||moving)return;carpet();if(hypot(S.x,S.z)>60000||nav.nodes.length>(touch?45000:90000)&&hypot(S.x,S.z)>7000)anew();}
+ function tick(){if(!on||moving)return;carpet();const D=hypot(S.x,S.z),near_=Tr&&aim&&(aim.d<7000&&!aim.open||Tr.i&&arc(here(),rad(Tr.cps[Tr.i-1])).d<4000);if((D>60000||nav.nodes.length>(touch?45000:90000)&&D>7000)&&(!near_||D>90000))rebase();
+  if((townT-=1)<0){townT=4;below();}if(!Tr)return;if((saveT-=1)<0){saveT=20;save();}
+  if(!X.trip().ownTime){const k=((Tr.flown+Tr.skipped)/1600)%1;X.mood(DAY.find(d=>k<d[0])[1]);}
+  if((miniT-=1)<0){miniT=2;show('over',true);document.body.classList.add('tripping');mini($('over'),Tr.line,mePt(),Tr.cps);}}
  for(const[id,f]of[['fastB',o=>fast=o],['slowB',o=>slow=o]]){const b=$(id),s=o=>{f(o);b.classList.toggle('on',!!o);};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch{}s(1);});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>s(0));b.addEventListener('contextmenu',e=>e.preventDefault());}
- return{get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},get v(){return v;},launch,land,end,step,flyTo,camera,draw,tick,mark,icon,gy,low,hop,anew,build,
-  self(){if(!dest)return;auto=!auto;circ=0;label();note(auto?'Self-flying':'You’re flying',auto?'Move the stick to take over':dest.name+' is still marked',2.6);},
-  forget(){dest=null;auto=false;panel(false);},
+ return{get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,mark,icon,gy,low,skip,rebase,build,sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
+  warp(x){if(auto&&Tr)mark_(warp==x?1:x);},
+  self(){if(!dest)return;auto=!auto;circ=0;if(auto)pass();label();note(auto?'Self-flying':'You’re flying',auto?'Move the stick to take over':dest.name+' is still marked',2.6);},
   // on the ground right away, for whatever needs a car now
   drop(){if(!on)return;const q=spot(S.x,S.z);if(q)settle(q);else{end();S.y=S.g=X.groundY(S.x,S.z,S.y);}}};}

@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=15';
-import {choose} from './style.js?v=15';
-import {MARKS,turn} from './marks.js?v=15';
+import {plan,pick,nameOf} from './plan.js?v=18';
+import {choose} from './style.js?v=18';
+import {MARKS,turn} from './marks.js?v=18';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -74,15 +74,19 @@ async function street(u,v){const seek=async(z,r)=>{const n=2**z,X=floor(u*n),Y=f
 // the land as seen from an airplane: one square of zoom 12 as a painted picture, with coarse heights
 async function carpet(X,Y,R,soil){const L=await small(12,X,Y,['landcover','landuse','park','water','waterway','transportation','aeroway']),c=new OffscreenCanvas(R,R),g=c.getContext('2d'),k=R/512,path=G=>{g.beginPath();for(const r of G)r.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]*R,p[1]*R));},fill=(n,col)=>{for(const f of L[n]||[]){if(f.t!=3)continue;const q=col(f.p);if(!q)continue;path(f.g);g.fillStyle=q;g.fill();}};let s=X*7919+Y*104729+1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
  const bare=soil?.a>.4,base=bare?'rgb('+soil.c.map(v=>round(255*min(1,v*1.05)**.4545)).join()+')':'#7c8650';g.fillStyle=base;g.fillRect(0,0,R,R);
+ // fields side by side, each with its own crop and a hedge around it
+ if(!bare){const n=19,q=R/n,at=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++)at.push([(i+(i&&i<n?(rnd()-.5)*.6:0))*q,(j+(j&&j<n?(rnd()-.5)*.6:0))*q]);const crop=['#7c8650','#8f9355','#a99c58','#6a7c46','#b8a868','#87804c','#5f7341','#988a5a','#76874c'];g.lineWidth=.9*k;g.strokeStyle='#56663a';for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=at[j*(n+1)+i],b=at[j*(n+1)+i+1],c_=at[(j+1)*(n+1)+i+1],e=at[(j+1)*(n+1)+i],m=.3+rnd()*.4,mix=(u,v)=>[u[0]+(v[0]-u[0])*m,u[1]+(v[1]-u[1])*m],s1=mix(a,b),s2=mix(e,c_);for(const o of[[a,s1,s2,e],[s1,b,c_,s2]]){g.beginPath();o.forEach((p,z)=>g[z?'lineTo':'moveTo'](p[0],p[1]));g.closePath();g.fillStyle=crop[floor(rnd()*crop.length)];g.fill();g.stroke();}}}
  // small blocks of roofs, streets between them
  const P=new OffscreenCanvas(64,64),h=P.getContext('2d');h.fillStyle='#8d857c';h.fillRect(0,0,64,64);for(let y=0;y<64;y+=5)for(let x=0;x<64;x+=5){h.fillStyle=['#a5654c','#8f5a48','#b9ab9c','#6d6869','#d1c6b8','#77805a','#6c7a4e'][floor(rnd()*7)];h.fillRect(x+rnd()*1.5,y+rnd()*1.5,2+rnd()*2,2+rnd()*2);}const town=g.createPattern(P,'repeat');
- if(!bare)fill('landcover',p=>({wood:'#4d6034',farmland:'#94935c',grass:'#73854a',wetland:'#66754c',sand:'#cbb88e',ice:'#e8eef4',rock:'#8b8379'})[p.class]);fill('park',()=>bare?null:'#6d824688');
+ if(!bare)fill('landcover',p=>({wood:'#4d6034',grass:'#73854ab0',wetland:'#66754c',sand:'#cbb88e',ice:'#e8eef4',rock:'#8b8379'})[p.class]);fill('park',()=>bare?null:'#6d824688');
  fill('landuse',p=>/residential|suburb|quarter|neighbourhood|commercial|retail/.test(p.class)?town:/industrial|railway|military|bus_station/.test(p.class)?'#9b938b':/cemetery|pitch|playground|stadium/.test(p.class)?'#6f8a4a':null);
  fill('water',p=>p.brunnel=='tunnel'?null:'#46647f');g.lineCap=g.lineJoin='round';const line=(n,f_)=>{for(const f of L[n]||[]){if(f.t!=2||f.p.brunnel=='tunnel')continue;const q=f_(f.p);if(!q)continue;path(f.g);g.strokeStyle=q[0];g.lineWidth=q[1]*k;g.stroke();}};line('waterway',p=>['#46647f',p.class=='river'?1.6:.8]);line('aeroway',p=>p.class=='runway'?['#6d6a6c',4]:['#7d7a7a',1.4]);
  line('transportation',p=>({minor:['#8f8a86',.7],tertiary:['#8a8583',.9],secondary:['#827d7d',1.2],primary:['#7a7677',1.5],trunk:['#726e70',2],motorway:['#6b686b',2.6]})[p.class]||(p.class=='rail'?['#5f5752',.8]:null));
  const N=32,H=new Float32Array((N+1)**2);if(CFG.dem){const d=await demTile(X,Y);for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)H[j*(N+1)+i]=d[min(255,j*8)*256+min(255,i*8)]-CFG.e0;}
  return{img:c.transferToImageBitmap(),h:H};}
-async function long(d){if(d.url&&!CFG)CFG={tiles:d.url};if(d.carpet)return carpet(...d.carpet);if(d.atlas)return atlas(...d.atlas);if(d.street)return street(...d.street);if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
+// the cities and towns of some squares of the small-scale map
+async function cities(z,A){const o=[],n=2**z;let i=0;await Promise.all([...Array(5)].map(async()=>{while(i<A.length){const[X,Y]=A[i++];let L;try{L=await small(z,X,Y,['place']);}catch{continue;}for(const f of L.place||[]){const p=f.g[0]?.[0],nm=nameOf(f.p);if(p&&nm&&/^(city|town)$/.test(f.p.class)&&p[0]>=0&&p[0]<1&&p[1]>=0&&p[1]<1)o.push({name:nm,c:f.p.class=='city'?1:0,r:f.p.rank??20,u:(X+p[0])/n,v:(Y+p[1])/n});}}}));return o;}
+async function long(d){if(d.url&&!CFG)CFG={tiles:d.url};if(d.carpet)return carpet(...d.carpet);if(d.cities)return cities(...d.cities);if(d.atlas)return atlas(...d.atlas);if(d.street)return street(...d.street);if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
  // every town and village of one square
  const[z,X,Y]=d.towns,n=2**z,L=await small(z,X,Y,['place']);return(L.place||[]).filter(f=>/^(city|town|village)$/.test(f.p.class)&&nameOf(f.p)&&f.g[0]?.[0]).map(f=>({name:nameOf(f.p),c:f.p.class,u:(X+f.g[0][0][0])/n,v:(Y+f.g[0][0][1])/n}));}
 async function net(X,Y){const L=readTile(await load(X,Y),new Set(['building','transportation','transportation_name'])),F=k=>L[k]||[],s=streets(F,CFG.ts);return graph(s.roads.concat(s.deep),s.nameAt,CFG.ts,dense(F('building')),s.walk);}

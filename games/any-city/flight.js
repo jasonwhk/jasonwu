@@ -2,14 +2,14 @@
 const {PI,sin,cos,atan2,asin,hypot,min,max,abs,floor,round,sqrt,log2,ceil}=Math,RAD=PI/180,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 // points are [latitude, longitude] in radians, distances in metres
 export function arc(a,b){const[p,q]=a,[r,s]=b,d=2*asin(sqrt(min(1,sin((r-p)/2)**2+cos(p)*cos(r)*sin((s-q)/2)**2)));return{d:d*6371e3,at(f){if(d<1e-9)return[p,q];const A=sin((1-f)*d)/sin(d),B=sin(f*d)/sin(d),x=A*cos(p)*cos(q)+B*cos(r)*cos(s),y=A*cos(p)*sin(q)+B*cos(r)*sin(s),z=A*sin(p)+B*sin(r);return[atan2(z,hypot(x,y)),atan2(y,x)];}};}
-export const course=(a,b)=>atan2(-sin(b[1]-a[1])*cos(b[0]),-(cos(a[0])*sin(b[0])-sin(a[0])*cos(b[0])*cos(b[1]-a[1])));
+export const course=(a,b)=>atan2(-sin(b[1]-a[1])*cos(b[0]),cos(a[0])*sin(b[0])-sin(a[0])*cos(b[0])*cos(b[1]-a[1]));
 export const rad=p=>[p.lat*RAD,p.lon*RAD];
 export const far=(a,b)=>arc(rad(a),rad(b)).d;
 export const km=d=>d<950?max(10,round(d/10)*10)+' m':d<9950?(d/1000).toFixed(1)+' km':round(d/1000).toLocaleString('en')+' km';
 // cities that lie near the way, about evenly spread; far from any city a checkpoint is simply a distance
-export async function checkpoints(from,to,X){const A=arc(rad(from),rad(to)),D=A.d/1000;if(D<25)return[];const z=D>3500?5:D>900?6:D>250?7:8,n=2**z,S=clamp(ceil(D/12),8,500),P=[],want=new Map();
- for(let i=0;i<=S;i++){const[la,lo]=A.at(i/S);P.push([la,lo]);const x=X.mx(lo/RAD)*n,y=X.my(clamp(la/RAD,-84,84))*n;for(const a of[-.12,.12])for(const b of[-.12,.12]){const Y=floor(y+b);if(Y>=0&&Y<n)want.set((floor(x+a)%n+n)%n+','+Y,1);}}
- const L=await X.long({cities:[z,[...want.keys()].map(k=>k.split(',').map(Number))]})||[],gap=clamp(D/9,28,420),wide=clamp(D*.05,5,45),C=[];
+export async function checkpoints(from,to,X){const A=arc(rad(from),rad(to)),D=A.d/1000;if(D<25)return[];const z=D>3500?6:D>900?7:D>250?8:9,n=2**z,S=clamp(ceil(D/12),8,500),P=[],want=new Map();
+ for(let i=0;i<=S;i++){const[la,lo]=A.at(i/S);P.push([la,lo]);const x=X.mx(lo/RAD)*n,y=X.my(clamp(la/RAD,-84,84))*n;for(const a of[-.3,.3])for(const b of[-.3,.3]){const Y=floor(y+b);if(Y>=0&&Y<n)want.set((floor(x+a)%n+n)%n+','+Y,1);}}
+ const L=await X.long({cities:[z,[...want.keys()].map(k=>k.split(',').map(Number))]})||[],gap=clamp(D/8,28,420),wide=clamp(D*.1,7,75),C=[];
  for(const c of L){const lat=X.lat(c.v),lon=X.lon(c.u),p=[lat*RAD,lon*RAD];let b=1e9,k=0;const cl=cos(p[0]);for(let i=0;i<=S;i++){let dl=p[1]-P[i][1];if(dl>PI)dl-=2*PI;else if(dl<-PI)dl+=2*PI;const d=hypot(p[0]-P[i][0],dl*cl)*6371;if(d<b){b=d;k=i;}}const at=k/S*D;if(b<wide&&at>min(20,D*.25)&&D-at>min(18,D*.25))C.push({name:c.name,lat,lon,km:at,s:(c.c?0:4)+c.r*.35+b/wide*3});}
  const o=[];let k=0;for(;;){if(D-k<gap*1.15)break;const W=C.filter(c=>c.km>k+gap*.55&&c.km<k+gap*1.6&&c.km<D-gap*.35);if(W.length){const c=W.reduce((a,b)=>a.s+abs(a.km-k-gap)/gap*2<b.s+abs(b.km-k-gap)/gap*2?a:b);o.push(c);k=c.km;continue;}
   k+=gap*1.6;if(D-k<gap*.6)break;const[la,lo]=A.at(k/D);o.push({name:'Kilometre '+round(k).toLocaleString('en'),lat:clamp(la/RAD,-78,78),lon:lo/RAD,km:k,open:1});}
@@ -32,4 +32,4 @@ export function picture(cv,P,me,stops,long,pad=70){const w=cv.clientWidth||320,h
   dot(c,Q.at(-1),7,'#ff3d81');c.translate(...M);c.rotate(atan2(P[i+1][1]-P[i][1],P[i+1][0]-P[i][0])+PI/2);icon(c,1.1);c.restore();};draw();return()=>{live=false;sea.length=0;};}
 // the small frame that stays in view during the flight
 export function mini(cv,P,me,stops){const w=cv.clientWidth,h=cv.clientHeight,q=min(2,devicePixelRatio);if(!w)return;if(cv.width!=round(w*q)||cv.height!=round(h*q)){cv.width=round(w*q);cv.height=round(h*q);}const c=cv.getContext('2d'),{k,ox,oy}=fit(P,w,h,34),pt=([u,v])=>[ox+u*k,oy+v*k],Q=P.map(pt),i=min(me.i,P.length-2),M=pt([me.u,me.v]);c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,w,h);c.lineCap=c.lineJoin='round';
- c.strokeStyle='#1a0620';c.lineWidth=6;stroke(c,Q);c.strokeStyle='#fff6ee';c.lineWidth=2.6;stroke(c,Q);c.strokeStyle='#ffb45e';c.lineWidth=3.2;stroke(c,[...Q.slice(0,i+1),M]);for(const t of stops){const m=nearLine(P,t.u,t.v);dot(c,pt([m.u,m.v]),3.4,'#1a0620');dot(c,pt([m.u,m.v]),2.4,t.done?'#ffb45e':'#fff6ee');}dot(c,Q.at(-1),7,'#1a0620');dot(c,Q.at(-1),5.2,'#ff3d81');c.save();c.translate(...M);c.rotate(atan2(P[i+1][1]-P[i][1],P[i+1][0]-P[i][0])+PI/2);icon(c,.75);c.restore();}
+ c.strokeStyle='#1a0620';c.lineWidth=6;stroke(c,Q);c.strokeStyle='#fff6ee';c.lineWidth=2.6;stroke(c,Q);c.strokeStyle='#ffb45e';c.lineWidth=3.2;stroke(c,[...Q.slice(0,i+1),M]);for(const t of stops){const m=nearLine(P,t.u,t.v);dot(c,pt([m.u,m.v]),3.4,'#1a0620');dot(c,pt([m.u,m.v]),2.4,t.done?'#ffb45e':'#fff6ee');}dot(c,Q.at(-1),7,'#1a0620');dot(c,Q.at(-1),5.2,'#ff3d81');c.save();c.translate(...M);c.rotate(atan2(P[i+1][1]-P[i][1],P[i+1][0]-P[i][0])+PI/2);icon(c,.6);c.restore();}
