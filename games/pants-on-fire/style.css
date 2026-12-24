@@ -1,0 +1,6 @@
+@font-face { font-family: Bangers; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Bangers, Impact, sans-serif; --h1: 8.4vw; --bar: #d4142a; --bar-ink: #fff; --panel: #fff; --ink: #14213d; --head: #d4142a; --btn: #14213d; --btn-ink: #fff; --go: #ffd21f; --go-ink: #14213d; --sky: #7fd6f7; --round: 6px; }
+header h1, #name { letter-spacing: .03em; }
+#name { font-size: 25px; } #msg { min-height: 4.1em; }
+#check { width: 100%; min-height: 52px; font-size: 21px; box-shadow: inset 0 0 0 3px var(--ink); }
+@media (orientation: landscape) and (max-height: 560px) { #check { min-height: 44px; } }

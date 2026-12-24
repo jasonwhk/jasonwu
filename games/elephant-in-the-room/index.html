@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Elephant in the Room</title>
+    <meta name="claude:search" content="An algebra game about solving equations with a balance. Elephants of unknown weight sit in boxes on both pans, with weights, balloons for negative numbers and closed crates for brackets. The player does the same to both sides until one elephant stands alone. 20 levels.">
+    <meta name="description" content="Find out what the elephant weighs without ever tipping the balance. 20 puzzles about solving equations.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3d1f4d">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Elephant in the Room</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Balance"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>All boxes hold elephants of the <b>same weight</b>, called x. The balance is level.</li>
+        <li><b>Tap something</b> to take the same off both sides. If the other side has none of it, balloons go there instead.</li>
+        <li><b>Balloons</b> pull up. They count as minus. Tap them to let them go.</li>
+        <li><b>Crates</b> are brackets. Tap one to open all of them.</li>
+        <li><b>Share</b> both sides equally when everything can be shared.</li>
+      </ul>
+      <p>You are done when one elephant stands alone on one side. The other side tells you its weight.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
