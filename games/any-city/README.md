@@ -12,6 +12,8 @@ World map: `atlas.js` is the map on which a start or a destination can be pinned
 
 Off-road classics: `classics.js` holds the ready-made trips (start, line, time of day) and the places with bare ground, rock and snow instead of grass.
 
+Airplane: `plane.js` holds the float plane ("Fly"), its handling, landing on the nearest street or on water, and "Fly there". A flight of more than 15 km goes above the clouds: the world is taken down and set up again near the destination, so it needs no road and crosses any ocean. Land beyond the built streets is a painted, coarse version from `carpet()` in `worker.js`.
+
 - Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
 - Map data © OpenStreetMap contributors (ODbL), served as vector tiles by OpenFreeMap © OpenMapTiles
 - Heights: Terrain Tiles on AWS (Mapzen, Linux Foundation)
