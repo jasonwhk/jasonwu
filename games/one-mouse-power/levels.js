@@ -29,7 +29,7 @@ export const LEVELS = [
     toss: true, beam: { x: 1.2, len: 8, H: 1.3, floor: true, fs: [1, 2, 3, 4, 5, 6], s: -.1 }, loads: { hippo: { kind: 'hippo', kg: 1500, h: 2, y: 4.4, pin: true }, hedgehog: { kind: 'hedgehog', kg: 8, h: .8, goal: 6.2 } }, ropes: [], move: ['f'],
     rig: { f: 5, at: { hippo: 0, hedgehog: 8 }, ropes: [] }, sol: { f: 4, at: { hippo: 0, hedgehog: 8 }, ropes: [] } },
 
-  { act: 1, t: 'When pigs fly', say: 'Tap the wheels and hooks to lead the rope. It starts at Pim, goes over the top wheel, and must end on a hook.',
+  { act: 1, t: 'The pig goes up', say: 'Tap the wheels and hooks to lead the rope. It starts at Pim, goes over the top wheel, and must end on a hook.',
     why: 'A wheel on the pig means two strands hold it up, and each strand carries half. The hook in the roof carries the other half for free.',
     loads: { pig: swing('pig', 180, { x: 3.8, h: 2.3, wheels: [.6], ring: -.4, goal: 3, max: 3.3 }) }, tops: { T0: { x: 5 }, R: { x: 4.1, ring: true } }, ropes: [{ from: 'pim', via: ['T0'] }],
     rig: { ropes: [[]] }, sol: { ropes: [['pig.0', 'R']] } },
