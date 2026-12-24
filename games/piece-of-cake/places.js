@@ -1,0 +1,86 @@
+// Ten places in four rows. At the end of a row, left keeps to the coast (same column) and right climbs inland (one column on).
+// road: [length in 4 m pieces, bend (thousandths of 1/m, right is positive), climb in metres]. Above 8 a bend is too sharp for full speed.
+// near, far: what stands along each side, as [name, one in every n pieces, metres from the road, spread].
+export const PLACES = [
+  {
+    id: 'harbour', t: 'The Harbour', row: 0, col: 0, time: 60, cars: 2.1,
+    road: [[60, 0, 0], [47, 3, 0], [34, -3.5, 2], [51, 0, 4], [51, 5, 3], [42, -5, -4], [34, 0, 0], [39, 9.5, 2], [38, 0, -3], [47, -4, 0], [34, 4, 0]],
+    left: 'quay', right: 'town',
+    sky: ['#6cc5dd', '#fbeccb'], haze: '#cfe3d6', sea: ['#1c93a8', '#5cc6c4'], hills: ['#a9cfcb', '#8dbcae'], sun: [.74, .2, '#fff7dc'],
+    road1: '#77727f', road2: '#7d7885', edge: ['#fff6e4', '#e2574c'], verge: '#e6cfa2', ground: ['#d9b77e', '#cda96f'], wall: '#f3e2bf',
+    near: [['lamp', 14, 1.6, 0], ['palm', 9, 2.6, .8]], sea2: [['fishing', 16, 24, 40], ['sail', 34, 90, 120]],
+  },
+  {
+    id: 'cliffs', t: 'The Cliffs', row: 1, col: 0, time: 52, cars: 2.6, tunnels: [[81, 30], [282, 40]],
+    road: [[34, 0, 8], [47, -6, 12], [34, 6, 10], [60, 0, 4], [39, -10, 0], [37, 5, -6], [34, -5, 6], [34, 10.5, 4], [51, 0, 0], [42, 6, -10], [39, -10, -6], [34, 0, -4]],
+    left: 'cliff', right: 'rock',
+    sky: ['#2aa3cf', '#c9ecdf'], haze: '#b4dcd6', sea: ['#0b6f9c', '#22b5b5'], hills: ['#8fbfc4', '#6fa3a4'], sun: [.2, .14, '#fffbe6'],
+    road1: '#6f7480', road2: '#757a87', edge: ['#ffffff', '#ffffff'], verge: '#e0a56e', ground: ['#d97f4a', '#c96d3c'], wall: '#f6ead2', dark: '#a9502c',
+    near: [['umbrella', 11, 4, 3], ['cypress', 17, 3, 1], ['bush', 9, 2.2, 1]], sea2: [['sail', 20, 60, 160]],
+  },
+  {
+    id: 'lemons', t: 'Lemon Hill', row: 1, col: 1, time: 52, cars: 2.6,
+    road: [[34, 0, 10], [42, 5, 14], [37, -10, 8], [42, 0, 10], [42, -5, -12], [39, 6, 12], [37, 0, 14], [39, 10, 0], [42, -4, -14], [37, 0, 8], [39, -10, 4], [39, 4, 0]],
+    left: 'land', right: 'terrace',
+    sky: ['#79cfe0', '#fff3bf'], haze: '#dbe7b4', sea: ['#b9cf8a', '#b9cf8a'], hills: ['#b2cf9d', '#94b97c'], sun: [.6, .13, '#fffbe0'],
+    road1: '#7e7673', road2: '#857d79', edge: ['#fff6da', '#fff6da'], verge: '#c9c06a', ground: ['#86b04a', '#79a340'], wall: '#efdcae', dark: '#c3a878',
+    near: [['lemon', 5, 3.2, 3], ['lemon', 6, 8, 5], ['wallpot', 19, 1.5, 0], ['cypress', 21, 4, 2]],
+  },
+  {
+    id: 'beach', t: 'The Long Beach', row: 2, col: 0, time: 50, cars: 3.1,
+    road: [[51, 0, -40], [51, 3.5, 0], [42, -5, 0], [51, 0, 3], [42, 6, -3], [37, -10, 0], [60, 0, 0], [42, 5, 2], [42, -6, -2], [39, 10.5, 0], [34, 0, 0]],
+    left: 'beach', right: 'dunes',
+    sky: ['#3fb6dc', '#ffe7c0'], haze: '#f2dfbd', sea: ['#1496b4', '#6fdcd0'], hills: ['#e3cfa9', '#d3b98c'], sun: [.35, .15, '#fffdf0'],
+    road1: '#83787c', road2: '#8a7f82', edge: ['#ffffff', '#38a6b8'], verge: '#f7e0a8', ground: ['#f4d592', '#eccb84'], wall: '#ffffff',
+    near: [['parasol', 5, 5, 14], ['hut', 6, 7, 1], ['palm', 10, 2.6, 1]], sea2: [['sail', 24, 90, 120]],
+  },
+  {
+    id: 'lavender', t: 'Lavender Fields', row: 2, col: 1, time: 50, cars: 3.1,
+    road: [[42, 0, 4], [51, 4, 10], [42, 0, -12], [42, -6, 8], [39, 10, 0], [51, 0, 10], [39, -10, -10], [42, 5, 8], [37, 0, -8], [42, -6, 6], [34, 6, 0]],
+    left: 'rows', right: 'rows',
+    sky: ['#8fb8e8', '#ffe9d2'], haze: '#d9cbe0', sea: ['#b9a6cf', '#b9a6cf'], hills: ['#b9b8d8', '#9a9cc4'], sun: [.7, .16, '#fff6dd'],
+    road1: '#7a7683', road2: '#817d8a', edge: ['#fffaf0', '#fffaf0'], verge: '#b9bf72', ground: ['#7d57b0', '#93a85a'], rows: ['#7a52b3', '#8e68c4', '#9aae62'], wall: '#eadcc0',
+    near: [['cypress', 8, 2.6, .4], ['hives', 23, 3, 1], ['barn', 46, 14, 4]],
+  },
+  {
+    id: 'vines', t: 'The Vineyards', row: 2, col: 2, time: 50, cars: 3.1,
+    road: [[37, 0, 12], [42, -6, 14], [39, 10, 8], [37, 0, -16], [42, 5, -8], [39, -10.5, 12], [37, 0, 14], [42, 6, 0], [34, -6, -14], [37, 0, 8], [39, 10, 10], [42, -4, 4]],
+    left: 'rows', right: 'rows',
+    sky: ['#e9b65c', '#fff0c4'], haze: '#edd7a0', sea: ['#cdbd6d', '#cdbd6d'], hills: ['#d9bd7c', '#b79c5e'], sun: [.3, .2, '#fffbe2'],
+    road1: '#80736c', road2: '#877a72', edge: ['#fff4d6', '#fff4d6'], verge: '#c79c55', ground: ['#5e7f35', '#b98848'], rows: ['#4f7a34', '#66913f', '#bd8d4d'], wall: '#eadcc0',
+    near: [['olive', 7, 3.4, 2], ['barrels', 18, 2.6, .6], ['castle', 90, 26, 6], ['cypress', 13, 3, 1]],
+  },
+  {
+    id: 'causeway', t: 'The Causeway', row: 3, col: 0, time: 49, cars: 3.6, party: 'lighthouse',
+    road: [[42, 0, 5], [51, 5, 0], [51, -5, 8], [42, 0, -8], [39, 10, 0], [39, -10, 0], [51, 0, 9], [42, 6, -9], [42, -7, 0], [39, 10.5, 5], [51, 0, -5], [51, -3, 0]],
+    left: 'quay', right: 'quay',
+    sky: ['#e8553f', '#ffd27a'], haze: '#f6b478', sea: ['#a83a52', '#f59a5c'], hills: ['#d9745a', '#c25b52'], sun: [.5, .33, '#fff3c0'],
+    road1: '#6b5266', road2: '#71576c', edge: ['#fff0cf', '#e8553f'], verge: '#d8a07c', ground: ['#c98668', '#c98668'], wall: '#f7d9ac',
+    near: [['lamp', 10, 1.4, 0], ['gull', 13, 1.5, 0]], sea2: [['sail', 12, 30, 130], ['fishing', 18, 20, 40]],
+  },
+  {
+    id: 'lagoon', t: 'Flamingo Lagoon', row: 3, col: 1, time: 49, cars: 3.6, party: 'boat',
+    road: [[42, 0, -30], [51, -5, 0], [42, 6, 0], [51, 0, 3], [39, -10, -3], [42, 5, 0], [42, 0, 3], [39, 10.5, -3], [42, -6, 0], [42, 0, 0], [39, -10, 0], [51, 4, 0]],
+    left: 'marsh', right: 'marsh',
+    sky: ['#5fc6bd', '#ffe3cf'], haze: '#f8cfc2', sea: ['#f07f94', '#fbb5ae'], hills: ['#e9b3b5', '#d4929f'], sun: [.62, .18, '#fff8ea'],
+    road1: '#7d727d', road2: '#847984', edge: ['#fffaf0', '#fffaf0'], verge: '#e9d9b0', ground: ['#cfd08a', '#c3c57c'], wall: '#ffffff',
+    near: [['flamingo', 4, 7, 20], ['reeds', 4, 2.6, 5], ['salt', 23, 12, 8]],
+  },
+  {
+    id: 'woods', t: 'The Red Woods', row: 3, col: 2, time: 49, cars: 3.6, party: 'castle',
+    road: [[37, 0, 10], [42, 6, -14], [42, -6, 12], [39, 10, 0], [42, 0, -14], [39, -10.5, -8], [39, 5, 14], [39, 10, 0], [39, 0, 10], [42, -7, -10], [39, 10, 0], [37, 0, 8], [51, -4, 0]],
+    left: 'forest', right: 'forest',
+    sky: ['#f3c25a', '#fff2cc'], haze: '#f4cf8a', sea: ['#e0a052', '#e0a052'], hills: ['#e5a65b', '#cf7d3f'], sun: [.68, .2, '#fffbe6'],
+    road1: '#74615f', road2: '#7b6866', edge: ['#fff0cf', '#fff0cf'], verge: '#c98a3f', ground: ['#b5642c', '#a85a27'], wall: '#eadcc0',
+    near: [['maple', 3, 3.4, 2], ['maple', 3, 9, 7], ['mushroom', 13, 2, .6]],
+  },
+  {
+    id: 'snow', t: 'Snowy Pass', row: 3, col: 3, time: 49, cars: 3.4, party: 'chalet', snow: true,
+    road: [[37, 0, 20], [42, -6, 18], [39, 10, 10], [42, 0, 18], [39, -10.5, 8], [39, 6, 14], [39, 0, -18], [39, 10, -10], [39, -10, -8], [42, 0, 14], [42, 6, 12], [39, -10, 6], [51, 0, 0]],
+    left: 'snow', right: 'snow',
+    sky: ['#27407c', '#e79fb0'], haze: '#a9a5cf', sea: ['#93a5d6', '#93a5d6'], hills: ['#8e93cb', '#6f78b5'], sun: [.25, .16, '#fdf3e4'],
+    road1: '#565c80', road2: '#5c6287', edge: ['#f4f2ff', '#e2574c'], verge: '#d5dcf5', ground: ['#e6ebfb', '#d8dff5'], wall: '#c4cdee',
+    near: [['fir', 4, 3.6, 3], ['fir', 4, 10, 8], ['pole', 8, 1.3, 0], ['chalet', 37, 13, 3]],
+  },
+];
+export const at = (row, col) => PLACES.findIndex(p => p.row === row && p.col === col);
