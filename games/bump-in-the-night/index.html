@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Bump in the Night</title>
+    <meta name="claude:search" content="A game about resonance with a tiny ghost called Pim who haunts a colourful hotel. The player blows in time with swinging lamps and bells, sings the one note that breaks a glass, matches cords and springs to a washing machine, pumps a garden swing and saves the hotel in a storm. Covers natural frequency, resonance, damping, pendulums and tuned mass dampers. 19 levels plus a one minute night shift.">
+    <meta name="description" content="Help a tiny ghost swing, shake and shatter things by finding the right rhythm. 19 levels about resonance.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3b0f26">
+    <link rel="preload" href="londrina.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="Pim the ghost in the hotel"></canvas>
+      <p id="read" hidden></p>
+      <p id="note" role="status"></p>
+    </main>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Bump in the Night</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <footer>
+      <div id="brief">
+        <h2 id="name"></h2>
+        <p id="msg" aria-live="polite"></p>
+      </div>
+      <div id="pads">
+        <div id="dials" hidden></div>
+        <div id="caps" hidden role="group" aria-label="Who gets a woolly hat"></div>
+        <canvas id="strip" hidden tabindex="0" role="slider" aria-label="Pitch. Arrow keys change it, space sings."></canvas>
+        <button id="act"></button>
+        <div id="end" hidden><button id="again"></button><button id="next"></button></div>
+      </div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How rhythm beats strength</h2>
+      <svg viewBox="0 0 320 132" role="img" aria-label="A curve with one tall peak. Too slow on the left, just right at the peak, too fast on the right.">
+        <rect width="320" height="132" rx="14" fill="#3b0f26"/><path d="M14 98C90 96 128 92 146 40Q160-4 174 40C192 92 230 98 306 100" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/>
+        <g font-size="15" font-weight="600" fill="#fff"><text x="16" y="122">Too slow</text><text x="126" y="122">Just right</text><text x="248" y="122">Too fast</text></g>
+      </svg>
+      <ul>
+        <li><b>Everything has its own rhythm.</b> A lamp on a cord, a boot on a spring, a glass. It is called the natural frequency.</li>
+        <li><b>Resonance</b> is when small pushes come in that same rhythm. They add up, and the swing grows and grows.</li>
+        <li><b>The arrows</b> after each puff show what it did. Gold and up helped, blue and down slowed it.</li>
+        <li><b>The coloured arc</b> shows how far a thing swings now. The end of the dotted line is where it bumps into something.</li>
+        <li><b>Damping</b> is whatever eats up the swing: air, wool, a wet sponge. It makes the peak lower and wider.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>Lamps, springs, swings and the hotel follow the real equations, in real time. The glasses are slowed down 30 to 60 times, because a real one trembles hundreds of times a second and bends less than a hair’s width. Singers really can break a thin glass, though it takes about as much sound as a chainsaw.</p>
+      <p class="keys">Keyboard: space blows, sings or crouches, left and right arrows change the pitch, R restarts.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
