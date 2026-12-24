@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=11';
-import {choose} from './style.js?v=11';
-import {MARKS,turn} from './marks.js?v=11';
+import {plan,pick,nameOf} from './plan.js?v=12';
+import {choose} from './style.js?v=12';
+import {MARKS,turn} from './marks.js?v=12';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -22,7 +22,7 @@ function clip(r){for(const[a,k,s]of[[0,0,1],[0,1,-1],[1,0,1],[1,1,-1]]){const o=
 function polys(f){const P=[];for(const r of f.g){if(r.length<3)continue;const a=area(r);if(a==0)continue;let inside=true;for(const p of r)if(p[0]<0||p[0]>1||p[1]<0||p[1]>1){inside=false;break;}const c=inside?r:clip(r);if(a>0)P.push(c.length>2?[c]:null);else if(P.at(-1)&&c.length>2)P.at(-1).push(c);}return P.filter(Boolean);}
 // ---------- heights: zoom 12, about 25 m a pixel
 const dem=new Map();
-function demTile(x,y){const k=x+','+y;if(!dem.has(k))dem.set(k,(async()=>{for(let i=0;;i++)try{const r=await fetch(CFG.dem.replace('{z}',12).replace('{x}',x).replace('{y}',y));if(!r.ok)throw Error(r.status);const b=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(256,256),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0);const d=g.getImageData(0,0,256,256).data,o=new Float32Array(65536);for(let j=0;j<65536;j++){const v=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;o[j]=v<0?max(v,-10)*.2:v;}   // the sea floor is not a place to build on
+function demTile(x,y){const k=x+','+y;if(!dem.has(k))dem.set(k,(async()=>{for(let i=0;;i++)try{const r=await fetch(CFG.dem.replace('{z}',12).replace('{x}',x).replace('{y}',y));if(!r.ok)throw Error(r.status);const b=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(256,256),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0);const d=g.getImageData(0,0,256,256).data,o=new Float32Array(65536);b.close();c.width=c.height=0;for(let j=0;j<65536;j++){const v=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;o[j]=v<0?max(v,-10)*.2:v;}   // the sea floor is not a place to build on
     return o;}catch(e){if(i>2){dem.delete(k);if(CFG.e0){console.warn('no heights for',k);return new Float32Array(65536).fill(CFG.e0);}throw e;}await new Promise(r=>setTimeout(r,800*(i+1)));}})());return dem.get(k);}
 const N=64,MG=18,PW=N+1+2*MG;
 const blur=(a,n)=>{for(;n>0;n--){const t=new Float32Array(a.length);for(let j=0;j<PW;j++)for(let i=0;i<PW;i++){const c=j*PW+i;t[c]=(a[j*PW+max(0,i-1)]+2*a[c]+a[j*PW+min(PW-1,i+1)])/4;}for(let j=0;j<PW;j++)for(let i=0;i<PW;i++)a[j*PW+i]=(t[max(0,j-1)*PW+i]+2*t[j*PW+i]+t[min(PW-1,j+1)*PW+i])/4;}return a;};
@@ -67,7 +67,7 @@ async function long(d){if(d.high){const a=await demTile(floor(d.high[0]),floor(d
 async function net(X,Y){const L=readTile(await load(X,Y),new Set(['building','transportation','transportation_name'])),F=k=>L[k]||[],s=streets(F,CFG.ts);return graph(s.roads.concat(s.deep),s.nameAt,CFG.ts,dense(F('building')),s.walk);}
 
 const WHOLE=[[0,1,0]];
-async function build(X,Y){const T0=performance.now(),TS=CFG.ts;const[buf,[A0,AC]]=await Promise.all([load(X,Y),heights(X,Y)]);const T1=performance.now();
+async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf,[A0,AC]]=await Promise.all([load(X,Y),heights(X,Y)]);if(CFG!=at0)throw Error('left behind');const T1=performance.now();
  const L=readTile(buf,new Set(['building','transportation','transportation_name','water','landcover','landuse','park','poi'])),F=k=>L[k]||[];const T2=performance.now();
  // ---------- water first: it decides where the ground ends
  const R=768,pc=new OffscreenCanvas(R,R),pg=pc.getContext('2d',{willReadFrequently:true});pg.fillStyle='#000';pg.fillRect(0,0,R,R);const path=(g,P,S)=>{g.beginPath();for(const r of P){r.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]*S,p[1]*S));g.closePath();}};
@@ -176,7 +176,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts;const[buf,[A0,AC]
  const wg=csr(WL,s=>sb(s,3));
  const wallNear=(x,z,d)=>{const a=floor(x/32),b=floor(z/32);if(a<0||b<0||a>=CN||b>=CN)return true;for(let k=wg[0][b*CN+a];k<wg[0][b*CN+a+1];k++){const s=WL[wg[1][k]],dx=s[2]-s[0],dz=s[3]-s[1],t=min(1,max(0,((x-s[0])*dx+(z-s[1])*dz)/(dx*dx+dz*dz||1)));if(hypot(x-s[0]-dx*t,z-s[1]-dz*t)<d)return true;}return false;};
  // ---------- trees in woods and parks, and along some of the wider streets
- const tr=[],bm=new OffscreenCanvas(R,R),bg=bm.getContext('2d',{willReadFrequently:true});bg.fillStyle='#fff';for(const b of B){path(bg,b.P,R);bg.fill('evenodd');}const bd_=bg.getImageData(0,0,R,R).data,inB=(x,z)=>bd_[(min(R-1,max(0,floor(z/TS*R)))*R+min(R-1,max(0,floor(x/TS*R))))*4+3]>99;
+ const tr=[],bm=new OffscreenCanvas(R,R),bg=bm.getContext('2d',{willReadFrequently:true});bg.fillStyle='#fff';for(const b of B){path(bg,b.P,R);bg.fill('evenodd');}const bd_=bg.getImageData(0,0,R,R).data,_z=(bm.width=bm.height=0),inB=(x,z)=>bd_[(min(R-1,max(0,floor(z/TS*R)))*R+min(R-1,max(0,floor(x/TS*R))))*4+3]>99;
  const plant=(x,z,s)=>{if(x<0||z<0||x>=TS||z>=TS||inB(x,z)||inW(x/TS,z/TS)||wallNear(x,z,2.6)||LM.some(l=>!l.m.snap&&within(l,x,z)))return;const rd=roadNear(x,z,3);if(rd&&rd[0]<.8)return;tr.push(x,H(x,z),z,s);};let seed=1;
  const LC=[...F('landcover').filter(f=>/wood|forest/.test(f.p.class+f.p.subclass)).map(f=>[f,150]),...F('landcover').filter(f=>/^(park|garden|grass|village_green)$/.test(f.p.subclass)).map(f=>[f,620]),...F('landuse').filter(f=>f.p.class=='cemetery').map(f=>[f,420])];
  for(const[f,d]of LC)if(f.t==3)for(const P of polys(f)){const a=abs(area(P[0]))*TS*TS,n=min(1400,floor(a/d+hash(seed++,5)));if(!n)continue;let x0=1,x1=0,z0=1,z1=0;for(const p of P[0]){x0=min(x0,p[0]);x1=max(x1,p[0]);z0=min(z0,p[1]);z1=max(z1,p[1]);}for(let k=0,c=0;k<n*5&&c<n&&tr.length<4*(CFG.touch?5200:9000);k++){const u=lerp(x0,x1,hash(seed,k)),v=lerp(z0,z1,hash(seed+.5,k));let ins=false;for(const r of P)for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>v)!=(r[j][1]>v)&&u<(r[j][0]-r[i][0])*(v-r[i][1])/(r[j][1]-r[i][1])+r[i][0])ins=!ins;if(ins){c++;plant(u*TS,v*TS,.7+hash(k,seed)*.6);}}}

@@ -5,8 +5,11 @@ const {PI,sin,cos,min,max,floor,hypot,sqrt}=Math;
 let sd=4711;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R(),pick=a=>a[floor(R()*a.length)];
 const canvas=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
 function asTex(c,srgb=true){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+// a painting is not needed any more once the graphics card has it; phones are short of memory
+export const spent=t=>{t.onUpdate=()=>{const c=t.image;t.onUpdate=null;if(c?.getContext)c.width=c.height=0;};return t;};
+export const scrap=t=>{if(!t)return;t.dispose();const c=t.image;if(c?.getContext)c.width=c.height=0;};
 function normalFrom(c,k,wrapY=true){const w=c.width,h=c.height,s=c.getContext('2d').getImageData(0,0,w,h).data,o=canvas(w,h),g=o.getContext('2d'),d=g.createImageData(w,h),H=(x,y)=>s[(((y+h)%h)*w+(x+w)%w)*4];
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,dx=(H(x+1,y)-H(x-1,y))*k/255,dy=(H(x,y+1)-H(x,y-1))*k/255,l=hypot(dx,dy,1);d.data[i]=127.5-dx/l*127.5;d.data[i+1]=127.5+dy/l*127.5;d.data[i+2]=127.5+127.5/l;d.data[i+3]=255;}g.putImageData(d,0,0);return asTex(o,false);}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,dx=(H(x+1,y)-H(x-1,y))*k/255,dy=(H(x,y+1)-H(x,y-1))*k/255,l=hypot(dx,dy,1);d.data[i]=127.5-dx/l*127.5;d.data[i+1]=127.5+dy/l*127.5;d.data[i+2]=127.5+127.5/l;d.data[i+3]=255;}g.putImageData(d,0,0);c.width=c.height=0;return spent(asTex(o,false));}
 const speck=(g,w,h,n,a,b,al)=>{for(let i=0;i<n;i++){const v=floor(rr(a,b));g.fillStyle=`rgba(${v},${v},${v},${al})`;g.fillRect(R()*w,R()*h,1+R()*2,1+R()*2);}};
 const stain=(g,w,h,n)=>{for(let i=0;i<n;i++){const x=R()*w,y=R()*h,l=rr(30,160),k=g.createLinearGradient(0,y,0,y+l);k.addColorStop(0,'rgba(60,48,44,.13)');k.addColorStop(1,'rgba(60,48,44,0)');g.fillStyle=k;g.fillRect(x,y,rr(3,22),l);}};
 
@@ -21,7 +24,7 @@ function Painter(w,h){const C=canvas(w,h),H=canvas(w,h),E=canvas(w,h),Q=canvas(w
    P.shade(x,y,W,14,.6);bars(x,y,W,L);},
   bar(x,y,W,L,col='#f7f1e8'){P.box(x,y,W,L,col,92);e.fillStyle='#000';e.fillRect(x,y,W,L);q.fillStyle='rgb(0,150,0)';q.fillRect(x,y,W,L);}};return P;}
 const LIT=['#ffc477','#ffd9a0','#ffb060','#ffcf8f','#ff9f7a','#bfe0ff'];
-function finish(P,k,o){const m=new THREE.MeshStandardMaterial({map:asTex(P.C),emissiveMap:asTex(P.E),emissive:0xffffff,roughnessMap:asTex(P.Q,false),roughness:1,normalMap:normalFrom(P.H,k),normalScale:new THREE.Vector2(1,1),vertexColors:true,...o});return m;}
+function finish(P,k,o){const m=new THREE.MeshStandardMaterial({map:spent(asTex(P.C)),emissiveMap:spent(asTex(P.E)),emissive:0xffffff,roughnessMap:spent(asTex(P.Q,false)),roughness:1,normalMap:normalFrom(P.H,k),normalScale:new THREE.Vector2(1,1),vertexColors:true,...o});return m;}
 
 export{Painter,finish,speck,stain,LIT,asTex,canvas,R as chance,rr,pick};
 export function facade(kind){const S=1024,B=256,P=Painter(S,S),{c}=P;
@@ -84,7 +87,9 @@ export function bakeCar(o){const g=[];o.traverse(m=>{if(!m.isMesh)return;const k
 export const carLights={value:1};
 export function carMaterial(off){const lamp=off?{value:.0}:carLights;const m=new THREE.MeshStandardMaterial({vertexColors:true,envMapIntensity:1.5});m.onBeforeCompile=s=>{s.uniforms.uL=lamp;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aM;attribute vec3 aPaint;varying vec4 vM;').replace('#include <color_vertex>','vColor=mix(color,aPaint,aM.w);vM=aM;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vM;uniform float uL;').replace('#include <roughnessmap_fragment>','float roughnessFactor=vM.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vM.y;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vColor*vM.z*uL;diffuseColor.rgb*=mix(1.,.45,step(.5,vM.z));');};return m;}
-export function carMesh(geo,mat,n,paint){const g=geo.clone();g.setAttribute('aPaint',new THREE.InstancedBufferAttribute(paint,3));const m=new THREE.InstancedMesh(g,mat,n);m.castShadow=true;m.receiveShadow=false;return m;}
+// every group of cars shares the one model and has only its paint to itself
+export const carFree=g=>{g.setIndex(null);for(const k of Object.keys(g.attributes))if(k!='aPaint')g.deleteAttribute(k);g.dispose();};
+export function carMesh(geo,mat,n,paint){if(!geo.boundingSphere)geo.computeBoundingSphere();const g=new THREE.BufferGeometry();g.setIndex(geo.index);for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);g.boundingSphere=geo.boundingSphere.clone();g.setAttribute('aPaint',new THREE.InstancedBufferAttribute(paint,3));const m=new THREE.InstancedMesh(g,mat,n);m.castShadow=true;m.receiveShadow=false;return m;}
 
 // ---------- small textures
 export function railing(){const c=canvas(256,128),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,9);g.fillRect(0,112,256,8);for(let i=0;i<16;i++)g.fillRect(i*16+5,0,5,128);for(let i=0;i<8;i++){g.lineWidth=4;g.strokeStyle='#fff';g.beginPath();g.arc(i*32+16,60,11,0,7);g.stroke();}const t=asTex(c);return new THREE.MeshStandardMaterial({map:t,alphaTest:.4,color:0x1c1b20,roughness:.4,metalness:.7,side:THREE.DoubleSide});}
