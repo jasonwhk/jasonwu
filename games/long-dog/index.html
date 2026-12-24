@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Long Dog</title>
+    <meta name="claude:search" content="A brick breaker arcade game in the spirit of Breakout. A dachshund bounces a tennis ball off his back into walls of iced biscuits. Sausages make him longer, and there are extra balls, barks, honey, chilli and a grumpy cat. 20 levels plus an endless one, for phone and desktop.">
+    <meta name="description" content="A brick breaker with a dachshund. Bounce the ball off his back, crunch the biscuits and eat sausages to make him longer. 20 levels and an endless one.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#e8452f">
+    <link rel="preload" href="bagel.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div><a href="/games/">Games</a><button id="levelsB">Levels</button></div>
+      <h1>Long Dog</h1>
+      <div><button id="helpB">Help</button><button id="sound" aria-pressed="true">Sound on</button></div>
+    </header>
+    <p id="bar"><b id="name"></b><span id="lives" role="img"></span><span id="score"></span></p>
+    <main id="stage" tabindex="0" role="application" aria-label="Brick breaker. Arrow keys move the dog, space throws the ball, P pauses.">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <p id="say" role="status"></p>
+      <div id="card" hidden>
+        <h2 id="cardT"></h2>
+        <p id="cardP"></p>
+        <button id="go"></button>
+        <button id="again">Play it again</button>
+      </div>
+    </main>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <p>Start anywhere. A star means you never dropped the ball.</p>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <p>Drag anywhere to move Long Dog, and let go to throw the ball. Crunch every biscuit without dropping it. Near his tail or nose the ball flies off at a sharper angle.</p>
+      <p>With a keyboard, use the arrow keys and space. P pauses.</p>
+      <h3>Falling treats</h3>
+      <ul id="legend"></ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
