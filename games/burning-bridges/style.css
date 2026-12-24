@@ -1,0 +1,10 @@
+@font-face { font-family: Germania; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Germania, "Trebuchet MS", sans-serif; --h1: 7.4vw; --bar: #08262b; --bar-ink: #ffb340; --panel: #08262b; --ink: #f6ead0; --head: #ffb340; --btn: #17474d; --btn-ink: #f6ead0; --go: #ff6a1f; --go-ink: #210b00; --sky: #125a5b; --round: 6px; }
+#name { font-size: 24px; }
+#build { width: 100%; min-height: 50px; background: #ffb340; color: #210b00; font-size: 19px; }
+#build[aria-pressed=true] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 6px #ffb340; }
+#board .island:hover .shore, #board .island:focus-visible .shore { stroke: #fff; }
+#board .bridge:focus-visible .hit { stroke: #fff8; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: burn 1.3s ease-out forwards; }
+@keyframes burn { 0% { transform: scale(0); } 25% { transform: scale(1.25, 1.35); } 45% { transform: scale(1, .95); } 60% { transform: scale(1.1, 1.2); } 100% { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .flame { display: none; } }

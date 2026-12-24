@@ -1,0 +1,7 @@
+@font-face { font-family: Gravitas; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Gravitas, Georgia, serif; --h1: 6.3vw; --bar: #3a0a2a; --bar-ink: #d9f56b; --panel: #d9f56b; --ink: #3a0a2a; --head: #b0104f; --btn: #3a0a2a; --btn-ink: #d9f56b; --go: #e0205f; --go-ink: #fff; --sky: #ef4f86; --round: 10px; }
+#name { font-size: 19px; line-height: 1.25; }
+#dial { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; margin-bottom: 8px; background: #fff; border-radius: 10px; text-align: center; font-size: 19px; font-weight: 700; }
+#dial button { font-size: 26px; }
+#race { width: 100%; min-height: 52px; font-size: 21px; }
+#board .lane:hover .track, #board .lane:focus-visible .track { stroke: #fff; }

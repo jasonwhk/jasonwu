@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>The Upper Crust</title>
+    <meta name="claude:search" content="A fraction game set at a posh tea table. The player cuts cherry pies with knives that make 2, 3 or 5 equal parts and serves each animal guest exactly the fraction, decimal or percentage on the card, with a limited number of cuts. 20 levels from halves to twelfths.">
+    <meta name="description" content="Cut pies and serve every posh guest exactly the right share. 20 tea parties about fractions, decimals and percent.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d4a3b">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>The Upper Crust</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="The tea table"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><b>Tap a pie</b> or a piece to pick it, then cut it. All the parts are equal.</li>
+        <li><b>Drag a piece</b> to a guest, or tap the piece and then the guest.</li>
+        <li>Every guest wants <b>exactly</b> what the card says, no more and no less.</li>
+        <li>Changed your mind? Tap a piece on a plate to take it back.</li>
+      </ul>
+      <p>3/4 means: cut into 4 equal parts, take 3. The guest does not mind which pieces you use, as long as they add up. 1/2 and 1/4 make 3/4 too.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
