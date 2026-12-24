@@ -1,0 +1,44 @@
+@font-face{font-family:"Luckiest Guy";src:url(fonts/luckiest-guy.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--night:#2a1f6b;--sun:#ffd23f;--hot:#ff5b4a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;background:var(--night);color:#fff;font:700 18px/1.35 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:60px}
+#album{flex:1;display:flex;gap:5px;overflow:hidden}
+#album canvas{width:30px;height:30px}
+header a{color:inherit;padding:11px 0}
+button,select{font:800 18px/1.1 Figtree,system-ui,sans-serif;border:0;border-radius:16px;min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+header button{background:#160f45;color:#fff}
+main{position:absolute;z-index:1;right:0;top:60px;bottom:0;width:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:0 16px 5vh}
+#ask{min-height:60px;text-align:center;font:400 clamp(30px,5vw,54px)/1.1 "Luckiest Guy",system-ui,sans-serif}
+#ask .stars{display:grid;grid-template-columns:repeat(5,clamp(36px,6vw,64px));gap:6px;justify-content:center}
+#ask svg{width:100%;fill:var(--sun);animation:pop .3s backwards}
+#answers{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+#answers button{position:relative;width:clamp(92px,17vw,170px);height:clamp(92px,17vw,170px);border-radius:50%;padding:.12em 0 0;background:var(--c,#fff);color:#fff;font:400 clamp(48px,8vw,88px)/1 "Luckiest Guy",system-ui,sans-serif;text-shadow:0 4px 0 #0003;box-shadow:inset -8px -10px 0 #0002,inset 7px 8px 0 #fff4,0 8px 0 #0003;animation:pop .35s backwards}
+#answers.one button{width:clamp(170px,44vh,300px);height:clamp(170px,44vh,300px);font-size:clamp(100px,26vh,170px)}
+#answers button:active{transform:scale(.94)}
+#answers .no{opacity:.35;animation:shake .4s}
+#answers svg{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);transform:rotate(-90deg);pointer-events:none}
+#answers circle{fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#menu{position:absolute;z-index:3;right:0;top:60px;bottom:0;width:60%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 clamp(16px,5vw,70px) 4vh 10px;overflow:auto}
+h1{max-width:9ch;font:400 clamp(38px,6.6vw,84px)/.95 "Luckiest Guy",system-ui,sans-serif;color:var(--sun);text-shadow:0 5px 0 #160f45}
+#modes{display:grid;gap:10px;max-width:420px}
+#modes button,#resume{min-height:62px;font-size:21px;color:#2a1f6b;background:#fff;text-align:left;max-width:420px}
+#modes button:nth-child(1){background:var(--sun)}#modes button:nth-child(2){background:#7ee0c3}#modes button:nth-child(3){background:#ff9cb4}
+#resume{background:var(--sun)}
+#set{display:flex;flex-wrap:wrap;gap:10px;max-width:460px}
+#set label{font-size:16px}
+#set select{display:block;margin-top:3px;background:#160f45;color:#fff;font-size:16px;padding:0 10px}
+[hidden]{display:none!important}
+@media(max-width:620px) and (orientation:portrait){
+  h1{max-width:none}
+  #menu{width:100%;padding:0 20px 24px;justify-content:flex-end;top:auto;max-height:62%}
+  main{width:100%;top:auto;height:56%;padding-bottom:8vh}
+  #set label{flex:1}#set select{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#answers button,#ask svg,#answers .no{animation:none}}

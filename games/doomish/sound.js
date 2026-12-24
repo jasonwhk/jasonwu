@@ -1,0 +1,24 @@
+// Every sound is made on the spot; nothing is recorded
+let A, out, tune, on = true, drive; const hz = n => 55 * 2 ** (n / 12);
+export function wake() { if (A) { A.resume(); return; } try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } const c = A.createDynamicsCompressor(); c.connect(A.destination); out = A.createGain(); out.gain.value = on ? .8 : 0; out.connect(c); drive = A.createWaveShaper(); const k = new Float32Array(1024); for (let i = 0; i < 1024; i++) k[i] = Math.tanh((i / 512 - 1) * 9); drive.curve = k; const lp = A.createBiquadFilter(); lp.frequency.value = 2300; tune = A.createGain(); tune.gain.value = 0; drive.connect(lp).connect(tune).connect(out); A.resume(); }
+export const mute = v => { on = !v; if (A) out.gain.setTargetAtTime(on ? .8 : 0, A.currentTime, .03); };
+let noiseBuf; const noise = () => { if (!noiseBuf) { noiseBuf = A.createBuffer(1, A.sampleRate, A.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = A.createBufferSource(); s.buffer = noiseBuf; s.loop = true; return s; };
+function hiss(t, len, f, q, v, type = 'bandpass', to = f, dest = out) { const s = noise(), b = A.createBiquadFilter(), g = A.createGain(); b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(b).connect(g).connect(dest); s.start(t, Math.random()); s.stop(t + len); }
+function tone(t, len, f, to, v, type = 'sine', dest = out) { const o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(dest); o.start(t); o.stop(t + len + .02); }
+const S = {
+  shot(t) { hiss(t, .5, 4200, .4, 1.1, 'lowpass', 180); tone(t, .32, 150, 38, 1.1); hiss(t + .34, .05, 1900, 3, .5); hiss(t + .5, .06, 1300, 3, .55); },
+  empty(t) { hiss(t, .03, 3000, 4, .5); },
+  growl(t, v) { const o = A.createOscillator(), m = A.createOscillator(), mg = A.createGain(), f = A.createBiquadFilter(), g = A.createGain(), p = 62 + Math.random() * 30; o.type = 'sawtooth'; o.frequency.setValueAtTime(p * 1.5, t); o.frequency.exponentialRampToValueAtTime(p, t + .6); m.frequency.value = 27; mg.gain.value = 26; m.connect(mg).connect(o.frequency); f.type = 'bandpass'; f.Q.value = 2.5; f.frequency.setValueAtTime(420, t); f.frequency.linearRampToValueAtTime(950, t + .2); f.frequency.linearRampToValueAtTime(300, t + .6); g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(1.1 * v, t + .07); g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(f).connect(g).connect(out); o.start(t); m.start(t); o.stop(t + .72); m.stop(t + .72); },
+  yelp(t, v) { tone(t, .16, 340, 190, .28 * v, 'sawtooth'); },
+  poof(t, v) { tone(t, .5, 300, 45, .4 * v, 'sawtooth'); hiss(t + .05, .8, 900, .6, .8 * v, 'bandpass', 180); },
+  ball(t, v) { hiss(t, .5, 500, 1.2, .7 * v, 'bandpass', 1800); },
+  hurt(t) { tone(t, .2, 210, 95, .5, 'square'); hiss(t, .1, 700, 1, .7); },
+  gulp(t) { for (let i = 0; i < 3; i++) tone(t + i * .09, .09, 240 + i * 90, 420 + i * 120, .4); },
+  clink(t) { hiss(t, .04, 2600, 6, .8); tone(t + .05, .18, 1180, 1160, .16, 'triangle'); hiss(t + .1, .05, 1700, 5, .7); },
+  gate(t) { [0, 7, 12, 16, 19, 24].forEach((n, i) => tone(t + i * .09, .7, hz(n + 24), hz(n + 24), .2, 'triangle')); },
+  over(t) { [12, 11, 8, 3, 0].forEach((n, i) => tone(t + i * .2, .6, hz(n), hz(n), .4, 'sawtooth')); },
+};
+export const play = (n, v = 1) => { if (A && on) S[n](A.currentTime, v); };
+/* a slow, heavy riff under it all */
+let next = 0, beat = 0; const RIFF = [[0, 0, 12, 0, 0, 10, 0, 0, 8, 0, 0, 6, 0, 7, 8, 6], [0, 0, 12, 0, 0, 10, 0, 0, 3, 3, 5, 0, 6, 6, 5, 3], [0, 0, 7, 0, 0, 8, 0, 0, 5, 0, 0, 3, 0, 1, 3, 1]];
+export function music(room, playing) { if (!A) return; tune.gain.setTargetAtTime(playing ? .085 : 0, A.currentTime, .3); if (!playing) { next = 0; return; } if (next < A.currentTime) next = A.currentTime + .05; const d = 60 / [104, 116, 124][room] / 4 * 1; while (next < A.currentTime + .2) { const i = beat % 16, bar = beat / 16 | 0, n = RIFF[room][i], rest = bar % 8 > 5 && i % 2; if (!rest) { tone(next, n ? d * 1.6 : d * .7, hz(n - 5), hz(n - 5), .5, 'sawtooth', drive); if (n) tone(next, d * 1.6, hz(n + 2), hz(n + 2), .4, 'sawtooth', drive); } if (i % 8 === 0 || i === 10) tone(next, .14, 120, 42, 6, 'sine', tune); if (i % 8 === 4) hiss(next, .16, 1800, .5, 4.5, 'bandpass', 900, tune); if (i % 2 === 0) hiss(next, .03, 8000, 1, 1.6, 'highpass', 8000, tune); next += d; beat++; } }

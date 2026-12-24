@@ -1,70 +1,35 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, height=device-height, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta charset="utf-8">
     <title>Save the Rocket!</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="claude:search" content="A counting game for small children. A voice says a number, the child finds it, and the rocket fills up with fuel. Ten right answers and it blasts off to the next planet. Three ways to play: tap the number, find it among three, or count the stars. Numbers up to 5, 10 or 20, spoken in English or German.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2a1f6b">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div class="app" id="app">
-      <canvas id="starfield" aria-hidden="true"></canvas>
-
-      <header class="status-bar" aria-live="polite">
-        <div class="status-pill">Mission <span id="missionTimer">90</span>s</div>
-        <div class="status-pill">Streak <span id="streakCount">0</span></div>
-      </header>
-
-      <main class="stage" role="main">
-        <div class="reward-layer" id="rewardLayer" aria-hidden="true"></div>
-        <div class="ring-wrapper" aria-live="polite">
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
-            <circle class="ring-progress" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="number" id="numberDisplay">7</div>
-        </div>
-
-        <div class="trail-layer" id="trailLayer" aria-hidden="true"></div>
-
-        <button class="fuel" id="fuelButton" type="button">FUEL!</button>
-        <div class="message" id="message" aria-live="polite"></div>
-      </main>
-
-      <section class="overlay" id="menu" aria-hidden="false">
-        <div class="card">
-          <h1>Save the Rocket!</h1>
-          <p>Tap the number or hit <strong>FUEL!</strong> before the timer drains.</p>
-          <button class="primary" id="startButton" type="button">Start Mission</button>
-        </div>
-      </section>
-
-      <section class="overlay hidden" id="summary" aria-hidden="true">
-        <div class="card">
-          <h2>Mission Complete</h2>
-          <p>Rockets fueled: <span id="totalSuccess">0</span></p>
-          <p>Best streak: <span id="bestStreak">0</span></p>
-          <button class="primary" id="playAgainButton" type="button">Play again</button>
-        </div>
-      </section>
-
-      <section class="overlay hidden" id="pauseOverlay" aria-hidden="true">
-        <div class="card">
-          <h2>Mission Paused</h2>
-          <p>Waiting for a parent to resume.</p>
-        </div>
-      </section>
-
-      <div class="parent-trigger" id="parentTrigger" aria-hidden="true"></div>
-      <div class="parent-bar hidden" id="parentBar" aria-hidden="true">
-        <button class="parent-button" id="pauseButton" type="button">Pause</button>
-        <button class="parent-button" id="landButton" type="button">Land & Exit</button>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <header><button id="pause" type="button" hidden>Pause</button><p id="album" aria-label="Planets visited"></p><a id="back" href="/games/">Games</a></header>
+    <main>
+      <div id="ask" aria-live="polite"></div>
+      <div id="answers"></div>
+    </main>
+    <section id="menu">
+      <h1>Save the Rocket!</h1>
+      <p id="note">It is out of fuel. Can you fill it up?</p>
+      <div id="modes">
+        <button data-mode="tap" type="button">Tap the number</button>
+        <button data-mode="find" type="button">Find the number</button>
+        <button data-mode="count" type="button">Count the stars</button>
       </div>
-    </div>
-
-    <script src="main.js"></script>
+      <button id="resume" type="button" hidden>Keep flying</button>
+      <div id="set">
+        <label>Numbers <select id="top"><option value="5">up to 5</option><option value="10">up to 10</option><option value="20">up to 20</option></select></label>
+        <label>Voice <select id="voice"><option value="en">English</option><option value="de">Deutsch</option><option value="">Off</option></select></label>
+        <label>Time <select id="pace"><option value="0">No hurry</option><option value="8000">Relaxed</option><option value="4500">Quick</option></select></label>
+      </div>
+    </section>
+    <script src="game.js"></script>
   </body>
 </html>

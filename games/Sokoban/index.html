@@ -2,97 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sokoban - Jason's Homepage</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="./style.css">
+    <title>Sokoban 倉庫番</title>
+    <meta name="claude:search" content="Sokoban, the Japanese box pushing puzzle, in a lantern-lit storehouse. Push every crate onto a marked mat; you cannot pull. Tap where you want to walk, swipe, or use the arrow keys. Undo as far back as you like, thirty rooms from easy to hard, each with the fewest pushes it takes.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3a5f">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div class="page-wrapper">
-      <a href="#main" class="skip-to-main">Skip to main content</a>
-
-      <nav>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/games/">Games</a></li>
-          <li><a href="/tools/">Tools</a></li>
-          <li><a href="/simulators/">Simulators</a></li>
-          <li><a href="/lab/">Lab</a></li>
-        </ul>
-      </nav>
-
-      <main id="main">
-        <div class="container">
-          <div class="sokoban-header">
-            <h1>Sokoban (倉庫番)</h1>
-            <p class="subtitle">Use arrow keys to move and push boxes onto targets.</p>
-          </div>
-
-          <div class="sokoban-layout">
-            <section class="sokoban-panel" aria-label="Game board">
-              <div
-                id="sokobanGame"
-                class="sokoban-game"
-                tabindex="0"
-                aria-label="Sokoban game"
-              >
-                <div class="sokoban-controls" aria-label="Game controls">
-                  <div class="sokoban-stats">
-                    <div id="levelLabel" class="sokoban-stat" aria-label="Current level">
-                      Level 1 / 1
-                    </div>
-                    <div id="moveLabel" class="sokoban-stat" aria-label="Move count">
-                      Moves: 0
-                    </div>
-                  </div>
-
-                  <div class="sokoban-buttons">
-                    <button id="prevLevelBtn" type="button">Previous</button>
-                    <button id="nextLevelBtn" type="button">Next</button>
-                    <button id="resetBtn" type="button">Reset</button>
-                    <button id="undoBtn" type="button" disabled>Undo</button>
-                  </div>
-                </div>
-
-                <div id="sokobanGrid" class="sokoban-grid" aria-label="Sokoban grid"></div>
-
-                <div class="sokoban-dpad" aria-label="Touch controls">
-                  <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
-                  <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
-                  <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
-                  <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
-                </div>
-              </div>
-              <div id="winBanner" class="win-banner" role="status" aria-live="polite" hidden>
-                Level complete!
-              </div>
-            </section>
-
-            <aside class="sokoban-help" aria-label="Help">
-              <h2>Controls</h2>
-              <ul>
-                <li>Arrow keys: move</li>
-                <li>Undo: revert one move</li>
-                <li>Reset: restart current level</li>
-                <li>Mobile: use the on-screen D-pad or swipe on the board</li>
-              </ul>
-
-              <h2>Tiles</h2>
-              <ul class="legend">
-                <li><span class="legend-swatch tile wall"></span>Wall</li>
-                <li><span class="legend-swatch tile floor"></span>Floor</li>
-                <li><span class="legend-swatch tile target"></span>Target</li>
-                <li><span class="legend-swatch tile floor box"></span>Box</li>
-                <li><span class="legend-swatch tile floor player"></span>Player</li>
-                <li><span class="legend-swatch tile target box"></span>Box on target</li>
-                <li><span class="legend-swatch tile target player"></span>Player on target</li>
-              </ul>
-            </aside>
-          </div>
-        </div>
-      </main>
-    </div>
-
-    <script src="./sokoban.js"></script>
+    <header>
+      <h1>Sokoban <span lang="ja">倉庫番</span></h1>
+      <a id="back" href="/games/">Games</a>
+    </header>
+    <main id="stage">
+      <canvas id="room" role="img" aria-label="The storehouse seen from above"></canvas>
+      <div id="done" role="status" hidden><h2></h2><p></p><button id="next" type="button">Next room</button></div>
+      <div id="rooms" hidden><h2>Rooms</h2><ol></ol></div>
+    </main>
+    <footer>
+      <p id="info"></p>
+      <div><button id="undo" type="button">Undo</button><button id="reset" type="button">Start over</button><button id="list" type="button" aria-expanded="false">Rooms</button></div>
+    </footer>
+    <script src="levels.js"></script>
+    <script src="game.js"></script>
   </body>
 </html>
