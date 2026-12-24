@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cold Shoulder</title>
+    <meta name="claude:search" content="A 2D game that teaches momentum with puffins, seals and walruses in rubber rings on frictionless ice, seen from above. The player pulls back a slingshot and flings one animal at the others to send them into hot tubs, stop them on a rug or clear the ice, a bit like billiards or curling. Covers conservation of momentum, elastic and sticky collisions, mass and recoil. 20 levels plus a free play rink, in an orange midnight sun.">
+    <meta name="description" content="Fling puffins, seals and walruses across the ice and let them bump. 20 levels about momentum.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2a1a52">
+    <link rel="preload" href="bagel.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Cold Shoulder</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" tabindex="0" role="application" aria-label="The ice. Left and right arrows aim, up and down arrows set the speed, Enter lets go, N picks another animal."></canvas>
+      <p id="note" role="status"></p>
+      <button id="next" hidden></button>
+    </main>
+    <footer>
+      <div id="brief">
+        <div>
+          <h2 id="name"></h2>
+          <p id="msg" aria-live="polite"></p>
+        </div>
+        <figure><canvas id="sum" role="img" aria-label="All momentum arrows, laid end to end"></canvas><figcaption id="sumT"></figcaption></figure>
+      </div>
+      <div id="add" hidden><button data-k="p">Puffin</button><button data-k="s">Seal</button><button data-k="w">Walrus</button><button data-k="h">Hugger</button></div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How it works</h2>
+      <canvas id="who" role="img" aria-label="A puffin weighs 1, a seal 3 and a walrus 9"></canvas>
+      <ul>
+        <li><b>Pull back and let go.</b> The further you pull, the faster it goes. To cancel, move your finger back to where you started.</li>
+        <li><b>Hats show who wants what.</b> Yellow cap: into a hot tub. Nightcap: lie still on the rug. Goggles: off the ice, into the sea.</li>
+        <li><b>Momentum is weight times speed.</b> A walrus at speed 1 has as much as a puffin at speed 9.</li>
+        <li><b>The arrows</b> next to the text are everybody’s momentum, laid end to end. A bump passes some from one to the other, but the pale arrow, the total, stays the same.</li>
+        <li><b>Rubber rings bounce</b> and lose nothing. <b>Pink fluffy ones hug</b> and stick, and then they share one speed.</li>
+        <li><b>A fish</b> on the ice is an extra. Win and pick it up in the same go.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>The bumps follow the real rules. Real ice still has a little friction, and real rubber gets a little warm, so real puffins would slow down. A real seal weighs far more than three puffins.</p>
+      <p class="keys">Keyboard: arrow keys aim and set the speed, Enter lets go, N picks another animal, R restarts.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
