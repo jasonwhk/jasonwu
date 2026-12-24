@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sweet Revenge</title>
+    <meta name="claude:search" content="A maze chase arcade game in the style of the 1980s classics. The player is a piñata who eats every sweet in a tissue paper maze while four blindfolded children hunt it with sticks. A chilli turns the chase around. Five mazes, swipe or arrow keys, high score.">
+    <meta name="description" content="You are the piñata. Eat every sweet in the maze before the children find you, or eat a chilli and chase them.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#5d0b38">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Sweet Revenge</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <dl id="hud"><div><dt>Score</dt><dd id="score">0</dd></div><div><dt id="partyN">Party 1</dt><dd id="party"></dd></div><div><dt>Best</dt><dd id="best">0</dd></div></dl>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A piñata in a tissue paper maze full of sweets, hunted by four blindfolded children"></canvas>
+      <section id="panel" aria-labelledby="panelT">
+        <canvas id="cast" aria-hidden="true"></canvas>
+        <h2 id="panelT" tabindex="-1"></h2>
+        <p id="panelP"></p>
+        <button id="go"></button>
+        <div id="from" role="group" aria-label="Start at"></div>
+      </section>
+    </main>
+    <footer>
+      <p id="msg" role="status"></p>
+      <div id="tools"><canvas id="lives" role="img"></canvas><button id="pause">Pause</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to survive a party</h2>
+      <p>Swipe anywhere to turn. You can swipe a little before a corner and the piñata will take it. On a keyboard, use the arrow keys, and space to pause.</p>
+      <ul id="who">
+        <li><canvas data-kid="0"></canvas><b>Rosa</b><span>Runs straight after you, and gets faster when few sweets are left.</span></li>
+        <li><canvas data-kid="1"></canvas><b>Beto</b><span>Runs to where you are going, to head you off.</span></li>
+        <li><canvas data-kid="2"></canvas><b>Lulu</b><span>Guards the chilli closest to you.</span></li>
+        <li><canvas data-kid="3"></canvas><b>Tino</b><span>Is only three, and forgets who to chase half of the time.</span></li>
+        <li><canvas data-kid="hot"></canvas><b>Chilli</b><span>Makes you too hot to hit. Bump into the children while they are blue: 200 points, then 400, 800 and 1,600.</span></li>
+      </ul>
+      <p>Every so often the children lose track of you and wander off to the corners. Everyone is slow in the gaps at the sides, except you. Party food shows up in the middle twice in every maze. You get an extra piñata at 10,000 points and then every 20,000.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
