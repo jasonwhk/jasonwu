@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Saucer Serenade</title>
+    <meta name="claude:search" content="A theremin game. The player holds a flying saucer with a finger or mouse and traces the line of a tune through the air; height is pitch, and the saucer wails like a theremin. Playing in tune lifts a farm animal up the light beam. Six slow songs, a playback of your own performance and a free play sky. Green and coral look of a 1950s science fiction poster.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a4f57">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="view" role="img" aria-label="A flying saucer above a farm at night, with a line to trace in the sky"></canvas>
+    <section id="menu">
+      <header><h1>Saucer Serenade</h1><a id="back" href="/games/">Games</a></header>
+      <p id="note">Trace the tune through the sky. Higher sounds higher. Play it well and the animals come aboard.</p>
+      <div id="songs" role="group" aria-label="Songs"></div>
+    </section>
+    <section id="play" hidden>
+      <div id="top"><p id="count"></p><button id="leave">Songs</button></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <section id="end" hidden>
+      <h2 id="verdict"></h2><p id="detail"></p><div id="endButtons"></div>
+    </section>
+    <script src="sound.js"></script>
+    <script src="songs.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

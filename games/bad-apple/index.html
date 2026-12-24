@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Bad Apple</title>
+    <meta name="claude:search" content="An ear training game about spotting wrong notes. A crate of apples plays a tune, one apple per note, and the player taps the apple that sounds wrong to find the worm. Five levels run from well known tunes with a glaring mistake to new tunes with a subtle one. Turquoise and red fruit crate label look.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4fc3c7">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header><p id="where"></p><a id="out" href="/games/">Games</a><button id="leave" hidden>All orchards</button></header>
+    <main id="menu">
+      <div id="cover">
+        <h1>Bad Apple</h1>
+        <p>Every apple is a note. One of them is rotten.</p>
+        <svg id="poster" viewBox="0 0 400 230" aria-hidden="true"></svg>
+      </div>
+      <ol id="levels"></ol>
+    </main>
+    <main id="game" hidden>
+      <div>
+        <div id="crates" role="img"></div>
+        <p id="msg" role="status"></p>
+        <button id="hear">Play it again</button>
+        <div id="end" hidden></div>
+      </div>
+      <div id="crate" role="group" aria-label="The tune, one apple per note"></div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
