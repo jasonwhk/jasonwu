@@ -28,8 +28,8 @@ main { flex: 1; min-height: 0; position: relative; background: var(--sky); }
 
 footer { width: 100%; max-width: 620px; margin: 0 auto; padding: 10px 16px max(12px, env(safe-area-inset-bottom)); }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-#name { font: 400 21px/1.2 var(--title); color: var(--head, inherit); }
-#count { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#name { min-width: 0; font: 400 21px/1.2 var(--title); color: var(--head, inherit); }
+#count { flex: none; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #msg { min-height: 4.1em; text-wrap: pretty; }
 #controls { margin: 8px 0; }
 #next { width: 100%; min-height: 54px; margin: 8px 0; font-size: 20px; }

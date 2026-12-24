@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Going Down</title>
+    <meta name="claude:search" content="A game about negative numbers. Mr Mole runs the lift in a hotel that is half underground, and only a few buttons still work: plus 5, minus 3, times minus 1. The player takes every guest to the right floor in as few rides as possible. 20 levels.">
+    <meta name="description" content="Run the lift in a hotel that is half underground, with only a few buttons left. 20 levels about negative numbers.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#7c2d12">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Going Down</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="img" aria-label="Hotel"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>Take every guest to the floor they point at, in any order.</li>
+        <li>The <b>buttons do sums</b>. + 5 goes up five floors, − 3 goes down three.</li>
+        <li><b>× (−1)</b> takes you to the other side of the ground, <b>× 2</b> twice as far from it.</li>
+        <li>You can’t stop at floors with a red and white barrier, and you can’t leave the hotel.</li>
+      </ul>
+      <p>Floor 0 is the ground. Below it the numbers have a minus, and further down always means less.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

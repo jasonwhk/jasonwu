@@ -1,0 +1,8 @@
+@font-face { font-family: Poller; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Poller, Georgia, serif; --h1: 5.6vw; --bar: #7c2d12; --bar-ink: #ffe9cf; --panel: #ffe3c4; --ink: #43180a; --head: #a33a14; --btn: #7c2d12; --btn-ink: #ffe9cf; --go: #17736b; --go-ink: #fff; --sky: #a9e0ee; --round: 23px; }
+#name { font-size: 19px; line-height: 1.25; } #msg { min-height: 2.8em; }
+#lift { display: flex; justify-content: center; gap: 10px; }
+#lift button { flex: 1; max-width: 150px; min-height: 60px; padding: 0 4px; border-radius: 30px; background: #ffc64a; color: var(--ink); font-size: 23px; font-weight: 800; box-shadow: inset 0 0 0 4px #fff4dc, 0 0 0 3px var(--ink); white-space: nowrap; }
+#lift { padding: 3px; }
+@media (max-width: 420px) { #lift button { font-size: 20px; } }
+@media (orientation: landscape) and (max-height: 560px) { #lift button { min-height: 48px; font-size: 18px; } }
