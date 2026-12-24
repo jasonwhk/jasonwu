@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>When Pigs Fly</title>
+    <meta name="claude:search" content="A glider flying game that teaches how flight works. The player shapes the wings of a small red glider, balances it with turnips and flies it over patchwork fields with a pig at the controls. 20 flights plus an endless open sky. Covers lift, drag, angle of attack, stalling, balance and warm rising air.">
+    <meta name="description" content="Shape a glider's wings and fly it with a pig in the cockpit. 20 flights that teach lift, drag, stalls, balance and rising air.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffd42e">
+    <link rel="preload" href="bagel.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>When Pigs Fly</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="Truffle the pig in a red glider above the fields"></canvas>
+      <canvas id="map" aria-hidden="true"></canvas>
+      <p id="goals" aria-live="polite"></p>
+      <section id="card">
+        <h2 id="name"></h2>
+        <p id="msg" role="status"></p>
+        <p id="medal" hidden></p>
+        <div id="after" hidden><button id="next">Next flight</button><button id="again">Fly again</button></div>
+      </section>
+    </main>
+    <footer>
+      <dl id="gauges"></dl>
+      <div id="hangar">
+        <div id="sliders"></div>
+        <button id="launch">Launch</button>
+      </div>
+      <div id="controls" hidden>
+        <div id="stick" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Stick, up raises the nose" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span>Nose up</span><i></i><span>Nose down</span></div>
+        <figure><canvas id="smoke" role="img" aria-label="Smoke streaming past the wing"></canvas><figcaption id="flow">Smooth air</figcaption></figure>
+        <div id="buttons"><button id="turn">Turn</button><button id="brake">Brakes</button></div>
+      </div>
+      <div id="tools"><button id="levelsB">Flights</button><button id="retry">Restart</button><button id="show" aria-pressed="false">Show me</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Flights</h2>
+      <div id="list"></div>
+      <p>A star means you caught every apple.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How a glider flies</h2>
+      <canvas id="lesson" role="img" aria-label="Two wings in smoke. At a small angle the air follows the wing. At a steep angle it tears off, which is a stall."></canvas>
+      <div class="two"><b>Flying</b><b>Stalled</b></div>
+      <ul>
+        <li><b>Lift</b> comes from pushing air down. Faster air and a steeper wing give more of it, up to a point.</li>
+        <li><b>The stall</b> is that point. The air tears off the top of the wing and the lift drops. Put the nose down to get it back.</li>
+        <li><b>Drag</b> always pulls backwards. With no engine, you pay for it by slowly losing height.</li>
+        <li><b>Balance</b> decides whether the glider steadies itself. The weight belongs a little ahead of the wing.</li>
+        <li><b>Rising air</b> is a glider's fuel. Look for dark fields, small round clouds and circling birds.</li>
+        <li>Drag anywhere on the picture to use the stick. On a keyboard, use the up and down arrows, T to turn, B for the brakes and Enter to launch.</li>
+      </ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

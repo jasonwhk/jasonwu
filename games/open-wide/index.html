@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Open Wide</title>
+    <meta name="claude:search" content="A game that teaches projectile motion. Nonna flings meatballs, cream puffs and popcorn into the open mouths of her guests. The player sets the sideways speed and the up speed separately. Covers independence of horizontal and vertical motion, flight time, range, the 45 degree rule, aiming at a falling target, wind, air drag, terminal speed, and gravity on the Moon, Mars, Jupiter and in a space station. 22 levels plus an endless kitchen.">
+    <meta name="description" content="Fling meatballs into hungry mouths, over churches, through wind and on the Moon. 22 levels about how things fly.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f8c81c">
+    <link rel="preload" href="spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Open Wide</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="Nonna with her spoon, and hungry guests with open mouths"></canvas>
+      <p id="place"></p><p id="clock" hidden></p>
+      <p id="note" role="status"></p>
+    </main>
+    <footer>
+      <div id="brief">
+        <h2 id="name"></h2>
+        <p id="msg" aria-live="polite"></p>
+      </div>
+      <div id="picks" hidden role="group" aria-label="Choose what to throw"></div>
+      <div id="deck">
+        <canvas id="pad" aria-hidden="true"></canvas>
+        <div id="dials">
+          <div class="dial up" role="group" aria-label="Up speed"><span>Up</span><button data-d="up" data-by="-1" aria-label="Less up">−</button><output id="up"></output><button data-d="up" data-by="1" aria-label="More up">+</button></div>
+          <div class="dial side" role="group" aria-label="Sideways speed"><span>Sideways</span><button data-d="side" data-by="-1" aria-label="Less sideways">−</button><output id="side"></output><button data-d="side" data-by="1" aria-label="More sideways">+</button></div>
+          <button id="go">Fling</button>
+        </div>
+      </div>
+      <div id="end" hidden><button id="again"></button><button id="next"></button></div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How things fly</h2>
+      <svg viewBox="0 0 320 150" role="img" aria-label="A curved path with dots. Below it the dots are evenly spaced, at the left they bunch up near the top.">
+        <rect width="320" height="150" rx="12" fill="#f5f9f9"/><path d="M34 0V126H320" fill="none" stroke="#1d3796" stroke-width="3"/>
+        <path d="M60 112Q170 -76 280 112" fill="none" stroke="#a9c2ec" stroke-width="3"/>
+        <g id="helpdots"></g>
+      </svg>
+      <ul>
+        <li><b>Drag</b> in the square, or anywhere in the picture, to set both speeds. Use − and + for small changes.</li>
+        <li><b class="o">Sideways</b> nothing pushes, so the speed stays the same. The orange dots along the bottom are evenly spaced.</li>
+        <li><b class="g">Up and down</b> gravity pulls all the time. The green dots at the left are close together near the top, where it is slow.</li>
+        <li><b>Measure.</b> One big tile is 2 metres. There is a quarter of a second between two dots on Earth, a whole second on the Moon.</li>
+        <li><b>Stars.</b> You get three if you need at most one throw more than necessary.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>Gravity, speeds and distances are the real ones. Air is left out until “Sea breeze”. From there on it slows light food much more than heavy food, as it does in real life. The Moon runs at double speed so you do not have to wait.</p>
+      <p>People are drawn too big, and nobody should have lunch on Mars without a helmet.</p>
+      <p class="keys">Keyboard: arrow keys change the speeds, space flings, R restarts.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
