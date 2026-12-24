@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Spitting Distance</title>
+    <meta name="description" content="A bubble shooter with a llama. Spit pompoms, match three of a colour and catch the guinea pigs. 30 levels and an endless blanket.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#a80f3c">
+    <link rel="preload" href="barrio.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Spitting Distance</h1>
+      <button id="menuB">Menu</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" tabindex="0" role="application" aria-label="A llama below a blanket full of pompoms. Left and right arrows aim, space spits, S swaps the pompom."></canvas>
+      <p id="say" aria-live="polite"></p>
+      <div id="end" role="alertdialog" aria-labelledby="endT" aria-describedby="endP" hidden>
+        <h2 id="endT"></h2>
+        <div id="endS"></div>
+        <p id="endP"></p>
+        <div class="two"><button id="again">Again</button><button id="next">Next level</button></div>
+      </div>
+    </main>
+    <footer><span id="name"></span><span id="count"></span></footer>
+
+    <dialog id="menu" aria-labelledby="menuT">
+      <h2 id="menuT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button id="endless"></button>
+      <div class="two"><button id="restart">Start over</button><button id="sound"></button></div>
+      <h3>How to play</h3>
+      <p>Drag to aim and let go to spit. To cancel, slide back down to the llama. Three or more pompoms of one colour come off, and everything that was hanging from them falls. Tap the guinea pig next to the llama to swap pompoms.</p>
+      <p>The yellow pegs on the beam count your shots. When they are gone, the beam comes down a row. Nothing may cross the white stitches.</p>
+      <ul id="who">
+        <li data-k="G"><b>Guinea pig</b> cannot be popped, only dropped.</li>
+        <li data-k="O"><b>Button</b> is sewn on and holds things up.</li>
+        <li data-k="B"><b>Bell</b> shakes off everything around it when a pompom touches it.</li>
+        <li data-k="S"><b>Tassel</b> takes every pompom of the colour that touches it.</li>
+      </ul>
+      <p class="keys">Keyboard: left and right aim, space spits, S swaps, R starts over.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
