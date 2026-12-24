@@ -35,6 +35,6 @@ button[aria-pressed=true]{background:var(--gold);color:#1a1433}
 header{left:18px;top:max(46px,calc(env(safe-area-inset-top) + 40px))}h1{font-size:34px}#date{font-size:15px;margin-top:4px}.pick header{display:none}
 aside{left:18px;right:18px;top:max(48px,calc(env(safe-area-inset-top) + 42px));transform:none;width:auto}h2{font-size:40px}.fun{font-size:15px;margin:4px 0 8px}dl{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}dl div{padding:4px 0;display:block;font-size:14px}dd{text-align:left}
 footer{padding:0 0 max(12px,env(safe-area-inset-bottom));gap:8px}#planets{padding:0 10px}#tools{padding:0 10px;gap:8px}#speed button{padding:0 10px;font-size:14px}#planets button{min-width:60px;padding:6px 6px;font-size:14px}}
-@media(max-height:520px){aside{top:8px;transform:none;width:270px;right:16px}h2{font-size:32px}.fun{display:none}dl div{padding:3px 0;font-size:14px}h1{font-size:28px}header{top:40px}#planets i{display:none}}
+@media(max-height:520px){aside{top:6px;left:auto;transform:none;width:250px;right:12px;background:#0a0f2ed9;border-radius:16px;padding:8px 14px}dl{display:block}dl div{display:flex}dd{text-align:right}h2{font-size:32px}.fun{display:none}dl div{padding:1px 0;font-size:14px}h1{font-size:28px}header{top:40px}#planets i{display:none}}
 @media(min-width:761px){aside{background:#0a0f2ed9;border-radius:22px;padding:20px 20px 10px;width:330px}dl div{padding:6px 0}}
 .pick #note{display:none}
