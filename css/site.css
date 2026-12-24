@@ -32,8 +32,8 @@ button:active { transform: translateY(2px); }
 .item { display: flex; flex-direction: column; border-radius: 10px; }
 .shot { height: var(--h, 300px); overflow: hidden; border-radius: 10px; background: var(--deep); }
 .item:hover .shot, .item:focus-visible .shot { outline: 4px solid var(--sun); }
-.item h2 { margin-top: 12px; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
-.big h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 900; }
+.item :is(h2, h3, h4) { margin-top: 12px; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.big :is(h2, h3, h4) { font-size: clamp(30px, 3.4vw, 46px); font-weight: 900; }
 .item p { max-width: 44ch; margin-top: 4px; color: var(--mist); }
 .c7 { grid-column: span 7; --h: 430px; } .c5 { grid-column: span 5; --h: 430px; }
 .c6 { grid-column: span 6; --h: 340px; } .c3 { grid-column: span 3; --h: 340px; } .c8 { grid-column: span 8; } .c4 { grid-column: span 4; }
@@ -45,13 +45,25 @@ button:active { transform: translateY(2px); }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .c7, .c5, .c6 { grid-column: span 2; --h: min(56vw, 400px); }
   .c3, .c4, .c8 { grid-column: span 1; --h: 44vw; }
-  .c3 h2, .c4 h2, .c8 h2 { font-size: 22px; }
+  :is(.c3, .c4, .c8) :is(h2, h3) { font-size: 22px; }
   .c3 p, .c4 p, .c8 p { font-size: 17px; line-height: 1.3; }
 }
 @media (max-height: 520px) { .hero { min-height: 0; padding-top: 90px; } h1 { font-size: 46px; max-width: none; } }
 
 .c12 { grid-column: 1 / -1; --h: min(48vw, 560px); }
 .hero h1.wide, h1.wide { max-width: none; }
+
+/* Games: categories */
+.jump { position: sticky; top: 0; z-index: 2; background: var(--indigo); }
+.group { padding-top: clamp(28px, 4vw, 56px); scroll-margin-top: 40px; }
+.group > h2 { padding: 0 var(--pad); font-size: clamp(46px, 7vw, 96px); font-weight: 900; line-height: .95; letter-spacing: -.025em; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0 var(--pad); list-style: none; }
+.topics a { display: block; padding: 10px 16px; border-radius: 14px; background: var(--deep); font-weight: 600; }
+.topics a:hover { background: var(--sun); color: var(--deep); }
+.topic { padding: clamp(28px, 3vw, 44px) var(--pad) 0; font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; line-height: 1.1; color: var(--sun); scroll-margin-top: 40px; }
+.group .wall { padding-top: 16px; padding-bottom: 28px; }
+.group:last-child .wall { padding-bottom: 72px; }
+@media (prefers-reduced-motion: no-preference) { html:has(.jump) { scroll-behavior: smooth; } }
 
 /* Home: the sky */
 .sky { cursor: grab; touch-action: pan-y; }
