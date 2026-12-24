@@ -1,36 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, height=device-height, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Particle Flow Modes</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8">
+    <title>Particle Flow</title>
+    <meta name="claude:search" content="A calm particle toy with nothing to win. Up to two hundred thousand glowing grains drift in slow currents and follow your fingers. Pull them in, push them away or make them swirl, change the colours and the currents, or leave it alone and watch it move by itself.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071c22">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <canvas id="flow-canvas" aria-label="Particle flow"></canvas>
-
-    <div class="hud" id="hud" aria-live="polite">
-      <span id="fps">0 fps</span>
-      <span id="count">0 particles</span>
-    </div>
-
-    <div class="mode-selector" id="modeSelector">
-      <button class="mode-pill" id="modePill" type="button">
-        FLOW
-      </button>
-      <div class="mode-list" id="modeList" role="listbox" aria-hidden="true">
-        <button class="mode-item" data-mode="FLOW" type="button">FLOW</button>
-        <button class="mode-item" data-mode="GRAVITY" type="button">GRAVITY WELL</button>
-        <button class="mode-item" data-mode="ORBIT" type="button">ORBIT</button>
-        <button class="mode-item" data-mode="REPEL" type="button">REPEL</button>
-        <button class="mode-item" data-mode="MAGNET" type="button">MAGNET LINES</button>
-        <button class="mode-item" data-mode="FIREWORKS" type="button">FIREWORKS</button>
-      </div>
-    </div>
-
-    <script src="main.js"></script>
+    <canvas id="c" aria-label="Streaming particles"></canvas>
+    <header><h1>Particle Flow</h1><a id="back" href="/games/">Games</a></header>
+    <p id="hint" role="status">Draw with your fingers.</p>
+    <footer>
+      <div id="act" role="group" aria-label="What your finger does"><button data-v="pull">Pull</button><button data-v="push">Push</button><button data-v="swirl">Swirl</button></div>
+      <div id="look"></div>
+      <button id="shape" type="button">New current</button>
+      <button id="hide" type="button">Hide</button>
+    </footer>
+    <script src="flow.js"></script>
   </body>
 </html>

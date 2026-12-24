@@ -1,0 +1,24 @@
+@font-face{font-family:Comfortaa;src:url(fonts/comfortaa.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#071c22}
+body{color:#fff;font:600 16px/1.35 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+header,footer,#hint{position:fixed;transition:opacity .5s;text-shadow:0 1px 8px #000a}
+header{inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;pointer-events:none}
+h1{font:400 26px/1.1 Comfortaa,system-ui,sans-serif}
+header a{color:inherit;padding:11px 0;pointer-events:auto}
+#hint{top:44%;left:0;right:0;text-align:center;font:400 clamp(24px,5vw,38px)/1.2 Comfortaa,system-ui,sans-serif;pointer-events:none}
+footer{inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 12px max(16px,env(safe-area-inset-bottom));pointer-events:none}
+footer>*{pointer-events:auto}
+button{font:700 16px/1 Figtree,system-ui,sans-serif;color:#fff;background:#00000070;border:0;border-radius:24px;min-height:48px;padding:0 18px;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#act{display:flex;background:#00000070;border-radius:24px}
+#act button{background:none}
+#act [aria-pressed=true]{background:#fff;color:#08262e}
+#look{display:flex;gap:6px;align-items:center;background:#00000070;border-radius:24px;padding:0 8px}
+#look button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:8px solid transparent;background-clip:padding-box}
+#look [aria-pressed=true]{outline:3px solid #fff;outline-offset:-6px}
+.quiet header,.quiet footer,.gone{opacity:0;pointer-events:none}
+.quiet footer>*,.quiet a{pointer-events:none}

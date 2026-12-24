@@ -43,3 +43,8 @@ Codes, districts and states were checked in December 2026 against the KBA list (
 and FZV Anlage 2. Codes that are still on the road but not given out any more end in "no longer issued".
 
 Positions: GeoNames (CC BY 4.0) and OpenStreetMap contributors (ODbL).
+
+## File: `map.de.json`
+
+Outlines of the states and the big rivers as ready-made paths, from Natural Earth (public domain).
+A place sits at x = (lon - 5.6) * cos(51.2°) * 100 and y = (55.2 - lat) * 100.

@@ -2,191 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solar System - Jason's Homepage</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="./style.css">
-    <script type="module" src="./main.js"></script>
+    <title>Solar System</title>
+    <meta name="claude:search" content="A 3D model of the solar system with every planet where it really is today. Fly to a planet, watch its moons, run time forward or back, and switch to real distances to see how empty space is.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1030">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div class="page-wrapper">
-      <a href="#main" class="skip-to-main">Skip to main content</a>
-
-      <nav>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/games/">Games</a></li>
-          <li><a href="/tools/">Tools</a></li>
-          <li><a href="/simulators/">Simulators</a></li>
-          <li><a href="/lab/">Lab</a></li>
-        </ul>
-      </nav>
-
-      <main id="main" class="ss-main">
-        <div class="ss-viewport" id="viewport" aria-label="Solar System viewport">
-          <div class="ss-overlay" aria-label="Status panel">
-            <div class="ss-panel-header">
-              <div>
-                <div class="ss-title">Solar System</div>
-                <div class="ss-subtitle">Milestone 8: Documentation &amp; Final Checks</div>
-              </div>
-              <button class="ss-button ss-collapse-button" type="button" id="togglePanel" aria-expanded="true">
-                Collapse
-              </button>
-            </div>
-            <div class="ss-panel-body">
-              <div class="ss-status" id="status">Loading…</div>
-              <div class="ss-controls" aria-label="View options">
-              <label class="ss-control">
-                <input type="checkbox" id="toggleVisibilityScale">
-                Planet visibility scale
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleLabels" checked>
-                Labels
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleOrbits" checked>
-                Orbit rings
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleTrails">
-                Planet trails
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleMoons" checked>
-                Moons
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleMoonOrbits">
-                Moon orbits
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleMoonLabels">
-                Moon labels
-              </label>
-              <label class="ss-control-row">
-                <span class="ss-time-label">Moon size</span>
-                <select class="ss-select" id="moonSizeBoost" aria-label="Moon size boost">
-                  <option value="1" selected>Off</option>
-                  <option value="20">×20</option>
-                  <option value="50">×50</option>
-                  <option value="100">×100</option>
-                  <option value="200">×200</option>
-                </select>
-              </label>
-              <label class="ss-control-row">
-                <span class="ss-time-label">Moon density</span>
-                <select class="ss-select" id="moonDensity" aria-label="Moon density">
-                  <option value="major" selected>Major only</option>
-                  <option value="expanded" disabled>(Reserved) Expanded</option>
-                </select>
-              </label>
-              <label class="ss-control">
-                <input type="checkbox" id="toggleMoonsFocusOnly">
-                Moons only for focus
-              </label>
-              </div>
-              <div class="ss-time" aria-label="Time controls">
-                <div class="ss-time-row">
-                  <button class="ss-button" type="button" id="btnNow">Now</button>
-                  <button class="ss-button" type="button" id="btnPlayPause" aria-pressed="true">Pause</button>
-                  <label class="ss-time-speed">
-                    <span class="ss-time-label">Speed</span>
-                    <select class="ss-select" id="speedSelect" aria-label="Simulation speed">
-                      <option value="1" selected>1×</option>
-                      <option value="60">60×</option>
-                      <option value="600">600×</option>
-                      <option value="6000">6000×</option>
-                      <option value="60000">60000×</option>
-                      <option value="custom">Custom…</option>
-                    </select>
-                  </label>
-                </div>
-                <label class="ss-time-custom" id="customSpeedWrap" hidden>
-                  <span class="ss-time-label">Custom</span>
-                  <input
-                    class="ss-input"
-                    id="customSpeedInput"
-                    type="number"
-                    inputmode="numeric"
-                    min="0"
-                    step="1"
-                    value="6000"
-                    aria-label="Custom simulation speed multiplier"
-                  >
-                  <span class="ss-time-label">×</span>
-                </label>
-                <label class="ss-time-slider" for="timeOffsetDays">
-                  <span class="ss-time-label">Offset</span>
-                  <span class="ss-time-value" id="timeOffsetLabel">0 d</span>
-                </label>
-                <input
-                  class="ss-range"
-                  id="timeOffsetDays"
-                  type="range"
-                  min="-365"
-                  max="365"
-                  step="1"
-                  value="0"
-                  aria-label="Time offset in days"
-                >
-              </div>
-              <div class="ss-camera" aria-label="Camera controls">
-                <label class="ss-camera-row">
-                  <span class="ss-time-label">View</span>
-                  <select class="ss-select" id="viewPreset" aria-label="Camera view preset">
-                    <option value="free">Free</option>
-                    <option value="tilted" selected>Tilted</option>
-                    <option value="top">Top-down</option>
-                  </select>
-                </label>
-                <label class="ss-camera-row">
-                  <span class="ss-time-label">Focus</span>
-                  <select class="ss-select" id="focusSelect" aria-label="Focus target">
-                    <option value="Sun" selected>Sun</option>
-                    <option value="Mercury">Mercury</option>
-                    <option value="Venus">Venus</option>
-                    <option value="Earth">Earth</option>
-                    <option value="Mars">Mars</option>
-                    <option value="Jupiter">Jupiter</option>
-                    <option value="Saturn">Saturn</option>
-                    <option value="Uranus">Uranus</option>
-                    <option value="Neptune">Neptune</option>
-                  </select>
-                </label>
-                <label class="ss-control">
-                  <input type="checkbox" id="trackFocus">
-                  Track focus
-                </label>
-              </div>
-              <div class="ss-help" aria-label="Gestures help">
-                <div><span class="ss-help-key">1 finger</span> rotate</div>
-                <div><span class="ss-help-key">Pinch</span> zoom</div>
-                <div><span class="ss-help-key">2 fingers</span> pan</div>
-              </div>
-              <div class="ss-doc" aria-label="About this demo">
-                <div class="ss-doc-title">About</div>
-                <ul class="ss-doc-list">
-                  <li>Planet positions use approximate Keplerian elements (J2000 epoch).</li>
-                  <li>Distances are in AU; body sizes are scaled for visibility.</li>
-                  <li>Touch-first: drag to rotate, pinch to zoom, two fingers to pan.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <noscript>
-            <div class="ss-noscript">
-              This tool requires JavaScript.
-            </div>
-          </noscript>
-          <div class="ss-gesture-hint" id="gestureHint" role="status" aria-live="polite">
-            <span>Tip: drag to rotate · pinch to zoom · two fingers to pan</span>
-            <button class="ss-gesture-dismiss" type="button" id="dismissGestureHint" aria-label="Dismiss gesture hint">✕</button>
-          </div>
-        </div>
-      </main>
-    </div>
+    <canvas id="space" aria-label="The solar system. Drag to look around, pinch or scroll to zoom."></canvas>
+    <div id="names" aria-hidden="true"></div>
+    <a id="back" href="/tools/">Tools</a>
+    <header><h1>Solar System</h1><p id="date"></p></header>
+    <aside id="card" aria-live="polite" hidden><h2></h2><p class="fun"></p><dl></dl></aside>
+    <footer>
+      <p id="note" role="status"></p>
+      <nav id="planets" aria-label="Fly to"></nav>
+      <div id="tools">
+        <div id="speed" role="group" aria-label="How fast time runs"></div>
+        <div id="other"><button id="today" type="button">Back to now</button><button id="real" type="button" aria-pressed="false">Real distances</button></div>
+      </div>
+    </footer>
+    <script src="/js/astronomy.browser.min.js"></script>
+    <script type="module" src="system.js"></script>
   </body>
 </html>

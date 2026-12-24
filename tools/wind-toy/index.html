@@ -1,112 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Play with the Wind</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8">
+    <title>Wind Toy</title>
+    <meta name="claude:search" content="Paint wind with your fingertips. Real moving air carries autumn leaves, snow, ink or fireflies through four painted places. Put down warm and cold spots that make the air rise and sink, build walls it has to flow around, and hear it blow. A small fluid simulation to play with.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e8823a">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <main class="app">
-      <canvas id="wind-canvas" aria-label="Wind painting canvas"></canvas>
-      <div class="ui" role="group" aria-label="Wind toy controls">
-        <button id="reset-btn" type="button">Reset</button>
-        <button id="mode-btn" type="button" aria-pressed="false">Mode: Particles</button>
-        <button id="more-btn" type="button" aria-expanded="false" aria-controls="more-drawer">More</button>
-      </div>
-
-      <div id="more-drawer" class="more-drawer" role="dialog" aria-modal="true" hidden>
-        <div class="more-drawer__backdrop"></div>
-        <div class="more-drawer__container">
-          <div class="more-drawer__header">
-            <h2>Settings</h2>
-            <button id="close-more-drawer" type="button" aria-label="Close settings">×</button>
-          </div>
-          <div class="more-drawer__body">
-            <div class="more-drawer__section">
-              <h3>Visual</h3>
-              <label class="select" for="theme-select">
-                <span>Theme</span>
-                <select id="theme-select">
-                  <option value="Classic">Classic</option>
-                  <option value="Leaves">Autumn Leaves</option>
-                  <option value="Snow">Snow</option>
-                  <option value="Ink">Ink</option>
-                  <option value="Fireflies">Fireflies</option>
-                </select>
-              </label>
-              <label class="slider" for="trails-slider">
-                <span>Trails</span>
-                <input id="trails-slider" type="range" min="0.2" max="1" step="0.05" value="1" />
-                <span id="trails-value" aria-live="polite">100%</span>
-              </label>
-              <label class="select" for="science-select">
-                <span>Science Overlay</span>
-                <select id="science-select">
-                  <option value="Off">Off</option>
-                  <option value="Arrows">Arrows</option>
-                  <option value="Streamlines">Streamlines</option>
-                  <option value="Vorticity">Vorticity</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="more-drawer__section">
-              <h3>Physics</h3>
-              <button id="field-btn" type="button" aria-pressed="false">Field: Off</button>
-              <button id="wind-memory-btn" type="button" aria-pressed="false">Wind Memory: Off</button>
-              <button id="physics-btn" type="button" aria-pressed="false">Physics: Wind</button>
-              <button id="temp-overlay-btn" type="button" aria-pressed="false">Temp Overlay: Off</button>
-              <label class="slider" for="buoyancy-slider">
-                <span>Buoyancy</span>
-                <input id="buoyancy-slider" type="range" min="0" max="1" step="0.05" value="0.5" />
-                <span id="buoyancy-value" aria-live="polite">50%</span>
-              </label>
-            </div>
-
-            <div class="more-drawer__section">
-              <h3>Tools</h3>
-              <button id="brush-btn" type="button" aria-pressed="false">Brush: Push</button>
-              <button id="tool-btn" type="button" aria-pressed="false">Tool: Wind</button>
-              <button id="obstacle-overlay-btn" type="button" aria-pressed="false">Obstacles: Off</button>
-              <button id="clear-obstacles-btn" type="button">Clear Obstacles</button>
-            </div>
-
-            <div class="more-drawer__section">
-              <h3>Audio</h3>
-              <button id="sound-btn" type="button" aria-pressed="false">Sound: Off</button>
-              <label class="slider" for="sound-slider">
-                <span>Sound</span>
-                <input id="sound-slider" type="range" min="0" max="1" step="0.05" value="0.25" />
-                <span id="sound-value" aria-live="polite">25%</span>
-              </label>
-            </div>
-
-            <div class="more-drawer__section">
-              <h3>Pro</h3>
-              <button id="force-fields-btn" type="button" aria-pressed="false">Force Fields: Off</button>
-              <label class="select" for="force-field-type">
-                <span>Field Type</span>
-                <select id="force-field-type">
-                  <option value="attractor">Attractor</option>
-                  <option value="repeller">Repeller</option>
-                  <option value="dipole">Dipole</option>
-                </select>
-              </label>
-              <button id="add-force-field-btn" type="button">Add Field</button>
-              <div id="force-fields-list" class="force-fields-list" aria-live="polite"></div>
-              <button id="clear-force-fields-btn" type="button">Clear Fields</button>
-            </div>
-
-            <div class="more-drawer__actions">
-              <button id="reset-all-btn" type="button" class="reset-all-btn">Reset All</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="fps-meter" class="fps-meter" aria-hidden="true">FPS 60</div>
-      <div class="hint" aria-hidden="true">Drag to paint wind · Long-press for heat · Two-finger tap for cold · More for obstacles</div>
-    </main>
-    <script type="module" src="src/main.js"></script>
+    <canvas id="back" aria-hidden="true"></canvas>
+    <canvas id="air" aria-label="Moving air"></canvas>
+    <header><h1>Wind Toy</h1><button id="sound" type="button" aria-pressed="false">Sound off</button><a id="home" href="/tools/">Tools</a></header>
+    <p id="hint" role="status">Paint the wind.</p>
+    <footer>
+      <div id="scenes" role="group" aria-label="Place"></div>
+      <div id="tools" role="group" aria-label="What your finger does"></div>
+    </footer>
+    <script src="wind.js"></script>
   </body>
 </html>
