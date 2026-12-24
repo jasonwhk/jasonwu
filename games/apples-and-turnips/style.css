@@ -1,0 +1,18 @@
+:root{color-scheme:light;--bg:#ffb347;--ink:#3a1508;--pale:#ffd08a;--strong:#3a1508;--onstrong:#fff3dc;--good:#4f8a2b;--bad:#d2301f;--line:#3a1508;--round:16px}
+#cover h1{color:#a51d12}
+#levels h2,#where{font-size:25px}
+.star{fill:none;stroke:currentColor;stroke-width:1.5}
+.star.on{fill:#d2301f;stroke:#3a1508}
+.star .leaf{stroke:currentColor}
+#stage{min-height:390px;background:#ffdca6}
+#letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 -16px;padding:12px 10px 4px}
+#letters button{min-height:62px;border-radius:14px;background:#a51d12;color:#fff3dc;font-size:24px;font-weight:800;box-shadow:inset 0 -5px 0 #7a120a}
+#letters button:active{transform:translateY(2px)}
+#letters .no{background:#e39a56;box-shadow:none;color:#3a1508;opacity:.6}
+#letters .yes{background:#4f8a2b;box-shadow:inset 0 -5px 0 #35641a}
+#letters.do button{font-size:19px}
+.led{stroke-width:2.6}
+.soil .led{stroke:#3a1508}
+.tag{paint-order:stroke;stroke:#fff3dc;stroke-width:6px;stroke-linejoin:round;fill:#3a1508}
+@media(min-width:760px){#stage{min-height:430px}#letters{margin:0 auto;width:100%;max-width:760px;gap:10px}}
+.ln{stroke-width:1.8}
