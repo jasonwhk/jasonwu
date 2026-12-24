@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Three Scoops</title>
+    <meta name="claude:search" content="A falling block game about spelling chords. Every scoop of ice cream is a note, and three scoops that belong together make a chord on a cone. The player sends each falling scoop to the right cone, or to the dog. Seven levels go from C, F and G to seventh chords and an endless rush hour. Mint and cherry ice cream shop look. Also called a chord building or triad game.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ff5d73">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden></button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Three Scoops</h1>
+        <p>Every scoop is a note. Stack three that make a chord, and serve it.</p>
+        <svg id="poster" viewBox="0 0 600 380" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="tips"><p>Tap a cone to send the scoop there. Nobody wants it? Give it to the dog.</p><p id="pc">On a computer, use the number keys, or the arrows and Space.</p></div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <div id="bar"><p id="count"></p><p id="lives" role="img"></p></div>
+      <p id="msg" role="status"></p>
+      <div id="stage"><svg id="scene" role="group" aria-label="Ice cream cones"></svg></div>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="0 0 600 380" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</footer>
+    <script src="base.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
