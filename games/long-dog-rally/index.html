@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Long Dog Rally</title>
+    <meta name="claude:search" content="A 2D paddle duel arcade game in the spirit of table tennis video games of the 1970s, seen from above. The paddles are long animals: the player is Fritz the sausage dog, against a caterpillar, a sleepy basset, a ferret, a crocodile that catches the ball, a snake with bending shots, a cat under a cloud and a grandmother who keeps getting longer. First to five points. Also for two players on one phone or keyboard.">
+    <meta name="description" content="A paddle duel with a sausage dog for a paddle. Beat seven long rivals, or play a friend on the same phone.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#a8431f">
+    <link rel="preload" href="sigmar.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <p id="vs"></p>
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="pause" hidden>Pause</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" tabindex="0" role="application" aria-label="The court. Arrow keys move your dog, P pauses."></canvas>
+      <p id="note" role="status"></p>
+      <p id="live" class="hush" aria-live="polite"></p>
+
+      <section id="menu">
+        <div id="poster"><canvas id="dog" role="img" aria-label="A very long sausage dog running after a tennis ball"></canvas><h1>Long Dog Rally</h1></div>
+        <div id="panel">
+          <div id="who" role="group" aria-label="Who do you want to play?"></div>
+          <p id="about" aria-live="polite"></p>
+          <button id="go" class="main"></button>
+        </div>
+      </section>
+
+      <section id="card" hidden aria-labelledby="cardT">
+        <div>
+          <canvas id="cardC" aria-hidden="true"></canvas>
+          <h2 id="cardT" tabindex="-1"></h2>
+          <p id="cardP"></p>
+          <button id="yes" class="main"></button>
+          <button id="again" class="plain">Start over</button>
+          <button id="all" class="plain">Pick a rival</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
