@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Nine Lives</title>
+    <meta name="claude:search" content="An arcade road crossing game in the spirit of Frogger, set in Istanbul. The player hops a white cat through taxis, scooters and a tram, then across the Bosporus on dolphins, boats and ferries to five houses that each put out dinner. Seven days with their own light and weather, nine lives, tap or swipe on a phone or arrow keys.">
+    <meta name="description" content="A cat with five homes crosses Istanbul's traffic and the Bosporus for five dinners a day. A road crossing arcade game.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#c2187a">
+    <link rel="preload" href="kavoon.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <p><b id="score">0</b> <span id="best"></span></p>
+      <button id="sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="pause" type="button" hidden>Pause</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A street in Istanbul, the Bosporus behind it and five houses on the other side"></canvas>
+      <p id="note" role="status"></p>
+      <div id="card">
+        <h1 id="title">Nine Lives</h1>
+        <p id="text">Five houses across the Bosporus each think Pamuk is their cat. Get her to all five dinners.</p>
+        <p id="how"></p>
+        <button id="go" type="button">Play</button>
+      </div>
+    </main>
+    <footer>
+      <div id="lives" role="img" aria-label="9 lives"></div>
+      <div id="warm"><span id="warmT">Dinner</span><i><b id="bar"></b></i></div>
+    </footer>
+    <script src="engine.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
