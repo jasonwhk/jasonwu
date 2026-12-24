@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>The Way Home</title>
+    <meta name="claude:search" content="A game about how chords lead to each other. A hedgehog crosses a river on chord stones and some stones are missing. The player tries out chords by ear and picks the ones that finish the progression: home, half way, a surprise ending, minor keys, the circle of fifths. Ten walks, in a purple evening with a lit house. Also called a cadence or chord progression trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#5b2a6e">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden></button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>The Way Home</h1>
+        <p>The last chords are missing. Find the ones that bring the hedgehog home.</p>
+        <svg id="poster" viewBox="0 0 600 380" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="tips"><p>Tapping a stone only tries it out. The hedgehog sets off when you tap Walk.</p></div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <p id="msg" role="status"></p>
+      <div id="stage"><svg id="scene" role="img" aria-label="A river with chord stones"></svg></div>
+      <div id="bank"><div id="picks"></div><div class="acts"><button id="hear">Hear the walk</button><button id="go" disabled>Walk</button></div></div>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="0 0 600 380" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</footer>
+    <script src="base.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

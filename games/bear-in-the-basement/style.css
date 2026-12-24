@@ -1,0 +1,17 @@
+@font-face{font-family:Ranchers;src:url(fonts/ranchers.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--title:Ranchers;--bg:#c9402f;--ink:#fff;--pale:#ffe3b8;--onpale:#3a1420;--strong:#3a1420;--onstrong:#fff;--good:#ffd23f;--bad:#3a1420;--bed:#3a1420}
+h1,h2,#where{letter-spacing:.01em}
+#cover h1{font-size:clamp(66px,20.500vw,96px);line-height:.84}
+#levels h2{font-size:25px}
+#where{font-size:29px}
+#score{font-size:58px;line-height:.9}
+#listen{padding:8px 0}
+.nm{font:400 24px "Score Signs",Ranchers,Figtree,sans-serif;text-anchor:middle;fill:#3a1420}
+@media(min-width:760px){#cover h1{font-size:clamp(76px,8.400vw,106px)}#score{font-size:88px}#keys{height:170px}#stage{border-radius:18px}#keys{border-radius:18px}}
+@media(prefers-reduced-motion:no-preference){
+  .sing .mouse{animation:bop .3s ease-in-out 6 alternate}.sing .mouse:nth-child(2){animation-delay:.1s}.sing .mouse:nth-child(3){animation-delay:.2s}
+  .hum .bow{animation:bow .45s ease-in-out 4 alternate}.hum .head{animation:nod .45s ease-in-out 4 alternate;transform-origin:0 -112px}
+  @keyframes bop{to{transform:translateY(-9px)}}
+  @keyframes bow{from{transform:translateX(-16px)}to{transform:translateX(18px)}}
+  @keyframes nod{to{transform:rotate(7deg)}}
+}

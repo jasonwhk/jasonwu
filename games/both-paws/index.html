@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Both Paws</title>
+    <meta name="claude:search" content="A two-handed rhythm game. A red panda juggles with a different beat in each paw, and the player taps the left and right half of the screen each time a ball lands. Ten patterns run from both together to two against three and four against five, first one hand, then the other, then both. Half yellow, half blue. Also a polyrhythm or hand independence trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffc93c">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All tricks</button>
+    </header>
+    <main id="menu">
+      <div id="cover">
+        <h1><span>Both</span> <span>Paws</span></h1>
+        <svg id="poster" viewBox="6 100 388 330" aria-hidden="true"></svg>
+        <p>Juggle a different beat in each hand. Tap left and right when the balls land.</p>
+      </div>
+      <div>
+        <ol id="tricks"></ol>
+        <div id="settings">
+          <label>Speed <select id="speed"><option value="1.35">Slow</option><option value="1">Normal</option><option value=".8">Fast</option></select></label>
+          <button id="timingOpen">Check my timing</button>
+        </div>
+      </div>
+    </main>
+    <main id="game" hidden>
+      <svg id="strip" viewBox="0 0 360 74" aria-hidden="true"></svg>
+      <p id="msg" role="status"></p>
+      <svg id="stage" viewBox="0 0 400 480" role="img" aria-label="A red panda juggling. Tap the left half for the left paw and the right half for the right paw."></svg>
+      <div id="act"><button id="main"></button><button id="second"></button><button id="third"></button></div>
+    </main>
+    <script src="beat.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

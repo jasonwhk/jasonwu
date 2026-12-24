@@ -1,0 +1,73 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Chango";src:url(fonts/chango.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#b51f33;--pale:#ffd9cf;--ink:#2a0a14;--deep:#2a0a14;--accent:#ffd23e;--star:#b51f33}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0 auto;max-width:1120px;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px;background:var(--bg);color:var(--ink);font:500 17px/1.35 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,#where,#end b{font-family:"Chango",Figtree,sans-serif;font-weight:400;line-height:1;margin:0}
+p,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:50px;gap:12px}
+#where{font-size:18px}
+#out,#leave{margin-left:auto;font-weight:600;text-decoration:underline;padding:10px 0 10px 14px;white-space:nowrap}
+#cover p{font-size:20px;font-weight:600;margin-top:10px}
+#poster{display:block;width:calc(100% + 32px);margin:10px -16px 0}
+#levels{padding-bottom:24px;color:var(--ink)}
+#levels li+li{margin-top:6px}
+#levels button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;text-align:left;padding:10px 14px;border-radius:12px;background:var(--pale)}
+#levels h2{font-size:22px}
+#levels span{grid-column:1;line-height:1.25}
+#levels .stars{grid-column:2;grid-row:1/3}
+#levels .next{background:var(--deep);color:#fff}
+.stars{display:flex;gap:3px}
+.stars svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.stars .got{fill:var(--star);stroke:var(--star)}
+.next .stars .got{fill:var(--accent);stroke:var(--accent)}
+#msg{min-height:48px;margin:6px 0 8px;font-size:18px;font-weight:600;text-wrap:balance}
+#scene{-webkit-user-select:none;user-select:none}
+#end{padding-top:14px}
+#end b{display:block;font-size:42px}
+#end .stars{margin:12px 0}
+#end .stars svg{width:44px;height:44px}
+#end p{font-size:19px;margin-bottom:14px}
+#end div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+#end button{background:var(--pale);color:var(--ink);border-radius:12px;padding:0 18px;min-height:52px;font-weight:700}
+#end .go{background:var(--deep);color:#fff;flex:1 1 100%}
+header,#cover,#game{color:#fff}
+#cover h1{font-size:clamp(46px,14.5vw,84px);line-height:.92}
+#levels h2{font-size:19px}
+#row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}
+#beads{display:flex;flex-wrap:wrap;gap:5px}
+#beads i{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff}
+#beads .on{background:var(--accent);border-color:var(--accent)}
+#tomatoes{display:flex;gap:3px;flex:none}
+#tomatoes svg{width:28px;height:28px}
+#scene{display:block;width:calc(100% + 32px);margin:0 -16px;touch-action:manipulation}
+.m{cursor:pointer}
+.m:focus{outline:none}
+.m:focus-visible .body{stroke:#fff;stroke-width:5}
+.m .open,.m.sing .shut{display:none}
+.m.sing .open{display:block}
+#dark{opacity:0;pointer-events:none;transition:opacity .35s}
+.night #dark{opacity:1}
+.night .body,.night .deco{fill:#1b0710!important;stroke:none}
+.night .mouth{visibility:hidden}
+#end .go{background:var(--accent);color:var(--ink)}
+@media(min-width:760px){
+  body{padding:0 28px}
+  #menu,#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;flex:1}
+  #poster{width:100%;margin:24px 0 0;border-radius:18px}
+  #msg{font-size:23px;min-height:96px;margin:18px 0}
+  #scene{width:min(100%,calc((100dvh - 80px)*.87));margin:0 auto 16px;border-radius:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .in{transform-box:fill-box;transform-origin:50% 100%}
+  .sing .in{animation:sing .22s ease-out forwards}
+  .joy .in{animation:joy .3s ease-in-out 4 alternate}
+  @keyframes sing{to{transform:scale(.95,1.1)}}
+  @keyframes joy{to{transform:translateY(-14px)}}
+}
+#end b:focus{outline:none}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Tickets, Please</title>
+    <meta name="claude:search" content="A rhythm reading game. Each yellow train ticket has two bars of written rhythm, and the player punches it by tapping the rhythm in time after a count of clicks. The holes land where the taps were, so early and late show at once. Ten train lines from quarter notes to sixteenths, triplets and 6/8, with an owl as conductor. Also called a rhythm trainer or sight reading rhythm practice.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2456d6">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All lines</button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Tickets, Please</h1>
+        <p>Read the rhythm on the ticket and punch it in time.</p>
+        <svg id="poster" viewBox="0 0 400 250" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="lines"></ol>
+        <div id="settings">
+          <label>Speed <select id="speed"><option value=".75">Slow</option><option value="1">Normal</option><option value="1.3">Fast</option></select></label>
+          <button id="timingOpen">Check my timing</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <svg id="stage" viewBox="0 0 360 420" role="img" aria-label="A ticket with a written rhythm"></svg>
+      <p id="msg" role="status"></p>
+      <div id="act"><button id="main"></button><button id="second"></button></div>
+    </main>
+
+    <footer>Music symbols: Bravura by Steinberg.</footer>
+    <script src="glyphs.js"></script>
+    <script src="beat.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

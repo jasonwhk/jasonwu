@@ -1,0 +1,23 @@
+@font-face{font-family:"Sansita Swashed";src:url(fonts/sansita-swashed.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:dark;--title:"Sansita Swashed";--weight:800;--bg:#4a1f63;--ink:#fff;--pale:#6b3787;--onpale:#fff;--strong:#ffd45e;--onstrong:#33104a;--good:#ffd45e;--bad:#e23d5f}
+#cover h1{font-size:clamp(62px,18.500vw,84px);line-height:.88}
+#levels h2{font-size:25px}
+#where{font-size:27px}
+#score{font-size:50px}
+#stage{min-height:240px}
+#bank{padding:10px 0 12px;display:grid;gap:8px}
+#picks{display:flex;gap:8px;justify-content:center}
+#picks button{flex:1;max-width:190px;height:64px;border-radius:50%/50%;background:#dcd0f2;color:#33104a;font:800 23px "Score Signs","Sansita Swashed",Figtree,sans-serif;box-shadow:inset 0 -8px #a895cf}
+#picks button[aria-pressed=true]{background:#ffd45e;box-shadow:inset 0 -8px #dc9c2a}
+#picks button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+#go{background:var(--strong);color:var(--onstrong)}
+#go:disabled{background:var(--pale);color:#c9add8;cursor:default}
+.nm{font:800 22px "Score Signs","Sansita Swashed",Figtree,sans-serif;text-anchor:middle;fill:#33104a}
+.gap{cursor:pointer}
+@media(min-width:760px){#cover h1{font-size:clamp(80px,10vw,124px)}#score{font-size:74px}#stage{border-radius:18px}#picks button{height:74px;font-size:28px}#bank{padding:14px 0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .lamp{animation:swing 1.400s ease-in-out infinite alternate;transform-origin:50px -34px}
+  @keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+  .smoke{animation:smoke 3s ease-in-out infinite alternate}
+  @keyframes smoke{to{transform:translate(7px,-6px)}}
+}

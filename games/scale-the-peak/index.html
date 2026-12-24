@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Scale the Peak</title>
+    <meta name="claude:search" content="A piano game for learning scales. A mountain goat climbs a peak whose ledges are the notes of a scale: a tall step is a whole step, a small one a half step. The player taps the right piano keys up and down, first with the names showing, then in fog. Ten peaks from C major to blues and random keys. Alpine poster look in cobalt blue. Also called a scale trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f5fc4">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden></button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Scale the Peak</h1>
+        <p>Every scale is a mountain. Tap the right keys and the goat runs up and down.</p>
+        <svg id="poster" viewBox="0 0 600 380" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="tips"><p id="pc">On a computer, the keys A S D F G H J K L are the white piano keys. W E R T Y U I O P sit between them for the black ones.</p></div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <p id="msg" role="status"></p>
+      <div id="stage"><svg id="scene" aria-hidden="true"></svg></div>
+      <svg id="keys" role="group" aria-label="Piano keys"></svg>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="0 0 600 380" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</footer>
+    <script src="base.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

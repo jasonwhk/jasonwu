@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Bear in the Basement</title>
+    <meta name="claude:search" content="An ear training game about bass notes. Three mice play a chord upstairs while a bear plays one low note in the basement, and the player finds that note on the piano. Eight levels cover root notes, inversions, slash chords, walking bass lines and black keys. A red house cut open, with a bear and a double bass. Also called a bass note or chord inversion trainer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c9402f">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden></button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Bear in the Basement</h1>
+        <p>Three mice play a chord upstairs. Which note is the bear playing below?</p>
+        <svg id="poster" viewBox="0 0 600 400" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="tips"><p>Phone speakers are weak down there. Headphones help.</p><p id="pc">On a computer, the keys A S D F G H J K L are the white piano keys. W E R T Y U I O P sit between them for the black ones.</p></div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <p id="msg" role="status"></p>
+      <div id="stage"><svg id="scene" aria-hidden="true"></svg></div>
+      <div class="acts" id="listen"><button id="again">Play it again</button><button id="solo">Only the bear</button></div>
+      <svg id="keys" role="group" aria-label="Piano keys"></svg>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="0 0 600 400" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened. Double bass: Fluid (R3) GM by Frank Wen, MIT licence.</footer>
+    <script src="base.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

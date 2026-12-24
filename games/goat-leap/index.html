@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Goat Leap</title>
+<meta name="claude:search" content="An ear training game about musical intervals. Two notes play and the player taps the mountain ledge that is the same distance away, and a white goat leaps to it. Eight climbs run from big and small leaps to all twelve intervals, up and down. Coral alpine poster look with plum rock and grassy ledges.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffb199">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><p id="where"></p><a id="out" href="/games/">Games</a><button id="leave" hidden>All climbs</button></header>
+<main id="menu">
+  <div id="cover">
+    <h1>Goat Leap</h1>
+    <p>Hear two notes. Make the same leap.</p>
+    <svg id="poster" viewBox="0 0 400 230" aria-hidden="true"></svg>
+  </div>
+  <ol id="levels"></ol>
+</main>
+<main id="game" hidden>
+  <div>
+    <div id="flags" role="img"></div>
+    <p id="msg" role="status"></p>
+    <button id="hear">Hear the leap again</button>
+    <div id="end" hidden></div>
+  </div>
+  <svg id="scene" viewBox="0 0 400 600" role="group" aria-label="Mountain ledges"></svg>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

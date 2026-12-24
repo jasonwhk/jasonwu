@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Secret Knock</title>
+    <meta name="claude:search" content="A rhythm echo game. Whoever is behind the door knocks a secret beat, and the player knocks it back in time on the wood, the brass knocker and the bell to slide the bolts open. Eight painted doors on a street at night, each with a different animal behind it, plus an endless street. Similar to call and response, clapping back or a rhythm memory game.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3a1a48">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>Back to the street</button>
+    </header>
+
+    <main id="menu">
+      <h1>Secret Knock</h1>
+      <p>Somebody knocks from inside. Knock it back the same way, and the door opens.</p>
+      <ol id="street"></ol>
+      <button id="endless"></button>
+      <div id="settings">
+        <label><input id="dark" type="checkbox"> By ear only, nothing lights up</label>
+        <button id="timingOpen">Check my timing</button>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <div id="house"><svg id="door" viewBox="0 0 360 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A door. Tap the wood, the knocker or the bell."></svg></div>
+      <div id="foot">
+        <svg id="strip" viewBox="0 0 360 56" aria-hidden="true"></svg>
+        <p id="msg" role="status"></p>
+        <div id="act"><button id="main"></button><button id="second"></button></div>
+      </div>
+    </main>
+    <script src="beat.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

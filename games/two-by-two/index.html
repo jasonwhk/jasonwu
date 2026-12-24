@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Two by Two</title>
+    <meta name="claude:search" content="A matching pairs memory game for reading music. Cards hide notes on the treble and bass staff together with their names or piano keys. Each pair found sends two animals aboard an ark while the water rises. Eight levels, alone or with a friend on the same phone. Stormy teal sea with a red ark. Also called concentration or pelmanism.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f6f78">
+    <link rel="stylesheet" href="kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p id="where"></p>
+      <a id="out" href="/games/">Games</a>
+      <button id="leave" hidden>All levels</button>
+    </header>
+
+    <main id="menu">
+      <div id="cover">
+        <h1>Two by Two</h1>
+        <p>Find the note and its partner, and two more animals come aboard before the water rises.</p>
+        <svg id="poster" viewBox="0 0 400 250" aria-hidden="true"></svg>
+      </div>
+      <div>
+        <ol id="levels"></ol>
+        <div id="settings">
+          <label class="check"><input id="ofriend" data-opt="friend" type="checkbox"> Play with a friend, taking turns</label>
+          <label class="pick">Note names
+            <select id="names">
+              <option value="en">C D E F G A B</option>
+              <option value="de">C D E F G A H</option>
+              <option value="do">Do Re Mi Fa Sol La Si</option>
+            </select>
+          </label>
+          <p id="reader">New to the staff? Look around in the <a href="/tools/staff-reader/">Staff Reader</a> first.</p>
+        </div>
+      </div>
+    </main>
+
+    <main id="game" hidden>
+      <ol id="marks" aria-hidden="true"></ol>
+      <div id="clock" hidden><i></i></div>
+      <div id="stage"><svg id="sea" role="img" aria-label="The ark on the water"></svg></div>
+      <p id="msg" role="status"></p>
+      <div id="cards"></div>
+    </main>
+
+    <main id="result" hidden>
+      <svg id="full" viewBox="0 0 260 200" aria-hidden="true"></svg>
+      <div>
+        <div id="stars"></div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="tell"></p>
+        <ul id="hard"></ul>
+        <div id="then"></div>
+      </div>
+    </main>
+
+    <footer>Piano: Salamander Grand by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened. Music symbols: Bravura by Steinberg.</footer>
+    <script src="glyphs.js"></script>
+    <script src="piano.js"></script>
+    <script src="kit.js"></script>
+    <script src="animals.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

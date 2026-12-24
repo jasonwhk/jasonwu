@@ -1,0 +1,8 @@
+All instruments: single notes recorded from the
+Fluid (R3) GM soundfont, copyright 2000-2002, 2008 Frank Wen, MIT license.
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files, to deal in the software
+without restriction, including the rights to use, copy, modify, merge, publish,
+distribute, sublicense and/or sell copies, provided that this notice is
+included. The software is provided "as is", without warranty of any kind.
+

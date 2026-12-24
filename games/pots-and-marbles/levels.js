@@ -1,0 +1,17 @@
+'use strict';
+/* Boards were found by letting a marble run and hanging things in its way, so each has an answer: [x, y, angle] for every loose spoon. */
+const LEVELS = [
+  {"name":"First Drop","from":83,"jar":131,"end":72,"fixed":[{"k":"pot","x":303,"y":221,"a":-0.34,"note":67}],"spoons":[{"x":160,"y":170,"a":0,"note":60}],"answer":[[83,109,0.4]]},
+  {"name":"Tea for One","from":116,"jar":160,"end":72,"fixed":[{"k":"glass","x":115,"y":121,"a":0.14,"note":60},{"k":"glass","x":185,"y":103,"a":0.11,"note":64}],"spoons":[{"x":320,"y":210,"a":0,"note":67}],"answer":[[322,119,2.76]]},
+  {"name":"Soft Boiled","from":60,"jar":203,"end":60,"fixed":[{"k":"pot","x":64,"y":143,"a":0.17,"note":67},{"k":"glass","x":344,"y":178,"a":-0.34,"note":72}],"spoons":[{"x":240,"y":130,"a":0,"note":64}],"answer":[[149,107,0.15]]},
+  {"name":"Pancake Flip","from":300,"jar":306,"end":72,"fixed":[{"k":"glass","x":334,"y":114,"a":-0.21,"note":64},{"k":"pot","x":145,"y":157,"a":0.43,"note":67},{"k":"glass","x":75,"y":95,"a":0.36,"note":71}],"spoons":[{"x":220,"y":250,"a":0,"note":60}],"answer":[[285,182,3.23]]},
+  {"name":"Two Spoons","from":309,"jar":212,"end":67,"fixed":[{"k":"pot","x":311,"y":193,"a":-0.12,"note":62}],"spoons":[{"x":140,"y":150,"a":0,"note":67},{"x":120,"y":250,"a":0,"note":71}],"answer":[[228,131,2.97],[80,169,0.39]]},
+  {"name":"Stir Slowly","from":94,"jar":234,"end":57,"fixed":[{"k":"pot","x":93,"y":197,"a":-0.07,"note":69},{"k":"pot","x":46,"y":98,"a":0.42,"note":67},{"k":"pot","x":284,"y":308,"a":-0.38,"note":64}],"spoons":[{"x":280,"y":210,"a":0,"note":60}],"answer":[[239,129,3.07]]},
+  {"name":"Clean Glasses","from":182,"jar":247,"end":77,"fixed":[{"k":"glass","x":176,"y":104,"a":0.3,"note":60},{"k":"glass","x":337,"y":134,"a":-0.36,"note":65}],"spoons":[{"x":260,"y":230,"a":0,"note":69},{"x":60,"y":130,"a":0,"note":72}],"answer":[[270,131,2.85],[49,220,0.42]]},
+  {"name":"Soup of the Day","from":316,"jar":299,"end":79,"fixed":[{"k":"glass","x":315,"y":119,"a":-0.12,"note":64},{"k":"glass","x":260,"y":98,"a":-0.28,"note":67}],"spoons":[{"x":140,"y":170,"a":0,"note":72},{"x":80,"y":230,"a":0,"note":76}],"answer":[[46,167,0.37],[121,144,0.09]]},
+  {"name":"Rush Hour","from":276,"jar":148,"end":72,"fixed":[{"k":"glass","x":281,"y":196,"a":-0.33,"note":60},{"k":"pot","x":81,"y":204,"a":0.32,"note":62},{"k":"glass","x":46,"y":130,"a":0.34,"note":64}],"spoons":[{"x":180,"y":270,"a":0,"note":67},{"x":200,"y":130,"a":0,"note":69}],"answer":[[133,100,0.15],[335,139,2.71]]},
+  {"name":"Washing Up","from":328,"jar":320,"end":60,"fixed":[{"k":"glass","x":336,"y":141,"a":-0.39,"note":72},{"k":"glass","x":106,"y":214,"a":0.19,"note":71},{"k":"pot","x":258,"y":468,"a":-0.13,"note":64}],"spoons":[{"x":140,"y":130,"a":0,"note":67},{"x":240,"y":290,"a":0,"note":62}],"answer":[[49,138,0.11],[309,231,3.18]]},
+  {"name":"Three Cooks","from":303,"jar":171,"end":76,"fixed":[{"k":"pot","x":314,"y":146,"a":-0.3,"note":60}],"spoons":[{"x":120,"y":270,"a":0,"note":67},{"x":100,"y":190,"a":0,"note":64},{"x":240,"y":490,"a":0,"note":72}],"answer":[[105,181,0.11],[45,116,0.08],[349,486,2.84]]},
+  {"name":"Grand Buffet","from":323,"jar":225,"end":79,"fixed":[{"k":"glass","x":328,"y":168,"a":-0.42,"note":67},{"k":"pot","x":303,"y":391,"a":-0.28,"note":74}],"spoons":[{"x":200,"y":210,"a":0,"note":69},{"x":60,"y":230,"a":0,"note":71},{"x":260,"y":290,"a":0,"note":76}],"answer":[[109,208,0.28],[52,133,0.29],[259,196,3.25]]}
+];
+if (typeof module !== 'undefined') module.exports = LEVELS;
