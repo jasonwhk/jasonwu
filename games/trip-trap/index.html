@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Trip Trap</title>
+    <meta name="claude:search" content="A bridge building game that teaches tension, compression, triangles and balanced forces. The player drags road, timber and rope between bolts across a Norwegian fjord, then three billy goats, a hay cart and finally the troll walk over. Pieces turn red when pulled and blue when squashed, bow out and snap. 20 levels with a price to beat and a short physics fact after each, plus a strongest bridge challenge.">
+    <meta name="description" content="Build bridges for three goats and a grumpy troll. 20 levels about what stretches, what squashes and why triangles hold.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5bb2d">
+    <link rel="preload" href="londrina.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="alegreya-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Trip Trap</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><canvas id="view" tabindex="0" role="application" aria-label="The gap and your bridge. Arrow keys move the marker, Enter starts and ends a piece, Delete takes out the pieces that touch the marker." aria-describedby="msg"></canvas></main>
+    <footer>
+      <div id="top"><h2 id="name"></h2><p id="purse"></p></div>
+      <p id="msg" role="status"></p>
+      <div id="mats">
+        <div id="kinds" role="group" aria-label="Material">
+          <button data-k="road"><i></i>Road</button><button data-k="timber"><i></i>Timber</button><button data-k="rope"><i></i>Rope</button>
+        </div>
+        <button id="mirror" aria-pressed="false">Mirror</button>
+        <button id="go">Go</button>
+      </div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <p id="score"></p>
+      <div id="list"></div>
+      <button id="freeB">How strong can you build?</button>
+      <button class="close">Close</button>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How bridges work</h2>
+      <ul>
+        <li><b>Drag from a bolt to a dot</b> to add a piece. <b>Tap a piece</b> to take it out.</li>
+        <li><b>Yellow bolts</b> sit in the rock and never move. All other joints can turn like a hinge, so only triangles keep their shape.</li>
+        <li><b class="pull">Red is pulled.</b> The piece gets stretched. <b class="push">Blue is squashed.</b> The stronger the colour, the closer it is to snapping. The colours of the last try stay while you repair.</li>
+        <li><b>Tap a piece while they cross</b> to read how hard it works.</li>
+        <li><b>Match the troll’s price</b> or beat it, and the level turns red in the list.</li>
+      </ul>
+      <table>
+        <tr><th></th><th>Price per step</th><th>Longest</th><th class="pull">Holds pulled</th><th class="push">Holds squashed</th></tr>
+        <tr><th>Road</th><td>10 kr</td><td>2</td><td>320 kg</td><td>450 kg</td></tr>
+        <tr><th>Timber</th><td>10 kr</td><td>3</td><td>700 kg</td><td>700 kg if short, 500 at 2 steps, 220 at 3</td></tr>
+        <tr><th>Rope</th><td>4 kr</td><td>6</td><td>800 kg</td><td>nothing</td></tr>
+      </table>
+      <p>A kid weighs 40 kilos, Nanny 100, Gruff 250, the hay cart 400 and the troll 650. The pieces have a little weight too.</p>
+      <p>Real beams also bend, and real engineers build many times stronger than needed. The pushes and pulls in the pieces are worked out the real way.</p>
+      <p>On a keyboard, click the picture, move with the arrow keys, press Enter to start and end a piece and Delete to take out what touches the marker.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
