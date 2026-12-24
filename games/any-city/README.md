@@ -8,6 +8,8 @@ Road trips: `plan.js` finds the way over any distance on the small-scale map (a 
 
 Off-road: where no road connects, `plan.js` can bridge the gap across open country and water. `nav.js` steers around buildings there, and on such a trip the car floats.
 
+Off-road classics: `classics.js` holds the ready-made trips (start, line, time of day) and the places with bare ground, rock and snow instead of grass.
+
 - Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
 - Map data © OpenStreetMap contributors (ODbL), served as vector tiles by OpenFreeMap © OpenMapTiles
 - Heights: Terrain Tiles on AWS (Mapzen, Linux Foundation)

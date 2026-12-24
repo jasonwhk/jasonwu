@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=12';
-import {choose} from './style.js?v=12';
-import {MARKS,turn} from './marks.js?v=12';
+import {plan,pick,nameOf} from './plan.js?v=13';
+import {choose} from './style.js?v=13';
+import {MARKS,turn} from './marks.js?v=13';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -61,7 +61,7 @@ const load=(X,Y)=>fetch(CFG.tiles.replace('{z}',14).replace('{x}',X).replace('{y
 const dense=BF=>{let b=0;for(const f of BF)if(f.t==3)for(const r of f.g)b+=max(0,area(r));return b>.1;};
 // the small-scale map, for long drives
 const small=async(z,X,Y,want)=>{const r=await fetch(CFG.tiles.replace('{z}',z).replace('{x}',X).replace('{y}',Y));if(r.status==204||r.status==404)return{};if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer()),L=readTile(b,new Set(want));L.kb=b.length/1024;return L;};
-async function long(d){if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,1);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
+async function long(d){if(d.high){const a=await demTile(floor(d.high[0]),floor(d.high[1]));return a[floor(d.high[1]%1*256)*256+floor(d.high[0]%1*256)]-CFG.e0;}if(d.way&&d.wild)return plan(...d.way,small,1,d.tight,d.wild,d.via);if(d.way){let r=await plan(...d.way,small,0,d.tight);if(!r)r=await plan(...d.way,small,1,d.tight);return r;}if(d.pick)return pick(...d.pick,small);
  // every town and village of one square
  const[z,X,Y]=d.towns,n=2**z,L=await small(z,X,Y,['place']);return(L.place||[]).filter(f=>/^(city|town|village)$/.test(f.p.class)&&nameOf(f.p)&&f.g[0]?.[0]).map(f=>({name:nameOf(f.p),c:f.p.class,u:(X+f.g[0][0][0])/n,v:(Y+f.g[0][0][1])/n}));}
 async function net(X,Y){const L=readTile(await load(X,Y),new Set(['building','transportation','transportation_name'])),F=k=>L[k]||[],s=streets(F,CFG.ts);return graph(s.roads.concat(s.deep),s.nameAt,CFG.ts,dense(F('building')),s.walk);}
