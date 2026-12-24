@@ -1,0 +1,25 @@
+# Any City Madness, from orbit to the street (test version)
+
+The newest version of `../any-city`, with the whole Earth around it. It shares the cars, fonts and three.js of that folder.
+
+The Earth: `space.js` is one camera from orbit down to the car, without a cut. `earth()` in `worker.js` paints the squares of the globe from map data and heights; the atmosphere and the clouds are computed per pixel. The city is built during the dive and shown below the clouds. The day and night side is the real one until the dive turns the clock to the evening of the game. `tools/earth_textures.py` makes the two pictures `earth-land.jpg` (NASA Blue Marble) and `earth-aux.jpg` (city lights from NASA Black Marble, water, clouds from noise).
+
+Type a place and drive through its real streets. Everything is built in the browser: `worker.js` downloads the map squares around the car, turns them into buildings, streets, water and hills in the background, and `world.js` draws and drives. `nav.js` finds routes and drives by itself, `streets.js` runs the traffic and parked cars, `people.js` the people on the pavements.
+
+Local character: `style.js` says what houses look like from country to country, `local.js` paints the façades, signs and palms, `marks.js` holds the famous landmarks as simple shapes at their real places. Styles go by country (and a few cities), not by the single house.
+
+Road trips: `plan.js` finds the way over any distance on the small-scale map (a few MB), `trip.js` turns it into real streets a few kilometres at a time and sets the world up afresh every 60 km or so, which keeps memory level.
+
+Off-road: where no road connects, `plan.js` can bridge the gap across open country and water. `nav.js` steers around buildings there, and on such a trip the car floats.
+
+World map: `atlas.js` is the map on which a start or a destination can be pinned ("Go to" and the start page). It draws the same map squares as plain lines and lets go of them when it closes. Naming a pin takes one Nominatim request.
+
+Off-road classics: `classics.js` holds the ready-made trips (start, line, time of day) and the places with bare ground, rock and snow instead of grass.
+
+Airplane: `plane.js` holds the float plane ("Fly"), its handling, landing on the nearest street or on water, and "Fly there". A flight of more than 15 km goes above the clouds: the world is taken down and set up again near the destination, so it needs no road and crosses any ocean. Land beyond the built streets is a painted, coarse version from `carpet()` in `worker.js`.
+
+- Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
+- Map data © OpenStreetMap contributors (ODbL), served as vector tiles by OpenFreeMap © OpenMapTiles
+- Heights: Terrain Tiles on AWS (Mapzen, Linux Foundation)
+- Place search: Nominatim, one or two requests per search and one per pin, only when the player asks for one
+- three.js (MIT), earcut (ISC), fonts Shrikhand and Barlow Condensed (OFL)
