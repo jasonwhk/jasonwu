@@ -4,126 +4,124 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MeerKAT+ interferometer</title>
+    <meta name="description" content="Add 14 dishes to MeerKAT, follow a source across the sky and see when two radio sources come apart." />
+    <meta name="theme-color" content="#4b3fd6" />
+    <link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="pads.js"></script>
     <script defer src="sim.js"></script>
   </head>
   <body>
-    <header>
-      <a href="/simulators/">← Simulators</a
-      ><a href="/games/lost-in-the-noise/">Play Lost in the Noise ↗</a>
-    </header>
-    <h1>MeerKAT<span>+</span> interferometer</h1>
-    <p>
-      Try resolving two radio sources. Switch arrays, then extend the
-      observation to fill the gaps between tracks.
-    </p>
-    <main>
-      <aside>
-        <div class="pair">
-          <button id="base">MeerKAT</button><button id="plus">MeerKAT+</button>
+    <a href="#main" class="skip">Skip to main content</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/games/">Games</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/simulators/" aria-current="true">Simulators</a></li>
+        <li><a href="/lab/">Lab</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <header>
+        <h1>Can you split the pair?</h1>
+        <p>
+          Two radio sources sit close together in the sky. Add the MeerKAT+
+          dishes, or keep watching for longer, until the blur becomes two.
+        </p>
+      </header>
+
+      <div class="stage">
+        <figure class="ground">
+          <canvas id="map" role="img" aria-label="Dish positions seen from above, north up and east right"></canvas>
+          <button id="zoom">Zoom to the core</button>
+          <figcaption id="info">Tap a dish to switch it off or on.</figcaption>
+        </figure>
+        <figure class="sky">
+          <canvas id="dirty" width="240" height="240" role="img" aria-label="Dirty image: the simulated observation of the model sky"></canvas>
+          <figcaption>Dirty image, 60″ across, north up, east left</figcaption>
+        </figure>
+
+        <div class="desk">
+          <section>
+            <h2>Dishes</h2>
+            <div class="pair">
+              <button id="base"><b>MeerKAT</b> the original 64</button>
+              <button id="plus"><b>MeerKAT+</b> 14 more, in yellow</button>
+            </div>
+            <p>
+              <b id="count"></b> dishes make <b id="pairs"></b> baselines. The
+              longest is <b id="long"></b>, which gives λ/B of
+              <b id="scale"></b> as seen from the source.
+            </p>
+          </section>
+          <section>
+            <h2>Watch</h2>
+            <canvas id="track" role="img" aria-label="Height of the source above the horizon through the day, with the observing time marked"></canvas>
+            <p id="alert" role="status"></p>
+            <div class="two">
+              <label>Track length <output id="to"></output><input type="range" id="time" min="0" max="12" step=".5" value="4" /></label>
+              <label>Mid hour angle <output id="ho"></output><input type="range" id="ha" min="-10" max="10" step=".25" value="0" /></label>
+            </div>
+          </section>
+          <section>
+            <h2>Source</h2>
+            <div class="two">
+              <label>Sky model<select id="sky">
+                  <option>Double source</option>
+                  <option>Point source</option>
+                  <option>Thin ring</option>
+                </select></label>
+              <label>Weighting<select id="weight">
+                  <option>Uniform</option>
+                  <option>Natural</option>
+                </select></label>
+              <label id="size">Separation <output id="so"></output><input type="range" id="sep" min="1" max="32" step=".5" value="5" /></label>
+              <label>Declination <output id="do"></output><input type="range" id="dec" min="-90" max="45" value="-30" /></label>
+              <label>Frequency <output id="fo"></output><input type="range" id="freq" min="950" max="1670" step="10" value="1400" /></label>
+              <button id="reset">Start again</button>
+            </div>
+          </section>
         </div>
-        <p class="key">● Original 64 <span>● 14 design pads</span></p>
-        <label
-          >Frequency <output id="fo"></output
-          ><input
-            type="range"
-            id="freq"
-            min="950"
-            max="1670"
-            step="10"
-            value="1400"
-        /></label>
-        <label
-          >Declination <output id="do"></output
-          ><input type="range" id="dec" min="-90" max="45" value="-30"
-        /></label>
-        <label
-          >Mid hour angle <output id="ho"></output
-          ><input type="range" id="ha" min="-10" max="10" step=".25" value="0"
-        /></label>
-        <label
-          >Track length <output id="to"></output
-          ><input type="range" id="time" min="0" max="12" step=".5" value="4"
-        /></label>
-        <label
-          >Visibility weighting<select id="weight">
-            <option>Uniform</option>
-            <option>Natural</option>
-          </select></label
-        >
-        <label
-          >Sky model<select id="sky">
-            <option>Double source</option>
-            <option>Point source</option>
-            <option>Thin ring</option>
-          </select></label
-        >
-        <label id="size"
-          >Separation <output id="so"></output
-          ><input type="range" id="sep" min="1" max="32" step=".5" value="5"
-        /></label>
-        <button id="reset">Reset observation</button>
-      </aside>
-      <section>
-        <div class="stats">
-          <div>Baselines<b id="pairs"></b></div>
-          <div>Longest<b id="long"></b></div>
-          <div>λ / B projected<b id="scale"></b></div>
-          <div>Time samples<b id="valid"></b></div>
+      </div>
+
+      <section class="why">
+        <figure>
+          <canvas id="uv" role="img" aria-label="uv coverage: projected baselines in wavelengths"></canvas>
+          <figcaption id="uvcap"></figcaption>
+        </figure>
+        <div>
+          <h2>Every pair of dishes draws an arc</h2>
+          <p>
+            This is the uv coverage. Each pair measures one spatial frequency at
+            a time, and Earth’s rotation sweeps it along a curve. White arcs come
+            from the original dishes, yellow ones involve a new dish.
+          </p>
         </div>
-        <p id="alert" role="status"></p>
-        <div class="plots">
-          <figure>
-            <h2>Array <button id="zoom">Zoom core</button></h2>
-            <canvas
-              id="map"
-              width="520"
-              height="520"
-              aria-label="Dish positions, north up and east right"
-            ></canvas>
-            <figcaption id="info">Select a dish to toggle it.</figcaption>
-          </figure>
-          <figure>
-            <h2>uv coverage</h2>
-            <canvas
-              id="uv"
-              width="520"
-              height="520"
-              aria-label="Projected baselines in wavelengths"
-            ></canvas>
-            <figcaption id="uvcap"></figcaption>
-          </figure>
-          <figure>
-            <h2>Dirty beam</h2>
-            <canvas
-              id="beam"
-              width="240"
-              height="240"
-              aria-label="Point spread function"
-            ></canvas>
-            <figcaption>60″ across · negative <i></i> positive</figcaption>
-          </figure>
-          <figure>
-            <h2>Dirty image</h2>
-            <canvas
-              id="dirty"
-              width="240"
-              height="240"
-              aria-label="Simulated observation of model sky"
-            ></canvas>
-            <figcaption>60″ across · north up, east left</figcaption>
-          </figure>
+        <figure>
+          <canvas id="beam" width="240" height="240" role="img" aria-label="Dirty beam: the point spread function"></canvas>
+          <figcaption>60″ across, negative <i></i> positive</figcaption>
+        </figure>
+        <div>
+          <h2>The gaps leave ripples</h2>
+          <p>
+            This is the dirty beam, how a single point looks through that
+            coverage. The image at the top is the model sky blurred by it, so
+            fewer gaps mean fainter ripples.
+          </p>
         </div>
       </section>
-    </main>
-    <details>
-      <summary>Choose individual dishes</summary>
-      <div id="dishes"></div>
-    </details>
-    <details>
-      <summary>How it works &amp; layout sources</summary>
-      <p>
+
+      <div class="notes">
+        <details>
+          <summary>Choose individual dishes</summary>
+          <div id="dishes"></div>
+        </details>
+        <details>
+          <summary>How it works and where the layout comes from</summary>
+          <p>
         Each pair measures one spatial frequency at a time. Earth’s rotation
         changes that frequency. The beam is the Fourier transform of the
         weighted sampling grid. The dirty image sums shifted beams for the model
@@ -155,6 +153,12 @@
         >, locally projected with zero relative height. This is a design
         comparison, not a surveyed or live array configuration.
       </p>
-    </details>
+        </details>
+        <p class="next">
+          Like picking signals out of static?
+          <a href="/games/lost-in-the-noise/">Play Lost in the Noise</a>
+        </p>
+      </div>
+    </main>
   </body>
 </html>
