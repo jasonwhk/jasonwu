@@ -1,7 +1,7 @@
 // The airplane: take off from any street, fly over the city, fly to any place on earth and land again.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=20';
+import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=21';
 const $=id=>document.getElementById(id),{PI,sin,cos,atan2,asin,hypot,min,max,abs,exp,floor,round,sqrt,log2}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),RAD=PI/180;
 // speeds in m/s; a flight of more than HOP metres is a trip with checkpoints, flown the whole way
