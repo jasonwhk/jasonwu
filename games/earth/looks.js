@@ -1,6 +1,7 @@
 // Materials and set dressing: façades with relief, shop interiors, leaf-card trees, baked car paint, the final film pass.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {overWall} from './scans.js?v=22';
 const {PI,sin,cos,min,max,floor,hypot,sqrt}=Math;
 let sd=4711;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R(),pick=a=>a[floor(R()*a.length)];
 const canvas=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -14,9 +15,11 @@ const speck=(g,w,h,n,a,b,al)=>{for(let i=0;i<n;i++){const v=floor(rr(a,b));g.fil
 const stain=(g,w,h,n)=>{for(let i=0;i<n;i++){const x=R()*w,y=R()*h,l=rr(30,160),k=g.createLinearGradient(0,y,0,y+l);k.addColorStop(0,'rgba(60,48,44,.13)');k.addColorStop(1,'rgba(60,48,44,0)');g.fillStyle=k;g.fillRect(x,y,rr(3,22),l);}};
 
 // a painter that draws colour, height, light and roughness at once
-function Painter(w,h){const C=canvas(w,h),H=canvas(w,h),E=canvas(w,h),Q=canvas(w,h),c=C.getContext('2d'),t=H.getContext('2d'),e=E.getContext('2d'),q=Q.getContext('2d');e.fillStyle='#000';e.fillRect(0,0,w,h);q.fillStyle='rgb(0,222,0)';q.fillRect(0,0,w,h);t.fillStyle='rgb(120,120,120)';t.fillRect(0,0,w,h);
- const P={c,t,e,q,C,H,E,Q,w,h,box(x,y,W,L,col,ht){if(col){c.fillStyle=col;c.fillRect(x,y,W,L);}if(ht!=null){t.fillStyle=`rgb(${ht},${ht},${ht})`;t.fillRect(x,y,W,L);}},
-  path(f,col,ht){for(const[g,s]of[[c,col],[t,`rgb(${ht},${ht},${ht})`]]){g.fillStyle=s;g.beginPath();f(g);g.fill();}},
+function Painter(w,h){const C=canvas(w,h),H=canvas(w,h),E=canvas(w,h),Q=canvas(w,h),c=C.getContext('2d'),t=H.getContext('2d'),e=E.getContext('2d'),q=Q.getContext('2d');e.fillStyle='#000';e.fillRect(0,0,w,h);q.fillStyle='rgb(0,222,255)';q.fillRect(0,0,w,h);t.fillStyle='rgb(120,120,120)';t.fillRect(0,0,w,h);
+ // blue in the roughness picture marks bare wall; whatever is put on the wall takes it away
+ const trim=f=>{q.globalCompositeOperation='multiply';q.fillStyle='#ff0';f();q.globalCompositeOperation='source-over';};
+ const P={c,t,e,q,C,H,E,Q,w,h,box(x,y,W,L,col,ht){if(col){c.fillStyle=col;c.fillRect(x,y,W,L);if(col[0]=='#'||col[3]=='(')trim(()=>q.fillRect(x,y,W,L));}if(ht!=null){t.fillStyle=`rgb(${ht},${ht},${ht})`;t.fillRect(x,y,W,L);}},
+  path(f,col,ht){for(const[g,s]of[[c,col],[t,`rgb(${ht},${ht},${ht})`]]){g.fillStyle=s;g.beginPath();f(g);g.fill();}trim(()=>{q.beginPath();f(q);q.fill();});},
   shade(x,y,W,L,a=.35){const k=c.createLinearGradient(0,y,0,y+L);k.addColorStop(0,`rgba(20,12,22,${a})`);k.addColorStop(1,'rgba(20,12,22,0)');c.fillStyle=k;c.fillRect(x,y,W,L);},
   glass(x,y,W,L,lit,curtain,bars){const k=c.createLinearGradient(x,y,x+W*.4,y+L);k.addColorStop(0,'#66606f');k.addColorStop(.35,'#2b2936');k.addColorStop(1,'#17161f');c.fillStyle=k;c.fillRect(x,y,W,L);t.fillStyle='rgb(40,40,40)';t.fillRect(x,y,W,L);q.fillStyle='rgb(0,14,0)';q.fillRect(x,y,W,L);
    if(curtain){for(const g of[c]){g.fillStyle='rgba(226,216,206,.5)';g.fillRect(x,y,W*.2,L);g.fillRect(x+W*.8,y,W*.2,L);g.fillStyle='rgba(120,108,110,.4)';for(let i=1;i<4;i++){g.fillRect(x+W*.05*i,y,1.5,L);g.fillRect(x+W-W*.05*i,y,1.5,L);}}}
@@ -24,13 +27,12 @@ function Painter(w,h){const C=canvas(w,h),H=canvas(w,h),E=canvas(w,h),Q=canvas(w
    P.shade(x,y,W,14,.6);bars(x,y,W,L);},
   bar(x,y,W,L,col='#f7f1e8'){P.box(x,y,W,L,col,92);e.fillStyle='#000';e.fillRect(x,y,W,L);q.fillStyle='rgb(0,150,0)';q.fillRect(x,y,W,L);}};return P;}
 const LIT=['#ffc477','#ffd9a0','#ffb060','#ffcf8f','#ff9f7a','#bfe0ff'];
-function finish(P,k,o){const m=new THREE.MeshStandardMaterial({map:spent(asTex(P.C)),emissiveMap:spent(asTex(P.E)),emissive:0xffffff,roughnessMap:spent(asTex(P.Q,false)),roughness:1,normalMap:normalFrom(P.H,k),normalScale:new THREE.Vector2(1,1),vertexColors:true,...o});return m;}
+function finish(P,k,o,det){const m=new THREE.MeshStandardMaterial({map:spent(asTex(P.C)),emissiveMap:spent(asTex(P.E)),emissive:0xffffff,roughnessMap:spent(asTex(P.Q,false)),roughness:1,normalMap:normalFrom(P.H,k),normalScale:new THREE.Vector2(1,1),vertexColors:true,...o});return det?overWall(m,det):m;}
 
 export{Painter,finish,speck,stain,LIT,asTex,canvas,R as chance,rr,pick};
 export function facade(kind){const S=1024,B=256,P=Painter(S,S),{c}=P;
- c.fillStyle=kind=='brick'?'#b9846e':kind=='modern'?'#d8d4cf':'#ece6dd';c.fillRect(0,0,S,S);
- if(kind=='brick'){for(let y=0;y<S;y+=8)for(let x=-16;x<S;x+=22){const v=rr(.78,1.12),o=(y/8%2)*11;c.fillStyle=`rgb(${176*v|0},${112*v|0},${90*v|0})`;c.fillRect(x+o,y,20.5,6.6);P.t.fillStyle='rgb(132,132,132)';P.t.fillRect(x+o,y,20.5,6.6);}}
- else speck(c,S,S,14000,120,255,.13);
+ c.fillStyle=kind=='brick'?'#aa7460':kind=='modern'?'#d8d4cf':'#ece6dd';c.fillRect(0,0,S,S);
+ if(kind!='brick')speck(c,S,S,14000,120,255,.13);
  if(kind=='modern')for(let y=0;y<S;y+=B)for(let x=0;x<S;x+=128){P.box(x,y,2,B,'rgba(40,36,40,.35)',70);P.box(x,y+214,128,2,'rgba(40,36,40,.35)',70);}
  stain(c,S,S,60);
  for(let i=0;i<16;i++){const x=(i%4)*B,y=floor(i/4)*B,fl=floor(i/4),lit=R()<.38?pick(LIT):null,cur=R()<.6;
@@ -49,7 +51,7 @@ export function facade(kind){const S=1024,B=256,P=Painter(S,S),{c}=P;
    else if(kind=='plain')P.box(a-9,b-20,W+18,12,'#d9d1c6',190);}
   else{const a=x+12,b=y+44,W=232,L=142;P.box(a-6,b-6,W+12,L+12,'#4a474d',84);P.glass(a,b,W,L,lit,i%3==0,(p,q,w,l)=>{for(const k of[0,.32,.66,1])P.bar(p+k*w-(k==1?6:k?3:0),q,6,l,'#3d3b42');P.bar(p,q,w,6,'#3d3b42');P.bar(p,q+l-6,w,6,'#3d3b42');P.bar(p+w*.66,q+l*.68,w*.34,5,'#3d3b42');});
    if(i%5<2){P.c.fillStyle='rgba(214,206,196,.92)';P.c.fillRect(a+6,b+6,W*.31-6,L*rr(.3,.8));}P.box(x,y+196,B,12,'#c4beb8',188);P.shade(x,y+208,B,12,.35);}}
- return finish(P,kind=='brick'?1.6:2.6,{emissiveIntensity:.8});}
+ return finish(P,kind=='brick'?1.6:2.6,{emissiveIntensity:.8},kind=='brick'?'brick':'plaster');}
 
 export function groundFloor(){const W=1024,H=256,P=Painter(W,H),{c}=P;c.fillStyle='#cbbfb3';c.fillRect(0,0,W,H);speck(c,W,H,5000,110,240,.16);
  for(let y=0;y<H-30;y+=32)for(let x=-64;x<W;x+=96){P.box(x+(y/32%2)*48,y+1,93,29,`rgba(${rr(190,226)|0},${rr(178,212)|0},${rr(166,198)|0},.55)`,rr(140,162));}
