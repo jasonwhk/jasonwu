@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=18';
-import {choose} from './style.js?v=18';
-import {MARKS,turn} from './marks.js?v=18';
+import {plan,pick,nameOf} from './plan.js?v=19';
+import {choose} from './style.js?v=19';
+import {MARKS,turn} from './marks.js?v=19';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
