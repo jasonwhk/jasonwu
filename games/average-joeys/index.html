@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Average Joeys</title>
+    <meta name="claude:search" content="A statistics game about mean, median, mode, range and spread. Young kangaroos jump to different heights, and the player moves them until all the wanted values are right. 20 levels with outliers and surprising averages.">
+    <meta name="description" content="Make the kangaroos jump so that mean, median and range are right. 20 puzzles about averages and their tricks.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d6b52">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Average Joeys</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Jumping joeys"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>Drag the red joeys up and down, or tap a height. The blue ones stay where they are.</li>
+        <li><b>Mean</b>: add all heights and divide by the number of joeys.</li>
+        <li><b>Median</b>: the one in the middle when they are sorted by height. With an even number, halfway between the two in the middle.</li>
+        <li><b>Mode</b>: the height that comes up most often.</li>
+        <li><b>Range</b>: from the lowest to the highest. <b>Spread</b>: how far they are from the mean, on average.</li>
+      </ul>
+      <p>Tip: mean × number of joeys gives you the total you need.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
