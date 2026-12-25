@@ -1,6 +1,6 @@
-# Any City Madness, from orbit to the street (test version)
+# Any City Madness, from orbit to the street
 
-The newest version of `../any-city`, with the whole Earth around it. It shares the cars, fonts and three.js of that folder.
+The main version, linked from the games page. It is `../any-city` with the whole Earth around it; `../any-city` stays online as the lighter version for older phones. It shares the cars, fonts and three.js of that folder.
 
 The Earth: `space.js` is one camera from orbit down to the car, without a cut. `earth()` in `worker.js` paints the squares of the globe from map data and heights; the atmosphere and the clouds are computed per pixel. The city is built during the dive and shown below the clouds. In orbit the land in view is always in daylight; the dive turns the clock to the evening of the game. `tools/earth_textures.py` makes the two pictures `earth-land.jpg` (NASA Blue Marble) and `earth-aux.jpg` (city lights from NASA Black Marble, water, clouds from noise).
 
