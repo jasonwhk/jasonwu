@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Counting Sheep</title>
+    <meta name="claude:search" content="A counting game about possibilities: orders, choices, paths and patterns. The player says how many there are, and then all of them appear as pictures. 20 levels from outfits to Fibonacci numbers.">
+    <meta name="description" content="How many ways are there? Count outfits, orders, paths and patterns without losing count. 20 puzzles about combinations.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17123a">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Counting Sheep</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="A sheep that counts possibilities"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>Find out how many possibilities there are. Set the number and press “That many!”.</li>
+        <li>The cloud shows one possibility. Tap it to see others.</li>
+        <li>If you are right, all of them appear, sorted into groups.</li>
+      </ul>
+      <p>Tip: do not try to count them one by one. Decide on the first thing, count how many ways that leaves, and multiply.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

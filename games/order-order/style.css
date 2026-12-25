@@ -1,0 +1,5 @@
+@font-face { font-family: Ultra; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Ultra, Georgia, serif; --h1: 5.4vw; --bar: #7a1029; --bar-ink: #ffd98a; --panel: #ffe3e6; --ink: #3a0714; --head: #7a1029; --btn: #7a1029; --btn-ink: #ffe3e6; --go: #ffc23d; --go-ink: #3a0714; --sky: #1f7a5c; --round: 3px; }
+#name { font-size: 18px; line-height: 1.3; } #msg { min-height: 4.1em; }
+#bang { width: 100%; min-height: 50px; font-size: 21px; box-shadow: inset 0 0 0 3px var(--ink); }
+@media (orientation: landscape) and (max-height: 560px) { h1 { font-size: 15px; } #bang { min-height: 42px; } }

@@ -1,0 +1,23 @@
+/* base: the numbers that are multiplied. have, want: exponents per base. best: fewest matings and at the same time the number of free hutches. div: ÷ is allowed. */
+export const LEVELS = [
+  { t: 'Boy meets girl', base: [2], have: [[1]], want: [2], best: 1, say: 'Two hutches are multiplied to fill a new one. You may use the same hutch twice: just tap it two times.', why: '2 × 2 = 4, or 2² for short. The small number counts how many twos are multiplied.' },
+  { t: 'Family of eight', base: [2], have: [[1]], want: [3], best: 2, say: 'Two free hutches, and 2³ rabbits are wanted.', why: '2² × 2¹ = 2³. Multiplying powers means adding the small numbers: 2 + 1 = 3.' },
+  { t: 'Skip a step', base: [2], have: [[1]], want: [4], best: 2, say: 'Still only two free hutches.', why: '2² × 2² = 2⁴. Using the same hutch twice doubles the small number.' },
+  { t: 'Six pack', base: [2], have: [[1]], want: [6], best: 3, say: 'Think of the small numbers only: from 1 to 6.', why: '1, 2, 3, 6 or 1, 2, 4, 6. Counting up in ones would take five hutches.' },
+  { t: 'Seventh heaven', base: [2], have: [[1]], want: [7], best: 4, say: 'Not every number is easy to reach.', why: '7 takes four steps, although 8 takes only three. Doubling is quick, but it does not hit every number.' },
+  { t: 'Chessboard', base: [2], have: [[1]], want: [8], best: 3, say: 'Wanted: 256 rabbits from just two.', why: 'Double, double, double: 1, 2, 4, 8. Three steps for 256 rabbits. That is how fast powers grow.' },
+  { t: 'About a thousand', base: [2], have: [[1]], want: [10], best: 4, say: '2¹⁰ is a number worth remembering.', why: '2¹⁰ = 1,024, about a thousand. So 2²⁰ is about a million and 2³⁰ about a billion.' },
+  { t: 'Triplets', base: [3], have: [[1]], want: [5], best: 3, say: 'In this burrow everything comes in threes.', why: '3⁵ = 3 × 3 × 3 × 3 × 3 = 243. The rule for the small numbers is the same for every base.' },
+  { t: 'Millionaire', base: [10], have: [[1]], want: [6], best: 3, say: 'Powers of ten.', why: '10⁶ is a 1 with six zeros. Multiplying powers of ten just means putting the zeros together.' },
+  { t: 'Mixed company', base: [2, 3], have: [[1, 0], [0, 1]], want: [2, 2], best: 2, say: 'Two kinds of rabbits. You need 36.', why: '2 × 3 = 6 and 6 × 6 = 36. If you square a product, every factor is squared: 2² × 3².' },
+  { t: 'Gross', base: [2, 3], have: [[1, 0], [0, 1]], want: [4, 2], best: 3, say: '144 is a dozen dozens.', why: '144 = 12 × 12, and 12 = 2 × 2 × 3. So 144 = 2⁴ × 3². Every number has just one such recipe of primes.' },
+  { t: 'Zero gravity', base: [2, 5], have: [[1, 0], [0, 1]], want: [3, 3], best: 3, say: 'How do you get 1,000 from twos and fives?', why: '2 × 5 = 10, so 2³ × 5³ = 10³. Every zero at the end of a number needs one 2 and one 5.' },
+  { t: 'Moving out', base: [2], have: [[5], [3]], want: [2], best: 1, div: 1, say: 'Now you can divide, too. The first hutch is divided by the second one.', why: '2⁵ ÷ 2³ = 32 ÷ 8 = 4 = 2². Dividing means subtracting the small numbers: 5 − 3 = 2.' },
+  { t: 'Nothing up there', base: [7], have: [[3]], want: [0], best: 1, div: 1, say: 'Seven to the power of zero. How many rabbits is that?', why: '7³ ÷ 7³ is 1, and 3 − 3 = 0. That is why 7⁰ = 1, and it works for every number except zero.' },
+  { t: 'Half a rabbit', base: [2], have: [[1]], want: [-1], best: 2, div: 1, say: 'The small number can go below zero.', why: '2¹ ÷ 2² = 2 ÷ 4 = ½. A minus in the small number does not make it negative, it makes it a fraction.' },
+  { t: 'Dust bunnies', base: [10], have: [[1]], want: [-3], best: 3, div: 1, say: 'A thousandth, please.', why: '10⁻³ = 1 ÷ 10³ = 0.001. Scientists write very small things like this: a grain of dust is about 10⁻⁵ metres.' },
+  { t: 'Round trip', base: [2], have: [[1]], want: [15], best: 5, div: 1, say: 'Up to 15 with five hutches. Can dividing help?', why: '1, 2, 4, 8, 16 and then one back: 2¹⁶ ÷ 2¹ = 2¹⁵. But 1, 2, 3, 6, 12, 15 is just as short.' },
+  { t: 'Root vegetables', base: [2], have: [[.5]], want: [3], best: 3, say: 'The small number is a half. What does that mean?', why: '2^½ × 2^½ = 2¹, so 2^½ is the number that gives 2 when multiplied by itself: the square root of 2, about 1.41.' },
+  { t: 'Full circle', base: [2, 3, 5], have: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], want: [3, 2, 1], best: 4, say: 'Three kinds of rabbits and 360 wanted.', why: '360 = 2³ × 3² × 5. It has 24 divisors, which makes it so handy for the degrees of a circle.' },
+  { t: 'Like rabbits', base: [2], have: [[1]], want: [23], best: 6, say: 'Eight million rabbits, six free hutches. Computers do sums like this whenever you shop online.', why: 'Finding the shortest way is called the addition chain problem. Nobody knows a quick method that always works.' },
+];
