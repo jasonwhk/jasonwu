@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pulsar magnetosphere</title>
+<meta name="description" content="Tilt a pulsar’s magnet, move the sight line and see which parts of its magnetosphere make the radio, X-ray and gamma-ray pulse.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b3fd6">
+<link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<nav aria-label="Site">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/games/">Games</a></li>
+    <li><a href="/tools/">Tools</a></li>
+    <li><a href="/simulators/" aria-current="true">Simulators</a></li>
+    <li><a href="/lab/">Lab</a></li>
+  </ul>
+</nav>
+<main id="main">
+  <header>
+    <h1>Where does the pulse come from?</h1>
+    <p>Tilt the magnet, move the sight line, and see which parts of a pulsar’s magnetosphere light up toward Earth at each moment of the pulse.</p>
+  </header>
+
+  <div class="stage">
+    <figure class="scene">
+      <canvas id="scene" role="img" aria-label="Turning pulsar magnetosphere with its field lines, light cylinder and the points now shining toward Earth"></canvas>
+      <div class="views" role="group" aria-label="View">
+        <button data-view="far">Magnetosphere</button><button data-view="radio">Radio beam</button><button data-view="star">Star</button><button id="earth">From Earth</button>
+      </div>
+      <button id="play" aria-label="Pause the rotation"></button>
+    </figure>
+
+    <section class="angles">
+      <label>Magnetic tilt α <output id="alphaO"></output><input type="range" id="alpha" min="1" max="179" step="1"></label>
+      <label>Sight line ζ <output id="zetaO"></output><input type="range" id="zeta" min="1" max="179" step="1"></label>
+    </section>
+
+    <figure class="plots">
+      <canvas id="plots" role="img" aria-label="Pulse profiles against phase: gamma rays, X-rays, radio, emission height and polarisation angle"></canvas>
+      <figcaption id="found"></figcaption>
+    </figure>
+
+    <figure class="atlas">
+      <h2>Every observer at once</h2>
+      <canvas id="sky" role="img" aria-label="Sky map: brightness against pulse phase and viewing angle"></canvas>
+      <figcaption>Each row is the profile seen from one viewing angle. Drag the white line to move Earth. Gamma rays run from violet to yellow, the radio beam is cyan.</figcaption>
+    </figure>
+
+    <section class="desk">
+      <h2>Start from a pulsar</h2>
+      <div class="chips" id="presets"></div>
+      <p id="note"></p>
+      <h2>Gamma rays</h2>
+      <div class="pick" role="group" aria-label="Gamma-ray emission site">
+        <button data-site="outer"><b>Outer gap</b> beyond the null surface</button>
+        <button data-site="slot"><b>Slot gap</b> star to light cylinder</button>
+        <button data-site="sheet"><b>Current sheet</b> in the striped wind</button>
+      </div>
+      <div class="two">
+        <label><span id="gapL">Gap width</span> <output id="gapO"></output><input type="range" id="gap" min="0.02" max="0.3" step="0.01"></label>
+        <label>Field <select id="field"><option value="1">Retarded dipole</option><option value="0">Static, no delays</option></select></label>
+      </div>
+      <h2>Radio</h2>
+      <div class="two">
+        <label>Height <output id="heightO"></output><input type="range" id="height" min="0" max="100" step="1"></label>
+        <label>Beam <select id="beam"><option value="core">Filled core</option><option value="cone">Hollow cone</option><option value="both">Core and cone</option></select></label>
+        <label>Spin period <output id="PO"></output><input type="range" id="P" min="0" max="100" step="1"></label>
+        <button id="reset">Start again</button>
+      </div>
+      <p id="scale"></p>
+    </section>
+  </div>
+
+  <section class="try">
+    <h2>What the profile tells you</h2>
+    <article>
+      <h3>Sharp gamma-ray peaks are caustics</h3>
+      <p>Higher up the trailing field lines, the bend of the field makes light arrive later, while a shorter trip to Earth and the forward sweep of the rotation make it arrive earlier. These nearly cancel, so many heights share one phase. Look for the near-vertical streak in the height panel, then switch the delays off and watch it lean over.</p>
+      <button data-try="caustic"></button>
+    </article>
+    <article>
+      <h3>The radio pulse comes early and its polarisation late</h3>
+      <p>Emission at height r shifts the profile earlier by about 2r/R<sub>LC</sub> radians and the steepest part of the position angle later by the same amount. The gap between them, 4r/R<sub>LC</sub>, measures the height without knowing the tilt.</p>
+      <button data-try="height">Raise the radio emission</button>
+    </article>
+    <article>
+      <h3>Some pulsars have no radio pulse for us</h3>
+      <p>The radio beam is narrow and follows the magnetic poles. Gamma rays from the outer magnetosphere fan across much of the sky, so a sight line far from both poles still sees them.</p>
+      <button data-try="quiet">Miss the radio beam</button>
+    </article>
+    <article>
+      <h3>An interpulse is the other pole</h3>
+      <p>When the magnet lies nearly at right angles to the spin, both poles sweep past Earth, half a turn apart. In PSR J0908−4913 the two pulses gave a tilt of 96° and a radio height near 230 km.</p>
+      <button data-try="inter">See both poles</button>
+    </article>
+    <article>
+      <h3>A current sheet has a simple rule</h3>
+      <p>If the gamma rays come from the wrinkled current sheet beyond the light cylinder, the peak separation Δ follows cos(πΔ) = |cot α cot ζ|, and wide separations go with short radio lags.</p>
+      <button data-try="sheet">Switch to the current sheet</button>
+    </article>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h2>What is computed</h2>
+      <p>The field is the exact vacuum solution for a rotating point dipole. Field lines are traced to find the last ones that close inside the light cylinder, and that rim sets the open zone, the radio beam and the gaps. Photons leave along the particle’s motion in the non-rotating frame and are timed with their travel delay.</p>
+      <p>Phase zero is when the magnetic axis points closest to Earth, for light leaving the centre of the star. Position angle follows the particle’s acceleration. The faint line behind it is the rotating vector model with no height effects.</p>
+      <p>Checked against theory: the radio profile leads by 2.0r/R<sub>LC</sub>, the position angle lags by 2.0r/R<sub>LC</sub>, and current sheet peaks fall within one 2° phase bin of the formula.</p>
+    </div>
+    <div>
+      <h2>What is simplified</h2>
+      <ul>
+        <li>A real magnetosphere is filled with plasma. Force-free and particle simulations open more field lines and put much of the gamma-ray emission near the current sheet, which this vacuum field cannot show by itself.</li>
+        <li>Gaps glow evenly along each field line. Trust the timing and number of the peaks more than their relative heights.</li>
+        <li>The current sheet uses the split monopole formula and is added on top of the dipole. The gap width slider sets its thickness.</li>
+        <li>The slot gap stops at 0.75 R<sub>LC</sub> from the spin axis, the outer gap at 0.97 R<sub>LC</sub>.</li>
+        <li>Radio beams are smooth cores and cones at one height. Real beams are patchy and change with frequency.</li>
+        <li>X-rays are two evenly heated polar caps on a 12 km, 1.4 solar mass star, with light bending. Real caps can sit elsewhere.</li>
+        <li>Bright points are drawn where they ride on the turning field lines. Their light left at slightly different times.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://arxiv.org/abs/0910.5740">Bai &amp; Spitkovsky 2010</a>, retarded dipole, aberration and gap definitions</li>
+        <li><a href="https://arxiv.org/abs/0812.3931">Watters et al. 2009</a>, atlas of gamma-ray light curves</li>
+        <li><a href="https://arxiv.org/abs/1011.3431">Pétri 2011</a>, polar cap and striped wind timing</li>
+        <li><a href="https://arxiv.org/abs/0806.0554">Dyks 2008</a>, height and polarisation delay</li>
+        <li><a href="https://arxiv.org/abs/astro-ph/0208561">Kijak &amp; Gil 2003</a>, radio emission heights</li>
+        <li><a href="https://arxiv.org/abs/astro-ph/0608663">Poutanen &amp; Beloborodov 2006</a>, X-ray pulses with light bending</li>
+        <li><a href="https://arxiv.org/abs/1403.3849">Pierbattista et al. 2015</a>, fitted angles for Vela and the Crab</li>
+        <li><a href="https://arxiv.org/abs/0807.5013">Kramer &amp; Johnston 2008</a>, PSR J0908−4913</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script src="model.js?v=1"></script>
+<script src="sim.js?v=1"></script>
+</body>
+</html>

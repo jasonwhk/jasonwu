@@ -1,0 +1,72 @@
+/* Colours, type and navigation come from /css/site.css. */
+:root { color-scheme: dark; --radio: #7fe3ff; --xray: #ff8fb8; }
+body { font-size: 17px; line-height: 1.45; overflow-x: clip; }
+.notes a { text-decoration: underline; text-underline-offset: 3px; }
+canvas { display: block; width: 100%; }
+
+header { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px 40px; align-items: end; padding: clamp(20px, 3vw, 40px) var(--pad) clamp(16px, 2vw, 28px); }
+h1 { max-width: none; font-size: clamp(38px, 5.4vw, 76px); font-weight: 900; line-height: .94; letter-spacing: -.025em; text-wrap: balance; }
+header p { max-width: 46ch; font-size: clamp(17px, 1.5vw, 21px); }
+h2 { font-size: 24px; font-weight: 800; line-height: 1.1; }
+
+.stage { display: grid; grid-template: "scene plots" 1fr "angles plots" auto "sky desk" auto / minmax(0, 1.15fr) minmax(0, 1fr); background: var(--deep); }
+.scene { grid-area: scene; position: relative; }
+#scene { height: 100%; min-height: 480px; cursor: grab; touch-action: pan-y; }
+#scene:active { cursor: grabbing; }
+.views { position: absolute; left: var(--pad); bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+button { height: auto; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: #35299f; color: #fff; font: 600 16px/1.2 Gabarito, "Trebuchet MS", sans-serif; cursor: pointer; }
+button:hover { background: #4438bd; }
+button[aria-pressed=true] { background: var(--sun); color: var(--deep); }
+#play { position: absolute; right: 14px; top: 14px; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
+#play::before { content: ""; width: 16px; height: 18px; border: solid #fff; border-width: 0 5px; }
+#play.off::before { width: 0; border-width: 10px 0 10px 17px; border-color: #0000 #0000 #0000 #fff; margin-left: 4px; height: 0; }
+
+.angles { grid-area: angles; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 14px var(--pad) 22px; }
+label { display: block; font-weight: 600; }
+output { float: right; font-weight: 800; color: var(--sun); font-variant-numeric: tabular-nums; }
+input[type=range] { display: block; padding: 0; border-radius: 4px; width: 100%; height: 44px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #5347dd; }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #5347dd; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #fff; }
+input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; }
+select { display: block; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 12px; background: #35299f; color: #fff; font: 600 16px Gabarito, "Trebuchet MS", sans-serif; }
+
+.plots { grid-area: plots; padding: 14px var(--pad) 20px 8px; }
+#plots { height: 600px; cursor: ew-resize; touch-action: pan-y; }
+figcaption { color: var(--mist); }
+#found { min-height: 5.8em; padding: 10px 0 0 8px; }
+#found b { color: #fff; }
+
+.atlas { grid-area: sky; padding: 26px 24px 32px var(--pad); background: #150c45; }
+#sky { height: 470px; margin: 12px 0 10px; cursor: crosshair; touch-action: none; }
+.desk { grid-area: desk; padding: 26px var(--pad) 32px 24px; background: #150c45; }
+.desk h2 { margin: 22px 0 10px; } .desk h2:first-child { margin-top: 0; }
+.desk p { margin-top: 10px; color: var(--mist); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.pick button { text-align: left; font-weight: 400; font-size: 15px; } .pick b { display: block; font-size: 17px; font-weight: 800; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: end; }
+
+.try { padding: clamp(28px, 4vw, 60px) var(--pad); }
+.try h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 14px; }
+article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 240px; gap: 8px 32px; align-items: center; padding: 18px 0; border-top: 2px solid #6a5ff0; }
+h3 { font-size: 23px; font-weight: 800; line-height: 1.12; text-wrap: balance; }
+article p { max-width: 66ch; }
+article button { background: var(--sun); color: var(--deep); font-weight: 800; } article button:hover { background: #ffdf70; }
+
+.notes { display: grid; grid-template-columns: 1fr 1.15fr .85fr; gap: 28px 40px; padding: clamp(28px, 4vw, 56px) var(--pad); background: var(--deep); font-size: 16px; }
+.notes p, .notes ul { margin-top: 10px; } .notes ul { padding-left: 18px; } .notes li { margin-top: 6px; }
+
+@media (max-width: 860px) {
+  header { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template: "scene" "angles" "plots" "sky" "desk" / minmax(0, 1fr); }
+  #scene { height: 400px; min-height: 0; }
+  .plots { padding: 6px 16px 18px 6px; } #found { padding-left: 10px; } #plots { height: 520px; }
+  .atlas, .desk { padding: 24px 16px; } .desk { padding-top: 0; } #sky { height: 280px; }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+  article { grid-template-columns: minmax(0, 1fr); } article button { justify-self: start; }
+}
+@media (max-width: 480px) {
+  #scene { height: 350px; } .views { left: 10px; right: 10px; bottom: 8px; gap: 5px; } .views button { padding: 8px 9px; font-size: 14px; flex: auto; }
+  .pick { grid-template-columns: minmax(0, 1fr); } .pick b { display: inline; margin-right: 6px; } .angles { gap: 16px; }
+}
