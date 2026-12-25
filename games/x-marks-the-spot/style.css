@@ -1,0 +1,8 @@
+@font-face { font-family: Pirata; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Pirata, "Old English Text MT", serif; --h1: 8vw; --bar: #17181d; --bar-ink: #f7e3b0; --panel: #17181d; --ink: #f7e3b0; --head: #ff6b57; --btn: #3a3c47; --btn-ink: #f7e3b0; --go: #e8412f; --go-ink: #fff; --sky: #2b9c9a; --round: 4px; }
+#name { font-size: 26px; } #msg { min-height: 2.7em; }
+#clues { list-style: none; padding: 9px 13px; margin-bottom: 8px; background: #f7e3b0; color: #2b1a0e; font-weight: 700; font-size: 18px; line-height: 1.35; clip-path: polygon(0 4px, 12% 0, 30% 3px, 52% 0, 76% 4px, 100% 1px, 99.5% 60%, 100% 98%, 70% 100%, 45% 97%, 20% 100%, .5% 97%); }
+#clues li + li { border-top: 1px dashed #b98a4a; margin-top: 3px; padding-top: 3px; }
+#clues .no { color: #b01c0e; }
+#dig { width: 100%; min-height: 50px; font-size: 20px; }
+@media (orientation: landscape) and (max-height: 560px) { #clues { font-size: 16px; padding: 5px 10px; } #dig { min-height: 42px; } }

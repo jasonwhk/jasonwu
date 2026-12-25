@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>X Marks the Spot</title>
+    <meta name="claude:search" content="A treasure hunt about coordinates. Clues with x and y, straight lines, midpoints, mirror images, vectors and distances lead a pirate parrot to exactly one point on the map. 20 levels.">
+    <meta name="description" content="Read the clues and dig at the right coordinates. 20 treasure maps with lines, mirrors, steps and distances.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17181d">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>X Marks the Spot</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Treasure map"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>Tap a crossing on the map to send the parrot there, then press <b>Dig here</b>.</li>
+        <li>In <b>(x, y)</b> the first number goes to the right, the second one up. Below zero it goes left and down.</li>
+        <li>All clues have to fit. There is always exactly one such place.</li>
+        <li>Things on the map stand on a black dot. That dot is their place.</li>
+        <li>“As the parrot flies” means the straight distance, not along the lines.</li>
+      </ul>
+      <p>A hint shows all places that fit a clue.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

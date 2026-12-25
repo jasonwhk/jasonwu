@@ -1,0 +1,5 @@
+@font-face { font-family: "Cherry Bomb One"; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: "Cherry Bomb One", "Trebuchet MS", sans-serif; --h1: 5.8vw; --bar: #17123a; --bar-ink: #ffc9a3; --panel: #2b2360; --ink: #f3edff; --head: #ffc9a3; --btn: #463b8c; --btn-ink: #f3edff; --go: #ffc9a3; --go-ink: #17123a; --sky: #17123a; --round: 22px; }
+#name { font-size: 21px; font-weight: 400; } #msg { min-height: 2.7em; }
+#dial { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr; gap: 6px; margin-bottom: 6px; } #dial output { font: 400 34px/48px var(--title); text-align: center; color: var(--head); }
+#dial button { min-width: 0; padding-inline: 0; } #ask { width: 100%; background: var(--go); color: var(--go-ink); }
