@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Strings Attached</title>
+    <meta name="claude:search" content="A 2D physics puzzle game about the strong nuclear force. Quarks are red, green and blue lambs on a heather moor that can never be alone. The player ties lambs into white bunches, throws gluons as balls of wool, pulls on yarn until it snaps into new lambs, and sticks protons and neutrons together into nuclei. 22 levels on colour charge, quark confinement, pions, fusion and binding energy, plus a free moor. Works on a phone.">
+    <meta name="description" content="Quarks are lambs that can never be alone. Tie them, tug them and build a nucleus. 22 levels about the strong force.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2a1538">
+    <link rel="preload" href="dynapuff.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Strings Attached</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" tabindex="0" role="application" aria-label="The moor. Left and right arrows pick a lamb, Enter uses it. The help tells more."></canvas>
+      <p id="note" role="status"></p>
+      <button id="next" hidden></button>
+    </main>
+    <footer>
+      <h2 id="name"></h2>
+      <p id="msg" aria-live="polite"></p>
+      <div id="glue" hidden><label for="slide" id="slideL">Neutrons</label><button id="less" aria-label="One neutron less">−</button><input id="slide" type="range" min="0" max="20" value="0"><button id="more" aria-label="One neutron more">+</button><button id="go">Let go</button></div>
+      <div id="hill" hidden><button data-a="fuse">Press together</button><button data-a="split">Split it</button><button data-a="leave">Leave it</button></div>
+      <div id="tools"><button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>Who is who</h2>
+      <canvas id="who" role="img" aria-label="A red lamb with ears up is an up quark, a green one with ears down a down quark, a cyan one with horns an antiquark"></canvas>
+      <button id="letters" aria-pressed="false">Show letters on the wool</button>
+      <ul>
+        <li><b>Colour</b> is the charge of the strong force. Only white bunches can exist: red, green and blue together, or a colour and its opposite.</li>
+        <li><b>Opposites:</b> cyan is anti-red, magenta is anti-green, yellow is anti-blue. Antiquarks have pale faces and horns.</li>
+        <li><b>Ears up</b> is an up quark, electric charge +⅔. <b>Ears down</b> is a down quark, −⅓. For antiquarks the sign flips.</li>
+        <li><b>Strings</b> pull equally hard at any length. Pull too far and the string snaps into a new quark and antiquark.</li>
+        <li><b>A golden bell</b> in the level list means no mistakes, or quick enough.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>The rules for colour, electric charge, what a bunch is called and what comes out of a snap or a collision are the real ones. The numbers for nuclei are measured.</p>
+      <p>Quarks have no colour you could see, no ears and no fixed places. They are a blur, and the space around them is full of gluons and short-lived pairs. Colours swap far faster than here.</p>
+      <p>Which pair a snap makes is chance. Now and then it is a strange quark, which the game leaves out. Pairs such as pions also live very briefly. Here they stay.</p>
+      <p>The strings are about a millionth of a billionth of a metre long. The three quarks bring only about 1 percent of the proton’s mass. The rest is the energy of all that tugging.</p>
+      <p class="keys">Keyboard: left and right arrows pick, Enter uses or lets go. After Enter on a string or nucleus level, the arrows pull. Hold Shift to pull gently. R restarts.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
