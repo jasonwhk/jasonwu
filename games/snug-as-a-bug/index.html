@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Snug as a Bug</title>
+    <meta name="claude:search" content="A bug blaster in the spirit of Centipede, woven into Persian rugs. A long crawler winds down between knotted flowers and splits where it is hit. A hoopoe at the bottom shoots stitches at crawlers, spiders, beetles that sow flowers and scorpions that dye them black. Bobbins give three stitches, a needle or a hush. 12 rugs in four rooms, then faster rounds.">
+    <meta name="description" content="Bugs have moved into the best rugs in the house. Send the hoopoe after them. 12 rugs, one very long crawler.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#8edcd0">
+    <link rel="preload" href="jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="alegreya-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="floor" aria-hidden="true"></canvas>
+    <canvas id="view" aria-hidden="true"></canvas>
+    <div id="hand" tabindex="0" role="application" aria-label="The rug. Arrow keys move the hoopoe, Space shoots, P pauses."></div>
+    <header><a href="/games/">Games</a><p id="score" aria-label="Score"></p><button id="pause" hidden>Pause</button></header>
+    <div id="say" role="status"></div>
+    <section id="tag" aria-labelledby="title">
+      <h1 id="title" tabindex="-1">Snug as a Bug</h1>
+      <p id="text"></p>
+      <button id="go">Play</button>
+      <div id="rooms" role="group" aria-label="Start in"></div>
+      <div id="more"><p id="best"></p><button id="sound" aria-pressed="true">Sound on</button></div>
+    </section>
+    <script src="levels.js"></script>
+    <script src="engine.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
