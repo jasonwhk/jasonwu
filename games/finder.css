@@ -1,0 +1,87 @@
+#find {
+  height: 40px;
+  margin: 6px 6px 6px 10px;
+  padding: 0 14px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+#finder {
+  background: var(--deep);
+  color: white;
+  margin: auto;
+  width: min(760px, 96%);
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 30px);
+  overscroll-behavior: contain;
+}
+#finder::backdrop {
+  background: #100934bb;
+}
+#finder .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  justify-content: space-between;
+}
+#finder input {
+  width: 100%;
+  margin-bottom: 12px;
+  height: 46px;
+}
+#finder :is(select, button) {
+  border: 0;
+  border-radius: 10px;
+  font:
+    600 16px Gabarito,
+    sans-serif;
+  height: 42px;
+  padding: 0 10px;
+}
+#finder select {
+  flex: 1 1 124px;
+  background: var(--mist);
+  color: var(--deep);
+}
+#finder :is(#reset, #dismiss) {
+  background: transparent;
+  color: var(--mist);
+}
+#finder small {
+  display: block;
+  color: var(--mist);
+  font-size: 15px;
+}
+#finder article {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff33;
+}
+#finder article a {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#finder article a:hover,
+#daily {
+  color: var(--sun);
+}
+#finder article img {
+  width: clamp(60px, 15vw, 108px);
+  height: 68px;
+  border-radius: 9px;
+}
+#finder article button {
+  background: transparent;
+  font-size: 28px;
+  color: var(--sun);
+}
+#daily {
+  margin-bottom: 12px;
+}

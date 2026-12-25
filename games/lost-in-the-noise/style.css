@@ -1,0 +1,268 @@
+@font-face {
+  font-family: Gabarito;
+  src: url(/css/gabarito.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  padding: 0 20px;
+  max-width: 1120px;
+  background: radial-gradient(ellipse at top, #212653, #0c1530 70%);
+  min-height: 100vh;
+  color: #fbf4df;
+  font:
+    18px/1.35 Gabarito,
+    sans-serif;
+}
+header,
+.strip,
+.buttons,
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header {
+  padding: 21px 0;
+}
+a {
+  color: #93f4dd;
+  text-underline-offset: 4px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+h1 {
+  font-size: clamp(20px, 4vw, 40px);
+}
+h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+main {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+}
+section,
+dialog {
+  background: #192448;
+  border: 1px solid #3c4871;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.sky {
+  align-self: start;
+  background: #0c1530;
+}
+.sky .strip {
+  padding: 6px 16px 13px;
+  color: #ffca84;
+  font-weight: 700;
+}
+object {
+  width: 100%;
+  aspect-ratio: 5/2;
+  display: block;
+  pointer-events: none;
+}
+.task {
+  grid-area: 1/2/3/3;
+  padding: clamp(18px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+#progress {
+  display: flex;
+  gap: 4px;
+}
+#progress i {
+  height: 7px;
+  background: #374673;
+  border-radius: 4px;
+  flex: auto;
+}
+#progress .done {
+  background: #6de7cf;
+}
+#progress .here {
+  background: #ffc271;
+}
+#controls {
+  display: grid;
+  gap: 12px;
+}
+output,
+#status {
+  color: #89f9db;
+}
+#status {
+  font-size: 16px;
+  margin-top: auto;
+}
+input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 32px;
+  accent-color: #72e8d0;
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: #324272;
+  font:
+    600 16px Gabarito,
+    sans-serif;
+  border-radius: 13px;
+  color: inherit;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.24);
+}
+:focus-visible {
+  outline: 3px solid #ffe595;
+  outline-offset: 3px;
+}
+#check {
+  background: #ffbf70;
+  color: #151c3e;
+  flex: 1;
+  font-size: 19px;
+}
+.scope {
+  padding: 10px 16px 12px;
+  background: #101b39;
+}
+#listen {
+  padding: 8px 14px;
+}
+.plot {
+  display: flex;
+  gap: 8px;
+  margin: 9px 0;
+}
+.axis,
+.ticks,
+footer {
+  font-size: 14px;
+  color: #b6c4ee;
+}
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  width: 30px;
+}
+canvas {
+  display: block;
+  width: calc(100% - 38px);
+  border-radius: 6px;
+  height: 120px;
+  background: #080e27;
+  touch-action: pan-y;
+}
+#profile {
+  margin-left: 38px;
+  height: 60px;
+}
+.ticks {
+  padding: 5px 0 0 38px;
+}
+footer {
+  text-align: center;
+  padding: 20px 0;
+}
+dialog {
+  color: inherit;
+  width: min(94%, 500px);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 22px;
+}
+dialog::backdrop {
+  background: #060a20cc;
+}
+#summary {
+  margin-top: 12px;
+}
+#missions button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-top: 6px;
+}
+#missions small {
+  display: block;
+  color: #9cf4df;
+  font-weight: 400;
+  margin-top: 5px;
+}
+h3 {
+  margin: 18px 0 5px;
+  color: #ffca84;
+}
+@media (max-width: 800px) {
+  body {
+    max-width: 570px;
+    font-size: 16px;
+    padding: 0 10px;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sky {
+    width: 100%;
+  }
+  .sky .strip {
+    padding: 0 12px 9px;
+    font-size: 14px;
+  }
+  .task {
+    gap: 9px;
+    order: 3;
+    padding: 16px;
+  }
+  header {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  button {
+    font-size: 15px;
+    padding: 10px;
+  }
+  .scope {
+    padding: 6px 12px;
+  }
+  canvas {
+    height: 78px;
+  }
+  #profile {
+    height: 38px;
+  }
+  .plot {
+    margin: 5px 0;
+  }
+  #controls {
+    gap: 5px;
+  }
+  .axis,
+  .ticks {
+    font-size: 12px;
+  }
+}

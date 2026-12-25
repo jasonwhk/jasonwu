@@ -8,6 +8,8 @@
     <meta name="theme-color" content="#4b3fd6">
     <link rel="preload" href="/css/gabarito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="finder.css">
+    <script defer src="finder.js"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to main content</a>
@@ -37,6 +39,7 @@
 
       <nav class="jump" aria-label="Game categories">
         <ul>
+          <li><button id="find" hidden>Find a game</button></li>
           <li><a href="#physics">Physics</a></li>
           <li><a href="#math">Math</a></li>
           <li><a href="#music">Music</a></li>
@@ -45,16 +48,36 @@
         </ul>
       </nav>
 
+      <dialog id="finder" aria-labelledby="finder-title">
+        <div class="row"><h2 id="finder-title">Find a game</h2><button id="dismiss">Close</button></div>
+        <input type="search" autofocus id="query" placeholder="Search names or subjects" aria-label="Search games">
+        <div class="row">
+          <select aria-label="Suggested age" id="age"><option value="99">Any age</option><option value="6">For age 6</option><option value="9">For age 9</option><option value="12">For age 12</option></select>
+          <select aria-label="Difficulty" id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+          <select aria-label="Players" id="players"><option value="">All players</option><option value="2">Two players</option><option value="3">Group play</option></select>
+          <select aria-label="Collection" id="collection"><option value="">All games</option><option value="stars">Favourites</option><option value="recent">Recent</option></select>
+        </div>
+        <div class="row"><button id="random">Surprise me!</button><button id="today">Daily challenge</button><button id="reset">Clear</button></div>
+        <p id="daily" hidden></p>
+        <p id="matches" role="status"></p>
+        <small>Age and difficulty are estimates. Stars and history stay in this browser.</small>
+        <div id="results"></div>
+      </dialog>
       <!-- To add a game: put a picture in /games/img/ and copy a card into the topic it fits. c3 to c12 is its width out of 12; the widths in a topic should fill its rows. -->
       <section class="group" id="physics">
         <h2>Physics</h2>
         <ul class="topics">
+          <li><a href="#radio">Radio astronomy</a></li>
           <li><a href="#motion">Motion and forces</a></li>
           <li><a href="#light">Light and waves</a></li>
           <li><a href="#heat">Heat, water and air</a></li>
           <li><a href="#electricity">Electricity and magnets</a></li>
           <li><a href="#small-and-fast">The very small and the very fast</a></li>
         </ul>
+        <h3 class="topic" id="radio">Radio astronomy</h3>
+        <div class="wall">
+          <a class="item big c12" href="/games/lost-in-the-noise/"><div class="shot"><img src="/games/lost-in-the-noise/ridge.svg" alt="Pip the raccoon listening beside a radio telescope in the mountains"></div><h4>Lost in the Noise</h4><p>Help Pip find pulsars and fast radio bursts. Aim the dish, listen for a beat and straighten the sweeps in 20 missions.</p></a>
+        </div>
         <h3 class="topic" id="motion">Motion and forces</h3>
         <div class="wall">
           <a class="item big c12" href="/games/cold-shoulder/"><div class="shot"><img src="/games/img/cold-shoulder.webp" alt="A walrus in a green rubber ring scattering puffins across an ice floe in an orange sea, next to a hot tub"></div><h4>Cold Shoulder</h4><p>Fling puffins, seals and walruses across the ice and let them bump. 20 levels about momentum.</p></a>
