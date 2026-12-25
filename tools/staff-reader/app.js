@@ -53,11 +53,12 @@ const TYPES = [
 const MAJOR = [0,2,4,5,7,9,11];
 const changed = c => TYPES[c.type][2].map(([semi, up], i) => [semi + (c.alter[i] || 0), up]);
 const symbol = c => {
-  const marks = Object.entries(c.alter).map(([i]) => { // C(♭5): the degree, compared with the major scale
+  const minor = TYPES[c.type][2][1][0] === 4 && c.alter[1] === -1 && TYPES[c.type][1] !== 'aug'; // A9 with a lowered third is Am9
+  const marks = Object.entries(c.alter).filter(([i]) => !(minor && i === '1')).map(([i]) => { // C(♭5): the degree, compared with the major scale
     const [semi, up] = changed(c)[i], off = semi - MAJOR[up % 7] - 12 * Math.floor(up / 7);
     return (signs(off) || '♮') + (up + 1);
   });
-  return nameOf(c.root.p, c.root.acc) + TYPES[c.type][1] + (marks.length ? `(${marks.join(' ')})` : '') + (c.turn ? '/' + lowName(c) : '');
+  return nameOf(c.root.p, c.root.acc) + (minor ? 'm' : '') + TYPES[c.type][1] + (marks.length ? `(${marks.join(' ')})` : '') + (c.turn ? '/' + lowName(c) : '');
 };
 const lowName = c => { const n = build(c)[0]; return nameOf(n.p, n.acc); };
 function build(c, left) {
@@ -80,10 +81,19 @@ function build(c, left) {
   return notes;
 }
 function alterTone(i, acc) { // writes one chord tone with another sign; the result may be a chord type of its own
-  const now = build(S.chord).find(n => n.i === i), by = (S.chord.alter[i] || 0) + acc - now.acc;
-  const alter = { ...S.chord.alter, [i]: by }; if (!by) delete alter[i];
-  const c = { ...S.chord, alter }, same = TYPES.findIndex(T => T[2] + '' === changed(c) + '');
-  setChord(same >= 0 ? { type: same, alter: {} } : { alter });
+  const now = build(S.chord).find(n => n.i === i);
+  retune({ ...S.chord, alter: { ...S.chord.alter, [i]: (S.chord.alter[i] || 0) + acc - now.acc } });
+}
+function clearSigns() { // the same letters without any sharp or flat: A C♯ E becomes A C E
+  const c = { ...S.chord, root: { p: S.chord.root.p, acc: 0 } }, alter = { ...c.alter };
+  for (const n of build(c)) alter[n.i] = (alter[n.i] || 0) - n.acc;
+  retune({ ...c, alter });
+}
+function retune(c) {
+  const alter = Object.fromEntries(Object.entries(c.alter).filter(([, by]) => by));
+  c = { ...c, alter };
+  const same = TYPES.findIndex(T => T[2] + '' === changed(c) + '');
+  setChord(same >= 0 ? { ...c, type: same, alter: {} } : c);
 }
 const fits = notes => notes.every(n => onPiano(n) && Math.abs(n.acc) < 3);
 function setChord(change) { // takes the change, then moves or respells the root until every note can be drawn
@@ -107,8 +117,7 @@ const S = {
   note: { p: 32, acc: 0, staff: 't' },
   chord: { root: { p: 28, acc: 0 }, type: 0, turn: 0, alter: {} },
 };
-try {
-  const o = JSON.parse(localStorage.getItem(STORE)) || {};
+function load(o) { // a saved state; anything that doesn't make sense is left out
   if (['note','chord'].includes(o.mode)) S.mode = o.mode;
   if (['en','de','do'].includes(o.names)) S.names = o.names;
   for (const k of ['guide','left','spread']) if (typeof o[k] === 'boolean') S[k] = o[k];
@@ -118,8 +127,14 @@ try {
     for (const [i, by] of Object.entries(c.alter || {})) if (TYPES[c.type][2][i] && +i && Number.isInteger(by) && by && Math.abs(by) < 4) alter[i] = by;
     setChord({ ...c, alter });
   }
+}
+const past = []; // earlier states, for Undo; kept through a reload
+try {
+  const o = JSON.parse(localStorage.getItem(STORE)) || {};
+  load(o);
+  if (Array.isArray(o.past)) past.push(...o.past.filter(x => typeof x === 'string'));
 } catch {}
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch {} };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...S, past: past.slice(-50) })); } catch {} };
 let flats = false;   // whether black keys tapped on the piano are written as flats
 let picked = null;   // the chord note that was tapped: { i: tone number, bass }
 const pickedNote = () => picked && S.mode === 'chord' ? shown().find(n => n.i === picked.i && !n.bass === !picked.bass) : null;
@@ -142,6 +157,7 @@ const glyph = (g, x, y, cls = 'g', k = s * 2) => `<path class="${cls}" transform
 const accGlyph = a => ({ 1: 'sharp', '-1': 'flat', 2: 'sharp2', '-2': 'flat2' })[a];
 const ACCW = { sharp: 1, flat: .9, sharp2: 1, flat2: 1.65 };
 
+let signSpots = []; // where the chord's sharps and flats are drawn, so that they can be tapped
 function drawNotes(notes, x, cls, labels) { // one staff's notes: heads, stem, signs, ledger lines, names
   const st = notes[0].staff, sp = s * 2, hw = 1.18 * sp, midp = TOPP[st] - 4;
   const lo = notes[0], hi = notes.at(-1), up = midp - lo.p > hi.p - midp;
@@ -160,7 +176,9 @@ function drawNotes(notes, x, cls, labels) { // one staff's notes: heads, stem, s
     let c = 0; while (cols[c] !== undefined && cols[c] - n.p < 6) c++;
     cols[c] = n.p;
     const g = accGlyph(n.acc);
-    out += glyph(g, left - sp * (.3 + ACCW[g] + c * 1.15), yOf(n));
+    const gx = left - sp * (.3 + ACCW[g] + c * 1.15);
+    out += glyph(g, gx, yOf(n));
+    if (S.mode === 'chord') signSpots.push({ x: gx + ACCW[g] * s, y: yOf(n), n });
   }
   const sx = up ? x + hw - .9 : x + .9, far = up ? Math.min(yOf(hi) - 7 * s, yOf({ p: midp, staff: st })) : Math.max(yOf(lo) + 7 * s, yOf({ p: midp, staff: st }));
   out += `<line class="stem" x1="${f(sx)}" x2="${f(sx)}" y1="${f(up ? yOf(lo) - 2 : yOf(hi) + 2)}" y2="${f(far)}"/>`;
@@ -183,6 +201,7 @@ function draw() {
   kw = W / WHITES; ky = STAFFH * s; kh = Math.max(96, Math.min(150, kw * 6));
   const sp = s * 2, H = ky + kh, x0 = sp * 1.1, gx = W - sp * 2.6, x1 = W - 10;
   const noteX = x0 + (gx - x0) * .55 - sp * .6;
+  signSpots = [];
   const notes = shown(), heads = { t: notes.filter(n => n.staff === 't'), b: notes.filter(n => n.staff === 'b') };
   let o = '';
   for (const st of ['t', 'b']) for (let i = 0; i < 5; i++) { const y = (topY[st] + i * 2) * s; o += `<line class="ln" x1="${f(x0)}" x2="${f(x1)}" y1="${f(y)}" y2="${f(y)}"/>`; }
@@ -228,8 +247,10 @@ function render() {
   $('chords').hidden = !chordOn;
   const one = pickedNote(), n = chordOn ? one || c.root : S.note;
   $('target').hidden = !chordOn;
-  $('target').textContent = !one ? '♭ ♮ ♯ move the whole chord. To change one note, tap it on the staff first.'
-    : one.i ? `♭ ♮ ♯ now change only the ${nameOf(one.p, one.acc)}.` : `${nameOf(one.p, one.acc)} is the root, so ♭ ♮ ♯ move the whole chord.`;
+  const signed = chordOn && shown().some(x => x.acc);
+  $('target').textContent = one?.i ? `♭ ♮ ♯ now change only the ${nameOf(one.p, one.acc)}.`
+    : signed ? '♮ takes off every sharp and flat. To take off one, tap it on the staff.'
+    : '♭ ♯ move the whole chord. To change one note, tap it on the staff first.';
   $('undo').disabled = !past.length;
   if (chordOn) {
     const notes = shown();
@@ -243,7 +264,7 @@ function render() {
     $('about').textContent = (n.p === MIDDLE && !n.acc ? `Middle ${nameOf(28, 0)}, ${where}.` : where[0].toUpperCase() + where.slice(1) + '.')
       + (o ? ` Same key as ${o}.` : '') + (twin ? ` The pale note is the same key on the ${n.staff === 't' ? 'bass' : 'treble'} staff.` : '');
   }
-  for (const b of $('nudge').querySelectorAll('[data-acc]')) b.setAttribute('aria-pressed', +b.dataset.acc === n.acc);
+  for (const b of $('nudge').querySelectorAll('[data-acc]')) b.setAttribute('aria-pressed', +b.dataset.acc === n.acc && !(signed && !one?.i && !n.acc));
   [...$('roots').children].forEach((b, i) => { b.textContent = nameOf(i, 0); b.setAttribute('aria-pressed', i === mod(c.root.p, 7)); });
   [...$('types').children].forEach((b, i) => b.setAttribute('aria-pressed', i === c.type && !Object.keys(c.alter).length));
   $('turns').innerHTML = TYPES[c.type][2].slice(0, 4).map((_, i) => {
@@ -258,7 +279,6 @@ const hear = () => {
   Piano.play(m, S.mode === 'chord' && S.spread ? .38 : 0);
 };
 let finger = null; // the finger on the staves or piano: { id, onKeys, last, job, noted }
-const past = []; // earlier states, for Undo
 const snap = () => JSON.stringify({ mode: S.mode, note: S.note, chord: S.chord, left: S.left });
 function update(fn, keep) {
   const before = snap();
@@ -272,7 +292,8 @@ function update(fn, keep) {
 }
 function undo() {
   if (!past.length) return;
-  Object.assign(S, JSON.parse(past.pop())); picked = null; render(); hear();
+  try { load(JSON.parse(past.pop())); } catch {}
+  picked = null; render(); hear();
 }
 
 /* ---------- Tapping and dragging on the staves and the piano ---------- */
@@ -308,16 +329,23 @@ function touch(e) {
   update(() => setChord({ root: { p: n.p, acc: n.acc } }));
 }
 $('staff').addEventListener('pointerdown', e => {
-  if (finger || e.button) return;
+  if (e.button || (finger && !e.isPrimary)) return; // a new first finger replaces one whose lift was missed
   const here = spot(e);
   finger = { id: e.pointerId, onKeys: here.y > ky };
   try { $('staff').setPointerCapture(e.pointerId); } catch {}
+  const far = q => Math.hypot(q.x - here.x, (q.y - here.y) * .8);
+  const sign = signSpots.filter(q => far(q) < Math.max(18, s * 1.7) && here.x < q.x + s * 1.6).sort((a, b) => far(a) - far(b))[0];
+  if (sign) { finger = null; return removeSign(sign.n); }
   touch(e);
 });
 $('staff').addEventListener('pointermove', e => { if (finger?.id === e.pointerId) touch(e); });
-for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('staff').addEventListener(ev, e => { if (finger?.id === e.pointerId) finger = null; });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) addEventListener(ev, e => { if (finger?.id === e.pointerId) finger = null; });
 
 /* ---------- Buttons ---------- */
+function removeSign(n) { // only this sign goes; when it is the root's, the other notes keep theirs
+  if (n.i) update(() => alterTone(n.i, 0));
+  else update(() => { const rest = build(S.chord); setChord({ root: { ...S.chord.root, acc: 0 } }); for (const m of rest) if (m.i) alterTone(m.i, m.acc); });
+}
 function step(d) {
   if (S.mode === 'chord') return update(() => {
     const p = S.chord.root.p + d;
@@ -334,7 +362,8 @@ $('nudge').addEventListener('click', e => {
   const on = b.getAttribute('aria-pressed') === 'true', acc = on ? 0 : +b.dataset.acc; // tapping a lit sign takes it off
   if (acc) flats = acc < 0;
   const one = pickedNote();
-  if (one?.i) update(() => alterTone(one.i, acc), true);
+  if (S.mode === 'chord' && !one?.i && !+b.dataset.acc) update(clearSigns, true); // ♮ for the whole chord
+  else if (one?.i) update(() => alterTone(one.i, acc), true);
   else if (S.mode === 'chord') update(() => setChord({ root: { ...S.chord.root, acc } }), true);
   else if (onPiano({ ...S.note, acc })) update(() => { S.note = { ...S.note, acc }; });
 });

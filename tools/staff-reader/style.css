@@ -23,7 +23,7 @@ button:disabled{opacity:.4;cursor:default}
 #mode button[aria-pressed=true]{background:var(--ink)}
 
 #score{background:var(--paper);overflow:hidden}
-#staff{display:block;width:100%;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#staff{display:block;width:100%;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #staff:focus{outline:none}#staff:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #staff text{font-family:"Score Signs",Figtree,system-ui,sans-serif;font-weight:700}
 .ln{stroke:var(--line);stroke-width:1.2}
