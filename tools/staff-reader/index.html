@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>Staff Reader</title>
-    <meta name="claude:search" content="A practice tool for reading sheet music. Tap or drag a note on the treble and bass staves to hear it on a sampled piano, see its name and see which key it is, with a line drawn from the note to the key. A chord mode writes chords on the staves with inversions and a left-hand bass note. White score with red and blue notes on a yellow ground. Also called a grand staff, note finder or sight-reading trainer.">
+    <meta name="claude:search" content="A practice tool for reading sheet music. Tap or drag a note on the treble and bass staves to hear it on a sampled piano, see its name and see which key it is, with a line drawn from the note to the key. A chord mode writes chords on the staves with inversions and a left-hand bass note, and lets single chord notes be made sharp or flat. White score with red and blue notes on a yellow ground. Also called a grand staff, note finder or sight-reading trainer.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffc72e">
     <link rel="stylesheet" href="style.css">
@@ -25,12 +25,14 @@
           <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z"/></svg></button>
           <div role="status"><b id="name"></b><p id="about"></p></div>
         </div>
+        <p id="target"></p>
         <div id="nudge" role="group" aria-label="Move the note">
           <button id="down" aria-label="One step down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 L12 16 L19 9"/></svg></button>
           <button id="up" aria-label="One step up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 L12 8 L19 15"/></svg></button>
           <button data-acc="-1" aria-label="Flat">♭</button>
           <button data-acc="0" aria-label="Natural">♮</button>
           <button data-acc="1" aria-label="Sharp">♯</button>
+          <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L4 10 L9 15 M4 10 H14 A5 5 0 0 1 14 20 H9"/></svg></button>
         </div>
         <div id="chords">
           <div id="roots" role="group" aria-label="Root note"></div>

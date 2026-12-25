@@ -32,6 +32,7 @@ button:disabled{opacity:.4;cursor:default}
 .t .g,.b .g{fill:var(--c)}
 .stem{stroke:var(--c);stroke-width:1.8}
 .led{stroke:var(--line);stroke-width:1.5}
+.ring{fill:none;stroke:var(--line);stroke-width:2}
 .twin{opacity:.3}
 .thread{fill:none;stroke:var(--c);stroke-width:2.2;opacity:.45}
 .lab{fill:var(--c);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
@@ -51,6 +52,7 @@ button:disabled{opacity:.4;cursor:default}
 #play svg{width:30px;display:block;margin:auto;fill:var(--bg)}
 #name{font:400 38px/1 "Score Signs","Abril Fatface",Georgia,serif;display:block}
 #about{margin:4px 0 0}
+#target{margin:0;font-size:15px;min-height:2.7em}
 #nudge,#roots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 #nudge svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #nudge [data-acc]{font-size:24px}
