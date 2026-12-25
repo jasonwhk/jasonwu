@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Twenty Tokens</title>
+<meta name="claude:search" content="Twenty Tokens is an arcade of small original games in the styles of the classic coin-op and console era: maze chase, falling blocks, bubble shooter, invaders, brick breaker, snake, racer, adventure and more. Every game is made for a touch screen, with drags, taps and swipes instead of on-screen buttons, and also works with a keyboard. Pick a cabinet from the raspberry-coloured hall, play, and beat your best score.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="Twenty small original arcade games in the classic styles, from maze chase to top-down adventure, made for thumbs.">
+<meta name="theme-color" content="#d81e5b">
+<link rel="preload" href="bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bagel Fat One";src:url(bagel-fat-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(figtree.woff2) format("woff2");font-display:swap}
+.home{display:inline-block;margin:-16px 0 4px;color:#fff;line-height:44px;font-weight:700}
+:root{color-scheme:light;--hall:#d81e5b;--deep:#a50f42;--ink:#2b0a1e;--paper:#fff1df;--mint:#8ef0c4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--hall);color:var(--paper);font:500 16px/1.45 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Bagel Fat One",Figtree,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+#hall{max-width:1180px;margin:auto;padding:28px 16px 56px}
+header{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+header svg{width:clamp(92px,18vw,150px);flex:none}
+h1{font-size:clamp(38px,8vw,68px)}
+header p{margin:8px 0 0;max-width:44ch}
+#cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:20px 14px}
+.cab{display:flex;flex-direction:column;text-align:left;background:var(--c);border-radius:20px 20px 8px 8px;padding:10px 10px 0;color:var(--ink);box-shadow:0 7px 0 var(--deep);transition:transform .12s;touch-action:manipulation}
+.cab:active{transform:translateY(5px)}
+.cab canvas{width:100%;aspect-ratio:36/44;border-radius:12px;display:block;border:4px solid var(--ink)}
+.cab h2{font-size:21px;margin:10px 2px 0}
+.cab p{margin:2px 2px 0;font-size:14px;line-height:1.3;flex:1}
+.cab{text-decoration:none}
+.cab b{display:block;margin:8px -10px 0;padding:7px 12px;background:var(--ink);color:var(--paper);font-size:14px;border-radius:0 0 8px 8px}
+#play{position:fixed;inset:0;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+#bar{display:flex;align-items:center;gap:4px;padding:6px 8px;color:#fff;background:var(--ink)}
+#bar button{height:44px;min-width:44px;padding:0 10px;border-radius:12px;font-weight:700}
+#bar svg{width:22px;height:22px;display:block;margin:auto}
+#score{font-size:26px;flex:1;text-align:center;font-variant-numeric:tabular-nums}
+#lives{display:flex;gap:4px;min-width:44px;justify-content:flex-end}
+#lives i{width:11px;height:11px;border-radius:50%;background:var(--mint)}
+#stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+#screen{display:block}
+#card{position:absolute;inset:0;display:grid;place-items:center;background:rgb(43 10 30/.55);padding:16px}
+#card>div{background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 20px 20px;width:min(330px,100%);text-align:center;box-shadow:0 8px 0 rgb(43 10 30/.6)}
+#card h3{font-size:32px}#card p{margin:10px 0 0}#card .big{font-size:52px;margin-top:8px}
+#card ul{list-style:none;margin:14px 0 0;padding:0;text-align:left;display:grid;gap:8px}
+#card li{display:grid;grid-template-columns:74px 1fr;gap:10px;line-height:1.3}#card li b{color:var(--hall)}
+#card button{display:block;width:100%;height:52px;border-radius:16px;font-weight:700;margin-top:10px}
+#go{background:var(--hall);color:#fff;font-size:19px;margin-top:18px!important}
+@media(prefers-reduced-motion:reduce){.cab{transition:none}}
+</style></head><body>
+<div id="hall">
+  <a class="home" href="/games/">All of Jason’s games</a>
+  <header>
+    <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="82" r="66" fill="#a50f42"/><circle cx="75" cy="74" r="66" fill="#ffc94d"/><path d="M75 8a66 66 0 0 1 0 132 80 80 0 0 0 0-132" fill="#f0a52b"/><circle cx="75" cy="74" r="51" fill="#ffdc7d"/><g fill="none" stroke="#2b0a1e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M41 61q2-13 14-13t12 13q-1 9-26 34h27"/><ellipse cx="94" cy="72" rx="14" ry="24"/></g><path d="M22 58q8-24 28-34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+    <div><h1>Twenty Tokens</h1><p>Small arcade games made for your thumbs. Each one is a new take on a classic style, and all of them are free play.</p></div>
+  </header>
+  <main id="cabs"></main>
+</div>
+<div id="play" hidden>
+  <div id="bar">
+    <button id="back" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button id="mute">Sound</button>
+    <div id="score" class="big">0</div>
+    <div id="lives" aria-label="Lives"></div>
+    <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
+  </div>
+  <div id="stage"><canvas id="screen"></canvas><div id="card" hidden></div></div>
+</div>
+<script src="engine.js"></script>
+<!-- games -->
+<script src="games/lamplighter.js"></script>
+<script src="games/shelf-life.js"></script>
+<script src="games/wool-gathering.js"></script>
+<script src="games/cloudbusters.js"></script>
+<script src="games/jam-session.js"></script>
+<script src="games/hedge-hopper.js"></script>
+<script src="games/hot-potato.js"></script>
+<script src="games/cold-snap.js"></script>
+<script src="games/picnic-panic.js"></script>
+<script src="games/snowed-under.js"></script>
+<script src="games/duck-duck-loose.js"></script>
+<script src="games/in-bloom.js"></script>
+<script src="games/melt-down.js"></script>
+<script src="games/big-cheese.js"></script>
+<script src="games/paper-planes.js"></script>
+<script src="games/dig-in.js"></script>
+<script src="games/wild-goose.js"></script>
+<script src="games/bramble-bells.js"></script>
+<script src="games/pop-coop.js"></script>
+<!-- /games -->
+<script src="hall.js"></script>
+</body></html>
