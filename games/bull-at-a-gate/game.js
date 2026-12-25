@@ -7,8 +7,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, LAST = LEVE
 
 /* ---------- What is remembered on this device ---------- */
 let save = { at: 0, stars: {}, ranch: 0, sound: true };
-try { save = { ...save, ...JSON.parse(localStorage.getItem('on-the-fence') || '{}') }; } catch {}
-const keep = () => { try { localStorage.setItem('on-the-fence', JSON.stringify(save)); } catch {} };
+try { save = { ...save, ...JSON.parse(localStorage.getItem('bull-at-a-gate') || '{}') }; } catch {}
+const keep = () => { try { localStorage.setItem('bull-at-a-gate', JSON.stringify(save)); } catch {} };
 
 /* ---------- A field ---------- */
 let g, L, theme, crops, ranch = 0, mode = 'ready', now = 0, bits = [], pops = [], shake = 0, step = 0, grown = 0, grow = null;
