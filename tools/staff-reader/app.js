@@ -48,26 +48,42 @@ const TYPES = [
   ['6', '6', [[0,0],[4,2],[7,4],[9,5]]], ['m6', 'm6', [[0,0],[3,2],[7,4],[9,5]]],
   ['9', '9', [[0,0],[4,2],[7,4],[10,6],[14,8]]], ['dim7', 'dim7', [[0,0],[3,2],[6,4],[9,6]]], ['m7♭5', 'm7♭5', [[0,0],[3,2],[6,4],[10,6]]],
 ];
-const symbol = c => nameOf(c.root.p, c.root.acc) + TYPES[c.type][1] + (c.turn ? '/' + lowName(c) : '');
-const lowName = c => { const n = build(c.root, c.type, c.turn, false)[0]; return nameOf(n.p, n.acc); };
-function build(root, type, turn, left) {
-  const base = midi(root);
-  const notes = TYPES[type][2].map(([semi, up]) => {
-    const p = root.p + up;
-    return { p, acc: base + semi - midi({ p, acc: 0 }) };
+/* A chord is { root, type, turn, alter }. turn is the number of the tone at the bottom.
+   alter holds the tones moved away from the chord type, as { tone number: semitones }. */
+const MAJOR = [0,2,4,5,7,9,11];
+const changed = c => TYPES[c.type][2].map(([semi, up], i) => [semi + (c.alter[i] || 0), up]);
+const symbol = c => {
+  const marks = Object.entries(c.alter).map(([i]) => { // C(♭5): the degree, compared with the major scale
+    const [semi, up] = changed(c)[i], off = semi - MAJOR[up % 7] - 12 * Math.floor(up / 7);
+    return (signs(off) || '♮') + (up + 1);
   });
-  const low = notes[turn]; // an inversion: this note goes to the bottom, the ones below it move up
+  return nameOf(c.root.p, c.root.acc) + TYPES[c.type][1] + (marks.length ? `(${marks.join(' ')})` : '') + (c.turn ? '/' + lowName(c) : '');
+};
+const lowName = c => { const n = build(c)[0]; return nameOf(n.p, n.acc); };
+function build(c, left) {
+  const { root } = c, base = midi(root);
+  const notes = changed(c).map(([semi, up], i) => {
+    const p = root.p + up;
+    return { p, acc: base + semi - midi({ p, acc: 0 }), i };
+  });
+  const low = notes[c.turn]; // an inversion: this note goes to the bottom, the ones below it move up
   while (low.p > root.p + 6) low.p -= 7;
-  for (const n of notes) while (midi(n) < midi(low)) n.p += 7;
-  notes.sort((a, b) => midi(a) - midi(b));
+  for (const n of notes) while (n.p < low.p) n.p += 7;
+  notes.sort((a, b) => a.p - b.p);
   const mid = notes.reduce((a, n) => a + n.p, 0) / notes.length;
   for (const n of notes) n.staff = staffFor(mid);
   if (left) { // the root again, low in the bass staff and clear of the chord
-    const bass = { p: 18 + mod(root.p - 18, 7), acc: root.acc, staff: 'b' };
+    const bass = { p: 18 + mod(root.p - 18, 7), acc: root.acc, staff: 'b', i: 0, bass: true };
     while (bass.p > notes[0].p - 5) bass.p -= 7;
     if (onPiano(bass)) notes.unshift(bass);
   }
   return notes;
+}
+function alterTone(i, acc) { // writes one chord tone with another sign; the result may be a chord type of its own
+  const now = build(S.chord).find(n => n.i === i), by = (S.chord.alter[i] || 0) + acc - now.acc;
+  const alter = { ...S.chord.alter, [i]: by }; if (!by) delete alter[i];
+  const c = { ...S.chord, alter }, same = TYPES.findIndex(T => T[2] + '' === changed(c) + '');
+  setChord(same >= 0 ? { type: same, alter: {} } : { alter });
 }
 const fits = notes => notes.every(n => onPiano(n) && Math.abs(n.acc) < 3);
 function setChord(change) { // takes the change, then moves or respells the root until every note can be drawn
@@ -80,7 +96,7 @@ function setChord(change) { // takes the change, then moves or respells the root
   }
   for (const oct of [0, -7, 7, -14, 14]) for (const r of spell) {
     const root = { p: r.p + oct, acc: r.acc };
-    if (fits(build(root, c.type, c.turn, false))) { S.chord = { ...c, root }; return; }
+    if (fits(build({ ...c, root }))) { S.chord = { ...c, root }; return; }
   }
 }
 
@@ -89,7 +105,7 @@ const STORE = 'staff-reader';
 const S = {
   mode: 'note', guide: true, names: 'en', left: false, spread: false,
   note: { p: 32, acc: 0, staff: 't' },
-  chord: { root: { p: 28, acc: 0 }, type: 0, turn: 0 },
+  chord: { root: { p: 28, acc: 0 }, type: 0, turn: 0, alter: {} },
 };
 try {
   const o = JSON.parse(localStorage.getItem(STORE)) || {};
@@ -97,12 +113,17 @@ try {
   if (['en','de','do'].includes(o.names)) S.names = o.names;
   for (const k of ['guide','left','spread']) if (typeof o[k] === 'boolean') S[k] = o[k];
   const n = o.note; if (n && REACH[n.staff] && n.p >= REACH[n.staff][0] && n.p <= REACH[n.staff][1] && [-1,0,1].includes(n.acc) && onPiano(n)) S.note = n;
-  const c = o.chord; if (c && TYPES[c.type] && c.turn >= 0 && [-1,0,1].includes(c.root.acc) && onPiano(c.root)) setChord(c);
+  const c = o.chord; if (c && TYPES[c.type] && c.turn >= 0 && [-1,0,1].includes(c.root.acc) && onPiano(c.root)) {
+    const alter = {};
+    for (const [i, by] of Object.entries(c.alter || {})) if (TYPES[c.type][2][i] && +i && Number.isInteger(by) && by && Math.abs(by) < 4) alter[i] = by;
+    setChord({ ...c, alter });
+  }
 } catch {}
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch {} };
 let flats = false;   // whether black keys tapped on the piano are written as flats
-let singled = null;  // a single chord note being listened to, by its p and staff
-const shown = () => S.mode === 'note' ? [S.note] : build(S.chord.root, S.chord.type, S.chord.turn, S.left);
+let picked = null;   // the chord note that was tapped: { i: tone number, bass }
+const pickedNote = () => picked && S.mode === 'chord' ? shown().find(n => n.i === picked.i && !n.bass === !picked.bass) : null;
+const shown = () => S.mode === 'note' ? [S.note] : build(S.chord, S.left);
 
 /* ---------- The picture ---------- */
 let W = 0, s = 9; // s is half the distance between two lines: one letter
@@ -143,7 +164,9 @@ function drawNotes(notes, x, cls, labels) { // one staff's notes: heads, stem, s
   }
   const sx = up ? x + hw - .9 : x + .9, far = up ? Math.min(yOf(hi) - 7 * s, yOf({ p: midp, staff: st })) : Math.max(yOf(lo) + 7 * s, yOf({ p: midp, staff: st }));
   out += `<line class="stem" x1="${f(sx)}" x2="${f(sx)}" y1="${f(up ? yOf(lo) - 2 : yOf(hi) + 2)}" y2="${f(far)}"/>`;
+  const mark = pickedNote();
   for (const n of notes) out += glyph('head', at(n), yOf(n));
+  for (const n of notes) if (mark && mark.p === n.p && mark.staff === st) out += `<ellipse class="ring" cx="${f(at(n) + hw / 2)}" cy="${f(yOf(n))}" rx="${f(hw * .72)}" ry="${f(s * 1.35)}"/>`;
   if (labels) {
     let col = 0, prev = null; const right = x + hw * (wide > 0 ? 2 : 1) + 8, size = Math.max(15, s * 1.75);
     for (const n of notes) {
@@ -203,12 +226,16 @@ function render() {
   const chordOn = S.mode === 'chord', c = S.chord;
   for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.v === S.mode);
   $('chords').hidden = !chordOn;
-  const n = chordOn ? c.root : S.note;
+  const one = pickedNote(), n = chordOn ? one || c.root : S.note;
+  $('target').hidden = !chordOn;
+  $('target').textContent = !one ? '♭ ♮ ♯ move the whole chord. To change one note, tap it on the staff first.'
+    : one.i ? `♭ ♮ ♯ now change only the ${nameOf(one.p, one.acc)}.` : `${nameOf(one.p, one.acc)} is the root, so ♭ ♮ ♯ move the whole chord.`;
+  $('undo').disabled = !past.length;
   if (chordOn) {
     const notes = shown();
     $('name').textContent = symbol(c);
-    $('about').textContent = singled && notes.some(x => x.p === singled.p && x.staff === singled.staff)
-      ? `${nameOf(singled.p, singled.acc)}: ${place(singled)}.`
+    $('about').textContent = one
+      ? `${nameOf(one.p, one.acc)}: ${place(one)}.`
       : `Notes from the bottom: ${notes.map(x => nameOf(x.p, x.acc)).join(' ')}`;
   } else {
     const twin = n.p >= 26 && n.p <= 30, o = n.acc && otherName(n), where = place(n);
@@ -218,7 +245,7 @@ function render() {
   }
   for (const b of $('nudge').querySelectorAll('[data-acc]')) b.setAttribute('aria-pressed', +b.dataset.acc === n.acc);
   [...$('roots').children].forEach((b, i) => { b.textContent = nameOf(i, 0); b.setAttribute('aria-pressed', i === mod(c.root.p, 7)); });
-  [...$('types').children].forEach((b, i) => b.setAttribute('aria-pressed', i === c.type));
+  [...$('types').children].forEach((b, i) => b.setAttribute('aria-pressed', i === c.type && !Object.keys(c.alter).length));
   $('turns').innerHTML = TYPES[c.type][2].slice(0, 4).map((_, i) => {
     return `<button data-i="${i}" aria-pressed="${i === c.turn}">${lowName({ ...c, turn: i })} lowest</button>`;
   }).join('');
@@ -230,7 +257,23 @@ const hear = () => {
   const m = shown().map(midi);
   Piano.play(m, S.mode === 'chord' && S.spread ? .38 : 0);
 };
-const update = fn => { singled = null; fn(); render(); hear(); };
+let finger = null; // the finger on the staves or piano: { id, onKeys, last, job, noted }
+const past = []; // earlier states, for Undo
+const snap = () => JSON.stringify({ mode: S.mode, note: S.note, chord: S.chord, left: S.left });
+function update(fn, keep) {
+  const before = snap();
+  if (!keep) picked = null;
+  fn();
+  if (snap() !== before && !finger?.noted) { // one drag is one step back
+    past.push(before); if (past.length > 200) past.shift();
+    if (finger) finger.noted = true;
+  }
+  render(); hear();
+}
+function undo() {
+  if (!past.length) return;
+  Object.assign(S, JSON.parse(past.pop())); picked = null; render(); hear();
+}
 
 /* ---------- Tapping and dragging on the staves and the piano ---------- */
 function spot(e) {
@@ -250,17 +293,16 @@ function noteAt({ x, y }, onKeys) {
   return { p, acc: 0, staff: st };
 }
 const sameNote = (a, b) => a && b && a.p === b.p && a.acc === b.acc && a.staff === b.staff;
-let finger = null; // { id, onKeys, last, job }
 function touch(e) {
   const here = spot(e), n = noteAt(here, finger.onKeys);
   if (sameNote(n, finger.last)) return;
   finger.last = n;
   if (S.mode === 'note') return update(() => { S.note = n; });
-  // In chord mode a note of the chord sounds alone; any other place becomes the new root.
+  // In chord mode a note of the chord is picked and sounds alone; any other place becomes the new root.
   const hit = shown().find(c => finger.onKeys ? midi(c) === midi(n) : c.staff === n.staff && c.p === n.p);
   finger.job ||= hit ? 'listen' : 'root'; // what the first touch began goes on until the finger lifts
   if (finger.job === 'listen') {
-    if (hit) { singled = hit; render(); Piano.play([midi(hit)]); }
+    if (hit) { picked = { i: hit.i, bass: hit.bass }; render(); Piano.play([midi(hit)]); }
     return;
   }
   update(() => setChord({ root: { p: n.p, acc: n.acc } }));
@@ -289,19 +331,23 @@ $('up').onclick = () => step(1);
 $('down').onclick = () => step(-1);
 $('nudge').addEventListener('click', e => {
   const b = e.target.closest('[data-acc]'); if (!b) return;
-  const acc = +b.dataset.acc; if (acc) flats = acc < 0;
-  if (S.mode === 'chord') update(() => setChord({ root: { ...S.chord.root, acc } }));
+  const on = b.getAttribute('aria-pressed') === 'true', acc = on ? 0 : +b.dataset.acc; // tapping a lit sign takes it off
+  if (acc) flats = acc < 0;
+  const one = pickedNote();
+  if (one?.i) update(() => alterTone(one.i, acc), true);
+  else if (S.mode === 'chord') update(() => setChord({ root: { ...S.chord.root, acc } }), true);
   else if (onPiano({ ...S.note, acc })) update(() => { S.note = { ...S.note, acc }; });
 });
 $('mode').onclick = e => { const v = e.target.dataset.v; if (v) update(() => { S.mode = v; }); };
-$('play').onclick = () => { singled = null; render(); hear(); };
+$('play').onclick = () => { picked = null; render(); hear(); };
+$('undo').onclick = undo;
 $('roots').innerHTML = '<button></button>'.repeat(7);
 $('roots').onclick = e => { // letters stay around middle C, where the treble staff begins
   const i = [...$('roots').children].indexOf(e.target.closest('button'));
   if (i >= 0) update(() => setChord({ root: { p: MIDDLE + i, acc: 0 } }));
 };
 $('types').innerHTML = TYPES.map(([t]) => `<button>${t}</button>`).join('');
-$('types').onclick = e => { const i = [...$('types').children].indexOf(e.target.closest('button')); if (i >= 0) update(() => setChord({ type: i })); };
+$('types').onclick = e => { const i = [...$('types').children].indexOf(e.target.closest('button')); if (i >= 0) update(() => setChord({ type: i, alter: {} })); };
 $('turns').onclick = e => {
   const i = e.target.dataset.i; if (!i) return;
   update(() => setChord({ turn: +i })); $('turns').children[i]?.focus({ preventScroll: true });
@@ -310,6 +356,7 @@ for (const k of ['left', 'spread']) $(k).onchange = e => update(() => { S[k] = e
 $('guide').onchange = e => { S.guide = e.target.checked; render(); };
 $('names').onchange = e => { S.names = e.target.value; render(); };
 addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
   if (/^(SELECT|INPUT)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); }
   else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); $('play').click(); }
