@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeerKAT+ interferometer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="pads.js"></script>
+    <script defer src="sim.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/simulators/">← Simulators</a
+      ><a href="/games/lost-in-the-noise/">Play Lost in the Noise ↗</a>
+    </header>
+    <h1>MeerKAT<span>+</span> interferometer</h1>
+    <p>
+      Try resolving two radio sources. Switch arrays, then extend the
+      observation to fill the gaps between tracks.
+    </p>
+    <main>
+      <aside>
+        <div class="pair">
+          <button id="base">MeerKAT</button><button id="plus">MeerKAT+</button>
+        </div>
+        <p class="key">● Original 64 <span>● 14 design pads</span></p>
+        <label
+          >Frequency <output id="fo"></output
+          ><input
+            type="range"
+            id="freq"
+            min="950"
+            max="1670"
+            step="10"
+            value="1400"
+        /></label>
+        <label
+          >Declination <output id="do"></output
+          ><input type="range" id="dec" min="-90" max="45" value="-30"
+        /></label>
+        <label
+          >Mid hour angle <output id="ho"></output
+          ><input type="range" id="ha" min="-10" max="10" step=".25" value="0"
+        /></label>
+        <label
+          >Track length <output id="to"></output
+          ><input type="range" id="time" min="0" max="12" step=".5" value="4"
+        /></label>
+        <label
+          >Visibility weighting<select id="weight">
+            <option>Uniform</option>
+            <option>Natural</option>
+          </select></label
+        >
+        <label
+          >Sky model<select id="sky">
+            <option>Double source</option>
+            <option>Point source</option>
+            <option>Thin ring</option>
+          </select></label
+        >
+        <label id="size"
+          >Separation <output id="so"></output
+          ><input type="range" id="sep" min="1" max="32" step=".5" value="5"
+        /></label>
+        <button id="reset">Reset observation</button>
+      </aside>
+      <section>
+        <div class="stats">
+          <div>Baselines<b id="pairs"></b></div>
+          <div>Longest<b id="long"></b></div>
+          <div>λ / B projected<b id="scale"></b></div>
+          <div>Time samples<b id="valid"></b></div>
+        </div>
+        <p id="alert" role="status"></p>
+        <div class="plots">
+          <figure>
+            <h2>Array <button id="zoom">Zoom core</button></h2>
+            <canvas
+              id="map"
+              width="520"
+              height="520"
+              aria-label="Dish positions, north up and east right"
+            ></canvas>
+            <figcaption id="info">Select a dish to toggle it.</figcaption>
+          </figure>
+          <figure>
+            <h2>uv coverage</h2>
+            <canvas
+              id="uv"
+              width="520"
+              height="520"
+              aria-label="Projected baselines in wavelengths"
+            ></canvas>
+            <figcaption id="uvcap"></figcaption>
+          </figure>
+          <figure>
+            <h2>Dirty beam</h2>
+            <canvas
+              id="beam"
+              width="240"
+              height="240"
+              aria-label="Point spread function"
+            ></canvas>
+            <figcaption>60″ across · negative <i></i> positive</figcaption>
+          </figure>
+          <figure>
+            <h2>Dirty image</h2>
+            <canvas
+              id="dirty"
+              width="240"
+              height="240"
+              aria-label="Simulated observation of model sky"
+            ></canvas>
+            <figcaption>60″ across · north up, east left</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <details>
+      <summary>Choose individual dishes</summary>
+      <div id="dishes"></div>
+    </details>
+    <details>
+      <summary>How it works &amp; layout sources</summary>
+      <p>
+        Each pair measures one spatial frequency at a time. Earth’s rotation
+        changes that frequency. The beam is the Fourier transform of the
+        weighted sampling grid. The dirty image sums shifted beams for the model
+        sources. The ring uses 64 points. Both panels use independent peak
+        scaling and a square-root stretch.
+      </p>
+      <p>
+        The scale is wavelength divided by the longest sampled projected
+        baseline, not a fitted beam width. Samples every 10 minutes above 15°
+        elevation, including both endpoints. Natural weighting gives each sample
+        equal weight. Uniform weighting gives each occupied cell equal weight.
+        Grid of 512² cells at 500 λ spacing, with conjugates and nearest-cell
+        gridding. Narrow-field, monochromatic simulation without noise, primary
+        beams, w-term correction or CLEAN.
+      </p>
+      <p>
+        Original ENU positions from
+        <a
+          href="https://docs.google.com/spreadsheets/d/1T6bqZBnEXMTFqMFCLs221qOvIOTSLHz_oxbI6RE4TrQ/edit"
+          >SARAO’s 2020 table</a
+        >. Extension IDs read from
+        <a
+          href="https://indico.ict.inaf.it/event/3268/contributions/24623/attachments/11189/22908/SKA2025-Venturi-final.pdf#page=8"
+          >Venturi 2025, slide 8</a
+        >. Approximate extension coordinates from
+        <a
+          href="https://gist.github.com/IanHeywood/0fffe520967dd7c96e381bbcd6165a4c"
+          >Heywood’s SKA-Mid design list</a
+        >, locally projected with zero relative height. This is a design
+        comparison, not a surveyed or live array configuration.
+      </p>
+    </details>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+@font-face {
+  font-family: Gabarito;
+  src: url(/css/gabarito.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #091526;
+  color: #f1f5ff;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font:
+    17px/1.35 Gabarito,
+    sans-serif;
+}
+header,
+.pair,
+.stats,
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+a,
+.key,
+output {
+  color: #74e9e2;
+}
+span,
+#alert {
+  color: #ffb864;
+}
+h1 {
+  font-size: clamp(29px, 5vw, 58px);
+  letter-spacing: -0.04em;
+  margin: 20px 0 0;
+  line-height: 1;
+}
+p {
+  margin: 9px 0 18px;
+  color: #bccce4;
+}
+main {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+aside,
+figure,
+.stats,
+details {
+  margin: 0;
+  background: #11243b;
+  border: 1px solid #263d57;
+  border-radius: 16px;
+  padding: 16px;
+}
+aside {
+  align-self: start;
+}
+button,
+select {
+  cursor: pointer;
+  background: #233e5d;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  padding: 9px;
+}
+button[aria-pressed="true"] {
+  background: #77e9db;
+  color: #062234;
+}
+button.ext[aria-pressed="true"] {
+  background: #ffb864;
+}
+.pair button,
+#reset {
+  flex: 1;
+  width: 100%;
+}
+label {
+  display: block;
+  margin: 16px 0;
+}
+output {
+  float: right;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  accent-color: #70e1d3;
+  margin: 6px 0 0;
+}
+input {
+  height: 25px;
+}
+.plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+  height: 32px;
+}
+h2 button,
+figcaption,
+.key,
+header {
+  font-size: 14px;
+}
+figcaption {
+  color: #bccee7;
+  margin-top: 8px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: #060e20;
+}
+#map {
+  cursor: crosshair;
+}
+.stats {
+  color: #b4cbe7;
+  font-size: 15px;
+  margin-bottom: 12px;
+  text-align: center;
+  justify-content: space-around;
+}
+b {
+  display: block;
+  font-size: 23px;
+  color: white;
+}
+i {
+  display: inline-block;
+  width: 25%;
+  height: 9px;
+  background: linear-gradient(90deg, #409fff, #070f21, #dc5265, #ffedaa);
+}
+details {
+  margin-top: 14px;
+}
+summary {
+  cursor: pointer;
+}
+#dishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+[hidden],
+#alert:empty {
+  display: none;
+}
+@media (max-width: 780px) {
+  body {
+    padding: 10px;
+    font-size: 15px;
+  }
+  main {
+    display: block;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  aside,
+  figure,
+  .stats {
+    padding: 9px;
+  }
+  label,
+  .key {
+    margin: 0;
+  }
+  .pair,
+  .key {
+    grid-column: span 2;
+  }
+  .plots {
+    gap: 6px;
+  }
+  .stats,
+  figcaption {
+    font-size: 12px;
+  }
+  b,
+  h2 {
+    font-size: 16px;
+  }
+  h2 button {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
