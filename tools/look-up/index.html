@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Look Up</title>
+    <meta name="claude:search" content="A live map of the night sky for a phone. Hold the phone up to see which stars, planets and constellations are in that direction, slide through the night, read what is worth seeing tonight, or switch to radio eyes and listen to pulsars ticking at their real speed. Also called a star map, planetarium or sky guide.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1030">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="sky" aria-label="The sky. Drag to look around, pinch or scroll to zoom, tap something to learn about it."></canvas>
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <header>
+      <a id="back" href="/tools/">Tools</a>
+      <div id="icons">
+        <button id="redB" type="button" aria-pressed="false" aria-label="Red light, keeps your eyes used to the dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#ff5a4a"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" /></svg></button>
+        <button id="findB" type="button" aria-label="Find something"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+      </div>
+      <h1>Look Up</h1>
+      <p id="when"></p>
+    </header>
+    <footer>
+      <p id="note" role="status"></p>
+      <section id="card" aria-live="polite" hidden>
+        <button id="shut" type="button" aria-label="Close">×</button>
+        <h2></h2><p id="where"></p><p id="fun"></p>
+        <button id="hear" type="button">Hear it</button>
+      </section>
+      <div id="time">
+        <button id="play" type="button" aria-label="Let the night run" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="go" d="M7 4l13 8-13 8z"/><path class="st" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <input id="slide" type="range" min="0" max="1440" step="1" aria-label="Time of night">
+        <button id="now" type="button">Now</button>
+      </div>
+      <div id="main">
+        <button id="hold" type="button">Point my phone</button>
+        <button id="tonB" type="button">Tonight</button>
+        <button id="radB" type="button" aria-pressed="false">Radio eyes</button>
+      </div>
+    </footer>
+    <dialog id="ton" aria-labelledby="tonH"><button class="x" type="button" aria-label="Close">×</button>
+      <h2 id="tonH">Tonight</h2><p id="tonP"></p><ul id="tonL"></ul><p id="tonN"></p>
+      <div class="two"><button id="prev" type="button">Night before</button><button id="next" type="button">Night after</button></div>
+      <button id="loc" type="button">Use my location</button><p id="locP"></p>
+    </dialog>
+    <dialog id="find" aria-labelledby="findH"><button class="x" type="button" aria-label="Close">×</button>
+      <h2 id="findH">Find</h2><input id="q" type="search" placeholder="Saturn, Orion, Vega" aria-label="Name of a star, planet or constellation" autocomplete="off" spellcheck="false"><ul id="hits"></ul>
+    </dialog>
+    <div id="red" hidden></div>
+    <script src="/js/astronomy.browser.min.js"></script>
+    <script type="module" src="look.js"></script>
+  </body>
+</html>
