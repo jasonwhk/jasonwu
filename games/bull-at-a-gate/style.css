@@ -1,0 +1,69 @@
+@font-face { font-family: Ranchers; src: url(ranchers.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Gabarito; src: url(/css/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --page: #ffc62e; --text: #47152b; --dim: #dd9c10; --ink: #47152b; --red: #d3282f; --white: #fffaf0; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; background: var(--page); color: var(--text); font: 500 17px/1.3 Gabarito, "Trebuchet MS", sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }
+h1, h2, h3 { font-family: Ranchers, Impact, sans-serif; font-weight: 400; line-height: 1.05; }
+h1 { font-size: 28px; white-space: nowrap; }
+header div { display: flex; gap: 13px; }
+header div:last-child { justify-content: flex-end; }
+header a, header button { min-height: 44px; display: flex; align-items: center; padding: 0; background: none; color: inherit; font-size: 16px; white-space: nowrap; text-decoration: none; }
+
+#bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; width: 100%; max-width: 640px; margin: 0 auto; padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); white-space: nowrap; }
+#name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+#lives { display: flex; gap: 3px; justify-content: flex-end; }
+#lives canvas { width: 25px; height: 23px; }
+#lives .off { opacity: .25; }
+#land { position: relative; height: 14px; border-radius: 7px; background: var(--dim); }
+#won { position: absolute; inset: 0 auto 0 0; min-width: 0; border-radius: 7px; background: var(--red); transition: width .5s; }
+#flag { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--text); }
+#pct { text-align: right; font: 400 20px/1 Ranchers, Impact, sans-serif; font-variant-numeric: tabular-nums; min-width: 86px; }
+
+main { position: relative; flex: 1; min-height: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+main:focus { outline: none; }
+canvas { display: block; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; }
+#say { width: 100%; min-height: 44px; margin: 0 auto; padding: 0 18px max(8px, env(safe-area-inset-bottom)); box-sizing: content-box; max-width: min(604px, calc(100% - 36px)); text-align: center; text-wrap: balance; line-height: 22px; display: grid; align-content: center; }
+#card { position: absolute; left: 50%; top: 50%; width: min(330px, calc(100% - 40px)); max-height: 100%; overflow: hidden; transform: translate(-50%, -50%); padding: 0 20px 14px; border-radius: 20px; background: var(--white); color: var(--ink); text-align: center; }
+#cast { width: calc(100% + 40px); height: 128px; margin: 0 -20px 14px; }
+#card h2 { font-size: 34px; text-wrap: balance; }
+#card p { margin: 6px 0 14px; font-size: 18px; white-space: pre-line; text-wrap: balance; }
+#card p:empty { display: none; }
+#card button { display: block; width: 100%; min-height: 50px; border-radius: 14px; }
+#card :focus-visible, dialog :focus-visible { outline-color: var(--ink); }
+#card h2 + p + #go { margin-top: 12px; }
+#go { background: var(--red); color: #fff; font: 400 25px/1 Ranchers, Impact, sans-serif; }
+#again { margin-top: 4px; background: none; font-weight: 600; }
+
+dialog { width: min(540px, calc(100% - 24px)); max-height: calc(100% - 24px); margin: auto; padding: 22px 20px; border: 0; border-radius: 20px; background: var(--white); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: #2b0a1ab8; }
+dialog h2 { font-size: 34px; }
+dialog h2:focus-visible { outline: none; }
+dialog h3 { margin: 16px 0 6px; font-size: 23px; }
+dialog p { margin-top: 7px; text-wrap: pretty; }
+#list div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#list button { min-height: 56px; border-radius: 12px; background: #f3dfb8; font: 400 23px/1 Ranchers, Impact, sans-serif; }
+#list button span { display: block; height: 14px; font-size: 15px; line-height: 14px; }
+#list .done { background: var(--page-1, #ffc62e); }
+#list [aria-current] { box-shadow: 0 0 0 3px var(--ink); }
+#list .wide { width: 100%; margin-top: 18px; background: var(--red); color: #fff; }
+#legend { padding: 6px 0 0; list-style: none; }
+#legend li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; min-height: 64px; line-height: 1.25; }
+#legend canvas { width: 64px; height: 56px; }
+.close { width: 100%; min-height: 50px; margin-top: 18px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 600; }
+
+@media (max-width: 480px) { h1 { font-size: 24px; } }
+@media (max-width: 379px) { h1 { font-size: 19px; } header div { gap: 9px; } header a, header button { font-size: 14px; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  header a, header button { min-height: 38px; } h1 { font-size: 24px; }
+  #bar { grid-template-columns: auto 1fr auto auto; max-width: 900px; } #land { order: 1; } #pct { order: 2; } #lives { order: 3; } #name { order: 0; }
+  #say { min-height: 24px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  #card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; width: min(520px, calc(100% - 40px)); padding-bottom: 12px; align-items: center; } #cast { grid-column: 1 / 3; height: 84px; margin-bottom: 8px; } #card h2 { font-size: 27px; } #card p { grid-column: 1; margin: 2px 0; font-size: 16px; } #go { grid-area: 2 / 2; } #again { grid-area: 3 / 2; min-height: 44px !important; }
+}
+@media (prefers-reduced-motion: reduce) { #won { transition: none; } }

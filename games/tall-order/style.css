@@ -1,0 +1,5 @@
+@font-face { font-family: Paytone; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Paytone, "Arial Black", sans-serif; --h1: 6.2vw; --bar: #ffcf33; --bar-ink: #3b1a5a; --panel: #ffffff; --ink: #3b1a5a; --head: #7a2fb8; --btn: #efe3fb; --btn-ink: #3b1a5a; --go: #7a2fb8; --go-ink: #fff; --sky: #ffe9a8; --round: 10px; }
+#name { font-size: 20px; }
+#sum { text-align: center; font-size: 22px; font-weight: 800; padding: 9px; background: #efe3fb; border-radius: 10px; font-variant-numeric: tabular-nums; }
+#sum.ok { background: #bdeeb2; }

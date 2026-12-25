@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Tall Order</title>
+    <meta name="claude:search" content="A 3D geometry game about volume and views. The player stacks blocks on a plan so that the building looks right from the front and from the side and uses the wanted number of blocks. 20 levels with cubes, boxes, stairs and water.">
+    <meta name="description" content="Build a house that looks right to two giraffes. 20 puzzles about volume and views from different sides.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffcf33">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Tall Order</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Building site"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>Tap a square of the plan to put a block on it. After the highest tower it starts again at zero.</li>
+        <li>The <b>orange</b> giraffe looks from the front, the <b>blue</b> one from the side. Each one only sees the tallest tower in every line.</li>
+        <li>Pale squares on a card are still missing. Red dashed ones are too high.</li>
+        <li>You also have to use exactly the number of blocks that is shown.</li>
+        <li>Nothing can stand in water.</li>
+      </ul>
+      <p>Many levels have more than one answer. Any building that fits is right.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

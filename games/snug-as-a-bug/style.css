@@ -1,0 +1,51 @@
+@font-face { font-family: "Jersey 10"; src: url(jersey-10.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(alegreya-sans.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { color-scheme: light; --ink: #1d1238; --floor: #8edcd0; --edge: #24418f; --paper: #fff6e4; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--floor); color: var(--ink); font: 700 19px/1.28 "Alegreya Sans", "Gill Sans", sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#floor { position: fixed; inset: 0; width: 100%; height: 100%; }
+#view { position: fixed; filter: drop-shadow(0 5px 0 #0003); }
+#hand { position: fixed; inset: 0; touch-action: none; outline: none; }
+
+header { position: fixed; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); pointer-events: none; }
+header a, header button { pointer-events: auto; min-height: 44px; min-width: 44px; display: flex; align-items: center; padding: 0; color: inherit; text-decoration: none; justify-self: start; }
+header button { justify-self: end; justify-content: flex-end; grid-column: 3; }
+#score { font: 400 36px/1 "Jersey 10", monospace; }
+
+/* A paper label, like the ones that hang on a rug in a shop. */
+#tag, #say:not(:empty) { position: fixed; left: 50%; background: var(--paper); text-align: center; clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+#tag { top: var(--mid); transform: translate(-50%, -50%); width: min(320px, calc(100vw - 40px)); max-height: calc(100vh - 20px); padding: 20px 20px 10px; }
+#say:not(:empty) { top: var(--mid); transform: translate(-50%, -50%); width: max-content; max-width: min(290px, 80vw); padding: 14px 22px 16px; text-wrap: balance; pointer-events: none; }
+#say b { display: block; font: 400 40px/.9 "Jersey 10", monospace; margin-bottom: 6px; }
+/* news during play goes on the border, out of the way */
+#say.mini:not(:empty) { top: var(--foot); padding: 4px 14px; max-width: 94vw; white-space: nowrap; } #say.mini b { font-size: 26px; margin: 0; }
+h1 { font: 400 46px/.85 "Jersey 10", monospace; text-wrap: balance; }
+h1:focus-visible { outline: none; }
+#text { margin: 10px 0 14px; text-wrap: pretty; }
+#go { width: 100%; min-height: 56px; background: var(--edge); color: #fff; font: 400 38px/1 "Jersey 10", monospace; }
+#go:active { transform: translateY(2px); }
+#rooms { display: flex; gap: 6px; margin-top: 10px; }
+#rooms button { flex: 1; min-height: 46px; padding: 0; font-size: 16px; letter-spacing: -.01em; box-shadow: inset 0 0 0 2px #0002; }
+#rooms [aria-pressed=true] { background: var(--ink); color: var(--paper); box-shadow: none; }
+#more { display: flex; justify-content: space-between; align-items: center; min-height: 46px; margin-top: 2px; }
+#more button { min-height: 46px; margin-left: auto; padding: 0; }
+
+/* On the first screen the name is woven into the rug, so the label moves down and keeps its title for screen readers. */
+body.first h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.first #tag { top: auto; bottom: var(--low); transform: translateX(-50%); padding-top: 14px; width: min(320px, calc(var(--rug) - 30px)); }
+body.first #text { margin-top: 0; }
+
+@media (min-height: 481px) and (max-height: 660px) {
+  body { font-size: 17px; } body.first #tag { padding: 10px 14px 2px; } body.first #text { margin-bottom: 8px; line-height: 1.18; }
+  body.first #go { min-height: 46px; font-size: 32px; } body.first #rooms { margin-top: 6px; } body.first #rooms button { min-height: 44px; font-size: 15px; } body.first #more { min-height: 44px; margin: 0; } body.first #more button { min-height: 44px; }
+}
+@media (max-height: 480px) {
+  body { font-size: 17px; }
+  #tag, body.first #tag { top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(430px, calc(100vw - 40px)); padding: 12px 18px 6px; }
+  body.first h1 { position: static; width: auto; height: auto; clip-path: none; }
+  body.first #text, #text { margin: 6px 0 8px; } h1 { font-size: 38px; } #go { min-height: 46px; font-size: 32px; }
+}
