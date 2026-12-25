@@ -1,11 +1,11 @@
 // Façades, roofs, signs and palms that belong to one part of the world. Painted when a place first needs them.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {Painter,finish,speck,stain,LIT,asTex,canvas,chance as R,rr,pick} from './looks.js?v=21';
+import {Painter,finish,speck,stain,LIT,asTex,canvas,chance as R,rr,pick} from './looks.js?v=22';
 const {PI,sin,cos,floor}=Math,S=1024,B=256;
 const lit=(p=.38)=>R()<p?pick(LIT):null;
 const sash=(P,col,n=1,m=2)=>(a,b,w,l)=>{P.bar(a,b,5,l,col);P.bar(a+w-5,b,5,l,col);P.bar(a,b,w,5,col);P.bar(a,b+l-6,w,6,col);for(let i=1;i<=n;i++)P.bar(a+w*i/(n+1)-2,b,4,l,col);for(let i=1;i<m;i++)P.bar(a,b+l*i/m-3,w,i*2==m?7:3,col);};
-const bricks=(P,r,g,b)=>{const c=P.c;c.fillStyle='#8f8076';c.fillRect(0,0,S,S);for(let y=0;y<S;y+=8)for(let x=-16;x<S;x+=22){const v=rr(.78,1.14),o=(y/8%2)*11;P.box(x+o,y,20.5,6.6,`rgb(${r*v|0},${g*v|0},${b*v|0})`,132);}};
+const bricks=(P,r,g,b)=>{const c=P.c;c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(0,0,S,S);};
 const shutters=(P,a,b,w,l,col)=>{for(const q of[a-w*.42-5,a+w+5]){P.box(q,b-3,w*.42,l+6,col,182);for(let k=0;k<l/8-1;k++)P.box(q+3,b+3+k*8,w*.42-6,3,'rgba(0,0,0,.26)',138);P.shade(q,b+l+3,w*.42+3,8,.3);}};
 const rail=(P,x,y,w,h,col='#1d1b22',n=16)=>{P.box(x,y,w,4,col,226);P.box(x,y+h-3,w,3,col,220);for(let i=0;i<=n;i++)P.box(x+i*(w-3)/n,y,3,h,col,214);P.e.fillStyle='rgba(0,0,0,.55)';P.e.fillRect(x,y,w,h);};
 const ac=(P,x,y)=>{P.box(x,y,46,32,'#d9d8d2',226);P.path(g=>{g.arc(x+18,y+16,12,0,7);},'#77777a',180);P.box(x+34,y+5,8,22,'#b4b3ae',215);P.shade(x,y+32,46,14,.45);};
@@ -33,7 +33,7 @@ const KIND={
  T(P,x,y,i,f){P.box(x,y+246,B,8,'rgba(70,62,60,.35)',170);const a=x+18,w=132;P.box(a,y+36,w,196,'#5a5653',58);P.glass(a+10,y+50,w-20,140,lit(.5),R()<.4,(p,b,W,l)=>{for(const k of[0,.33,.66,1])P.bar(p+k*W-(k?5:0),b,5,l,'#8c9092');P.bar(p,b+l*.3,W,5,'#8c9092');});if((i*3+f)%3){for(let k=0;k<11;k++)P.box(a+k*13,y+38,2.5,150,'#c5c8c9',214);for(const q of[60,112])P.box(a,y+q,w,2.5,'#c5c8c9',216);}P.box(a-4,y+184,w+8,50,['#e6ddcf','#cfdad6','#e9cfc0','#d8d6e2'][f],226);P.shade(a-4,y+234,w+8,14,.5);P.e.fillStyle='#000';P.e.fillRect(a-4,y+184,w+8,50);if(R()<.6)for(let k=0;k<5;k++)P.box(a+8+k*24,y+132,18,34+R()*16,pick(['#d9705a','#f0ece2','#5f8fb5','#e2b04a','#7f9f7a']),206);P.box(x+174,y+76,58,84,'#a7abad',100);P.glass(x+178,y+80,50,76,lit(.35),false,(p,b,W,l)=>{P.bar(p+W/2-2,b,4,l,'#b9bcbe');P.bar(p,b,W,4,'#b9bcbe');});if(R()<.8)ac(P,x+180,y+172);P.box(x+240,y,7,B,'#b9b4aa',206);}};
 // brick and board façades bring their own colour: the worker tints those only lightly
 export function wall(k){const P=Painter(S,S),{c}=P;if(k=='G')bricks(P,150,116,82);else if(k=='N')bricks(P,150,78,60);else{c.fillStyle=k=='F'?'#ece1cb':k=='J'?'#dedad3':'#ebe4d8';c.fillRect(0,0,S,S);speck(c,S,S,14000,120,255,.12);}
- if(k!='W'&&k!='V')stain(c,S,S,k=='T'?120:k=='K'?26:50);for(let i=0;i<16;i++)KIND[k](P,i%4*B,floor(i/4)*B,i%4+(floor(i/4)%2)*(k=='V'||k=='N'?0:1),floor(i/4));if(k=='J'||k=='T')stain(c,S,S,40);return finish(P,k=='G'||k=='N'?1.7:2.5,{emissiveIntensity:.8});}
+ if(k!='W'&&k!='V')stain(c,S,S,k=='T'?120:k=='K'?26:50);for(let i=0;i<16;i++)KIND[k](P,i%4*B,floor(i/4)*B,i%4+(floor(i/4)%2)*(k=='V'||k=='N'?0:1),floor(i/4));if(k=='J'||k=='T')stain(c,S,S,40);return finish(P,k=='G'||k=='N'?1.7:2.5,{emissiveIntensity:.8},k=='G'||k=='N'?'brick':/[WVJ]/.test(k)?null:'plaster');}
 
 // the steep lower part of a mansard roof with its dormers
 export function mansard(){const W=1024,H=256,P=Painter(W,H),{c}=P;c.fillStyle='#e4e4e6';c.fillRect(0,0,W,H);speck(c,W,H,5000,150,250,.2);for(let x=0;x<W;x+=32){P.box(x,0,3,H,'rgba(50,54,66,.35)',165);P.box(x+3,0,2,H,'rgba(255,255,255,.25)',140);}P.box(0,0,W,12,'#a9adb8',200);P.box(0,238,W,18,'#8d8f98',210);

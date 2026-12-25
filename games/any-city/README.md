@@ -28,3 +28,5 @@ Speed buttons: 2×, 4× and Max are on the screen whenever there is somewhere to
 Shop names: `worker.js` gives each named shop, café or bar of the map to the nearest shopfront; `names.js` paints the boards of the nearest ones into one shared picture, so memory stays the same everywhere.
 
 City sound: `sound.js` plays traffic, passing cars, people, birds, crickets and a dog around the player, quieter in the car, fading with height in the plane. The recordings lie in `audio/`, cut from Freesound recordings that are all CC0 1.0: HWY-I90 by davenatale (184609), Cars driving on a wet road (3) by macdaddyno1 (396488), City_Ambience_Cars_Night by kmyers1316 (344573), folla_fiera by Flylab (121877), Car by med Civic by Donmann (233467), Dog Bark 1 by esperri (118961). Birds and crickets are computed.
+
+Scanned surfaces: `scans.js` loads small pictures from `scans/` for asphalt, paving, grass, roof tiles, brick and plaster, all from [Poly Haven](https://polyhaven.com/license), CC0. Phones get all but the asphalt and the bricks at half size to save memory. How it works and which scans they are: see `../earth/README.md`.
