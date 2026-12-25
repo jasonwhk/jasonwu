@@ -1,7 +1,7 @@
 // The airplane: take off from any street, fly over the city, fly to any place on earth and land again.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=18';
+import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=19';
 const $=id=>document.getElementById(id),{PI,sin,cos,atan2,asin,hypot,min,max,abs,exp,floor,round,sqrt,log2}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),RAD=PI/180;
 // speeds in m/s; a flight of more than HOP metres is a trip with checkpoints, flown the whole way
@@ -53,7 +53,7 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
   for(const c of C.values())if(c.m)for(let j=0;j<4;j++)for(let i=0;i<4;i++){const q=T.get(c.x*4+i+','+(c.y*4+j));c.mask[j*4+i]=q?.solid?1:0;}}
  function lay(c,r){c.h=r.h;c.low=r.h.reduce((a,b)=>min(a,b),1e9);const s=W.ts*4,P=new Float32Array((N+1)**2*3),U=new Float32Array((N+1)**2*2),I=[];for(let j=0,k=0;j<=N;j++)for(let i=0;i<=N;i++,k++){P.set([i/N*s,r.h[k]-2,j/N*s],k*3);U.set([i/N,j/N],k*2);if(i<N&&j<N)I.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2);}
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('uv',new THREE.BufferAttribute(U,2));q.setIndex(I);q.computeVertexNormals();const x=new THREE.Texture(r.img);x.flipY=false;x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;x.onUpdate=()=>{r.img.close();x.onUpdate=null;};x.needsUpdate=true;
-  c.mask=new Float32Array(16);c.s0=s;const m=new THREE.MeshStandardMaterial({map:x,roughness:1});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uM[16];').replace('#include <map_fragment>','ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;\n#include <map_fragment>');};m.customProgramCacheKey=()=>'carpet';
+  c.mask=new Float32Array(16);c.s0=s;const m=new THREE.MeshStandardMaterial({map:x,roughness:1});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};Object.assign(s.uniforms,X.season);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uM[16];uniform float uCov;uniform vec3 uGrass;').replace('#include <map_fragment>','ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;\n#include <map_fragment>\nfloat lW=1.-smoothstep(-.005,.03,diffuseColor.b-diffuseColor.g);diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.),uGrass,lW),vec3(.8,.84,.91),uCov*lW*.8);');};m.customProgramCacheKey=()=>'carpet';
   c.m=new THREE.Mesh(q,m);const[ox,oz]=org(c);c.m.position.set(ox,0,oz);c.m.renderOrder=-9.2;c.m.matrixAutoUpdate=false;c.m.updateMatrix();c.x_=x;scene.add(c.m);c.st='ok';}
  // the origin has moved: the painted land stays where it is on the globe
  function relay(){for(const c of C.values())if(c.m){const[ox,oz]=org(c),k=W.ts*4/c.s0;c.mask.fill(0);c.m.scale.set(k,1,k);c.m.position.set(ox,0,oz);c.m.updateMatrix();}}

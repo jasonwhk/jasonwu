@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Keep It Down</title>
+    <meta name="claude:search" content="A tunnel digging arcade game in the style of the 1980s classics. Nora, a wombat in a nightcap, digs through the earth to quiet her noisy underground neighbours: moles with drums, frogs with trumpets and echidnas with bagpipes. Shush them until they fall asleep or drop rocks on them. Twelve nights, drag or arrow keys, high score.">
+    <meta name="description" content="Nora the wombat wants to sleep. Dig to her noisy neighbours and shush them, or drop a rock on the whole band.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10233f">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Keep It Down</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <dl id="hud"><div><dt>Score</dt><dd id="score">0</dd></div><div><dt id="nightN">Night 1</dt><dd id="night"></dd></div><div><dt>Best</dt><dd id="best">0</dd></div></dl>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A wombat in a nightcap digging tunnels through the earth between noisy animals with instruments"></canvas>
+      <section id="panel" aria-labelledby="panelT">
+        <canvas id="cast" aria-hidden="true"></canvas>
+        <h2 id="panelT" tabindex="-1"></h2>
+        <p id="panelP"></p>
+        <button id="go"></button>
+        <div id="from" role="group" aria-label="Start at night"></div>
+      </section>
+    </main>
+    <footer>
+      <p id="msg" role="status"></p>
+      <canvas id="lives" role="img"></canvas>
+      <div id="tools"><button id="pause">Pause</button><button id="helpB">Help</button></div>
+      <button id="shh">Shh!</button>
+    </footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to get some sleep</h2>
+      <p>Drag your thumb anywhere to walk and dig, and lift it to stop. Hold the Shh! button to shush whoever is in front of Nora. A quick tap on the earth shushes too. On a keyboard, use the arrow keys, space to shush and P to pause.</p>
+      <ul id="who">
+        <li><canvas data-who="hush"></canvas><b>Shushing</b><span>Four shushes put a neighbour to sleep. If you stop too early, they wake up again. The deeper they live, the more points.</span></li>
+        <li><canvas data-who="rock"></canvas><b>Rocks</b><span>Dig under a rock and it waits for you to step aside, then falls. Catch several neighbours with one rock for a lot more points.</span></li>
+        <li><canvas data-who="mole"></canvas><b>Moles</b><span>Play the drums. They can sneak through the earth as a floating note, and you cannot shush them until they come out.</span></li>
+        <li><canvas data-who="frog"></canvas><b>Frogs</b><span>Sneak too, and blow a trumpet sideways, right through the earth. Shush one from the side for double points.</span></li>
+        <li><canvas data-who="echidna"></canvas><b>Echidnas</b><span>Play the bagpipes and dig their own tunnels straight to you.</span></li>
+        <li><canvas data-who="opal"></canvas><b>Opals</b><span>200 points each, and a bonus for finding every one.</span></li>
+      </ul>
+      <p>After two rocks have fallen, a midnight snack turns up in Nora’s bedroom. The last neighbour awake may give up and go home. You get an extra cup of tea at 15,000 points, at 40,000 and then every 40,000.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

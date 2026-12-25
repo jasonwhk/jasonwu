@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Block Party</title>
+    <meta name="claude:search" content="An arcade pyramid hopping game in the spirit of Q*bert, for phones and keyboards. Tilda the kangaroo hops diagonally over stacks of apartment blocks and starts a party on every roof, while water balloons bounce down and Mrs Boom, a hippo in curlers who wants to sleep, comes after her. Cranes at the edge carry Tilda to safety and lead the hippo off the roof. Twenty streets from sunset to sunrise, and the music grows with every roof.">
+    <meta name="description" content="Hop a kangaroo over the rooftops, start a party on every one and dodge the hippo who wants to sleep.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4733d">
+    <link rel="preload" href="dela.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <p><b id="score">0</b> <span id="best"></span></p>
+      <button id="sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="pause" type="button" hidden>Pause</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A stack of apartment blocks with a kangaroo on the roofs"></canvas>
+      <div id="hud" hidden>
+        <div><b id="street"></b><span id="lives" role="img" aria-label="4 lives"></span></div>
+        <div id="goal" role="img"></div>
+      </div>
+      <p id="note" role="status"></p>
+      <section id="card">
+        <h1 id="title">Block Party</h1>
+        <p id="text">Tilda hops from roof to roof and starts a party on every one. Mrs Boom in number 9 would like to sleep.</p>
+        <div id="rule"></div>
+        <button id="go" type="button">Play</button>
+        <div id="more"><button id="streetsB" type="button">Streets</button><button id="helpB" type="button">How to play</button></div>
+      </section>
+    </main>
+    <footer id="pad">
+      <button type="button" data-d="-1,-1" aria-label="Hop up and left"><svg viewBox="0 0 40 40"><path d="M9 9h19v7H20.5L33 28.5 28.5 33 16 20.5V28H9z"/></svg><kbd>Q</kbd></button>
+      <button type="button" data-d="-1,1" aria-label="Hop up and right"><svg viewBox="0 0 40 40"><path d="M31 9H12v7h7.5L7 28.5 11.5 33 24 20.5V28h7z"/></svg><kbd>W</kbd></button>
+      <button type="button" data-d="1,-1" aria-label="Hop down and left"><svg viewBox="0 0 40 40"><path d="M9 31h19v-7h-7.5L33 11.5 28.5 7 16 19.5V12H9z"/></svg><kbd>A</kbd></button>
+      <button type="button" data-d="1,1" aria-label="Hop down and right"><svg viewBox="0 0 40 40"><path d="M31 31H12v-7h7.5L7 11.5 11.5 7 24 19.5V12h7z"/></svg><kbd>S</kbd></button>
+    </footer>
+
+    <dialog id="streets" aria-labelledby="streetsT">
+      <h2 id="streetsT" tabindex="-1" autofocus>Streets</h2>
+      <div id="list"></div>
+      <button class="close" type="button">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><b>Hop</b> with the four arrows, or tap a roof next to Tilda, or swipe. She only hops diagonally. A pale arrow points off the edge.</li>
+        <li><b>Every roof</b> on the street has to party. Later streets need two hops for each roof, and on some a hop too many spoils it.</li>
+        <li><b>Water balloons</b> bounce down the roofs. Stay out from under them.</li>
+        <li><b>The rolled up duvet</b> has Mrs Boom asleep inside. At the bottom she wakes up and follows you.</li>
+        <li><b>Cranes</b> carry you back to the top, once each. Take one with Mrs Boom close behind and she jumps after you and misses, for 500 points.</li>
+        <li><b>Mr Tuck</b> the tortoise switches parties off. Catch him for 300 points.</li>
+        <li><b>The ice lolly</b> freezes everyone else for five seconds.</li>
+        <li><b>Keyboard</b>: Q, W, A and S, or 7, 9, 1 and 3 on the number pad. P pauses.</li>
+      </ul>
+      <button class="close" type="button">Close</button>
+    </dialog>
+    <script src="streets.js"></script>
+    <script src="engine.js"></script>
+    <script src="art.js"></script>
+    <script src="sound.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

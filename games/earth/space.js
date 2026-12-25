@@ -20,14 +20,14 @@ const CLEAN=`vec3 clean(vec3 c){uvec3 b=floatBitsToUint(c)&0x7f800000u;return an
 
 const tileVS=`attribute vec2 aB;attribute vec2 aT;varying vec2 vB,vT;varying vec3 vN,vP;varying vec3 vS;uniform vec3 uS;uniform vec3 uO;${SCATTER}
 void main(){vB=aB;vT=aT;vN=normalize(position+uO);vP=(modelViewMatrix*vec4(position,1.)).xyz;float c=dot(vN,uS);vS=sunT(.3,max(c,-.12));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const tileFS=`varying vec2 vB,vT;varying vec3 vN,vP,vS;uniform sampler2D tLand,tAux,tO,tOx,tA,tAx;uniform vec3 uS,uA,uV;uniform float uFo,uFa,uLite,uZ,uLow;uniform vec3 uTint,uHaze;
+const tileFS=`varying vec2 vB,vT;varying vec3 vN,vP,vS;uniform sampler2D tLand,tAux,tO,tOx,tA,tAx;uniform vec3 uS,uA,uV;uniform float uFo,uFa,uLite,uZ,uLow;uniform vec3 uTint,uHaze;uniform float uCov;
 ${CLEAN}
 vec3 lin(vec3 c){return c*c*(c*.31+.69);}
 void main(){vec3 n=normalize(vN);vec3 land=texture2D(tLand,vB).rgb;land=pow(max(land,vec3(1e-6)),vec3(.9))*1.04;vec3 aux=texture2D(tAux,vB).rgb;
  vec3 c=mix(land,vec3(.05,.13,.27),aux.g);float w=aux.g,sh=1.,gl=0.;
  if(uFa>0.){vec2 q=vT*uA.z+uA.xy;vec4 a=texture2D(tA,q),x=texture2D(tAx,q);c=mix(c,mix(land,a.rgb,a.a),uFa);sh=mix(sh,x.g*2.,uFa);gl=x.r*uFa;w=mix(w,x.b,uFa);}
  if(uFo>0.){vec4 a=texture2D(tO,vT),x=texture2D(tOx,vT);c=mix(c,mix(land,a.rgb,a.a),uFo);sh=mix(sh,x.g*2.,uFo);gl=mix(gl,x.r,uFo);w=mix(w,x.b,uFo);}
- c=lin(c);float d=dot(n,uS);float day=smoothstep(-.02,.5,d)*.35+.72*smoothstep(-.1,.12,d);
+ c=mix(c,vec3(.86,.89,.94),uCov*uLow*(1.-w)*.75);c=lin(c);float d=dot(n,uS);float day=smoothstep(-.02,.5,d)*.35+.72*smoothstep(-.1,.12,d);
  vec3 light=pow(max(vS,vec3(1e-6)),vec3(.6))*vec3(1.,.97,.93)*1.7*day*mix(1.,sh,.85)+vec3(.09,.13,.24)*(1.+.5*smoothstep(-.2,.2,d))*mix(1.,sh,.5);
  vec3 o=c*light;
  // the sun on the water
@@ -61,7 +61,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
  let on=false,mode='free',la=.6,lo=.1,ld=log(3e7),v=0,hd=0,gh=0,th=PI/2,goal=null,end=null,url=null,live=0,frameN=0,spin=touch?.02:.02,vx=0,vy=0,tt=0,ready=false,built=false,from=null,holding=false,outs=[],after=null,texs=null,lastPick=null,left=0,maxZ=13,blendT=0;
  const sunv=new V3(1,0,0),sunL=new V3(),q=new V3(),q2=new V3(),fr=new THREE.Frustum(),m4=new THREE.Matrix4(),P=new V3(),tE=new V3(),up=new V3(),east=new V3(),south=new V3(),M=new THREE.Matrix4(),QM=new THREE.Quaternion(),qa=new THREE.Quaternion(),qb=new THREE.Quaternion();
  const none=(a)=>{const t=new THREE.DataTexture(new Uint8Array(a),1,1);t.needsUpdate=true;return t;},nil=none([0,0,0,0]),nilA=none([0,90,0,255]);
- const U={tLand:{value:nilA},tAux:{value:nil},uS:{value:sunv},uV:{value:new V3()},uLow:{value:0},uTint:{value:new THREE.Color()},uHaze:{value:new THREE.Color()}};
+ const U={tLand:{value:nilA},tAux:{value:nil},uS:{value:sunv},uV:{value:new V3()},uLow:{value:0},uCov:X.cov,uTint:{value:new THREE.Color()},uHaze:{value:new THREE.Color()}};
  const air={uC:{value:new V3()},uS:{value:sunv},uH:{value:1e4},uPix:{value:.001},uT:{value:0},uHole:{value:new V3()},uHoleR:{value:0},uCl:{value:1},uSky:{value:1},tAux:U.tAux,uLow:U.uLow,uOff:{value:new THREE.Vector2()},uRx:{value:new V3()},uRy:{value:new V3()},uRz:{value:new V3()}};
  const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({vertexShader:airVS,fragmentShader:airFS,uniforms:air,depthTest:false,depthWrite:false,transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,premultipliedAlpha:true}));quad.frustumCulled=false;quad.renderOrder=5;ps.add(quad);
  // ---------- a few real clouds to fall through
