@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Down for the Count</title>
+    <meta name="claude:search" content="A classic busy counter arcade game for phones and keyboards. Slim, a skeleton waiter, runs between counters, slides tomato juice to thirsty vampires and catches the empty glasses. Twelve shifts in a crypt, a night train with tunnels, a tilting ghost ship and a rooftop before sunrise, with a garlic guessing round in between.">
+    <meta name="description" content="Slide tomato juice to thirsty vampires, catch the empty glasses and keep all your ribs. Twelve arcade shifts.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d1024">
+    <link rel="preload" href="piedra.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Down for the Count</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <div id="hud">
+      <p>Score <b id="score">0</b></p>
+      <p>Guests <b id="left">0</b></p>
+      <p id="lives" role="img" aria-label="3 ribs"></p>
+      <button id="pause">Pause</button>
+    </div>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A skeleton waiter at the end of several long counters, with vampires walking up from the other side"></canvas>
+      <section id="card">
+        <h2 id="name" role="status"></h2>
+        <p id="msg"></p>
+        <button id="go">Start</button>
+        <div id="more"><button id="levelsB">Shifts</button><button id="helpB">How to play</button></div>
+      </section>
+    </main>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Shifts</h2>
+      <div id="list"></div>
+      <p id="best"></p>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <p>The vampires want tomato juice, and they want it now. Slim is the only waiter.</p>
+      <ul>
+        <li><b>Tap a counter</b> to run there. <b>Tap it again</b> to send a glass down it.</li>
+        <li><b>A guest who gets a glass</b> slides back towards the door. Out of the door means happy and gone.</li>
+        <li><b>If he is not out yet</b>, he drinks up and sends the empty glass back. Be there to catch it.</li>
+        <li><b>You lose a rib</b> when a guest reaches your end, when an empty glass falls off, or when a full one finds nobody to drink it.</li>
+        <li><b>Gold coins</b> come from grannies. Catch one and everybody stops to dance. Missing one costs nothing.</li>
+        <li>On a keyboard, use the up and down arrows to run, the space bar to pour and P to pause.</li>
+      </ul>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

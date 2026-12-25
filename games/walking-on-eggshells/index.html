@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Walking on Eggshells</title>
+    <meta name="claude:search" content="A crowd rescue puzzle game for phones and keyboards, in the spirit of the classic ones where a crowd walks on without looking. A hen lays eggs all over a bakery. Hand out spoons, forks, biscuits, egg cups, parasols and jam to dig, tunnel, build, stop, float and climb through 20 levels made of cake, and get the eggs home to the nest.">
+    <meta name="description" content="A hen lays her eggs all over a bakery and off they walk with their eyes shut. Dig, tunnel and build through the cake to get them home.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff3dc">
+    <link rel="preload" href="gluten.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Walking on Eggshells</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <div id="hud">
+      <button id="levelsB" aria-haspopup="dialog"></button>
+      <p id="count"></p>
+    </div>
+    <main id="stage">
+      <canvas id="view" tabindex="0" role="img" aria-label="A hen laying eggs that walk through a landscape of cake towards a nest"></canvas>
+      <p id="toast" role="status"></p>
+      <button id="finish" hidden>Finish level</button>
+      <section id="card">
+        <h2 id="name" role="status"></h2>
+        <p id="msg"></p>
+        <button id="go">Start</button>
+        <div id="more"><button id="again">Play it again</button><button id="helpB">How to play</button></div>
+      </section>
+    </main>
+    <footer>
+      <div id="jobs" role="group" aria-label="Jobs"></div>
+      <div id="tools"><button id="pause" aria-pressed="false">Pause</button><button id="fast" aria-pressed="false">Faster</button><button id="hint">Hint</button><button id="restart">Start over</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <p>The eggs walk straight on until they bump into something. Get enough of them to the nest.</p>
+      <p>Pick a job, then touch an egg. Keep your finger down and everything waits for you: slide until the ring is on the egg you want, then let go. Slide away from the eggs to change your mind.</p>
+      <ul>
+        <li><b>Stop</b> puts an egg in an egg cup, and the others turn round. Touch it again to send it back the way it came.</li>
+        <li><b>Stairs</b> are twelve biscuits, built the way the egg is facing.</li>
+        <li><b>Dig</b> goes straight down through cake.</li>
+        <li><b>Tunnel</b> hands over a fork, for the next wall of cake the egg meets.</li>
+        <li><b>Parasol</b> and <b>Climb</b> last for good, and one egg can have both.</li>
+      </ul>
+      <p>China can’t be cut. Tea, candles and long falls are bad for eggs. Jelly is soft.</p>
+      <p>On a keyboard, 1 to 6 pick a job, the left and right arrows pick an egg and Enter hands it over. P pauses, F goes faster.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

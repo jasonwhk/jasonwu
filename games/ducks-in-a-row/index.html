@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Ducks in a Row</title>
+    <meta name="claude:search" content="A game about number sequences. Ducks wear numbers that follow a rule, and the player gives the right eggs to the ducks without a number. 20 rows with squares, primes, Fibonacci numbers, powers and look-and-say.">
+    <meta name="description" content="Find the rule and complete the row. 20 number sequences from simple steps to Fibonacci and primes.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffd400">
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../math-kit/kit.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/#math">Games</a>
+      <h1>Ducks in a Row</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main><svg id="board" role="group" aria-label="Ducks on a pond"></svg></main>
+    <footer></footer>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li>The numbers on the ducks follow a rule. Read them from left to right, the upper row first.</li>
+        <li>Tap an egg to give its number to the marked duck. Tap another white duck to fill that one first.</li>
+        <li>Tap a duck again to take its number away.</li>
+        <li>Some eggs fit nowhere.</li>
+      </ul>
+      <p>If you don’t see the rule, write down the steps from duck to duck.</p>
+      <button class="close main">Back to the game</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
