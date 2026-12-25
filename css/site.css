@@ -20,6 +20,8 @@ nav [aria-current] { color: #fff; font-weight: 800; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1c115700 40%, #1c1157e6); }
 .hero-in { position: relative; min-width: 0; z-index: 1; padding: 40px var(--pad) clamp(24px, 4vw, 48px); }
 h1 { max-width: 12ch; font-size: clamp(46px, 8.4vw, 116px); font-weight: 900; line-height: .92; letter-spacing: -.025em; text-wrap: balance; }
+.hero p.more { display: flex; flex-wrap: wrap; gap: 8px 24px; max-width: none; margin: 16px 0 0; font-size: 18px; }
+.hero p.more a { text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
 .hero p { max-width: 46ch; margin: 16px 0 20px; font-size: clamp(18px, 1.6vw, 22px); }
 form { display: flex; width: 100%; gap: 8px; max-width: 560px; }
 input { flex: 1; min-width: 0; height: 60px; padding: 0 20px; border: 0; border-radius: 14px; background: #fff; color: var(--deep); font: 500 20px Gabarito, sans-serif; }
