@@ -1,6 +1,6 @@
-# Any City Madness, from orbit to the street (test version)
+# Any City Madness, from orbit to the street
 
-The newest version of `../any-city`, with the whole Earth around it. It shares the cars, fonts and three.js of that folder.
+The main version, linked from the games page. It is `../any-city` with the whole Earth around it; `../any-city` stays online as the lighter version for older phones. It shares the cars, fonts and three.js of that folder.
 
 The Earth: `space.js` is one camera from orbit down to the car, without a cut. `earth()` in `worker.js` paints the squares of the globe from map data and heights; the atmosphere and the clouds are computed per pixel. The city is built during the dive and shown below the clouds. In orbit the land in view is always in daylight; the dive turns the clock to the evening of the game. `tools/earth_textures.py` makes the two pictures `earth-land.jpg` (NASA Blue Marble) and `earth-aux.jpg` (city lights from NASA Black Marble, water, clouds from noise).
 
@@ -18,8 +18,11 @@ Off-road classics: `classics.js` holds the ready-made trips (start, line, time o
 
 Airplane: `plane.js` holds the float plane ("Fly"), its handling, landing on the nearest street or on water, and "Fly there". A flight of more than 15 km is a trip that is flown the whole way, over land and sea: `flight.js` finds cities along the shortest route as checkpoints and draws the route map; the plane goes high and fast in between (2×, 4×, Max), low and slower over each checkpoint. Far from the starting point the origin of the world moves along (`shift()` in `world.js`). The trip sheet can skip to any checkpoint, and landing keeps the flight for later ("Carry on flying"). Land beyond the built streets is a painted, coarse version from `carpet()` in `worker.js`.
 
+Time of day, seasons and weather: `sky.js`, the same file in both versions. Left on "Live", the sun stands where it really is for the place and the moment, the season follows the date and the side of the equator, and the weather is the current one from Open-Meteo (free for non-commercial use, one request per place and quarter of an hour). The Sky button (K) sets each of the three by hand; road trips and long flights keep their own day, which passes with the kilometres. `palette()` holds the colours by height of the sun, `U` the numbers that the materials share (snow cover, wetness, autumn, blossom, bare trees). The orbit view always stays in daylight.
+
 - Sights on road trips: Wikipedia's public place search (name and short description), about one request every 13 to 25 km
 - Map data © OpenStreetMap contributors (ODbL), served as vector tiles by OpenFreeMap © OpenMapTiles
 - Heights: Terrain Tiles on AWS (Mapzen, Linux Foundation)
+- Weather: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
 - Place search: Nominatim, one or two requests per search and one per pin, only when the player asks for one
 - three.js (MIT), earcut (ISC), fonts Shrikhand and Barlow Condensed (OFL)
