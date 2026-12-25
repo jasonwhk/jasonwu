@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Brass Racket</title>
+<meta name="claude:search" content="Brass Racket is a side-scrolling run and gun in the style of 1990s arcade machines, with chunky, shaded pixel art. You play Dot Dewey, a librarian with a stapler, against a marching band army across four missions: a harbour at dawn, a canyon, a night train and a snowy opera house. It has pick-up weapons, a drivable bookmobile, readers to rescue and four bosses, and works with touch, keyboard or gamepad. Similar to Metal Slug and Contra style games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="A librarian with a stapler takes on a marching band. A run and gun with four missions, four giant instrument bosses and a bookmobile to drive.">
+<meta name="theme-color" content="#a3182a">
+<link rel="preload" href="lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;font-weight:300 900;src:url(rubik.woff2) format("woff2");font-display:swap}
+.sets a{font-weight:700;font-size:14px;line-height:44px;padding:0 14px;color:var(--ink);background:var(--cream);border-radius:10px;text-decoration:none}.sets a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+:root{color-scheme:dark;--red:#a3182a;--deep:#6d0f20;--gold:#f7cb4d;--dull:#b8741d;--ink:#1c1018;--cream:#fff3d6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--cream);font:500 16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+main{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:max(16px,env(safe-area-inset-top)) 24px 14px;gap:12px}
+#stage{display:grid;place-items:center;overflow:hidden}
+#glass{position:relative;background:var(--ink);container-type:inline-size}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+button{font:700 16px/1.15 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--cream);border:0;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:active{transform:translateY(2px)}
+button.big{font:400 24px/1 "Lilita One",Impact,sans-serif;background:var(--gold);box-shadow:0 5px 0 var(--dull);min-height:52px;padding:10px 28px}
+button.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dull)}
+button.plain{background:none;color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+#pause{position:absolute;top:6px;right:6px;width:48px;height:48px;padding:0;background:rgb(28 16 24/.55);display:grid;place-items:center}
+#pause::before{content:"";width:16px;height:18px;border:solid var(--cream);border-width:0 5px}
+#panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;text-align:center;overflow-y:auto}
+#panel.box{background:rgb(60 8 22/.9)}
+#panel.title{justify-content:flex-end;gap:10px;padding-bottom:16px}
+#panel p{margin:0;max-width:46ch}
+@media(min-aspect-ratio:10/9){#panel .lead{background:var(--ink);padding:6px 14px;border-radius:8px}}
+h2{font:400 34px/1.05 "Lilita One",Impact,sans-serif;margin:0;color:var(--gold)}
+.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,760px)}
+.maps button{text-align:left;display:grid;gap:3px;background:var(--red);color:var(--cream);box-shadow:inset 0 0 0 2px var(--gold)}
+.maps span{font-weight:500;font-size:14px}.maps b{font-size:15px}.maps :disabled{background:#4a2434;color:#c9aeb0;box-shadow:none;cursor:default}
+.sets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.sets button{background:var(--ink);color:var(--cream);font-size:14px}
+dl{display:grid;grid-template-columns:auto auto;gap:4px 24px;margin:0;text-align:left}dd{margin:0;text-align:right;font-weight:700}
+.rank{font:400 24px/1.1 "Lilita One",Impact,sans-serif;color:var(--gold)}
+.how{margin:0;padding:0;list-style:none;font-size:15px;max-width:52ch}
+#keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:0;font-size:15px}
+#keys b{background:var(--cream);color:var(--ink);border-radius:5px;padding:1px 8px;margin-right:4px}
+#pads{display:none}
+@media(any-pointer:coarse){#keys{display:none}#pads{display:block}}
+#stick,#fire,#jump,#bomb{position:absolute;border-radius:50%;display:grid;place-items:center}
+#stick{width:var(--s);height:var(--s);background:rgb(28 16 24/.5);box-shadow:inset 0 0 0 4px var(--gold)}
+#stick::before,#stick::after{content:"";position:absolute;background:var(--gold);opacity:.55}#stick::before{width:78%;height:3px}#stick::after{height:78%;width:3px}
+#knob{width:52%;height:52%;border-radius:50%;z-index:1;background:radial-gradient(circle at 36% 28%,#fff3a8 0 12%,#f7cb4d 34%,#dc9726 66%,#a5601a);box-shadow:0 3px 0 var(--ink)}
+#fire,#jump,#bomb{font:400 19px/1 "Lilita One",Impact,sans-serif;color:var(--ink);background:radial-gradient(circle at 36% 26%,#fff3a8 0 10%,#f7cb4d 34%,#dc9726 72%,#a5601a);box-shadow:0 5px 0 var(--ink),inset 0 0 0 4px rgb(107 52 16/.4)}
+#fire.on,#jump.on,#bomb.on{transform:translateY(4px);box-shadow:0 1px 0 var(--ink),inset 0 0 0 4px rgb(107 52 16/.4)}
+/* phone held upright: the picture on top, a bandsman's coat with brass buttons below */
+@media(max-aspect-ratio:10/9){
+main{padding:env(safe-area-inset-top) 0 0;gap:0;grid-template-rows:min(calc(100vw*216/280),56%) minmax(0,1fr)}
+#stage{background:var(--ink);place-items:center}
+#coat{position:relative;border-top:8px solid var(--gold);background:linear-gradient(90deg,transparent calc(50% - 25px),var(--gold) 0 calc(50% - 21px),var(--deep) 0 calc(50% + 21px),var(--gold) 0 calc(50% + 25px),transparent 0),repeating-linear-gradient(transparent 0 26px,rgb(247 203 77/.28) 0 30px,transparent 0 34px),var(--red)}
+#pads{--s:min(36vw,150px)}
+#stick{left:5vw;top:50%;margin-top:calc(var(--s)*-.55)}
+#fire{width:min(27vw,112px);height:min(27vw,112px);right:4vw;top:50%;font-size:24px;margin-top:-8px}
+#jump{width:min(21vw,88px);height:min(21vw,88px);right:min(27vw,112px);top:50%;margin-top:max(-26vw,-108px)}
+#bomb{width:min(18vw,74px);height:min(18vw,74px);right:3vw;top:50%;margin-top:max(-31vw,-126px)}
+#panel{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);z-index:2}
+#panel.title{top:calc(env(safe-area-inset-top) + min(100vw*216/280,56%));justify-content:center;background:var(--red);border-top:8px solid var(--gold)}
+#panel.box{background:rgb(72 9 26/.95)}
+.maps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* phone held sideways: the picture fills the screen and the controls float on it */
+@media(any-pointer:coarse) and (min-aspect-ratio:10/9){
+main{padding:0;grid-template-rows:minmax(0,1fr);gap:0}
+#coat{position:absolute;inset:0;pointer-events:none}
+#pads{--s:min(34vh,150px);opacity:.82}
+#stick{left:max(18px,env(safe-area-inset-left));bottom:18px}
+#fire{width:min(25vh,108px);height:min(25vh,108px);right:max(16px,env(safe-area-inset-right));bottom:16px;font-size:22px}
+#jump{width:min(21vh,90px);height:min(21vh,90px);right:calc(max(16px,env(safe-area-inset-right)) + min(27vh,116px));bottom:12px}
+#bomb{width:min(18vh,76px);height:min(18vh,76px);right:max(20px,env(safe-area-inset-right));bottom:calc(16px + min(29vh,124px))}
+body.menu #pads{display:none}
+}
+@media(max-height:480px) and (min-aspect-ratio:10/9){#panel{gap:7px;padding:8px}#panel.title{gap:6px;padding-bottom:6px}.lead{display:none}.maps button{padding:5px 9px}.maps b{font-size:13px}.maps span{font-size:13px}button.big{min-height:44px;padding:6px 26px}.how{font-size:14px}h2{font-size:27px}#panel.box{justify-content:safe center}}
+</style></head><body>
+<main>
+<div id="stage"><div id="glass"><canvas id="view" width="380" height="216" role="img" aria-label="Brass Racket, a side-scrolling action game"></canvas><button id="pause" aria-label="Pause" hidden></button><div id="panel"></div></div></div>
+<div id="coat"><p id="keys"><span><b>Arrows</b>move and aim</span><span><b>Z</b>fire</span><span><b>X</b>jump</span><span><b>C</b>throw a book</span><span><b>P</b>pause</span></p>
+<div id="pads" aria-hidden="true"><div id="stick"><div id="knob"></div></div><div id="fire">Fire</div><div id="jump">Jump</div><div id="bomb">Book</div></div></div>
+</main>
+<script src="sim.js"></script><script src="levels.js"></script><script src="art.js"></script><script src="scenes.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
