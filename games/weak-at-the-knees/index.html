@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Weak at the Knees</title>
+    <meta name="claude:search" content="A game about the weak nuclear force, played with flamingos. Grey birds are neutrons, pink birds are protons, and the weak force turns one into the other. 20 levels on beta decay, quark flavour, conservation of charge and lepton number, half-life, making gold and iodine-131, W boson mass and range, parity violation, neutrino detection, and proton fusion in the Sun and neutron stars.">
+    <meta name="description" content="Flamingos change colour, a hippo carries the message and gnats fly through anything. 20 levels about the weak force, from beta decay to the Sun.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b3b46">
+    <link rel="preload" href="sansita-swashed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div><a href="/games/">Games</a><button id="levelsB">Levels</button></div>
+      <h1>Weak at the Knees</h1>
+      <div><button id="helpB">Help</button><button id="sound" aria-pressed="true">Sound on</button></div>
+    </header>
+    <main id="stage" tabindex="0" role="application" aria-label="The lagoon. Arrow keys move a pointer, space taps, or picks up and lets go.">
+      <canvas id="view" aria-hidden="true"></canvas>
+    </main>
+    <footer>
+      <div id="info">
+        <h2><span id="name"></span><span id="star"></span></h2>
+        <p id="msg" role="status"></p>
+      </div>
+      <div id="knobs"></div>
+      <div id="go"><button id="main"></button><button id="hint">Hint</button><button id="again">Start over</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <p>A star means few mistakes, few moves or a quick finish.</p>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>Who is who</h2>
+      <ul id="legend"></ul>
+      <h3>What is real here</h3>
+      <p>The half-lives, weights, charges and distances are real. So is the rule on every level. The pictures are not: nobody has seen a W, and it lives far too briefly to swim.</p>
+      <p>Some things are made simpler. On the map every atom takes exactly one neutron at a time. Real ledges are not evenly spaced. The Sun level skips billions of years. In the W level, the basic strength of the force is taken as known.</p>
+      <p>The weak force has a second messenger, the Z. It weighs even more and lets neutrinos bump into things without changing any colour.</p>
+      <p class="keys">Keyboard: click the picture, then move the pointer with the arrow keys. Space taps. To drag, hold space and move.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+@font-face { font-family: "Carter One"; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: "Carter One", "Trebuchet MS", sans-serif; --h1: 5.8vw; --bar: #1d6b52; --bar-ink: #ffe6a7; --panel: #fff; --ink: #3b1608; --head: #b8390e; --btn: #f3dcc3; --btn-ink: #3b1608; --go: #e4572e; --go-ink: #fff; --sky: #ffb868; --round: 14px 4px; }
+#name { font-size: 20px; } #msg { min-height: 2.7em; }
+#goals { display: flex; flex-wrap: wrap; gap: 6px; }
+#goals p { flex: 1 1 30%; min-width: 96px; padding: 5px 8px; background: #fbeedd; border-radius: 14px 4px; font-size: 15px; line-height: 1.25; text-align: center; }
+#goals b { display: block; font-size: 19px; } #goals .ok { background: #bfe8b0; }
+@media (orientation: landscape) and (max-height: 560px) { #goals p { padding: 2px 6px; font-size: 13px; } #goals b { font-size: 16px; } }
+@media (max-width: 380px) and (max-height: 620px) { #goals { gap: 4px; } #goals p { min-width: 80px; padding: 2px 4px; font-size: 13px; line-height: 1.2; } #goals b { font-size: 15px; } }

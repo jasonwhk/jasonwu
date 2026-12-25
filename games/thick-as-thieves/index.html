@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Thick as Thieves</title>
+    <meta name="claude:search" content="A physics puzzle game about quantum entanglement. Two lemur thieves are questioned in separate rooms by a bulldog inspector and answer with entangled pocket watches. The player sets the angles, writes shared plans, finds that no plan can win more than 75 percent, beats that limit with entanglement (Bell's theorem, the CHSH game), closes the signalling loophole, learns why it can't send messages, and makes a quantum secret code. 18 levels and a free practice room. Works on phones.">
+    <meta name="description" content="Two lemurs, two rooms, one inspector. Answer his questions with entangled watches in 18 levels about Bell’s test, secret codes and why nothing beats light.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17120f">
+    <link rel="preload" href="skranji.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Thick as Thieves</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <section class="room" id="fingers" aria-label="Fingers’ room"></section>
+      <section class="room" id="toes" aria-label="Toes’ room"></section>
+      <div id="gap" aria-live="off"></div>
+      <div id="verdict" aria-hidden="true"></div>
+      <svg id="dog" viewBox="0 0 120 118" aria-hidden="true"></svg>
+    </main>
+    <footer>
+      <div id="text">
+        <h2><span id="name"></span><small id="want"></small></h2>
+        <p id="msg" role="status"></p>
+      </div>
+      <div id="tabs" role="group" aria-label="Pairs"></div>
+      <div id="board"></div>
+      <div id="act"></div>
+      <div id="tools">
+        <button id="levelsB">Levels</button><button id="reset">Restart</button><button id="hint">Hint</button><button id="helpB">Help</button>
+      </div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to play</h2>
+      <ul>
+        <li><b>Turn a hand</b> by dragging it. Keep your finger down and move away from the watch to turn it more finely.</li>
+        <li><b>Ask</b> sends the inspector in with a thousand questions or more. Tap the rooms to skip ahead.</li>
+        <li><b>Plans</b> are lists of answers. Tap a YES or NO to change it.</li>
+        <li><b>The score</b> wobbles a little from run to run, because every single answer is left to chance.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>The watches stand for detectors in a lab. Each one catches a particle of light and tests it with a filter turned to the angle of the hand. The two particles were made together, as an entangled pair. The game uses the same odds that physicists measure.</p>
+      <p>The answers are not in the particles beforehand, at least not as a plan that each one carries by itself. That is what Bell’s test rules out. It takes for granted that the questions are picked freely, and that nothing travels faster than light.</p>
+      <p>Nobody has found a message going between the two. All that can be said is that they act as one thing, however far apart they are, until one of them is tested. After that the link is used up.</p>
+      <p>Pocket watches can’t really do this. Real pairs are easily disturbed, so labs lose many of them on the way.</p>
+      <p class="keys">Keyboard: Tab picks a hand, the arrow keys turn it, and Shift turns it faster.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+/* The plan is one solution. Views and number of blocks are taken from it, and every other building that fits counts too. most / least: test.mjs checks the claim. */
+export const LEVELS = [
+  { t: 'House rules', plan: ['00', '21'], say: 'Tap a square of the plan to stack blocks. Each giraffe wants to see exactly the picture on its card.', why: 'The front shows a tower of 2 and one of 1. From the side they hide behind each other, so you only see the taller one.' },
+  { t: 'Four corners', plan: ['22', '22'], most: 1, say: 'Two views like a square, and 8 blocks. What is it?', why: 'A cube: 2 × 2 × 2 = 8 blocks. Volume counts blocks, just as area counts squares.' },
+  { t: 'Half a cube', plan: ['20', '02'], least: 1, say: 'The same views as before, but only 4 blocks.', why: 'Views don’t tell everything. Two towers on a diagonal look the same from both sides as a full cube.' },
+  { t: 'Steps', plan: ['100', '020', '003'], least: 1, say: 'A staircase from the front and from the side.', why: 'Every tower serves both giraffes, so 1 + 2 + 3 = 6 blocks are enough.' },
+  { t: 'More steps', plan: ['111', '122', '123'], most: 1, say: 'The same two staircases, but use as many blocks as possible.', why: 'Each square can be as high as the lower of its two views. That gives 5 ones, 3 twos and a three: 14.' },
+  { t: 'Shoebox', plan: ['222', '222', '000'], most: 1, say: 'A box from every side.', why: '3 long, 2 wide, 2 high: 3 × 2 × 2 = 12. That is how you get the volume of any box.' },
+  { t: 'One tall one', plan: ['111', '141', '111'], most: 1, say: 'One tower and a lot of flat land.', why: 'The bottom layer has 9 blocks and the tower adds 3. Counting in layers is often quicker than counting towers.' },
+  { t: 'Watch the puddle', plan: ['o30', '3oo', '0o2'], say: 'Nothing can stand in water.', why: 'The puddles leave few places. The front needs a 3 on the left, and only one dry square there can also be seen from the side as a 3.' },
+  { t: 'Ring', plan: ['222', '2o2', '222'], most: 1, say: 'A courtyard with water in the middle.', why: 'A full box would have 3 × 3 × 2 = 18 blocks. The hole takes 2 away: volumes can be subtracted.' },
+  { t: 'Pyramid scheme', plan: ['111', '131', '111'], most: 1, top: 3, say: 'It has a point on top and 11 blocks.', why: '9 blocks at the bottom, then 1 and 1 on top. From above it would just look like a square.' },
+  { t: 'Moving in', plan: ['0000', '0300', '0020', '1004'], say: 'A bigger plot, and the giraffes disagree about the order.', why: 'Match the towers: a tower that is 4 high from the front has to be the one that is 4 high from the side.' },
+  { t: 'Nothing wasted', plan: ['4000', '0300', '0020', '0001'], least: 1, say: 'Use as few blocks as you can: 10.', why: '1 + 2 + 3 + 4 = 10. The front view alone already needs that many, so less is impossible.' },
+  { t: 'Everything counts', plan: ['4321', '3321', '2221', '1111'], most: 1, say: 'Same views, but this time as full as it goes.', why: '1 × 4 + 3 × 3 + 5 × 2 + 7 × 1 = 30. The odd numbers 1, 3, 5, 7 count the squares of each height.' },
+  { t: 'Double booking', plan: ['300', '030', '002'], least: 1, say: 'Two towers of 3 and one of 2.', why: 'Two different squares are needed for the two 3s, or one column would stay too low.' },
+  { t: 'One for two', plan: ['2oo', '2oo', '222'], most: 1, say: 'An L with the sea behind it.', why: '5 squares times height 2 makes 10. For any straight building: volume = ground area × height.' },
+  { t: 'Uneven', plan: ['040', '020', '412'], say: 'Two towers of 4 to start with, and 13 blocks in total.', why: 'First place what the views demand, then hide the remaining blocks behind something taller.' },
+  { t: 'Big cube', plan: ['4444', '4444', '4444', '4444'], most: 1, say: 'How many blocks fit into a cube with side 4?', why: '4 × 4 × 4 = 64. Twice the side of a 2 by 2 by 2 cube, and 8 times the blocks.' },
+  { t: 'Hollow promise', plan: ['4000', '0400', '0040', '0004'], least: 1, say: 'It looks exactly like the big cube from both sides. With 16 blocks.', why: '16 instead of 64, a quarter. Architects draw at least three views, and this is why.' },
+  { t: 'Harbour', plan: ['3oo1', '3300', 'o3o0', '00o4'], say: 'Mind the water. 17 blocks.', why: 'Look for the views with only one possible place first. That is how most logic puzzles open up.' },
+  { t: 'Tall order', plan: ['1210', '0o31', '4o00', '13o2'], say: 'The last order: 18 blocks, lots of water and two very picky giraffes.', why: 'You turned two flat pictures back into a solid thing. Scanners in hospitals do it with hundreds of views.' },
+];

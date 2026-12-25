@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Piece of Cake</title>
+    <meta name="claude:search" content="An arcade coast road racer in the spirit of OutRun, for phones and keyboards. Drive a tiny car with a five-tier wedding cake on the roof along a winding, hilly road, dodge traffic, reach checkpoints before the clock runs out and pick left or right at every fork. Ten places and four weddings: a lighthouse, a boat, a castle and a snowy chalet.">
+    <meta name="description" content="Race a wedding cake along the coast on the roof of a very small car. Ten places, forks in the road and four weddings.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#12343b">
+    <link rel="preload" href="molle.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="overlock-black.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="menu">
+    <header>
+      <a href="/games/">Games</a>
+      <p id="time" aria-label="Seconds left"></p>
+      <button id="pause" hidden>Pause</button>
+      <div id="way" aria-hidden="true"><i></i></div>
+    </header>
+    <main>
+      <canvas id="view" role="img" aria-label="A small green car with a wedding cake on its roof, driving along a winding road"></canvas>
+      <h1 id="title">Piece of Cake</h1>
+      <div id="fork" hidden><span id="goleft"></span><span id="goright"></span></div>
+      <p id="call" role="status"><b></b><span></span></p>
+      <p id="plus" aria-hidden="true"></p>
+    </main>
+    <div id="dash">
+      <div id="wheel" aria-label="Steering wheel. Slide your thumb left or right.">
+        <svg viewBox="-70 -70 140 140" aria-hidden="true"><g id="rim"><circle r="56" fill="none" stroke="#12343b" stroke-width="15"/><circle r="56" fill="none" stroke="#fff3dc" stroke-width="10"/><path d="M-52 4Q0-14 52 4M0 0V52" fill="none" stroke="#dfe6e4" stroke-width="8"/><circle r="17" fill="#d7264f"/><path d="M-8 6V0h16v6zM-5-1v-5H5v5z" fill="#fff3dc"/></g></svg>
+      </div>
+      <div id="dial">
+        <svg viewBox="0 0 120 74" aria-hidden="true"><path d="M8 68a52 52 0 0 1 104 0z" fill="#fff3dc" stroke="#12343b" stroke-width="4"/><path id="marks" fill="none" stroke="#12343b" stroke-width="3"/><path d="M99 45a44 44 0 0 1 5 20" fill="none" stroke="#d7264f" stroke-width="5"/><path id="needle" d="M57 66L60 22l3 44z" fill="#d7264f"/><circle cx="60" cy="66" r="6" fill="#12343b"/></svg>
+        <p id="speed"></p><p id="score" aria-label="Score"></p>
+      </div>
+      <button id="brake">Brake</button>
+    </div>
+    <section id="card" aria-labelledby="head">
+      <h2 id="head" tabindex="-1"></h2>
+      <p id="text"></p>
+      <svg id="map" viewBox="0 0 330 116" role="img"></svg>
+      <p id="keys"></p>
+      <button id="go">Drive</button>
+      <div class="row"><button id="sound"></button><button id="quit" hidden>End this trip</button></div>
+    </section>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

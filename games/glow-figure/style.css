@@ -1,0 +1,4 @@
+@font-face { font-family: Lemon; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Lemon, Georgia, serif; --h1: 5.6vw; --bar: #101b3d; --bar-ink: #e9ff70; --panel: #1b2a5c; --ink: #f3f6ff; --head: #e9ff70; --btn: #35488f; --btn-ink: #fff; --go: #e9ff70; --go-ink: #17240a; --sky: #14204a; --round: 23px; }
+#name { font-size: 18px; line-height: 1.35; }
+#check { width: 100%; min-height: 50px; font-size: 20px; } #controls:empty { display: none; }
