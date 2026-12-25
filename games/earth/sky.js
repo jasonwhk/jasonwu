@@ -14,7 +14,7 @@ const ZERO={cl:0,ra:0,sn:0,fo:0,th:0,wi:.15};
 // WMO weather codes: words, rain, snow, fog, thunder
 const WMO={0:['clear'],1:['mostly clear'],2:['partly cloudy'],3:['overcast'],45:['fog',0,0,.8],48:['freezing fog',0,0,.8],51:['light drizzle',.16],53:['drizzle',.26],55:['heavy drizzle',.38],56:['freezing drizzle',.2],57:['freezing drizzle',.35],61:['light rain',.4],63:['rain',.65],65:['heavy rain',1],66:['freezing rain',.35],67:['freezing rain',.7],71:['light snow',0,.35],73:['snow',0,.65],75:['heavy snow',0,1],77:['snow grains',0,.3],80:['light showers',.4],81:['showers',.65],82:['heavy showers',1],85:['snow showers',0,.45],86:['heavy snow showers',0,.95],95:['thunderstorm',.75,0,0,1],96:['thunderstorm with hail',.9,0,0,1],99:['thunderstorm with hail',1,0,0,1]};
 // fixed times: height of the sun in degrees and its compass direction
-const FIXED={dawn:[8,100],day:[48,205],dusk:[6.03,258.2],night:[-19,300]};
+const FIXED={dawn:[8,100],day:[31,222],dusk:[6.03,258.2],night:[-19,300]};
 const MONTH={spring:4.5,summer:7.5,autumn:10.75,winter:1.6};
 
 // the sun for a place (degrees) and a moment (ms): height and direction in degrees
@@ -28,8 +28,8 @@ const K=[
  key(-13,{top:C('#070a22',.6),mid:C('#1a1646',.65),low:C('#5a2c6a',.5),glow:.05,night:1,fog:C('#2a1840',.5),fd:.0013,sun:C('#8fa4ff'),si:.45,hem:C('#7a74d8'),gnd:C('#3a2440'),hi:.7,ex:1.75,k:1,env:1.7,cb:C('#0d0b1a'),cs:C('#0d0b1a')}),
  key(-4,{top:C('#1b2360',.6),mid:C('#7d4488',.62),low:C('#ff8660',.72),glow:.5,night:.55,fog:C('#7a4668',.5),fd:.001,sun:C('#ffa08a'),si:.12,hem:C('#b487cc'),gnd:C('#4a3258'),hi:.85,ex:1.42,k:.7,env:1.4,cb:C('#4a2a55'),cs:C('#ff7a5c',.8)}),
  key(6,{top:C('#3d4aa6',.62),mid:C('#ff6d93',.8),low:C('#ffa55c',1.15),glow:1,night:0,fog:C('#e08088',.62),fd:.0008,sun:C('#ff9a55'),si:5.2,hem:C('#ff9fb8'),gnd:C('#5a4a78'),hi:.75,ex:1.08,k:0,env:1.05,cb:[.95,.3,.42],cs:[1.7,.72,.3]}),
- key(17,{top:C('#3f6cc4',.62),mid:C('#c5bfe0',.8),low:C('#ffe3b8',1.02),glow:.6,night:0,fog:C('#dcc3bc',.62),fd:.0007,sun:C('#ffd3a0'),si:5.2,hem:C('#e6d2ea'),gnd:C('#625862'),hi:.9,ex:1,k:-.3,env:1.05,cb:[.86,.7,.76],cs:[1.5,1.2,.95]}),
- key(38,{top:C('#2f6fd0',.62),mid:C('#8fc0ee',.85),low:C('#dcecf5'),glow:.35,night:0,fog:C('#b9d2e6',.62),fd:.0007,sun:C('#fff1da'),si:5.4,hem:C('#bcd8ff'),gnd:C('#6a6458'),hi:1,ex:.95,k:-.55,env:1.05,cb:[.8,.86,.95],cs:[1.35,1.33,1.3]})];
+ key(17,{top:C('#3f6cc4',.62),mid:C('#c5bfe0',.8),low:C('#ffe3b8',1.02),glow:.6,night:0,fog:C('#d8cabb',.62),fd:.0007,sun:C('#ffd9ae'),si:6,hem:C('#dcd2d6'),gnd:C('#7a6f64'),hi:1.05,ex:1,k:-.3,env:.95,cb:[.86,.7,.76],cs:[1.5,1.2,.95]}),
+ key(38,{top:C('#2f6fd0',.62),mid:C('#a9c4dc',.9),low:C('#e6ebea'),glow:.35,night:0,fog:C('#b9d2e6',.62),fd:.0007,sun:C('#fff0d8'),si:6.1,hem:C('#cfd6df'),gnd:C('#7c7466'),hi:1.05,ex:.95,k:-.55,env:.92,cb:[.8,.86,.95],cs:[1.35,1.33,1.3]})];
 const DAWN={top:C('#5a6fc4',.6),mid:C('#f3b7c0',.8),low:C('#ffd9a0'),glow:.8,fog:C('#e6bfae',.62),fd:.0007,sun:C('#ffc890'),si:4.8,hem:C('#ffd3cf'),gnd:C('#6a6458'),hi:.85,ex:1.02,cb:[.98,.62,.62],cs:[1.7,1.05,.6]};
 const mixO=(a,b,t,o={})=>{for(const k in b){const x=a[k],y=b[k];o[k]=Array.isArray(y)?y.map((v,i)=>lerp(x[i],v,t)):lerp(x,y,t);}return o;};
 const lum=c=>.21*c[0]+.72*c[1]+.07*c[2],grey=(c,g,t)=>{c[0]=lerp(c[0],g*.95,t);c[1]=lerp(c[1],g,t);c[2]=lerp(c[2],g*1.07,t);},mul=(c,k)=>{c[0]*=k;c[1]*=k;c[2]*=k;};
@@ -37,7 +37,7 @@ export function palette(el,am,p){let i=0;while(i<K.length-2&&el>K[i+1].el)i++;co
  const w=am*ss(-6,5,el)*(1-ss(14,34,el));if(w>0)mixO(o,DAWN,w,o);
  // a lid of clouds takes the colour out and spreads the light
  const c=ss(.3,1,p.cl),dark=(1-.34*p.ra)*(1-.28*p.th)*(1-.1*p.sn),g=max(lum(o.mid)*.92*dark,.032*o.night);grey(o.low,g*1.12,c*.88);grey(o.mid,g,c*.93);grey(o.top,g*.8,c*.95);grey(o.fog,lerp(lum(o.fog),g*.8,.5)*dark,c*.85);grey(o.cb,g*.72,c);grey(o.cs,g*1.05,c*.92);grey(o.hem,lum(o.hem),c*.8);if(o.night){const n=c*o.night;for(const q of[o.low,o.mid,o.top,o.fog]){q[0]*=1+.22*n;q[2]*=1+.35*n;}}
- o.lit=1-.95*c;o.si*=o.lit;o.glow*=1-c;o.hi*=1+c*(.42*dark+.45*o.night);o.env*=1+c*(.1+.2*o.night);o.ex*=1+.1*c;o.k=max(o.k,lerp(o.k,.12+.5*(p.ra+p.th+p.sn+p.fo)/2,c));
+ o.sunny=ss(5,16,el);o.lit=1-.95*c;o.si*=o.lit;o.glow*=1-c;o.hi*=1+c*(.42*dark+.45*o.night);o.env*=1+c*(.1+.2*o.night);o.ex*=1+.1*c;o.k=max(o.k,lerp(o.k,.12+.5*(p.ra+p.th+p.sn+p.fo)/2,c));
  const f=p.fo**1.4;o.fd=lerp(o.fd+.0006*c,.0155,f);if(f>.01){const h=lerp(lum(o.fog),lum(o.low)*.8,.6);grey(o.fog,h,f*.8);mixO(o.low,o.fog,f,o.low);mixO(o.mid,o.fog,f*.95,o.mid);mixO(o.top,o.fog,f*.75,o.top);o.si*=1-.75*f;o.lit*=1-.8*f;o.glow*=1-.8*f;}
  return o;}
 
