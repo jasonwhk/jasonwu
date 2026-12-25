@@ -5,7 +5,7 @@
     const slug = a.pathname.split("/")[2];
     // Suggested starting ages and difficulty, based on the opening levels.
     const easy =
-      "flow dice rocket snake two-by-two birds-on-a-wire secret-knock snowfall-piano hum-the-dragon rain-check long-dog sweet-revenge cute-as-a-button ducks-in-a-row counting-sheep cold-shoulder lightbloom going-down saucer-serenade".split(
+      "flow dice rocket snake two-by-two birds-on-a-wire secret-knock snowfall-piano hum-the-dragon rain-check long-dog sweet-revenge cute-as-a-button ducks-in-a-row counting-sheep cold-shoulder lightbloom going-down saucer-serenade goat-in-a-coat".split(
         " ",
       );
     const hard =
@@ -20,6 +20,8 @@
     const age =
       slug === "doomish"
         ? 13
+        : slug === "goat-in-a-coat"
+        ? 3
         : level === "Easy"
           ? 6
           : level === "Hard"
