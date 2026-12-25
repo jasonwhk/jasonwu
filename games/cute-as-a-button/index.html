@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cute as a Button</title>
+    <meta name="claude:search" content="A match three game in the spirit of Bejeweled, played with buttons in a spider's tailor shop. Swap neighbours to line up three, mend holes in clothes for a hedgehog, a giraffe and an emperor penguin, and set off zips, pincushions and spools. 30 levels plus an endless one, for phone and desktop.">
+    <meta name="description" content="Swap buttons to line up three and mend clothes with Webster, a spider and tailor. Zips, pincushions, moths and thimbles. 30 levels and an endless one.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#8fe3cf">
+    <link rel="preload" href="lily-script.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Cute as a Button</h1>
+      <button id="menuB">Menu</button>
+    </header>
+    <main id="stage">
+      <canvas id="view" tabindex="0" role="application" aria-label="A piece of cloth covered in buttons. Arrow keys move, space picks up a button, then an arrow key swaps it."></canvas>
+      <div id="end" role="alertdialog" aria-labelledby="endT" aria-describedby="endP" hidden>
+        <h2 id="endT"></h2>
+        <div id="endS"></div>
+        <p id="endP"></p>
+        <div class="two"><button id="again">Again</button><button id="next"></button></div>
+      </div>
+    </main>
+    <footer><b id="name"></b> <span id="say" aria-live="polite"></span></footer>
+
+    <dialog id="menu" aria-labelledby="menuT">
+      <h2 id="menuT" tabindex="-1" autofocus>Customers</h2>
+      <div id="list"></div>
+      <button id="endless"></button>
+      <div class="two"><button id="restart">Start over</button><button id="sound"></button></div>
+      <h3>How to play</h3>
+      <p>Swipe a button towards its neighbour to swap them. Three or more alike in a row come off, the rest fall down, and new ones drop in. Every swap costs a centimetre of tape. Finish the job before the tape runs out.</p>
+      <ul id="who">
+        <li data-k="h"><b>Zip.</b> Line up four. It clears a whole row or column.</li>
+        <li data-k="b"><b>Pincushion.</b> Make an L or a T. It bursts everything around it.</li>
+        <li data-k="o"><b>Spool.</b> Line up five. Swap it with any button to take all of that kind.</li>
+        <li data-k="1"><b>Hole.</b> Take a button off it to mend it. Dark ones need two.</li>
+        <li data-k="x"><b>Sewn on.</b> It stays put. Match it once to cut the thread.</li>
+        <li data-k="k"><b>Knot.</b> Match right beside it.</li>
+        <li data-k="m"><b>Moth.</b> Match right beside it, or it moves on and leaves a hole.</li>
+        <li data-k="c"><b>Thimble.</b> Clear the way so it falls off the bottom.</li>
+      </ul>
+      <p>Swap two zips, pincushions or spools with each other for something bigger.</p>
+      <p class="keys">Keyboard: arrow keys move, space picks up, then an arrow key swaps. H shows a move.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
