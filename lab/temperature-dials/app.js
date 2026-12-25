@@ -1,7 +1,6 @@
 /* Temperature Conversion Rolling Dials (°C ⇄ °F)
  * - Vanilla HTML/CSS/JS (no deps)
  * - Scroll-snap wheel picker behavior
- * - Debounced “scroll end” syncing to avoid feedback loops
  */
 
 (() => {
@@ -11,11 +10,6 @@
 
   const F_STEP = 1;
   const SCROLL_END_DEBOUNCE_MS = 120;
-  const SYNC_RELEASE_MS = 260;
-
-  const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-  const smoothBehavior = prefersReducedMotion ? "auto" : "smooth";
-
   const cDial = document.getElementById("cDial");
   const fDial = document.getElementById("fDial");
   const cList = document.getElementById("cList");
@@ -62,14 +56,6 @@
   const fmtF = (f) => `${Math.round(f)}°F`;
 
   // --- Index/value mapping ---
-  function cIndexToValue(index) {
-    return cValues[clamp(index, 0, cValues.length - 1)];
-  }
-
-  function fIndexToValue(index) {
-    return fValues[clamp(index, 0, fValues.length - 1)];
-  }
-
   function cValueToIndex(value) {
     const rounded = roundToStep(value, C_STEP);
     return clamp(Math.round((rounded - C_MIN) / C_STEP), 0, cValues.length - 1);
@@ -134,144 +120,78 @@
     if (items[nextIndex]) items[nextIndex].classList.add("is-selected");
   }
 
-  // --- Sync engine ---
-  let activeSource = "c"; // 'c' or 'f'
-  let syncingDial = null; // 'c' or 'f' while programmatically scrolling
-  const ignoreNextScroll = { c: false, f: false }; // suppress a single scroll event after snap-to-center
-  const timers = { c: null, f: null };
+  const cInput = document.getElementById("cInput");
+  const fInput = document.getElementById("fInput");
+  const hint = document.getElementById("hint");
+  const highlight = document.querySelector(".center-highlight");
+  const defaultHint = "Results show up to 4 decimal places. Dials show the nearest step.";
+  const format = (value) => String(Number(value.toFixed(4)));
+  let selectedC;
+  let selectedF;
+  let timer;
 
-  let selectedCIndex = cValueToIndex(20.0);
-  let selectedFIndex = fValueToIndex(68);
+  function convert(source, value, typed = false) {
+    clearTimeout(timer);
+    const c = source === "c" ? value : fToC(value);
+    const f = source === "f" ? value : cToF(value);
+    const valid = Number.isFinite(c) && Number.isFinite(f);
+    if (!typed || source !== "c") cInput.value = valid ? format(c) : "";
+    if (!typed || source !== "f") fInput.value = valid ? format(f) : "";
 
-  function announce(cIndex, fIndex) {
-    const c = fmtC(cIndexToValue(cIndex));
-    const f = fmtF(fIndexToValue(fIndex));
-    if (liveRegion) liveRegion.textContent = `${c} equals ${f}`;
+    const field = source === "c" ? cInput : fInput;
+    const invalid = !valid && field.value !== "";
+    cInput.setAttribute("aria-invalid", invalid && source === "c");
+    fInput.setAttribute("aria-invalid", invalid && source === "f");
+    const inRange = valid && c >= C_MIN && c <= C_MAX;
+    hint.textContent = !valid
+      ? (invalid ? "Enter a valid temperature." : "Type a number or select a dial value.")
+      : inRange ? defaultHint : "Outside the dial range. Use the values above.";
+    liveRegion.textContent = valid
+      ? (source === "c" ? fInput.value + " °F" : cInput.value + " °C")
+      : hint.textContent;
+
+    highlight.hidden = !inRange;
+    const nextC = valid ? cValueToIndex(c) : selectedC;
+    const nextF = valid ? fValueToIndex(f) : selectedF;
+    setSelected(cItems, selectedC, inRange ? nextC : null);
+    setSelected(fItems, selectedF, inRange ? nextF : null);
+    selectedC = nextC;
+    selectedF = nextF;
+    centerDials();
   }
 
-  function snapAndMark(dialName, index) {
-    if (dialName === "c") {
-      ignoreNextScroll.c = true;
-      scrollToIndex(cDial, index, "auto");
-      setSelected(cItems, selectedCIndex, index);
-      selectedCIndex = index;
-    } else {
-      ignoreNextScroll.f = true;
-      scrollToIndex(fDial, index, "auto");
-      setSelected(fItems, selectedFIndex, index);
-      selectedFIndex = index;
-    }
+  function centerDials() {
+    scrollToIndex(cDial, selectedC);
+    scrollToIndex(fDial, selectedF);
   }
 
-  function syncOtherFrom(dialName, sourceIndex) {
-    if (dialName === "c") {
-      const c = cIndexToValue(sourceIndex);
-      const f = clamp(roundToStep(cToF(c), F_STEP), F_MIN, F_MAX);
-      const fIndex = fValueToIndex(f);
-
-      syncingDial = "f";
-      window.clearTimeout(timers.f);
-      scrollToIndex(fDial, fIndex, smoothBehavior);
-      window.setTimeout(() => {
-        syncingDial = null;
-        snapAndMark("f", fIndex);
-        announce(sourceIndex, fIndex);
-      }, SYNC_RELEASE_MS);
-    } else {
-      const f = fIndexToValue(sourceIndex);
-      const c = clamp(roundToStep(fToC(f), C_STEP), C_MIN, C_MAX);
-      const cIndex = cValueToIndex(c);
-
-      syncingDial = "c";
-      window.clearTimeout(timers.c);
-      scrollToIndex(cDial, cIndex, smoothBehavior);
-      window.setTimeout(() => {
-        syncingDial = null;
-        snapAndMark("c", cIndex);
-        announce(cIndex, sourceIndex);
-      }, SYNC_RELEASE_MS);
-    }
-  }
-
-  function onScrollEnd(dialName) {
-    const dialEl = dialName === "c" ? cDial : fDial;
-    const maxIndex = dialName === "c" ? cValues.length - 1 : fValues.length - 1;
-    const index = getCenteredIndex(dialEl, maxIndex);
-
-    // Ensure the source dial itself is perfectly centered after scrolling stops.
-    snapAndMark(dialName, index);
-    syncOtherFrom(dialName, index);
-  }
-
-  function onDialScroll(dialName) {
-    if (syncingDial === dialName) return;
-    if (ignoreNextScroll[dialName]) {
-      ignoreNextScroll[dialName] = false;
-      return;
-    }
-
-    activeSource = dialName;
-    window.clearTimeout(timers[dialName]);
-    timers[dialName] = window.setTimeout(() => onScrollEnd(dialName), SCROLL_END_DEBOUNCE_MS);
-  }
-
-  // --- Input source detection (helps when scroll events happen without pointerdown) ---
-  function bindSourceDetection(dialEl, dialName) {
-    const setActive = () => {
-      activeSource = dialName;
-    };
-    dialEl.addEventListener("pointerdown", setActive, { passive: true });
-    dialEl.addEventListener("touchstart", setActive, { passive: true });
-    dialEl.addEventListener("wheel", setActive, { passive: true });
-  }
-
-  bindSourceDetection(cDial, "c");
-  bindSourceDetection(fDial, "f");
-
-  cDial.addEventListener("scroll", () => onDialScroll("c"), { passive: true });
-  fDial.addEventListener("scroll", () => onDialScroll("f"), { passive: true });
-
-  // Click-to-select (optional nicety)
-  function bindClickSelect(listEl, dialName) {
-    listEl.addEventListener("click", (event) => {
-      const item = event.target?.closest?.(".dial-item");
-      if (!item) return;
-
-      const index = Number(item.dataset.index);
-      if (!Number.isFinite(index)) return;
-
-      activeSource = dialName;
-      snapAndMark(dialName, index);
-      syncOtherFrom(dialName, index);
+  function bind(source, field, dial, list, values) {
+    field.addEventListener("input", () => {
+      const raw = field.value.trim().replace(",", ".");
+      const value = /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw) ? Number(raw) : NaN;
+      convert(source, value, true);
     });
+
+    list.addEventListener("click", (event) => {
+      const item = event.target.closest(".dial-item");
+      if (item) convert(source, Number(item.dataset.value));
+    });
+
+    dial.addEventListener("scroll", () => {
+      const index = getCenteredIndex(dial, values.length - 1);
+      const selected = source === "c" ? selectedC : selectedF;
+      // Programmatic centering must never round a typed value back to a dial step.
+      if (index === selected) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const settled = getCenteredIndex(dial, values.length - 1);
+        if (settled !== selected) convert(source, values[settled]);
+      }, SCROLL_END_DEBOUNCE_MS);
+    }, { passive: true });
   }
 
-  bindClickSelect(cList, "c");
-  bindClickSelect(fList, "f");
-
-  // Initial state: 20.0°C and 68°F (synced).
-  function setInitial() {
-    scrollToIndex(cDial, selectedCIndex, "auto");
-    scrollToIndex(fDial, selectedFIndex, "auto");
-    setSelected(cItems, null, selectedCIndex);
-    setSelected(fItems, null, selectedFIndex);
-    announce(selectedCIndex, selectedFIndex);
-  }
-
-  // Keep the selected value centered after resizes (mobile rotation, etc.)
-  let resizeTimer = null;
-  window.addEventListener("resize", () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      if (activeSource === "c") {
-        scrollToIndex(cDial, selectedCIndex, "auto");
-        scrollToIndex(fDial, selectedFIndex, "auto");
-      } else {
-        scrollToIndex(fDial, selectedFIndex, "auto");
-        scrollToIndex(cDial, selectedCIndex, "auto");
-      }
-    }, 80);
-  });
-
-  setInitial();
+  bind("c", cInput, cDial, cList, cValues);
+  bind("f", fInput, fDial, fList, fValues);
+  window.addEventListener("resize", centerDials);
+  convert("c", 20);
 })();

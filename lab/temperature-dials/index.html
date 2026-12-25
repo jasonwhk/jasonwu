@@ -10,32 +10,33 @@
     <main class="app">
       <header class="header">
         <h1 class="title">Temperature Converter</h1>
-        <p class="subtitle">Scroll either dial to convert (°C ⇄ °F)</p>
+        <p class="subtitle">Type a temperature or scroll either dial.</p>
       </header>
 
       <section class="picker-shell" aria-label="Temperature conversion dials">
+        <label class="entry">Celsius
+          <span><input aria-label="Celsius" id="cInput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint" />°C</span>
+        </label>
+        <label class="entry">Fahrenheit
+          <span><input aria-label="Fahrenheit" id="fInput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint" />°F</span>
+        </label>
         <div class="center-highlight" aria-hidden="true"></div>
 
-        <div class="dial-block">
-          <div class="dial-label" aria-hidden="true">°C</div>
-          <div id="cDial" class="dial" aria-label="Celsius dial">
-            <div class="dial-spacer" aria-hidden="true"></div>
-            <ul id="cList" class="dial-list" aria-hidden="true"></ul>
-            <div class="dial-spacer" aria-hidden="true"></div>
-          </div>
+        <div id="cDial" class="dial" aria-label="Celsius dial">
+          <div class="dial-spacer" aria-hidden="true"></div>
+          <ul id="cList" class="dial-list" aria-hidden="true"></ul>
+          <div class="dial-spacer" aria-hidden="true"></div>
         </div>
 
-        <div class="dial-block">
-          <div class="dial-label" aria-hidden="true">°F</div>
-          <div id="fDial" class="dial" aria-label="Fahrenheit dial">
-            <div class="dial-spacer" aria-hidden="true"></div>
-            <ul id="fList" class="dial-list" aria-hidden="true"></ul>
-            <div class="dial-spacer" aria-hidden="true"></div>
-          </div>
+        <div id="fDial" class="dial" aria-label="Fahrenheit dial">
+          <div class="dial-spacer" aria-hidden="true"></div>
+          <ul id="fList" class="dial-list" aria-hidden="true"></ul>
+          <div class="dial-spacer" aria-hidden="true"></div>
         </div>
       </section>
 
       <footer class="footer">
+        <p id="hint"></p>
         <div class="sr-only" aria-live="polite" id="liveRegion"></div>
       </footer>
     </main>
