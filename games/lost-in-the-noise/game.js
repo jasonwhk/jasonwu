@@ -160,6 +160,70 @@ const noise = Array.from({ length: rows }, () =>
 );
 const beam = (offset, width) => Math.exp(-0.5 * (offset / width) ** 2);
 const pulse = (t, p) => beam(t - Math.round(t / p) * p, 1.35);
+// Ink on chart paper: the stronger the signal, the darker the print.
+const inks = [
+  [255, 253, 248],
+  [214, 196, 236],
+  [140, 92, 190],
+  [47, 18, 56],
+];
+function ink(v) {
+  const x = Math.max(0, Math.min(2.999, (v + 0.12) * 2.5));
+  const n = Math.floor(x);
+  return inks[n].map((c, i) => c + (inks[n + 1][i] - c) * (x - n));
+}
+function sheet(id) {
+  const el = $(id);
+  const w = Math.round(el.clientWidth * devicePixelRatio);
+  const h = Math.round(el.clientHeight * devicePixelRatio);
+  if (el.width !== w || el.height !== h) [el.width, el.height] = [w, h];
+  const ctx = el.getContext("2d");
+  ctx.clearRect(0, 0, w, h);
+  return [ctx, w, h, devicePixelRatio];
+}
+let printed;
+const buffer = document.createElement("canvas");
+buffer.width = N;
+buffer.height = rows;
+function chart(image) {
+  printed = image;
+  const s = settings;
+  buffer.getContext("2d").putImageData(image, 0, 0);
+  const [ctx, w, h, px] = sheet("water");
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(buffer, 0, 0, w, h);
+  // The notch filter is a strip of pink tape over the blocked band.
+  if (s.rfi > 380) {
+    const top = Math.max(0, ((800 - s.rfi) / 10 - 1) * (h / rows));
+    const tall = Math.min(h, ((800 - s.rfi) / 10 + 2) * (h / rows)) - top;
+    ctx.fillStyle = "#ff8fa8";
+    ctx.fillRect(0, top, w, tall);
+    ctx.fillStyle = "#ffb3c3";
+    for (let x = 0; x < w; x += 18 * px) ctx.fillRect(x, top, 7 * px, tall);
+  }
+  const [line, , low] = sheet("profile");
+  line.fillStyle = "#bfe3cd";
+  for (let i = 0; i <= 32; i++)
+    line.fillRect((i * (w - px)) / 32, 0, i % 4 ? px / 2 : px, low);
+  for (let i = 1; i <= 4; i++) line.fillRect(0, (i * low) / 4 - px, w, px / 2);
+  line.beginPath();
+  trace.forEach((v, i) =>
+    line.lineTo(((i + 0.5) * w) / trace.length, low * (0.84 - v * 0.7)),
+  );
+  line.strokeStyle = "#2f1238";
+  line.lineWidth = 2.2 * px;
+  line.lineJoin = "round";
+  line.stroke();
+  if (target.burst)
+    for (const [plot, tall] of [
+      [ctx, h],
+      [line, low],
+    ]) {
+      plot.fillStyle = "#ff3d5a";
+      plot.fillRect(((s.burst + 0.5) * w) / N - 1.5 * px, 0, 3 * px, tall);
+    }
+}
+new ResizeObserver(() => printed && chart(printed)).observe($("water"));
 function observe() {
   const s = settings,
     t = target;
@@ -167,8 +231,7 @@ function observe() {
   const turn = s.period || N;
   const sum = new Float32Array(turn),
     hits = new Uint16Array(turn);
-  const ctx = $("water").getContext("2d");
-  const image = ctx.createImageData(N, rows);
+  const image = new ImageData(N, rows);
   for (let y = 0; y < rows; y++) {
     const freq = 800 - y * 10;
     // Cold plasma delay relative to 800 MHz, in 10 ms samples.
@@ -193,44 +256,19 @@ function observe() {
       sum[x % turn] += v;
       hits[x % turn]++;
       const i = (y * N + x) * 4;
-      image.data[i] = masked ? 4 : 18 + 480 * Math.max(0, v - 0.55);
-      image.data[i + 1] = masked ? 6 : 38 + 240 * v;
-      image.data[i + 2] = masked
-        ? 15
-        : 89 + 175 * v - 295 * Math.max(0, v - 0.65);
+      const [r, g, b] = ink(v);
+      image.data[i] = r;
+      image.data[i + 1] = g;
+      image.data[i + 2] = b;
       image.data[i + 3] = 255;
     }
   }
-  const buffer = document.createElement("canvas");
-  buffer.width = N;
-  buffer.height = rows;
-  buffer.getContext("2d").putImageData(image, 0, 0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(buffer, 0, 0, 768, 144);
   trace = sum.map((v, i) => v / hits[i]);
-  const line = $("profile").getContext("2d");
-  line.clearRect(0, 0, 768, 75);
-  line.beginPath();
-  trace.forEach((v, i) => line.lineTo(((i + 0.5) * 768) / turn, 61 - v * 52));
-  line.strokeStyle = "#79ffdc";
-  line.lineWidth = 3;
-  line.stroke();
-  for (const plot of [ctx, line]) {
-    plot.fillStyle = "#ffffff38";
-    for (let x = 96; x < 768; x += 96)
-      plot.fillRect(x, 0, 1, plot.canvas.height);
-    if (t.burst) {
-      plot.fillStyle = "#ffab61";
-      plot.fillRect(s.burst * 3, 0, 3, plot.canvas.height);
-    }
-  }
-  $("mode").textContent = "Waterfall · 2.56 s";
+  chart(image);
   $("start").textContent = "0";
   $("end").textContent = turn * 10 + " ms";
   $("caption").textContent = s.period ? "Folded turn" : "Combined signal";
-  const antenna = $("ridge").contentDocument?.getElementById("antenna");
-  if (antenna)
-    antenna.setAttribute("transform", "rotate(" + (s.aim ?? -24) + " 362 206)");
+  Scene.aim(s.aim ?? -24);
 }
 function stop() {
   if (player) {
@@ -238,7 +276,16 @@ function stop() {
     player.stop();
     player = null;
   }
-  $("listen").textContent = "▶ Listen";
+  $("listen").textContent = "Listen";
+  $("head-line").hidden = true;
+}
+// While listening, a red line runs along the chart with the sound.
+function follow(from) {
+  if (!player) return;
+  const part = Math.max(0, audio.currentTime - from) / (trace.length / 100);
+  $("head-line").hidden = false;
+  $("head-line").style.left = (part % 1) * 100 + "%";
+  requestAnimationFrame(() => follow(from));
 }
 $("listen").onclick = () => {
   if (player) return stop();
@@ -264,10 +311,12 @@ $("listen").onclick = () => {
     player.connect(audio.destination);
     player.onended = () => {
       player = null;
-      $("listen").textContent = "▶ Listen";
+      $("listen").textContent = "Listen";
+      $("head-line").hidden = true;
     };
     player.start();
-    $("listen").textContent = "■ Stop";
+    $("listen").textContent = "Stop";
+    follow(audio.currentTime);
   } catch {
     $("status").textContent =
       "Audio unavailable. Use the trace to follow the pulses.";
@@ -293,8 +342,11 @@ function load(i) {
   $("title").textContent = name;
   $("brief").textContent = brief;
   $("chapter").textContent = chapters[Math.floor(i / 4)];
-  $("count").textContent = i + 1 + " / 20";
+  $("count").textContent = i + 1 + " of 20";
   $("status").textContent = "";
+  Scene.chapter(Math.floor(i / 4));
+  Scene.mood("calm");
+  document.body.classList.toggle("marking", "burst" in params);
   $("check").textContent = "Log signal";
   $("hint").textContent = "Hint";
   $("controls").replaceChildren();
@@ -330,15 +382,13 @@ function load(i) {
       stop();
       read();
       $("status").textContent = "";
+      Scene.mood("calm");
       observe();
     };
   }
   progress();
   observe();
 }
-$("ridge").onload = () => {
-  if (settings) observe();
-};
 for (const id of ["water", "profile"]) {
   $(id).onclick = (e) => {
     if (!target.burst || complete) return;
@@ -399,9 +449,11 @@ $("check").onclick = () => {
   const issue = error();
   if (issue) {
     $("status").textContent = issue[0];
+    Scene.mood("oops");
     return;
   }
   complete = true;
+  Scene.found((target.period || target.p || (target.burst ? 160 : 36)) * 10);
   saved[index] = Object.entries(settings)
     .map(([id, value]) => {
       const [name, , , , , format] = instruments[id];
@@ -417,16 +469,17 @@ $("check").onclick = () => {
   progress();
   document.querySelectorAll("input").forEach((el) => (el.disabled = true));
   $("status").textContent =
-    (next() < 0 ? "All 20 logged! " : "✓ ") +
+    (next() < 0 ? "All 20 logged! " : "Logged. ") +
     nights[index][3] +
     (stored ? "" : " Progress is session-only.");
-  $("check").textContent = next() < 0 ? "View log" : "Next mission →";
+  $("check").textContent = next() < 0 ? "View log" : "Next mission";
   $("hint").textContent = "Replay";
 };
 function openLog() {
   stop();
   $("summary").textContent =
-    Object.keys(saved).length + " of 20 discoveries. Choose any mission.";
+    Object.keys(saved).length +
+    " of 20 discoveries logged, with their numbers in red. Choose any mission.";
   $("missions").replaceChildren();
   nights.forEach(([name, , , fact], i) => {
     if (i % 4 === 0) {
@@ -436,11 +489,13 @@ function openLog() {
     }
     const btn = document.createElement("button");
     btn.innerHTML =
-      (saved[i] ? "✓ " : "") +
+      "<b>" +
       (i + 1) +
-      ". " +
+      "</b><span>" +
       name +
+      "</span>" +
       (saved[i] ? "<small>" + fact + "</small>" : "");
+    if (saved[i]) btn.className = "logged";
     if (typeof saved[i] === "string") {
       const record = document.createElement("small");
       record.textContent = saved[i];
@@ -456,6 +511,7 @@ function openLog() {
 }
 $("book").onclick = openLog;
 $("close").onclick = () => $("log").close();
+Scene.start($("scene"), $("hands"));
 load(
   Math.max(
     0,

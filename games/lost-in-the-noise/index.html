@@ -4,72 +4,73 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lost in the Noise · Radio astronomy</title>
-    <meta name="theme-color" content="#0c1530" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="game.js" defer></script>
+    <meta name="theme-color" content="#ee6f93" />
+    <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Raise v when a file changes, so browsers never mix old and new ones. -->
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script src="art.js?v=2" defer></script>
+    <script src="game.js?v=2" defer></script>
   </head>
-  <body>
-    <header>
-      <a href="/games/">← Games</a>
-      <h1>Lost in the Noise</h1>
-      <button id="book">Logbook</button>
-    </header>
-    <main>
-      <section class="sky">
-        <object
-          id="ridge"
-          type="image/svg+xml"
-          data="ridge.svg"
-          tabindex="-1"
-          aria-label="Pip the raccoon operating a radio dish on a mountain at night"
-        ></object>
-        <div class="strip">
-          <span id="chapter"></span><span id="count"></span>
+  <body data-chapter="0">
+    <section class="sky">
+      <svg
+        id="scene"
+        role="img"
+        aria-label="Pip the raccoon, in headphones, at a table in front of a big radio dish in a wooded valley"
+      ></svg>
+      <header>
+        <a href="/games/">Games</a>
+        <h1>Lost in the Noise</h1>
+        <button id="book">Logbook</button>
+      </header>
+    </section>
+    <section class="paper" aria-label="Chart recorder">
+      <div class="chart">
+        <div class="axis"><span>800</span><span>MHz</span><span>400</span></div>
+        <div class="plot">
+          <canvas
+            id="water"
+            role="img"
+            aria-label="Signal strength by frequency and time"
+          ></canvas>
+          <canvas
+            id="profile"
+            role="img"
+            aria-label="Combined signal across frequencies"
+          ></canvas>
+          <i id="head-line" hidden></i>
         </div>
-      </section>
+      </div>
+      <div class="ticks">
+        <span id="start"></span><span id="caption"></span><span id="end"></span>
+      </div>
+      <svg id="hands" aria-hidden="true"></svg>
+    </section>
+    <main>
       <section class="task">
-        <div id="progress"></div>
+        <p class="where"><span id="chapter"></span> <span id="count"></span></p>
         <h2 id="title"></h2>
         <p id="brief"></p>
+      </section>
+      <section class="desk">
         <div id="controls"></div>
         <p id="status" role="status"></p>
         <div class="buttons">
-          <button id="hint">Hint</button><button id="check">Log signal</button>
+          <button id="check">Log signal</button>
+          <button id="hint">Hint</button>
+          <button id="listen">Listen</button>
         </div>
       </section>
-      <section class="scope">
-        <div class="strip">
-          <b id="mode">Waterfall</b><button id="listen">▶ Listen</button>
-        </div>
-        <div class="plot">
-          <div class="axis"><span>800</span>MHz<span>400</span></div>
-          <canvas
-            width="768"
-            height="144"
-            id="water"
-            aria-label="Signal strength by frequency and time"
-          ></canvas>
-        </div>
-        <canvas
-          id="profile"
-          width="768"
-          height="75"
-          aria-label="Combined signal across frequencies"
-        ></canvas>
-        <div class="strip ticks">
-          <span id="start"></span><span id="caption"></span
-          ><span id="end"></span>
-        </div>
-      </section>
+      <div id="progress" aria-hidden="true"></div>
     </main>
     <footer>
-      Simulated observations ·
-      <a href="/tools/look-up/">Explore the sky ↗</a> ·
-      <a href="/simulators/fft/">Try the FFT simulator ↗</a>
+      <span>Simulated observations</span>
+      <a href="/tools/look-up/">Explore the sky</a>
+      <a href="/simulators/fft/">Try the FFT simulator</a>
     </footer>
-    <dialog id="log">
-      <div class="strip">
-        <h2>Field log</h2>
+    <dialog id="log" aria-labelledby="log-title">
+      <div class="log-head">
+        <h2 id="log-title">Field log</h2>
         <button id="close">Close</button>
       </div>
       <p id="summary"></p>
