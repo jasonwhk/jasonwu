@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Crash Course</title>
+    <meta name="claude:search" content="A particle physics puzzle game set inside a collider. Smash particles, read curved tracks and splashes in a big round detector, find missing neutrinos with arrows, balance reactions, and hunt for the Z and the Higgs as bumps in a chart. Every find is a sticker for an album of the 17 known particles, and antiparticles wear moustaches. 22 levels and free play, on a phone.">
+    <meta name="description" content="Smash particles and work out what came out. 22 levels about antimatter, tracks, missing energy and the Higgs, with a sticker album.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffb0bf">
+    <link rel="preload" href="lemon.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Crash Course</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main id="stage">
+      <canvas id="cv" tabindex="0" role="img" aria-label="The detector, seen along the beam"></canvas>
+      <div id="board" hidden></div>
+      <div id="pop" hidden></div>
+    </main>
+    <footer>
+      <div id="text">
+        <h2 id="name"></h2>
+        <p id="msg" role="status"></p>
+      </div>
+      <div id="knobs"></div>
+      <div id="act"><button id="side" hidden></button><button id="third" hidden></button><button id="main"></button></div>
+      <div id="tools">
+        <button id="levelsB">Levels</button><button id="albumB">Stickers</button><button id="hint">Hint</button><button id="helpB">Help</button>
+      </div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Levels</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="album" aria-labelledby="albumT">
+      <h2 id="albumT" tabindex="-1" autofocus>Stickers</h2>
+      <p id="got"></p>
+      <div id="grid"></div>
+      <div id="card" aria-live="polite"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to read it</h2>
+      <p>You look along the beam. Two particles meet in the middle, and what comes out flies to all sides through the layers.</p>
+      <ul>
+        <li><b>White middle:</b> things with a charge leave a track. The magnet turns minus to its left and plus to its right.</li>
+        <li><b>Blue-green layer:</b> electrons, positrons and photons end here.</li>
+        <li><b>Yellow layer:</b> protons, neutrons and other things made of quarks end here.</li>
+        <li><b>Red iron:</b> only muons get this far.</li>
+        <li><b>Nothing at all:</b> a neutrino. Only the sum gives it away.</li>
+        <li><b>A moustache</b> marks an antiparticle: same mass, opposite charge.</li>
+      </ul>
+      <p>GeV is a unit of energy, and of mass, because mass is energy. A proton is about 1 GeV, and 1 GeV is 1,000 MeV.</p>
+      <h3>What is real</h3>
+      <p>The masses, the rules, the layers and the shape of the Z peak are real. The arithmetic of each collision is exact, in the flat plane of your screen.</p>
+      <p>Made simpler: tracks bend far more than they would, so that you can see it. Real collisions fly in three dimensions and leave many more tracks. In the crash levels each press stands for millions of crashes, and you see the one worth looking at. The Higgs is more common here than in real data.</p>
+      <p>The bump in Fool’s gold is honest luck. We made a million sets of data with nothing in them and picked one that fools you.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="particles.js"></script>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="view.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
