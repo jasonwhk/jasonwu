@@ -1,0 +1,3 @@
+@font-face { font-family: Chewy; src: url(title.woff2) format("woff2"); font-display: swap; }
+:root { --title: Chewy, "Comic Sans MS", sans-serif; --h1: 7.4vw; --bar: #ffd400; --bar-ink: #123a63; --panel: #fffbe0; --ink: #123a63; --head: #c94f00; --btn: #123a63; --btn-ink: #fff; --go: #ff8a1f; --go-ink: #2b1200; --sky: #58c4e8; --round: 24px 24px 24px 8px; }
+#name { font-size: 24px; } #controls { display: none; } #msg { min-height: 4.1em; }

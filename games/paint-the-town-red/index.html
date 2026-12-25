@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Paint the Town Red</title>
+    <meta name="claude:search" content="A bomb maze arcade game in the style of the 1980s classics. The player is Carmine, a mandrill who drops paint tins in a grid of grey streets. Tins burst after a moment and spray paint four ways, which clears crates, colours houses and splatters the town council. 16 streets, power-ups, rival peacock painters, touch or keyboard, high score.">
+    <meta name="description" content="Drop paint tins, run for cover and turn every grey house red. 16 streets, a grumpy town council and a peacock who prefers blue.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#33363f">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Paint the Town Red</h1>
+      <button id="pause" disabled>Pause</button>
+    </header>
+    <div id="hud"><p><span>Score</span><b id="score">0</b></p><p><span id="street"></span><b id="left"></b></p><p><span>Lives</span><b id="lives">3</b></p></div>
+    <main id="stage">
+      <canvas id="view" role="img" aria-label="A grey town seen from above, with a mandrill who drops tins of red paint in the streets"></canvas>
+      <section id="panel" aria-labelledby="panelT">
+        <canvas id="cast" aria-hidden="true"></canvas>
+        <h2 id="panelT" tabindex="-1"></h2>
+        <p id="panelP"></p>
+        <button id="go"></button>
+        <div id="from" role="group" aria-label="Start in"></div>
+        <div id="more"><button id="helpB">How to play</button><button id="sound" aria-pressed="true">Sound on</button></div>
+      </section>
+    </main>
+    <footer>
+      <p id="msg" role="status"></p>
+      <button id="drop" aria-label="Drop a paint tin"><canvas id="dropC" aria-hidden="true"></canvas><b id="free" aria-hidden="true">1</b></button>
+    </footer>
+    <div id="stick" hidden><i></i></div>
+
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to paint a town</h2>
+      <p>Put a thumb anywhere and drag to walk. Tap the tin button to drop a tin, then get around a corner. The paint shoots out four ways and colours every house it passes. Paint every house red to finish the street.</p>
+      <p>On a keyboard, walk with the arrow keys, drop tins with space and pause with P.</p>
+      <h3>Hidden in the crates</h3>
+      <ul>
+        <li><canvas data-good="tin"></canvas><b>Extra tin</b><span>Have one more tin out at once.</span></li>
+        <li><canvas data-good="reach"></canvas><b>Runnier paint</b><span>Your paint goes one square further.</span></li>
+        <li><canvas data-good="skates"></canvas><b>Skates</b><span>You walk faster.</span></li>
+        <li><canvas data-good="boots"></canvas><b>Boots</b><span>Walk into a tin to kick it down the street.</span></li>
+        <li><canvas data-good="coat"></canvas><b>Raincoat</b><span>Saves you once.</span></li>
+      </ul>
+      <h3>The town council</h3>
+      <ul>
+        <li><canvas data-rival="t"></canvas><b>Tortoise</b><span>Slow, and never looks up.</span></li>
+        <li><canvas data-rival="r"></canvas><b>Raccoon</b><span>Scrubs red houses until they are grey again.</span></li>
+        <li><canvas data-rival="a"></canvas><b>Armadillo</b><span>Rolls at you when you are in a straight line.</span></li>
+        <li><canvas data-rival="h"></canvas><b>Heron</b><span>Follows you. The umbrella takes the first splash.</span></li>
+        <li><canvas data-rival="p"></canvas><b>Pigeon</b><span>Flies over crates and canals. More of them come if you take too long.</span></li>
+        <li><canvas data-rival="P"></canvas><b>Peacock</b><span>Another painter, and wants the town blue. Splash him three times and he goes home.</span></li>
+      </ul>
+      <p>Paint flies over canals, but you can’t walk over them. On steep streets, tins roll downhill. You get an extra life at 10,000 points and then every 20,000.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
