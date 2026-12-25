@@ -1,0 +1,23 @@
+/* jugs: how much each one holds. tap: water can be filled in and poured away. fill: litres at the start. want: one number per fish. best is the fewest moves, checked by test.mjs. */
+export const LEVELS = [
+  { t: 'Two for one', jugs: [5, 3], tap: 1, want: [2], best: 2, say: 'The fish wants exactly 2 litres. Tap the water tap, then a jug to fill it. Then pour that jug into the other one.', why: 'The small jug takes 3 of the 5 litres, so 5 − 3 = 2 stay behind. Jugs can subtract.' },
+  { t: 'Just a sip', jugs: [5, 3], tap: 1, want: [1], best: 4, say: 'The same jugs, but only 1 litre this time.', why: 'Twice 3 is 6. Only 5 fit into the big jug, so 1 is left over: 3 + 3 − 5 = 1.' },
+  { t: 'Down the drain', jugs: [9, 4], tap: 1, want: [1], best: 4, say: 'To pour water away, tap a jug and then the drain.', why: '9 − 4 − 4 = 1. That is the remainder when you divide 9 by 4.' },
+  { t: 'Die hard fish', jugs: [5, 3], tap: 1, want: [4], best: 6, say: '4 litres, with a 5 and a 3. This one even made it into a film.', why: '5 − 3 = 2. With 2 in the small jug, only 1 more fits, and 5 − 1 = 4.' },
+  { t: 'Even worse', jugs: [10, 6], tap: 1, want: [8], best: 6, say: 'Both jugs hold an even number of litres.', why: 'From 10 and 6 you can only make even amounts. Nobody could ever measure 3 litres here, however long they pour.' },
+  { t: 'No tap', jugs: [6, 5, 4], fill: [0, 5, 4], want: [3], best: 2, say: 'The tap is broken. All you have is what is in the jugs.', why: 'The big jug has room for 6. After the 5, only 1 more litre goes in, and 4 − 1 = 3.' },
+  { t: 'Three times three', jugs: [7, 3], tap: 1, want: [2], best: 6, say: 'Pour the small one over and over again.', why: '3 + 3 + 3 = 9, and 7 of them fit. 2 are left: 3 × 3 − 7 = 2.' },
+  { t: 'Think backwards', jugs: [9, 4], tap: 1, want: [6], best: 8, say: 'How could 6 litres end up in the big jug? Start at the end.', why: '6 is 9 − 3, so 1 litre has to be in the small jug first. And 1 is 9 − 4 − 4. Working backwards often shows the way.' },
+  { t: 'Fair shares', jugs: [8, 5, 3], fill: [8, 0, 0], want: [4, 4], best: 7, say: 'Two fish, 8 litres and no tap. Both want the same.', why: 'People have been solving this one for about 800 years. The trick is to get a 1 first, because 1 + 3 = 4.' },
+  { t: 'Three of them', jugs: [15, 10, 6], tap: 1, want: [1], best: 4, say: 'Any two of these jugs would not be enough for 1 litre.', why: '10 + 6 − 15 = 1. Every two of the numbers share a divisor, but all three together only share 1.' },
+  { t: 'Table for two', jugs: [8, 5], tap: 1, want: [2, 5], best: 7, say: 'One fish wants 2 litres, the other one 5, both at the same time.', why: '5 + 5 − 8 = 2. Make the difficult amount first and the easy one at the end.' },
+  { t: 'Five alive', jugs: [7, 3], tap: 1, want: [5], best: 8, say: 'You could make 7 − 3 = 4, but the fish wants 5.', why: '7 − 3 − 3 = 1, and 1 + 7 − 3 = 5. All together: 2 × 7 − 3 × 3 = 5.' },
+  { t: 'Half of ten', jugs: [10, 7, 3], fill: [10, 0, 0], want: [5, 5], best: 9, say: 'No tap again. Share 10 litres fairly.', why: 'The 3 goes into 7 twice with 1 left over. That single litre is the key to everything else.' },
+  { t: 'One less', jugs: [6, 5], tap: 1, want: [3], best: 8, say: 'The jugs are almost the same size.', why: 'Every time the big jug is full, one litre less stays in the small one: 5, 4, 3.' },
+  { t: 'Twins', jugs: [9, 7, 4], tap: 1, want: [1, 1], best: 5, say: 'Two very small fish with very small thirst.', why: '9 − 4 − 4 = 1, and 4 + 4 − 7 = 1. The same two pours give both.' },
+  { t: 'A dozen', jugs: [12, 8, 5], fill: [12, 0, 0], want: [6, 6], best: 7, say: 'Share 12 litres. Try not to end up where you have been before.', why: 'There are only a few possible positions. If you never visit one twice, you cannot get lost for long.' },
+  { t: 'Long drink', jugs: [8, 3], tap: 1, want: [4], best: 10, say: '4 is half of 8, but that does not help.', why: 'Two big fillings and four small ones poured out: 2 × 8 − 4 × 3 = 4.' },
+  { t: 'Milk run', jugs: [10, 10, 5, 4], fill: [10, 10, 0, 0], want: [2, 2], best: 9, say: 'Two full jugs, two empty ones and two fish who want 2 litres each.', why: 'A puzzle from the days when milk came in cans. 5 + 5 − 4 − 4 = 2, and the first 2 make the second.' },
+  { t: 'Thirsty work', jugs: [11, 4], tap: 1, want: [2], best: 12, say: 'It takes a while, but there are no surprises.', why: '2 × 11 − 5 × 4 = 2. If two numbers share no divisor except 1, some mix of them gives every whole number.' },
+  { t: 'Drink like a fish', jugs: [14, 9, 5], fill: [14, 0, 0], want: [7, 7], best: 13, say: 'The last round. 14 litres, two fish, no tap.', why: '9 and 5 share no divisor except 1, so every amount from 1 to 14 can be reached. You only need patience.' },
+];
