@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Light Eater</title>
+    <meta name="claude:search" content="A black hole puzzle game that teaches general relativity. A gentleman at a bistro table is a black hole who eats only light. The player bends beams around him, rolls peas into orbit, hangs ice cream where time runs slowly, and finds the edge nothing comes back from. 20 levels with a short physics fact after each, and a free table. Exact paths from Einstein's equations. Red checked tablecloth, bowler hat and monocle.">
+    <meta name="description" content="Table nine is a black hole, and he eats only light. 20 puzzles about bent space, slow time and black holes.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#12392f">
+    <link rel="preload" href="lily.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <a href="/games/">Games</a>
+      <h1>Light Eater</h1>
+      <button id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <main>
+      <canvas id="table" role="img" aria-label="A checked tablecloth with a black hole in a bowler hat"></canvas>
+      <p id="note" role="status"></p>
+    </main>
+    <footer>
+      <h2 id="name"></h2>
+      <p id="msg" aria-live="polite"></p>
+      <p id="extra"></p>
+      <div id="play">
+        <div id="chips" role="group" aria-label="What to change"></div>
+        <div id="dial">
+          <button id="less" aria-label="A little less">&minus;</button>
+          <div id="ruler" role="slider" tabindex="0"><span id="label"></span><b id="value"></b><i></i></div>
+          <button id="more" aria-label="A little more">+</button>
+        </div>
+        <button id="go"></button>
+      </div>
+      <div id="end" hidden><button id="again">Try again</button><button id="next"></button></div>
+      <div id="tools"><button id="levelsB">Orders</button><button id="hint">Hint</button><button id="wipe">Clean cloth</button><button id="helpB">Help</button></div>
+    </footer>
+
+    <dialog id="levels" aria-labelledby="levelsT">
+      <h2 id="levelsT" tabindex="-1" autofocus>Orders tonight</h2>
+      <div id="list"></div>
+      <button class="close">Close</button>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpT">
+      <h2 id="helpT" tabindex="-1" autofocus>How to serve him</h2>
+      <ul>
+        <li><b>Drag on the table</b> to aim, to move things, or to make him heavier. The order tells you what you can change.</li>
+        <li><b>Drag the ruler</b> for exact values. Slow drags make tiny changes, and + and &minus; make the smallest ones.</li>
+        <li><b>Your last tries</b> stay on the cloth as faint lines, so you can see what to change.</li>
+        <li><b>The cherry</b> is a harder version of the same order. You can go on without it.</li>
+      </ul>
+      <h3>What is real</h3>
+      <p>All paths, clocks and colours come from Einstein's equations for a black hole that does not spin. One patch of cloth is as long as light runs in one second, 300,000 km. So a gentleman one patch from middle to edge weighs as much as 100,000 suns. Everything is shown faster than it happens.</p>
+      <p>The map shows how far it is around him. The way in is longer than it looks, because the cloth dips. The hat, the monocle and the moustache are made up.</p>
+      <p class="keys">Keyboard: left and right arrows turn the ruler, with Shift in big steps. Enter starts, H gives a hint.</p>
+      <button class="close">Close</button>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="levels.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
