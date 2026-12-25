@@ -26,3 +26,5 @@ Time of day, seasons and weather: `sky.js`, the same file in both versions. Left
 - Weather: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
 - Place search: Nominatim, one or two requests per search and one per pin, only when the player asks for one
 - three.js (MIT), earcut (ISC), fonts Shrikhand and Barlow Condensed (OFL)
+
+Speed buttons: 2×, 4× and Max are on the screen whenever there is somewhere to go, by car or by plane, near or far, self-driving or not. One tap also switches self-drive or self-fly on. `nav.js` shows them with the route, `label()` in `plane.js` with the flight's destination.
