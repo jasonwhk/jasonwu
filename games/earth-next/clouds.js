@@ -3,11 +3,12 @@
 // scene) and are then laid over the picture, taking care of edges.
 import * as THREE from 'three';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
+import {Shade,SHADE} from './light.js?v=27';
 const {min,max,exp,hypot}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const DEPTH='uniform highp sampler2D tDepth;uniform vec2 uNF;float dist(vec2 u){float z=texture2D(tDepth,u).r;return uNF.x*uNF.y/(uNF.y-z*(uNF.y-uNF.x));}';
 export class AirPass extends Pass{
- constructor({touch,noise}){super();this.touch=touch;this.on=0;this.cover=0;this.off=new THREE.Vector3();this.last=null;this.prev=new THREE.Matrix4();this.was=new THREE.Vector3();this.first=true;this.div=touch?4:3;
+ constructor({touch,noise}){super();this.touch=touch;this.on=0;this.cover=0;this.off=new THREE.Vector3();this.last=null;this.prev=new THREE.Matrix4();this.was=new THREE.Vector3();this.first=true;this.div=touch?4:3;this.shade=new Shade(touch);
   this.rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,depthBuffer:false});this.rt2=this.rt.clone();this.tn=null;
   // the noise is made in the background; until then the sky keeps its painted clouds
   noise().then(a=>{const S=Math.round((a.length/2)**(1/3)),t=new THREE.Data3DTexture(a,S,S,S);t.format=THREE.RGFormat;t.type=THREE.UnsignedByteType;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=THREE.RepeatWrapping;t.unpackAlignment=1;t.needsUpdate=true;this.tn=t;}).catch(e=>console.warn('clouds',e));
@@ -35,11 +36,11 @@ void main(){gl_FragColor=vec4(0.);if(uOn<.004)return;vec4 v=uIP*vec4(u*2.-1.,1.,
   // the grain of the march, smoothed among neighbours of the same distance
   this.soft=new FullScreenQuad(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tCloud:{value:this.rt.texture},tDepth:U.tDepth,uNF:U.uNF,uLow:{value:new THREE.Vector2(4,4)}},vertexShader:VERT,fragmentShader:`varying vec2 u;uniform sampler2D tCloud;uniform vec2 uLow;${DEPTH}
 void main(){float z=dist(u),w=0.;vec4 s=vec4(0.);for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){vec2 q=u+vec2(float(i),float(j))*1.0/uLow;float y=dist(q),g=1./(.05+abs(y-z)/max(min(y,z),1.));s+=texture2D(tCloud,q)*g;w+=g;}gl_FragColor=s/w;}`}));
-  this.lay=new FullScreenQuad(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tDiffuse:{value:null},tCloud:{value:this.rt2.texture},tDepth:U.tDepth,uNF:U.uNF,uLow:{value:new THREE.Vector2(4,4)},uOn:U.uOn},vertexShader:VERT,fragmentShader:`varying vec2 u;uniform sampler2D tDiffuse,tCloud;uniform vec2 uLow;uniform float uOn;${DEPTH}
-void main(){vec4 c=texture2D(tDiffuse,u);if(uOn>.004){float z=dist(u);vec2 p=u*uLow,i=floor(p);vec4 s=vec4(0.);float w=0.;for(int k=0;k<9;k++){vec2 q=i+vec2(float(k%3)-.5,float(k/3)-.5),d=abs(q-p);float g=max(0.,1.5-d.x)*max(0.,1.5-d.y);q/=uLow;float y=dist(q);g*=1./(.02+abs(y-z)/max(min(y,z),1.));s+=texture2D(tCloud,q)*g;w+=g;}s/=max(w,1e-5);c.rgb=c.rgb*(1.-s.a)+s.rgb;}gl_FragColor=c;}`}));}
- setSize(w,h){const a=max(2,Math.round(w/this.div)),b=max(2,Math.round(h/this.div));this.rt.setSize(a,b);this.rt2.setSize(a,b);this.soft.material.uniforms.uLow.value.set(a,b);this.lay.material.uniforms.uLow.value.set(a,b);}
+  this.lay=new FullScreenQuad(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tDiffuse:{value:null},tCloud:{value:this.rt2.texture},tDepth:U.tDepth,uNF:U.uNF,uLow:{value:new THREE.Vector2(4,4)},uOn:U.uOn,tShade:{value:this.shade.rt.texture},uLow2:{value:new THREE.Vector2(4,4)},uShade:{value:0},uFd2:U.uFd},vertexShader:VERT,fragmentShader:`varying vec2 u;uniform sampler2D tDiffuse,tCloud;uniform vec2 uLow;uniform float uOn;${DEPTH}${SHADE}
+void main(){vec4 c=texture2D(tDiffuse,u);if(uShade>.01){float z=dist(u);if(z<420.)c.rgb=shaded(c.rgb,u,z);}if(uOn>.004){float z=dist(u);vec2 p=u*uLow,i=floor(p);vec4 s=vec4(0.);float w=0.;for(int k=0;k<9;k++){vec2 q=i+vec2(float(k%3)-.5,float(k/3)-.5),d=abs(q-p);float g=max(0.,1.5-d.x)*max(0.,1.5-d.y);q/=uLow;float y=dist(q);g*=1./(.02+abs(y-z)/max(min(y,z),1.));s+=texture2D(tCloud,q)*g;w+=g;}s/=max(w,1e-5);c.rgb=c.rgb*(1.-s.a)+s.rgb;}gl_FragColor=c;}`}));}
+ setSize(w,h){const a=max(2,Math.round(w/this.div)),b=max(2,Math.round(h/this.div));this.rt.setSize(a,b);this.rt2.setSize(a,b);this.soft.material.uniforms.uLow.value.set(a,b);this.lay.material.uniforms.uLow.value.set(a,b);this.shade.setSize(w,h);this.lay.material.uniforms.uLow2.value.set(this.shade.rt.width,this.shade.rt.height);}
  // everything that the shaders need for this picture; cover 0…1, ground = height of the land below, on = should there be clouds
- update(dt,{cam,S,sun,LD,sky,fog,cover,wind,ground,on,film,keep,still}){const U=this.U;this.cam=cam;if(this.last){const x=S.x-this.last.x,z=S.z-this.last.z;if(hypot(x,z)>1500){this.off.x-=x;this.off.z-=z;this.first=true;}}(this.last??=new THREE.Vector3()).copy(S);
+ update(dt,{cam,S,sun,LD,sky,fog,cover,wind,ground,on,film,keep,still,shade}){const U=this.U;this.shade.on=this.lay.material.uniforms.uShade.value=shade;this.shade.wait+=dt;this.cam=cam;if(this.last){const x=S.x-this.last.x,z=S.z-this.last.z;if(hypot(x,z)>1500){this.off.x-=x;this.off.z-=z;this.first=true;}}(this.last??=new THREE.Vector3()).copy(S);
   this.off.x+=dt*(4+wind*16);this.off.z+=dt*(2+wind*7);const want=on&&this.tn&&cover>.01?1:0;this.on=clamp(this.on+(want?dt:-dt)*.7,0,1);if(!this.tn)this.on=0;U.uOn.value=this.on;U.tN.value=this.tn;U.uCov.value=cover;
   if(this.g0==null||Math.abs(ground-this.g0)>900)this.g0=ground;this.g0+=(ground-this.g0)*(1-exp(-.05*dt));const b=this.g0+lerp(640,1150,clamp((cover-.55)*2.2,0,1));U.uLay.value.set(b,b+lerp(900,1250,cover));
   U.uSun.value.copy(LD);U.uSc.value.copy(sun.color).multiplyScalar(sun.intensity*1.05);const m=sky.uMid.value,t=sky.uTop.value,l=sky.uLow.value;U.uA1.value.copy(m).lerp(t,.45).multiplyScalar(.62);U.uA0.value.copy(m).lerp(l,.35).multiplyScalar(lerp(.36,.74,clamp((cover-.5)*2.2,0,1)));U.uHz.value.copy(fog.color).lerp(l,.55*clamp((cover-.4)*2,.3,1));U.uFd.value=fog.density;
@@ -47,6 +48,7 @@ void main(){vec4 c=texture2D(tDiffuse,u);if(uOn>.004){float z=dist(u);vec2 p=u*u
   cam.updateMatrixWorld();const P=new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse),f=film.uniforms,jump=this.was.distanceTo(cam.position)>max(12,hypot(S.vx||0,S.vz||0,S.vy||0)*dt*2.5+4);
   f.uM.value.multiplyMatrices(this.first||jump?P:this.prev,P.clone().invert());f.uBlur.value=still||this.first||jump||dt<.002?0:clamp(.0145/dt,.2,1.6);f.uKeep.value=keep;this.prev.copy(P);this.was.copy(cam.position);this.first=false;}
  render(r,write,read){const U=this.U,c=this.cam;U.tDepth.value=read.depthTexture;this.depth=read.depthTexture;if(this.film){this.film.uniforms.tDepth.value=read.depthTexture;this.film.uniforms.uNF.value.set(c?.near??.3,c?.far??9000);}
+  if(this.film)this.shade.render(r,read,c,this.film);if(c)U.uNF.value.set(c.near,c.far);
   if(c&&this.on>.004){U.uNF.value.set(c.near,c.far);U.uIP.value.copy(c.projectionMatrixInverse);U.uCW.value.setFromMatrix4(c.matrixWorld);U.uC.value.copy(c.position);r.setRenderTarget(this.rt);this.march.render(r);r.setRenderTarget(this.rt2);this.soft.render(r);}
   this.lay.material.uniforms.tDiffuse.value=read.texture;r.setRenderTarget(write);this.lay.render(r);}
 }

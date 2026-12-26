@@ -1,7 +1,7 @@
 // The land beyond the streets: bare rock on whatever is steep, snow above the snow line, waves on the water, and forests of simple trees
 // that stand wherever the map says "wood". The same shading is used for the squares with streets and for the painted land around them.
 import * as THREE from 'three';
-import {scanned,relief} from './scans.js?v=26';
+import {scanned,relief} from './scans.js?v=27';
 const {floor,min,max,hypot,ceil,abs,sqrt}=Math,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>min(b,max(a,v));
 const mid=()=>{const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,4,4);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 
