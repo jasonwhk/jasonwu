@@ -1,6 +1,5 @@
 // Façades, roofs, signs and palms that belong to one part of the world. Painted when a place first needs them.
 import * as THREE from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Painter,finish,speck,stain,LIT,asTex,canvas,chance as R,rr,pick} from './looks.js?v=28';
 const {PI,sin,cos,floor}=Math,S=1024,B=256;
 const lit=(p=.38)=>R()<p?pick(LIT):null;
@@ -43,8 +42,3 @@ export function mansard(){const W=1024,H=256,P=Painter(W,H),{c}=P;c.fillStyle='#
 const WORDS={japan:['ラーメン','カラオケ','居酒屋','薬','喫茶店','寿司','本','焼肉'],hongkong:['茶餐廳','藥房','麻雀','金行','酒樓','海鮮','冰室','押'],china:['火锅','药店','茶楼','书店','面馆','宾馆','超市','烧烤'],korea:['치킨','노래방','약국','커피','고기집','호텔','서점','분식'],india:['CHAI','HOTEL','SWEETS','PHARMACY','SAREES','BOOKS','DHABA','MOBILE'],tropics:['KOPI','HOTEL','FRUIT','NOODLES','PHARMACY','SEAFOOD','BAR','TAILOR']};
 const INK=[['#d92534','#fff'],['#fff6e0','#c8202c'],['#1b4fa8','#fff'],['#0f8a55','#fff'],['#ffd23c','#241a12'],['#15131c','#ff5fa8'],['#7a2fa0','#fff'],['#f0672a','#fff']];
 export function signs(key){const L=WORDS[key]||WORDS.tropics,c=canvas(1024,512),g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';L.forEach((w,i)=>{const x=i*128,[a,b]=INK[i],up=/^[A-Z]/.test(w);g.fillStyle=a;g.fillRect(x,0,128,512);g.strokeStyle=b;g.lineWidth=6;g.strokeRect(x+8,8,112,496);g.fillStyle=b;const n=[...w],h=470/n.length,s=Math.min(up?92:98,h*.92);g.font=`800 ${s}px "Hiragino Sans","Noto Sans CJK JP","Noto Sans CJK SC","Noto Sans KR","Apple SD Gothic Neo","PingFang TC","Barlow Condensed",sans-serif`;n.forEach((q,k)=>g.fillText(q=='ー'?'|':q,x+64,21+h*(k+.5)));});const t=asTex(c);return new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.7,roughness:.4});}
-
-// a palm: a thin trunk and drooping fronds
-export function palm(){const T=[],C=[],top=8.2;for(let i=0;i<4;i++){const k=new THREE.CylinderGeometry(.17-.015*i,.2-.015*i,2.15,6).translate(sin(i*.5)*.16,1.05+i*2.05,0);T.push(k);}
- for(let i=0;i<13;i++){const a=i/13*2*PI,L=2.9+.5*sin(i*5),up=i%2?.9:.35,n=5,pos=[],col=[],nor=[],idx=[];for(let j=0;j<=n;j++){const t=j/n,r=L*t,y=top+up*sin(t*2.1)*1.5-2.4*t*t,w=.62*sin(PI*Math.min(1,t*.85+.13));for(const s of[-1,0,1]){pos.push(cos(a)*r-sin(a)*s*w,y-(s?w*.55:0),sin(a)*r+cos(a)*s*w);const v=(s?.72:1.05)*(1-.25*t);col.push(v,v,v);nor.push(0,1,0);}}for(let j=0;j<n;j++)for(const s of[0,1]){const k=j*3+s;idx.push(k,k+1,k+3,k+1,k+4,k+3);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);C.push(g);}
- return{trunk:mergeGeometries(T),crown:mergeGeometries(C),leaf:new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.7}),bark:new THREE.MeshStandardMaterial({color:0x8a7560,roughness:1})};}
