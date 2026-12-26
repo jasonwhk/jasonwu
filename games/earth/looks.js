@@ -1,7 +1,7 @@
 // Materials and set dressing: façades with relief, shop interiors, leaf-card trees, baked car paint, the final film pass.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {overWall} from './scans.js?v=23';
+import {overWall} from './scans.js?v=28';
 const {PI,sin,cos,min,max,floor,hypot,sqrt}=Math;
 let sd=4711;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R(),pick=a=>a[floor(R()*a.length)];
 const canvas=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -105,15 +105,18 @@ export function railing(){const c=canvas(256,128),g=c.getContext('2d');g.fillSty
 export function awning(){const c=canvas(64,8),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,64,8);g.fillStyle='#fff';g.fillRect(0,0,32,8);const m=new THREE.MeshStandardMaterial({map:asTex(c,false),vertexColors:true,side:THREE.DoubleSide,roughness:.9,envMapIntensity:.6});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','float sW=texture2D(map,vMapUv).r;').replace('#include <color_fragment>','diffuseColor.rgb=mix(vColor.rgb,vec3(.86,.83,.77),sW);');};m.userData.det='awn';return m;}
 
 // ---------- the film pass: sun rays, tone mapping, grade, vignette and grain
-export const filmShader={uniforms:{tDiffuse:{value:null},uSun:{value:new THREE.Vector3(.5,.5,0)},uExp:{value:1},uT:{value:0},uNight:{value:0},uAsp:{value:1},uSpeed:{value:0},uDay:{value:0}},
+export const filmShader={uniforms:{tDiffuse:{value:null},uSun:{value:new THREE.Vector3(.5,.5,0)},uExp:{value:1},uT:{value:0},uNight:{value:0},uAsp:{value:1},uSpeed:{value:0},uDay:{value:0},tDepth:{value:null},uNF:{value:new THREE.Vector2(.3,9000)},uM:{value:new THREE.Matrix4()},uBlur:{value:0},uKeep:{value:4},tEye:{value:null},uEye:{value:0}},
  vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:`varying vec2 u;uniform sampler2D tDiffuse;uniform vec3 uSun;uniform float uExp,uT,uNight,uAsp,uSpeed,uDay;
+ fragmentShader:`varying vec2 u;uniform sampler2D tDiffuse;uniform vec3 uSun;uniform float uExp,uT,uNight,uAsp,uSpeed,uDay,uBlur,uKeep,uEye;uniform sampler2D tEye;uniform highp sampler2D tDepth;uniform vec2 uNF;uniform highp mat4 uM;
+ float far(float z){return uNF.x*uNF.y/(uNF.y-z*(uNF.y-uNF.x));}
  vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.432951)+.238081;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b),0.,1.);}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23))+uT)*43758.5);}
  void main(){vec2 d=u-.5;float r2=dot(d*vec2(uAsp,1.),d*vec2(uAsp,1.));float ab=(.0011+uSpeed*.0016)*r2*4.;
   vec3 c=vec3(texture2D(tDiffuse,u+d*ab).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-d*ab).b);
-  if(uSpeed>.02){vec3 b=vec3(0.);for(int i=1;i<6;i++)b+=texture2D(tDiffuse,.5+d*(1.-float(i)*.009*uSpeed)).rgb;c=mix(c,b/5.,smoothstep(.12,.6,r2)*uSpeed);}
+  // blur by movement: every point is smeared along the way it has come since the last frame; the car or plane itself stays sharp
+  if(uBlur>.01){highp float z=texture2D(tDepth,u).r;if(far(z)>uKeep){highp vec4 q=uM*vec4(u*2.-1.,z*2.-1.,1.);vec2 v=(u-(q.xy/q.w*.5+.5))*uBlur;float l=length(v*vec2(uAsp,1.));v*=min(1.,.05/max(l,1e-5));if(l>.0012){vec3 b=c;float w=1.,j=h(u*631.)-.5;for(int i=1;i<8;i++){vec2 p=u-v*((float(i)+j)/7.5-.5);float k=step(uKeep,far(texture2D(tDepth,p).r));b+=min(texture2D(tDiffuse,p).rgb,20.)*k;w+=k;}c=b/w;}}}
   if(uSun.z>.01){vec2 s=(uSun.xy-u)/22.*.85;vec2 p=u+s*h(u*913.);float w=1.;vec3 a=vec3(0.);for(int i=0;i<22;i++){p+=s;vec3 q=min(texture2D(tDiffuse,p).rgb,6.);a+=max(q-.85,0.)*w;w*=.94;}float fall=exp(-1.7*length((uSun.xy-u)*vec2(uAsp,1.)));c+=a/22.*vec3(1.,.62,.4)*.8*uSun.z*fall;}
-  c*=uExp;c=aces(c/.6);
+  // the exposure settles like that of a camera, and what is very bright bends gently instead of burning out
+  c*=uExp;if(uEye>.01){float e=texture2D(tEye,vec2(.5)).r;c*=exp2(clamp((mix(-2.6,-6.5,uNight)-e)*.45,-.55,.22)*uEye);float y=dot(c,vec3(.21,.72,.07)),t=.62;if(y>t)c*=mix(1.,(t+(y-t)/(1.+(y-t)*.75))/y,uEye);}c=aces(c/.6);
   float l=dot(c,vec3(.21,.72,.07));vec3 cool=mix(mix(vec3(.90,1.0,1.10),vec3(.86,.96,1.16),uNight),vec3(1.02,1.,.96),uDay),warm=vec3(1.05,1.,.94);c*=mix(cool,warm,smoothstep(.05,.62,l));c=mix(vec3(l),c,mix(1.13,.84,uDay));c=mix(c,c*c*(3.-2.*c),mix(.18,.36,uDay));
   c*=1.-smoothstep(.22,1.05,r2)*.55;c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(u*vec2(1931.,1077.))-.5)*.022;gl_FragColor=vec4(c,1.);}`};

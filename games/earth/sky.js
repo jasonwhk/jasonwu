@@ -27,10 +27,10 @@ const key=(el,o)=>({el,...o});
 const K=[
  key(-13,{top:C('#070a22',.6),mid:C('#1a1646',.65),low:C('#5a2c6a',.5),glow:.05,night:1,fog:C('#2a1840',.5),fd:.0013,sun:C('#8fa4ff'),si:.45,hem:C('#7a74d8'),gnd:C('#3a2440'),hi:.7,ex:1.75,k:1,env:1.7,cb:C('#0d0b1a'),cs:C('#0d0b1a')}),
  key(-4,{top:C('#1b2360',.6),mid:C('#7d4488',.62),low:C('#ff8660',.72),glow:.5,night:.55,fog:C('#7a4668',.5),fd:.001,sun:C('#ffa08a'),si:.12,hem:C('#b487cc'),gnd:C('#4a3258'),hi:.85,ex:1.42,k:.7,env:1.4,cb:C('#4a2a55'),cs:C('#ff7a5c',.8)}),
- key(6,{top:C('#3d4aa6',.62),mid:C('#ff6d93',.8),low:C('#ffa55c',1.15),glow:1,night:0,fog:C('#e08088',.62),fd:.0008,sun:C('#ff9a55'),si:5.2,hem:C('#ff9fb8'),gnd:C('#5a4a78'),hi:.75,ex:1.08,k:0,env:1.05,cb:[.95,.3,.42],cs:[1.7,.72,.3]}),
- key(17,{top:C('#3f6cc4',.62),mid:C('#c5bfe0',.8),low:C('#ffe3b8',1.02),glow:.6,night:0,fog:C('#d8cabb',.62),fd:.0007,sun:C('#ffd9ae'),si:6,hem:C('#dcd2d6'),gnd:C('#7a6f64'),hi:1.05,ex:1,k:-.3,env:.95,cb:[.86,.7,.76],cs:[1.5,1.2,.95]}),
- key(38,{top:C('#2f6fd0',.62),mid:C('#a9c4dc',.9),low:C('#e6ebea'),glow:.35,night:0,fog:C('#b9d2e6',.62),fd:.0007,sun:C('#fff0d8'),si:6.1,hem:C('#cfd6df'),gnd:C('#7c7466'),hi:1.05,ex:.95,k:-.55,env:.92,cb:[.8,.86,.95],cs:[1.35,1.33,1.3]})];
-const DAWN={top:C('#5a6fc4',.6),mid:C('#f3b7c0',.8),low:C('#ffd9a0'),glow:.8,fog:C('#e6bfae',.62),fd:.0007,sun:C('#ffc890'),si:4.8,hem:C('#ffd3cf'),gnd:C('#6a6458'),hi:.85,ex:1.02,cb:[.98,.62,.62],cs:[1.7,1.05,.6]};
+ key(6,{top:C('#3d4aa6',.62),mid:C('#ff6d93',.8),low:C('#ffa55c',1.15),glow:1,night:0,fog:C('#e08088',.62),fd:.0006,sun:C('#ff9a55'),si:5.2,hem:C('#ff9fb8'),gnd:C('#5a4a78'),hi:.75,ex:1.08,k:0,env:1.05,cb:[.95,.3,.42],cs:[1.7,.72,.3]}),
+ key(17,{top:C('#3f6cc4',.62),mid:C('#c5bfe0',.8),low:C('#ffe3b8',1.02),glow:.6,night:0,fog:C('#d8cabb',.62),fd:.0005,sun:C('#ffd9ae'),si:6,hem:C('#dcd2d6'),gnd:C('#7a6f64'),hi:1.05,ex:1,k:-.3,env:.95,cb:[.86,.7,.76],cs:[1.5,1.2,.95]}),
+ key(38,{top:C('#2f6fd0',.62),mid:C('#a9c4dc',.9),low:C('#e6ebea'),glow:.35,night:0,fog:C('#b9d2e6',.62),fd:.00045,sun:C('#fff0d8'),si:6.1,hem:C('#cfd6df'),gnd:C('#7c7466'),hi:1.05,ex:.95,k:-.55,env:.92,cb:[.8,.86,.95],cs:[1.35,1.33,1.3]})];
+const DAWN={top:C('#5a6fc4',.6),mid:C('#f3b7c0',.8),low:C('#ffd9a0'),glow:.8,fog:C('#e6bfae',.62),fd:.00055,sun:C('#ffc890'),si:4.8,hem:C('#ffd3cf'),gnd:C('#6a6458'),hi:.85,ex:1.02,cb:[.98,.62,.62],cs:[1.7,1.05,.6]};
 const mixO=(a,b,t,o={})=>{for(const k in b){const x=a[k],y=b[k];o[k]=Array.isArray(y)?y.map((v,i)=>lerp(x[i],v,t)):lerp(x,y,t);}return o;};
 const lum=c=>.21*c[0]+.72*c[1]+.07*c[2],grey=(c,g,t)=>{c[0]=lerp(c[0],g*.95,t);c[1]=lerp(c[1],g,t);c[2]=lerp(c[2],g*1.07,t);},mul=(c,k)=>{c[0]*=k;c[1]*=k;c[2]*=k;};
 export function palette(el,am,p){let i=0;while(i<K.length-2&&el>K[i+1].el)i++;const a=K[i],b=K[i+1],t=clamp((el-a.el)/(b.el-a.el),0,1),o=mixO(a,b,t);

@@ -1,7 +1,8 @@
 // The airplane: take off from any street, fly over the city, fly to any place on earth and land again.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=23';
+import * as LA from './land.js?v=28';
+import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=28';
 const $=id=>document.getElementById(id),{PI,sin,cos,atan2,asin,hypot,min,max,abs,exp,floor,round,sqrt,log2}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),RAD=PI/180;
 // speeds in m/s; a flight of more than HOP metres is a trip with checkpoints, flown the whole way
@@ -11,7 +12,7 @@ const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;
 const DAY=[[.4,'day'],[.55,'dusk'],[.72,'night'],[.82,'dawn'],[1,'day']];
 
 // ---------- the machine: a small float plane, nose towards -z, floats at y=0
-function build(paint,glow){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.5,...o}),cream=M('#f6ecdc'),dark=M('#23202a'),glass=M('#16202c',{metalness:.7,roughness:.12,envMapIntensity:1.8});
+function build(paint,glow){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.5,...o}),skin=(m,k)=>{worn(m,k);return m;},cream=skin(M('#f2e8d8',{metalness:.15,roughness:.42}),1),dark=M('#23202a'),glass=M('#16202c',{metalness:.7,roughness:.12,envMapIntensity:1.8});
  const add=(m,...G)=>{const q=new THREE.Mesh(mergeGeometries(G.map(x=>{const y=x.index?x.toNonIndexed():x;for(const k of Object.keys(y.attributes))if(!/^(position|normal|uv)$/.test(k))y.deleteAttribute(k);return y;})),m);q.castShadow=true;g.add(q);return q;};
  // a round body with changing width and height: [z, half width, half height, middle]
  const loft=(R,n=18)=>{const p=[],u=[],I=[];R.forEach(([z,w,h,y],i)=>{for(let j=0;j<=n;j++){const a=j/n*2*PI,c=cos(a),s=sin(a);p.push(Math.sign(c)*abs(c)**.8*w,y+Math.sign(s)*abs(s)**.8*h,z);u.push(j/n,i/R.length);}});for(let i=0;i<R.length-1;i++)for(let j=0;j<n;j++){const a=i*(n+1)+j,b=a+n+1;I.push(a,a+1,b,a+1,b+1,b);}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));q.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));q.setIndex(I);q.computeVertexNormals();return q;};
@@ -31,33 +32,57 @@ function build(paint,glow){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshStan
  // struts and floats
  const S=[];for(const s of[-1,1])S.push(bar([s*.6,1.7,-.7],[s*3,3.02,-.75],.045),bar([s*.6,1.7,-.1],[s*3,3.02,0],.04),bar([s*.45,1.5,-1.4],[s*1.25,.62,-1.5],.05),bar([s*.45,1.5,.8],[s*1.25,.62,.9],.05),bar([s*.45,1.5,.8],[s*1.25,.62,-1.5],.035));S.push(bar([-1.25,.6,-1.5],[1.25,.6,-1.5],.04),bar([-1.25,.6,.9],[1.25,.6,.9],.04));add(dark,...S);
  add(cream,...[-1,1].map(s=>loft([[-3.3,.04,.05,.62],[-3,.22,.2,.48],[-2.2,.34,.3,.36],[-.6,.36,.34,.34],[.4,.34,.3,.38],[2.2,.16,.16,.52],[2.7,.04,.05,.58]],12).translate(s*1.25,0,0)));
+ // exhaust, a pipe that feels for the wind, an aerial, steps, cleats and the number
+ add(M('#5a5148',{metalness:.8,roughness:.45}),...[-1,1].flatMap(s=>[bar([s*.42,1.45,-2.2],[s*.62,1.3,-1.75],.055),bar([s*.62,1.3,-1.75],[s*.66,1.27,-1.35],.06)]));add(dark,bar([-3.6,3,-1.25],[-3.6,2.86,-1.75],.022),bar([0,3.1,.6],[0,3.62,.85],.016),bar([0,3.62,.85],[0,3.02,3.9],.007),...[-1,1].flatMap(s=>[bar([s*.62,1.15,-.5],[s*.95,1.15,-.5],.022),bar([s*1.25,.7,-2.7],[s*1.25,.82,-2.7],.03),bar([s*1.25,.55,2.55],[s*1.25,.34,2.75],.04)]),...[-2.55,2.55].map(x=>new THREE.BoxGeometry(.05,.05,.35).translate(x,2.95,.32)));
+ {const c=document.createElement('canvas');c.width=512;c.height=256;const q=c.getContext('2d');q.font='700 190px "Barlow Condensed",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='#1d1a24';q.fillText('ACM 07',256,136,480);q.globalCompositeOperation='destination-out';for(let i=0;i<260;i++){q.globalAlpha=Math.random()*.5;q.fillRect(Math.random()*512,Math.random()*256,Math.random()*12,1.5);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const m=new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.6,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,depthWrite:false});const w=new THREE.PlaneGeometry(2.1,.95).rotateX(-PI/2).rotateZ(-.028).translate(-2.7,3.262,-.52);g.add(new THREE.Mesh(w,m));for(const s of[-1,1])g.add(new THREE.Mesh(new THREE.PlaneGeometry(1.15,.5).rotateY(s*PI/2).rotateY(s*-.1).translate(s*.545,2.12,1.75),m));}
  // propeller
  const prop=new THREE.Group();prop.position.set(0,1.95,-3.05);const pb=new THREE.Mesh(mergeGeometries([new THREE.BoxGeometry(.17,2.3,.05),new THREE.BoxGeometry(2.3,.17,.05)]),dark),nose=new THREE.Mesh(new THREE.ConeGeometry(.24,.5,14).rotateX(-PI/2),cream),disc=new THREE.Mesh(new THREE.CircleGeometry(1.2,28),new THREE.MeshBasicMaterial({color:'#fff1dc',transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide}));prop.add(pb,nose,disc);g.add(prop);
  // lights at the tips, red to the left and green to the right
  for(const[x,c]of[[-5.9,'#ff2a2a'],[5.9,'#2aff6a']]){const l=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color:new THREE.Color(c).multiplyScalar(1.6),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));l.position.set(x,3.25,-.6);l.scale.setScalar(.7);g.add(l);}
  g.userData={prop,pb,disc};g.rotation.order='YXZ';return g;}
 
+// sheet metal: seams between the panels, rivets along them, scuffs and streaks of oil and soot drawn out by the wind
+function worn(m,k){m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vO,vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vON=normal;');s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vO,vON;float pH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float pN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pH(i),pH(i+vec2(1,0)),f.x),mix(pH(i+vec2(0,1)),pH(i+vec2(1,1)),f.x),f.y);}
+float seam(float x,float w){float d=abs(fract(x)-.5),f=max(fwidth(x),1e-4);d=.5-d;float a=max(w,f*.8);return(1.-smoothstep(a*.6,a,d))*min(1.,w/a*1.6);}float gSeam,gWear;`)
+ .replace('#include <color_fragment>',`#include <color_fragment>
+{vec3 a=abs(vON);bool top=a.y>max(a.x,a.z*.6);vec2 q=top?vO.xz:vO.yz;vec2 c=top?vec2(q.x/.78+.5,q.y/.56+.13):vec2(q.x/.52+.2,q.y/.71+.4);
+ gSeam=max(seam(c.x,.011),seam(c.y,.014));vec2 rv=vec2(q.x,q.y)*11.;vec2 rf=fract(rv)-.5;float edge=max(1.-smoothstep(.03,.055,abs(.5-abs(fract(c.x)-.5))),1.-smoothstep(.03,.07,abs(.5-abs(fract(c.y)-.5))));float riv=edge*(1.-smoothstep(.1,.2,length(rf)))*(1.-smoothstep(.1,.45,fwidth(rv.x)+fwidth(rv.y)));
+ float st=pN(vec2(q.x*9.,q.y*.7))*pN(vec2(q.x*31.,q.y*1.9+7.)),bl=pN(q*2.3+3.);gWear=smoothstep(.28,.62,st)*.55+smoothstep(.62,.9,bl)*.35;float soot=smoothstep(-2.4,-1.2,vO.z)*(1.-smoothstep(-1.2,2.2,vO.z))*smoothstep(2.0,1.45,vO.y)*step(abs(vO.x),.9)*.5;
+ diffuseColor.rgb*=(1.-.62*gSeam)*(1.-.3*riv)*(1.-.26*gWear)*(.94+.1*pH(floor(c)))*(1.-soot*(.4+.6*st));}`)
+ .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+.3*gWear+.3*gSeam,.05,1.);');};m.customProgramCacheKey=()=>'worn'+k;}
 export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,wetAt,level,walls,surf,long,toW,toU,lat,lon,mx,my,note,chime,show,thud,go,fogBase}=X;
  let on=false,phase='',t=0,v=0,bank=0,pitch=0,dest=null,auto=false,ground=false,L=null,spin=0,bumpT=0,moving=false,fast=0,slow=0,told=false,hudT=0,shown='',warn=0,circ=0,calm=0,Tr=null,aim=null,warp=1,saveT=0,miniT=0,townT=0,shifting=false,plan=0,town='';const TW=new Map();
- let g=null;const blob=new THREE.Mesh(new THREE.PlaneGeometry(13,10).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:X.glow,color:0,transparent:true,depthWrite:false}));blob.renderOrder=3;blob.visible=false;scene.add(blob);
+ let g=null,coat=null;const blob=new THREE.Mesh(new THREE.PlaneGeometry(13,10).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:X.glow,color:0,transparent:true,depthWrite:false}));blob.renderOrder=3;blob.visible=false;scene.add(blob);
  const fx=()=>-sin(S.h),fz=()=>-cos(S.h);
  // ---------- the land further out: map squares of about six kilometres, painted flat, under and beyond the real streets
- const C=new Map();let cbusy=0,cgen=0;const N=32;
+ const C=new Map();let cbusy=0,cgen=0;const N=touch?64:128;
  const cell=(x,z)=>[floor((W.X+(x+W.fx)/W.ts)/4),floor((W.Y+(z+W.fy)/W.ts)/4)];
  const org=c=>[(c.x*4-W.X)*W.ts-W.fx,(c.y*4-W.Y)*W.ts-W.fy];
  function carpetH(x,z){const[a,b]=cell(x,z),c=C.get(a+','+b);if(!c?.h)return null;const[ox,oz]=org(c),u=clamp((x-ox)/W.ts/4*N,0,N-.001),w=clamp((z-oz)/W.ts/4*N,0,N-.001),i=floor(u),j=floor(w),k=j*(N+1)+i,p=u-i,q=w-j;return lerp(lerp(c.h[k],c.h[k+1],p),lerp(c.h[k+N+1],c.h[k+N+2],p),q);}
  function carpet(){const la=min(14,9000/max(1,v)),ax=S.x+S.vx*la,az=S.z+S.vz*la,[a,b]=cell(ax,az),side=W.ts*4;for(const c of C.values()){const[ox,oz]=org(c),d=hypot(ox+side/2-S.x,oz+side/2-S.z);if(d>side*2.4){C.delete(c.k);free(c);}}
   let best=null,bd=1e9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const x=a+i,y=b+j,k=x+','+y;if(y<0||y>4095)continue;const o=C.get(k);if(o&&!(o.st=='err'&&performance.now()>o.again))continue;const[ox,oz]=org({x,y}),d=hypot(ox+side/2-ax,oz+side/2-az);if(d<bd){bd=d;best={k,x,y,n:o?.n||0};}}
-  if(best&&cbusy<(v>300?4:2)){const c=best,my_=cgen;C.set(c.k,c);cbusy++;long({carpet:[((c.x%4096)+4096)%4096,c.y,touch?512:1024,X.soil()]}).then(r=>{cbusy--;if(my_!=cgen||C.get(c.k)!=c){r?.img.close();return;}if(!r){c.st='err';c.n++;c.again=performance.now()+2000*c.n;return;}lay(c,r);});}
+  if(best&&cbusy<(v>300?4:2)){const c=best,my_=cgen;C.set(c.k,c);cbusy++;long({carpet:[((c.x%4096)+4096)%4096,c.y,touch?512:1024,X.soil(),N,LA.treeLine(lat((c.y+.5)/4096))]}).then(r=>{cbusy--;if(my_!=cgen||C.get(c.k)!=c){r?.img.close();return;}if(!r){c.st='err';c.n++;c.again=performance.now()+2000*c.n;return;}lay(c,r);});}
   // where the real squares stand, the painted land makes room
   for(const c of C.values())if(c.m)for(let j=0;j<4;j++)for(let i=0;i<4;i++){const q=T.get(c.x*4+i+','+(c.y*4+j));c.mask[j*4+i]=q?.solid?1:0;}}
- function lay(c,r){c.h=r.h;c.low=r.h.reduce((a,b)=>min(a,b),1e9);const s=W.ts*4,P=new Float32Array((N+1)**2*3),U=new Float32Array((N+1)**2*2),I=[];for(let j=0,k=0;j<=N;j++)for(let i=0;i<=N;i++,k++){P.set([i/N*s,r.h[k]-2,j/N*s],k*3);U.set([i/N,j/N],k*2);if(i<N&&j<N)I.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2);}
-  const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('uv',new THREE.BufferAttribute(U,2));q.setIndex(I);q.computeVertexNormals();const x=new THREE.Texture(r.img);x.flipY=false;x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;x.onUpdate=()=>{r.img.close();x.onUpdate=null;};x.needsUpdate=true;
-  c.mask=new Float32Array(16);c.s0=s;const m=new THREE.MeshStandardMaterial({map:x,roughness:1});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};Object.assign(s.uniforms,X.season);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uM[16];uniform float uCov;uniform vec3 uGrass;').replace('#include <map_fragment>','ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;\n#include <map_fragment>\nfloat lW=1.-smoothstep(-.005,.03,diffuseColor.b-diffuseColor.g);diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.),uGrass,lW),vec3(.8,.84,.91),uCov*lW*.8);');};m.customProgramCacheKey=()=>'carpet';
-  c.m=new THREE.Mesh(q,m);const[ox,oz]=org(c);c.m.position.set(ox,0,oz);c.m.renderOrder=-9.2;c.m.matrixAutoUpdate=false;c.m.updateMatrix();c.x_=x;scene.add(c.m);c.st='ok';}
+ function lay(c,r){c.h=r.h;c.low=r.h.reduce((a,b)=>min(a,b),1e9);const s=W.ts*4,E=4*N,V=(N+1)**2+E*2,P=new Float32Array(V*3),U=new Float32Array(V*2),I=[];for(let j=0,k=0;j<=N;j++)for(let i=0;i<=N;i++,k++){P.set([i/N*s,r.h[k]-2,j/N*s],k*3);U.set([i/N,j/N],k*2);if(i<N&&j<N)I.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2);}
+  // a hem all around, so that no gap shows where two squares meet
+  {const at=(j,i)=>j*(N+1)+i,R=[];for(let i=0;i<N;i++)R.push(at(0,i));for(let i=0;i<N;i++)R.push(at(i,N));for(let i=N;i>0;i--)R.push(at(N,i));for(let i=N;i>0;i--)R.push(at(i,0));const o=(N+1)**2;R.forEach((k,i)=>{for(const[b,dy]of[[0,0],[1,70]]){const v=o+i*2+b;P.set([P[k*3],P[k*3+1]-dy,P[k*3+2]],v*3);U.set([U[k*2],U[k*2+1]],v*2);}const a=o+i*2,b=o+(i+1)%E*2;I.push(a,b,a+1,b,b+1,a+1,a,a+1,b,b,a+1,b+1);});}
+  const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('uv',new THREE.BufferAttribute(U,2));{const n=new Int8Array(V*3);for(let k=0;k<V;k++)n[k*3+1]=127;q.setAttribute('normal',new THREE.BufferAttribute(n,3,true));}q.setIndex(V>65535?new THREE.BufferAttribute(new Uint32Array(I),1):I);const x=new THREE.Texture(r.img);x.flipY=false;x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;x.onUpdate=()=>{r.img.close();x.onUpdate=null;};x.needsUpdate=true;
+  const y=new THREE.DataTexture(r.x,256,256);y.minFilter=THREE.LinearMipmapLinearFilter;y.magFilter=THREE.LinearFilter;y.generateMipmaps=true;y.anisotropy=4;y.needsUpdate=true;c.aux=r.x;{const la=lat((c.y+.5)/4096),t=LA.treeLine(la);c.tree=t-(W.e0||0);c.fir=h=>clamp((abs(la)-42)/22+(h+(W.e0||0)-500)/900,.12,.96);}
+  c.mask=new Float32Array(16);c.s0=s;const m=new THREE.MeshStandardMaterial({map:x,roughness:1});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};s.uniforms.tX={value:y};s.uniforms.tW={value:X.waves};s.uniforms.uWo={value:X.waves.offset};Object.assign(s.uniforms,X.season,LA.landU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform sampler2D tX;uniform float uM[16];uniform float uCov;uniform vec3 uGrass;'+LA.ROCK+LA.WAVES).replace('#include <map_fragment>',`ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;
+vec4 aX=texture2D(tX,vMapUv);vec2 nX=(aX.xy*255.-127.5)/127.;vec3 gN=normalize(vec3(nX.x,sqrt(max(.04,1.-dot(nX,nX))),nX.y));float wat=smoothstep(.35,.65,aX.a),wod=smoothstep(.3,.7,aX.b)*(1.-wat);
+#include <map_fragment>
+Rock rk=rock(vW,gN,.8,.66);float rA=rk.a*(1.-wat),k2=rk.s;vec3 gr=diffuseColor.rgb*(1.+k2*.35)*uGrass;gr=mix(gr,gr*vec3(.42,.5,.42)*(1.+k2*.9),wod);gr=alp(gr,vW,k2);gr=mix(gr,rk.c,rA);
+float sn=max(snowAt(vW,gN,k2),uCov*smoothstep(.45,.75,gN.y+k2*.1)*(1.-.45*wod))*(1.-wat);gr=mix(gr,vec3(.8,.84,.91),sn);diffuseColor.rgb=mix(gr,vec3(.1,.145,.21),wat);`)
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(mix(.96,.62,sn),.17,wat);').replace('#include <metalnessmap_fragment>','float metalnessFactor=.85*wat;')
+   .replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(gN,0.)).xyz);vec2 wX=dFdx(vW.xz),wY=dFdy(vW.xz);vec3 lean=rk.n*(rA*1.15+.2*wod)*(1.-.75*sn);if(wat>.004)lean=mix(lean,waves(vW.xz,length(vViewPosition),wX,wY),wat);'+LA.BEND('lean','1.'));};m.customProgramCacheKey=()=>'carpet';
+  c.m=new THREE.Mesh(q,m);const[ox,oz]=org(c);c.m.position.set(ox,0,oz);c.m.renderOrder=6;c.m.matrixAutoUpdate=false;c.m.updateMatrix();c.x_=x;c.y_=y;scene.add(c.m);c.st='ok';}
  // the origin has moved: the painted land stays where it is on the globe
- function relay(){for(const c of C.values())if(c.m){const[ox,oz]=org(c),k=W.ts*4/c.s0;c.mask.fill(0);c.m.scale.set(k,1,k);c.m.position.set(ox,0,oz);c.m.updateMatrix();}}
- function free(c){if(!c.m)return;scene.remove(c.m);c.m.geometry.dispose();c.m.material.dispose();c.x_.dispose();c.m=null;}
+ function relay(){for(const c of C.values())if(c.m){const[ox,oz]=org(c),k=W.ts*4/c.s0;c.mask.fill(0);c.m.scale.set(k,1,k);c.m.position.set(ox,0,oz);c.m.updateMatrix();}wood.clear();}
+ const wood=LA.createForest({scene,touch,season:X.season,W,C,org,N,gy:(x,z)=>{const q=X.tileAt(x,z);return q?.HG&&q.o?H(x,z):carpetH(x,z);}});
+ function free(c){if(!c.m)return;scene.remove(c.m);c.m.geometry.dispose();c.m.material.dispose();c.x_.dispose();c.y_.dispose();c.m=c.aux=null;wood.forget(c);}
  function strip(){cgen++;for(const c of C.values())free(c);C.clear();}
  const low=()=>{let y=1e9;for(const c of C.values())if(c.low<y)y=c.low;return y;};
  // the ground or the water under a point
@@ -65,10 +90,10 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
 
  // ---------- up and away
  const legs=o=>{document.body.classList.toggle('fly',o);for(const i of['stick','fastB','slowB'])show(i,o);document.body.classList.remove('airtrip','selfair','bound');show('fast',false);if(!o){fast=slow=0;for(const i of['fastB','slowB'])$(i).classList.remove('on');stick.x=stick.y=0;}};
- function begin(){if(!g){g=build(X.paint(),X.glow);scene.add(g);}on=S.plane=S.fly=true;S.nr=null;S.wet=false;g.visible=blob.visible=true;X.car().visible=false;legs(true);bank=pitch=0;ground=false;L=null;X.snap();$('door').textContent='Land';show('door',true);$('street').firstChild.textContent='In the air';X.street('');}
+ function begin(){if(!g){coat=X.paint().clone();coat.side=THREE.FrontSide;worn(coat,2);g=build(coat,X.glow);scene.add(g);}coat.color.copy(X.paint().color);on=S.plane=S.fly=true;S.nr=null;S.wet=false;g.visible=blob.visible=true;X.car().visible=false;legs(true);bank=pitch=0;ground=false;L=null;X.snap();$('door').textContent='Land';show('door',true);$('street').firstChild.textContent='In the air';X.street('');}
  function launch(){if(on||moving||S.deep||S.foot||S.sunk)return false;const trip=X.trip(),was=trip.on;if(trip.live)trip.leave();nav.setAuto(false);nav.stop();X.setFast(1);begin();phase='up';t=0;v=max(9,abs(S.vf||0)*.8);auto=false;dest=null;thud(.5);if(!told||was){told=true;note('Up you go',was?'Your road trip waits. Carry on with it from Go to.':touch?'Stick: up climbs, down dives, sideways turns':'Up climbs, down dives, left and right turn. Shift is faster, Space slower',5);}return true;}
  // back to being a car, on the street where the plane has come down
- function end(){if(!on)return;if(Tr){save();Tr=null;show('over',false);document.body.classList.remove('tripping');}aim=null;mark_(1);on=S.plane=S.fly=false;phase='';auto=false;dest=null;legs(false);if(g)g.visible=false;blob.visible=false;X.car().visible=true;strip();X.fog(null);panel(false);$('auto').classList.remove('on');S.shake=0;S.vy=S.roll=S.pitch=S.yaw=S.steer=S.slip=0;X.snap();}
+ function end(){if(!on)return;if(Tr){save();Tr=null;show('over',false);document.body.classList.remove('tripping');}aim=null;mark_(1);on=S.plane=S.fly=false;phase='';auto=false;dest=null;legs(false);if(g)g.visible=false;blob.visible=false;X.car().visible=true;X.fog(null);panel(false);$('auto').classList.remove('on');S.shake=0;S.vy=S.roll=S.pitch=S.yaw=S.steer=S.slip=0;X.snap();}
  function settle(q,sp=0){const e=q.e,A=nav.nodes[e.a],B=nav.nodes[e.b],l=e.l||1,ux=(B.x-A.x)/l,uz=(B.z-A.z)/l,o=X.side()*(e.r.o?0:min(e.r.w/4,2.4)),x=q.x-uz*o,z=q.z+ux*o;end();X.onStreet(x,z,surf(e.r,x,z),atan2(-ux,-uz),sp);}
  const spot=(x,z)=>nav.snaps(x,z,e=>e.r.t?1e5:e.r.b?500:e.r.k<2||e.r.k>5||e.r.l?120:0,3).find(q=>!q.e.r.t);
  function land(){if(!on||phase=='down'||moving)return;const near=dest&&hypot(dest.x-S.x,dest.z-S.z)<1500,q=(near&&spot(dest.x,dest.z))||(ground?spot(S.x,S.z):spot(S.x+fx()*250,S.z+fz()*250)||spot(S.x,S.z));
@@ -96,7 +121,7 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
  // houses: bounce off the walls, hop over the roofs
  function crash(){let r=null;for(const o of[2.4,-1.5]){let bd=1e9,b=null;walls(S.x+fx()*o,S.z+fz()*o,(s,i,px,pz)=>{if(S.y>s[i+7]+.2||S.y+2.6<s[i+6])return;const dx=s[i+2]-s[i],dz=s[i+3]-s[i+1],l=hypot(dx,dz)||1,q=((px-s[i])*dx+(pz-s[i+1])*dz)/l,c=clamp(q,0,l),d=hypot(px-s[i]-dx/l*c,pz-s[i+1]-dz/l*c);if(d<bd){bd=d;b=[s[i+4],s[i+5],(px-s[i])*s[i+4]+(pz-s[i+1])*s[i+5],c==q,s[i+7]];}});if(b&&(b[2]>=0?bd<2.2:b[3]&&bd<18)){r=[...b,bd];break;}}
   if(!r)return false;const[nx,nz,sd,,roof]=r;if(roof-S.y<5||sd<-3){S.y=roof+.6;pitch=max(pitch,.18);knock(.35);return false;}const vn=fx()*nx+fz()*nz;S.x+=nx*(2.4-sd);S.z+=nz*(2.4-sd);if(vn<0){const a=fx()-1.7*vn*nx,b=fz()-1.7*vn*nz;S.h=atan2(-a,-b);v=max(SLOW,v*(1+vn*.5));}pitch=max(pitch,.35);knock(1);nope('Bump','Mind the houses');return true;}
- const knock=k=>{if(bumpT<=0){bumpT=.5;thud(k);S.shake=max(S.shake,k);}};
+ const knock=k=>{if(bumpT<=0){bumpT=.5;thud(k);knocked=k;S.shake=max(S.shake,k);}};
  function bounce(n,G){S.y=G+1.2;pitch=.4;v=max(SLOW,v*.65);ground=false;knock(1);}
  function pose(dt){place_();spin+=dt*(ground&&v<2?9:34);const{prop,pb}=g.userData;prop.rotation.z=spin;pb.visible=true;}
  function place_(){g.position.set(S.x,S.y+(ground&&wetAt(S.x,S.z)?sin(X.time()*1.9)*.07-.25:0),S.z);g.rotation.set(pitch,S.h,bank);}
@@ -163,12 +188,22 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
  function camera(cam,dt,mode,snap,orbit){const k=snap?1:1-exp(-4.2*dt);ca+=wrap(S.h-ca)*k;const a=ca+orbit;g.userData.disc.visible=mode!=2;if(mode==2){g.updateMatrixWorld();cp.set(0,2.95,-1.55).applyMatrix4(g.matrixWorld);ct.set(-sin(orbit)*40,2.2,-1.55-cos(orbit)*40).applyMatrix4(g.matrixWorld);cam.position.copy(cp);cam.up.set(0,1,0).applyQuaternion(g.quaternion);cam.lookAt(ct);cam.up.set(0,1,0);return;}
   const D=(mode?24:15.5)*(cam.aspect<1?1.18:1),cz=mode?8:5.2;cp.set(sin(a)*D,cz-sin(pitch)*D*.55,cos(a)*D);off.y=lerp(off.y,cp.y,k);off.x=cp.x;off.z=cp.z;cam.position.set(S.x+off.x,S.y+off.y,S.z+off.z);const G=gy(cam.position.x,cam.position.z)+2;if(cam.position.y<G)cam.position.y=G;ct.set(-sin(a)*14,1.6+sin(pitch)*9,-cos(a)*14);cl.set(ct.x,lerp(cl.y,ct.y,k),ct.z);roll=lerp(roll,bank*.28*cos(orbit),k);cam.up.set(0,1,0);cam.lookAt(S.x+cl.x,S.y+cl.y,S.z+cl.z);cam.rotateZ(roll);}
  function draw(){if(!on)return;const G=gy(S.x,S.z),h=S.y-G;blob.position.set(S.x,G+.25,S.z);blob.rotation.y=S.h;blob.material.opacity=.6*clamp(1-h/160,0,1);blob.visible=h<160;blob.scale.setScalar(1+h/90);g.visible=true;}
- function tick(){if(!on||moving)return;carpet();const D=hypot(S.x,S.z),near_=Tr&&aim&&(aim.d<7000&&!aim.open||Tr.i&&arc(here(),rad(Tr.cps[Tr.i-1])).d<4000);if((D>60000||nav.nodes.length>(touch?45000:90000)&&D>7000)&&(!near_||D>90000))rebase();
+ // what the plane does to the air and the water
+ const tip=[new THREE.Vector3(),new THREE.Vector3()];
+ function effects(dt,P){if(!g||!on)return;const G=gy(S.x,S.z),h=S.y-G,wet=wetAt(S.x,S.z),bx=-fx(),bz=-fz(),rr=Math.random;g.updateMatrixWorld();
+  if(ground&&v>3){const n=min(70,v*2.2);P.rate('float',n,dt,()=>{const s=rr()<.5?-1:1;P.add(wet?'spray':'dust',S.x+cos(S.h)*s*1.3+bx*(1+rr()*2),S.y+.3,S.z-sin(S.h)*s*1.3+bz*(1+rr()*2),fx()*v*.35+cos(S.h)*s*(1+v*.07),wet?1.5+v*.07:.6,fz()*v*.35-sin(S.h)*s*(1+v*.07),1+v*.02);});}
+  else if(h<13&&v>24&&phase!='down'&&wet)P.rate('wash',(touch?60:110)*(1-h/13),dt,()=>{const s=rr()<.5?-1:1,k=rr();P.add(k<.6?'spray':'mist',S.x+bx*(1+rr()*5)+cos(S.h)*s*(1+rr()*1.6),G+.3,S.z+bz*(1+rr()*5)-sin(S.h)*s*(1+rr()*1.6),fx()*v*.8+cos(S.h)*s*(3+rr()*3),1.4+rr()*2.4,fz()*v*.8-sin(S.h)*s*(3+rr()*3),1.3);});
+  if(phase=='up'&&t<2.6)P.rate('wash',34,dt,()=>{const a=rr()*6.3;P.add(wet?'mist':'dust',S.x+cos(a)*2,G+.4,S.z+sin(a)*2,cos(a)*8,.8,sin(a)*8,1.1);});
+  if(knocked>0){P.burst('spark',touch?14:24,S.x+fx()*2,S.y+1.4,S.z+fz()*2,8*knocked,fx()*v*.4,1,fz()*v*.4);P.burst('soot',5,S.x+fx()*2,S.y+1.6,S.z+fz()*2,2,fx()*v*.3,1,fz()*v*.3);knocked=0;}
+  // threads of vapour from the tips of the wing in a hard turn, or when it goes fast
+  const o=ground||phase!='fly'?0:clamp(abs(bank)*.75-.32+(v-105)/220+abs(pitch)*.2,0,.5);for(const i of[0,1]){tip[i].set(i?5.85:-5.85,3.2,-.1).applyMatrix4(g.matrixWorld);P.trail(i,tip[i].x,tip[i].y,tip[i].z,v>400?0:o);}}
+ let knocked=0;
+ function tick(){if(moving)return;if(!on){if(!S.deep)carpet();return;}carpet();const D=hypot(S.x,S.z),near_=Tr&&aim&&(aim.d<7000&&!aim.open||Tr.i&&arc(here(),rad(Tr.cps[Tr.i-1])).d<4000);if((D>60000||nav.nodes.length>(touch?45000:90000)&&D>7000)&&(!near_||D>90000))rebase();
   if((townT-=1)<0){townT=4;below();}if(!Tr)return;if((saveT-=1)<0){saveT=20;save();}
   if(!X.trip().ownTime){const k=((Tr.flown+Tr.skipped)/1600)%1;X.mood(DAY.find(d=>k<d[0])[1]);}
   if((miniT-=1)<0){miniT=2;show('over',true);document.body.classList.add('tripping');mini($('over'),Tr.line,mePt(),Tr.cps);}}
  for(const[id,f]of[['fastB',o=>fast=o],['slowB',o=>slow=o]]){const b=$(id),s=o=>{f(o);b.classList.toggle('on',!!o);};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch{}s(1);});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>s(0));b.addEventListener('contextmenu',e=>e.preventDefault());}
- return{get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,mark,icon,gy,low,skip,rebase,build,sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
+ return{get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},wood,strip,get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,effects,mark,icon,gy,low,skip,rebase,build,sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
   warp(x){if(!dest||moving)return;if(!auto){if(x==1)return;auto=true;circ=0;pass();label();note('Self-flying','Move the stick to take over',2.6);}mark_(warp==x?1:x);},
   self(){if(!dest)return;auto=!auto;circ=0;if(auto)pass();label();note(auto?'Self-flying':'You’re flying',auto?'Move the stick to take over':dest.name+' is still marked',2.6);},
   // on the ground right away, for whatever needs a car now
