@@ -8,7 +8,7 @@ const key=(x,z)=>floor(x/60)*8192+floor(z/60);
 export const pace=e=>{const r=e.r,k=r.k;if(r.wild)return 20;return(r.l?14:r.u?[5,7,8.3,13,13.4,13.9,20,29][k]:[6,8,12,18,21,23,27,34][k])*(r.w<6.2?.92:1);};
 // beyond this a destination is a new start instead of a drive, in metres
 export const FAR=15000;
-export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,air,onFly,onSelf,onForget,flight,onAuto,onPlace,onPick,onFar,onOpen,onMap,onMystery,onClassics,trip,TR,cars,side,find,far}){
+export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,air,onFly,onSelf,onForget,flight,onAuto,onPlace,onPick,onFar,onOpen,onMap,onMystery,onClassics,trip,TR,cars,side,find,far,lights,onGuide,onRoute}){
  // ---------- the network grows square by square
  const N=[],E=[],cell=new Map(),bd=new Map(),G=new Map(),pave=new Map();
  function add(k,g,ox,oz){if(G.has(k))return;const m=[],n=g.n.length/3,own={i0:N.length,n:0,runs:[]};for(let i=0;i<n;i++){const x=g.n[i*3]+ox,z=g.n[i*3+1]+oz;let id=-1;if(g.n[i*3+2]){let b=2.6;for(const a of[-1,0,1])for(const c of[-1,0,1])for(const j of bd.get((floor(x/4)+a)*1e6+floor(z/4)+c)||[])if(N[j].sq!=k){const d=hypot(N[j].x-x,N[j].z-z);if(d<b){b=d;id=j;}}}
@@ -70,7 +70,7 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,air,onFly,on
  const fmt=m=>m>=1000?(m/1000).toFixed(1)+' km':(m>300?round(m/50)*50:max(10,round(m/10)*10))+' m';
  const ARROW={left:'M34 52V30H16M25 19 14 30l11 11',right:'M26 52V30h18M35 19l11 11-11 11',straight:'M30 52V12M18 24 30 11l12 13',uturn:'M40 52V26a10 10 0 0 0-20 0v16M11 33l9 10 9-10',round:'M30 54V42M30 42a12 12 0 1 1 11-8M46 24l-4 11-11-3',arrive:'M30 53S14 37 14 25a16 16 0 0 1 32 0c0 12-16 28-16 28ZM30 25h.01'};
  function say(m){if(m.t)return m.t;if(m.k=='straight')return'Straight on';if(m.k=='arrive')return dest.name;if(m.k=='round')return`Roundabout, exit ${m.x}${m.n?': '+m.n:''}`;if(m.k=='uturn')return'Turn round';const s=m.exit?`Take the slip road${m.n?' to '+m.n:''}`:`${m.soft?'Keep':m.g>2?'Sharp':'Turn'} ${m.k}${m.n?(m.soft?' for ':' onto ')+m.n:''}`;return s;}
- let job=0;async function go(to,quiet){if(quiet&&trip()?.on){trip().replan();return false;}{const d=hypot(to.x-S.x,to.z-S.z);if(d>FAR){note('Too far to drive',to.name+' is '+round(d/1000)+' km away. Use City to start there.',6);return false;}}const my=++job;if(!quiet)note('Finding the way',to.name,20);const r=await route(S,S.h,to,()=>my==job);if(my!=job)return false;if(!r){if(quiet)stop();note('No route found','That place can’t be reached by road from here');return false;}R=r;dest=to;prog=best=0;idx=1;off=0;shown='';paintD=-99;again=0;beam.position.set(to.x,S.y-3,to.z);beam.visible=true;$('nav').classList.remove('off');$('auto').classList.remove('off');$('fast').classList.remove('off');document.body.classList.add('navon');if(!quiet)note(to.name,`${fmt(R.L)}, about ${max(1,round(R.T/60))} min`,3);return true;}
+ let job=0;async function go(to,quiet){if(quiet&&trip()?.on){trip().replan();return false;}{const d=hypot(to.x-S.x,to.z-S.z);if(d>FAR){note('Too far to drive',to.name+' is '+round(d/1000)+' km away. Use City to start there.',6);return false;}}const my=++job;if(!quiet)note('Finding the way',to.name,20);const r=await route(S,S.h,to,()=>my==job);if(my!=job)return false;if(!r){if(quiet)stop();note('No route found','That place can’t be reached by road from here');return false;}R=r;dest=to;prog=best=0;idx=1;off=0;shown='';paintD=-99;again=0;beam.position.set(to.x,S.y-3,to.z);beam.visible=true;$('nav').classList.remove('off');$('auto').classList.remove('off');$('fast').classList.remove('off');document.body.classList.add('navon');if(!quiet)note(to.name,`${fmt(R.L)}, about ${max(1,round(R.T/60))} min`,3);if(!quiet)onRoute?.(to.name,R.L);return true;}
  // a long drive is laid out leg by leg: begin with one, then add the next to its end
  function begin(r,to){job++;R=r;dest=to;prog=best=0;idx=1;off=0;shown='';paintD=-99;again=0;beam.visible=false;$('nav').classList.remove('off');$('auto').classList.remove('off');$('fast').classList.remove('off');document.body.classList.add('navon');}
  function extend(r){if(!R)return;const old=R.P,cut=max(0,idx-8),z=old.at(-1),f=r.P[0],seam=[];let d0=R.L,t0=R.T;
@@ -85,10 +85,10 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,air,onFly,on
  function stop(){job++;R=dest=null;line.visible=beam.visible=false;$('nav').classList.add('off');$('auto').classList.add('off');$('fast').classList.add('off');document.body.classList.remove('navon');}
  let hop=0;function update(dt){if(!R)return;const P=R.P;let bd=1e9,bi=idx,bp=prog;if(hop){bd=0;bp=min(R.L,prog+hop);while(bi<P.length-1&&P[bi].d<bp)bi++;hop=0;}else for(let i=max(1,idx-6);i<P.length&&(i<idx+30||P[i-1].d<prog+120);i++){const a=P[i-1],b=P[i],l=b.d-a.d||1e-6,t=min(1,max(0,((S.x-a.x)*(b.x-a.x)+(S.z-a.z)*(b.z-a.z))/(l*l))),d=hypot(S.x-a.x-(b.x-a.x)*t,S.z-a.z-(b.z-a.z)*t)+abs(i-idx)*.02;if(d<bd){bd=d;bi=i;bp=a.d+l*t;}}
   idx=bi;prog=bp;best=max(best,prog);const left=R.L-prog;
-  const tr=trip(),more=tr?.on&&!tr.last;if(left<700&&!more)beam.position.y=H(dest.x,dest.z)-1;if(!more&&(left<20&&bd<30||hypot(S.x-dest.x,S.z-dest.z)<16)){const to=dest,n=dest.name,w=hypot(S.x-dest.x,S.z-dest.z);stop();if(tr?.arrive(to)){chime();return;}note(n,w>60?`Closest road reached, ${fmt(w)} to go off the road`:'You have arrived',5);chime();return;}
+  const tr=trip(),more=tr?.on&&!tr.last;if(left<700&&!more)beam.position.y=H(dest.x,dest.z)-1;if(!more&&(left<20&&bd<30||hypot(S.x-dest.x,S.z-dest.z)<16)){const to=dest,n=dest.name,w=hypot(S.x-dest.x,S.z-dest.z);stop();onRoute?.(n,0,w>60);if(tr?.arrive(to)){chime();return;}note(n,w>60?`Closest road reached, ${fmt(w)} to go off the road`:'You have arrived',5);chime();return;}
   off=(bd>(P[idx-1].e.r.wild?130:32)||prog<best-55)?off+dt:0;again-=dt;if(off>1.3&&again<=0){again=4;off=0;go(dest,true);return;}
   if(abs(prog-paintD)>1.5){paintD=prog;paint(R,prog);}
-  let m=R.M.find(m=>m.d>prog+1)||R.M.at(-1);if(more&&m.k=='arrive')m={k:'straight',d:m.d+2000};const dist=m.d-prog,s=[m.k,fmt(dist),say(m),fmt(left),max(1,round((R.T-(P[idx-1].s+(P[idx].s-P[idx-1].s)*((prog-P[idx-1].d)/(P[idx].d-P[idx-1].d||1))))/60))],k=s.join('|')+(tr?.on?tr.line():'');
+  let m=R.M.find(m=>m.d>prog+1)||R.M.at(-1);if(more&&m.k=='arrive')m={k:'straight',d:m.d+2000,far:1};if(!m.far)onGuide?.(R,m,m.d-prog,R.M[R.M.indexOf(m)+1],dest.name);const dist=m.d-prog,s=[m.k,fmt(dist),say(m),fmt(left),max(1,round((R.T-(P[idx-1].s+(P[idx].s-P[idx-1].s)*((prog-P[idx-1].d)/(P[idx].d-P[idx-1].d||1))))/60))],k=s.join('|')+(tr?.on?tr.line():'');
   if(k!=shown){shown=k;const far=dist>900&&m.k!='arrive';$('navA').setAttribute('d',ARROW[far?'straight':m.k]);$('navD').textContent=s[1];$('navT').textContent=far?P[idx-1].e.r.wild?S.wet?'Straight across the water':'Straight across country':'Continue'+(P[idx-1].e.r.n?' on '+P[idx-1].e.r.n:' straight on'):s[2];$('navR').textContent=tr?.on?tr.line():`${s[3]} to go, ${s[4]} min`;}}
  function draw(g,k,z){if(!R)return;g.strokeStyle='#0c2b3a';g.lineCap=g.lineJoin='round';for(const[c,w]of[['#0b3346',7],['#46e6ff',4.2]]){g.strokeStyle=c;g.lineWidth=w/z*1.5;g.beginPath();const p=at(R.P,prog);g.moveTo((p.x-S.x)*k,(p.z-S.z)*k);for(let i=idx;i<R.P.length&&(i==idx||R.P[i].d<prog+1500);i++)g.lineTo((R.P[i].x-S.x)*k,(R.P[i].z-S.z)*k);g.stroke();}}
 
@@ -102,14 +102,16 @@ export function createNav({W,S,scene,H,surf,wallDist,net,note,chime,air,onFly,on
   K.up=K.down=K.left=K.right=K.hand=0;const v=S.vf||0;
   if(!R){park+=dt;if(v>.6)K.down=1;else if(v<-.6)K.up=1;if(abs(v)<=.6||park>6){S.vx=S.vz=0;setAuto(false);}return K;}
   const P=R.P,left=R.L-prog,sp=abs(v);
+  // a traffic light ahead: waiting there is no jam
+  const li=lights()?.ahead(P,idx,prog,sp),red=!!li&&(li.halt||li.fresh);
   // no progress for a long time: a jam that will not clear by itself
-  if(jamR!==R){jamR=R;jamP=prog;jamT=0;}if(prog>jamP+5){jamP=prog;jamT=0;jamN=0;}else jamT+=dt;
+  if(jamR!==R){jamR=R;jamP=prog;jamT=0;}if(prog>jamP+5){jamP=prog;jamT=0;jamN=0;}else if(!red)jamT+=dt;
   if(jamT>18){jamT=6;jamN++;for(const c of cars)if(hypot(c.x-S.x,c.z-S.z)<16)c.e=null;if(jamN>1){jamN=0;const p=at(P,at(P,prog).e.r.wild?gap(prog+7):min(R.L-1,prog+7)),o=lane(p.e.r);onPlace(p.x-p.dz*o,p.z+p.dx*o,p.y,atan2(-p.dx,-p.dz));return K;}}
   // speed: the limit here, what the bends ahead allow, and stopping at the end
   let tv=pace(at(P,prog).e);const hd=u=>{const p=at(P,u);return atan2(p.dx,p.dz);};
   for(let u=0;u<min(left,18+sp*sp/7);u+=4){const q=at(P,prog+u),b=abs(wrap(hd(min(R.L-.1,prog+u+7))-hd(max(.1,prog+u-5)))),vc=b>.12?max(b>1.5?3.2:4.6,Math.sqrt(4*12/b)):99;tv=min(tv,Math.sqrt(vc*vc+11*max(0,u-3)),Math.sqrt(pace(q.e)**2+7*u));}
   tv=min(tv,Math.sqrt(9*max(0,left-12))+3.5);
-  const red=false;
+  if(li?.halt)tv=min(tv,Math.sqrt(8*max(0,li.d-.3)));
   // traffic: cars standing or driving in our path, and cars about to cross it
   const line=u=>{const p=at(P,min(R.L,prog+u)),bend=wrap(hd(min(R.L-.1,prog+u+7))-hd(max(.1,prog+u-7))),o=lane(p.e.r)+lat+wl-(bend*side()<-.35?side()*min(1.7,-bend*side()*1.15):0);return[p.x-p.dz*o,p.z+p.dx*o,p.dx,p.dz];};let block=false,sideC=0;const reach=min(left+6,14+sp*sp/9+sp*.6);
   for(const c of TR){const D0=hypot(c.x-S.x,c.z-S.z);if(D0>reach+30||abs(c.y-S.y)>2.5)continue;const cx=-Math.sin(c.h),cz=-Math.cos(c.h);
