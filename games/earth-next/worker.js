@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=27';
-import {choose} from './style.js?v=27';
-import {MARKS,turn} from './marks.js?v=27';
+import {plan,pick,nameOf} from './plan.js?v=28';
+import {choose} from './style.js?v=28';
+import {MARKS,turn} from './marks.js?v=28';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -284,13 +284,14 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  const plant=(x,z,s)=>{if(x<0||z<0||x>=TS||z>=TS||inB(x,z)||inW(x/TS,z/TS)||wallNear(x,z,2.6)||LM.some(l=>!l.m.snap&&within(l,x,z)))return;const rd=roadNear(x,z,3);if(rd&&rd[0]<.8)return;tr.push(x,H(x,z),z,s);};let seed=1;
  const LC=[...F('landcover').filter(f=>/wood|forest/.test(f.p.class+f.p.subclass)).map(f=>[f,150]),...F('landcover').filter(f=>/^(park|garden|grass|village_green)$/.test(f.p.subclass)).map(f=>[f,620]),...F('landuse').filter(f=>f.p.class=='cemetery').map(f=>[f,420])];
  for(const[f,d]of LC)if(f.t==3)for(const P of polys(f)){const a=abs(area(P[0]))*TS*TS,n=min(1400,floor(a/d+hash(seed++,5)));if(!n)continue;let x0=1,x1=0,z0=1,z1=0;for(const p of P[0]){x0=min(x0,p[0]);x1=max(x1,p[0]);z0=min(z0,p[1]);z1=max(z1,p[1]);}for(let k=0,c=0;k<n*5&&c<n&&tr.length<4*(CFG.touch?5200:9000);k++){const u=lerp(x0,x1,hash(seed,k)),v=lerp(z0,z1,hash(seed+.5,k));let ins=false;for(const r of P)for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>v)!=(r[j][1]>v)&&u<(r[j][0]-r[i][0])*(v-r[i][1])/(r[j][1]-r[i][1])+r[i][0])ins=!ins;if(ins){c++;plant(u*TS,v*TS,.7+hash(k,seed)*.6);}}}
+ const parkTrees=tr.length/4;
  for(const s of SEG){if(s[5]<2||s[5]>5||s[8]==1||hash(s[6]*3.1+(names[s[6]]||'').length,7)>.36)continue;const l=hypot(s[2]-s[0],s[3]-s[1]),ux=(s[2]-s[0])/l,uz=(s[3]-s[1])/l;for(let t=7;t<l-5;t+=13)for(const o of[-1,1]){const x=s[0]+ux*t-uz*o*(s[4]/2+1.5),z=s[1]+uz*t+ux*o*(s[4]/2+1.5);if(!atJ(x,z,5))plant(x,z,.72+hash(x,z)*.3);}}
  // ---------- minimap
  const MR=512,mc=new OffscreenCanvas(MR,MR),m=mc.getContext('2d');m.fillStyle='#4a2f55';m.fillRect(0,0,MR,MR);m.fillStyle='#5f8a5a';for(const k of['park','landcover'])for(const f of F(k))if(f.t==3)for(const P of polys(f)){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#3f7fb4';for(const P of WP){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#6d4a78';for(const b of B){path(m,b.P,MR);m.fill('evenodd');}m.lineCap=m.lineJoin='round';for(const[c,e]of[['#2a1532',1.6],['',0]])for(const r of roads){if(e&&!r.r)continue;m.strokeStyle=c||(r.r?'#fff1e4':'#a58aa6');m.lineWidth=max(r.r?1.6:.8,r.w*(r.r?.9:.6)/TS*MR)+e;m.beginPath();r.g.forEach((p,i)=>m[i?'lineTo':'moveTo'](p[0]*MR,p[1]*MR));m.stroke();}
  // ---------- ground
  const gp=new Float32Array((N+1)**2*3),gn=new Int8Array((N+1)**2*3),st=TS/N;for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,c=(j+MG)*PW+i+MG,y=HG[k];gp.set([i*st,y,j*st],k*3);const X_=(A0[c-1]-A0[c+1])/(2*st),Z_=(A0[c-PW]-A0[c+PW])/(2*st),l=hypot(X_,1,Z_);gn.set([round(X_/l*127),round(127/l),round(Z_/l*127)],k*3);}
  const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
- const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,fronts:flat(FA,17),CN,trees:new Float32Array(tr),shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
+ const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,fronts:flat(FA,17),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
  const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
 self.onmessage=async e=>{const d=e.data;if(d.cfg){CFG=d.cfg;dem.clear();return;}if(d.probe){try{const a=await demTile(floor(d.probe[0]),floor(d.probe[1]));postMessage({probe:a[floor(d.probe[1]%1*256)*256+floor(d.probe[0]%1*256)]});}catch(x){postMessage({probe:null});}return;}
  if(d.long){try{const r=await long(d);postMessage({long:d.long,r},r?.img?[r.img]:r?.x?.buffer?[r.c.buffer,r.x.buffer,r.h.buffer]:[]);}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
