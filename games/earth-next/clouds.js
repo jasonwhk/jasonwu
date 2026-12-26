@@ -3,7 +3,7 @@
 // scene) and are then laid over the picture, taking care of edges.
 import * as THREE from 'three';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import {Shade,SHADE} from './light.js?v=28';
+import {Shade,SHADE} from './light.js?v=30';
 const {min,max,exp,hypot}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const DEPTH='uniform highp sampler2D tDepth;uniform vec2 uNF;float dist(vec2 u){float z=texture2D(tDepth,u).r;return uNF.x*uNF.y/(uNF.y-z*(uNF.y-uNF.x));}';
