@@ -51,7 +51,7 @@ vec3 room(vec2 uv,vec3 rd,int k,float sd){float id=floor(uv.x*4.)*.37+sd*17.;vec
  warm=k==0?vec3(.92,1.,.98):k==6||k==8||k==10||k==12?vec3(.88,.97,1.05):k==3?vec3(.85,.42,.36):k==4?vec3(1.05,.98,.9):k==11?vec3(1.05,.95,.92):vec3(1.,.8,.56);bool cold=k==0||k==6||k==8||k==10||k==11||k==12;
  vec3 wall=k==2||k==3||k==5?vec3(.4,.27,.2):vec3(.74,.71,.67);
  if(t==tz)c=q.y<.8?back(vec2(q.x,q.y/.8),k,id):wall;else if(t==tx){if(q.y<.7&&k!=2&&k!=7&&k!=8)c=back(vec2(q.z*1.1,q.y/.7),k,id+4.)*.8;else{c=wall*(.7+.4*q.y);if(k==2)c=mix(vec3(.17,.09,.055)*(.8+.4*step(.12,fract(q.z*9.))),c,step(.36,q.y));vec2 g=vec2(fract(q.z*3.),q.y);float r=h2(vec2(floor(q.z*3.),id));
-  c=mix(c,vec3(.06),box2(g,vec2(.5,.58),vec2(.3,.12)));c=mix(c,mix(vec3(.75,.7,.6),hue(r)*.6,smoothstep(.46,.68,q.y+.05*sin(q.z*30.+r*9.))),box2(g,vec2(.5,.58),vec2(.26,.1)));}}
+  c=mix(c,vec3(.06),box2(g,vec2(.5,.58),vec2(.3,.12)));c=mix(c,mix(vec3(.75,.7,.6),mix(vec3(.3,.26,.2),hue(r)*.45,.45),smoothstep(.46,.68,q.y+.05*sin(q.z*30.+r*9.))),box2(g,vec2(.5,.58),vec2(.26,.1)));}}
  else if(rd.y>0.){float l=cold?smoothstep(.2,.12,abs(fract(q.z*3.)-.5))*smoothstep(.42,.3,abs(q.x-.5)):smoothstep(.13,.05,length(vec2(fract(q.x*3.)-.5,(fract(q.z*3.)-.5))));c=wall*.75+l*(k==3?1.2:3.2);}
  else c=cold||k==4?vec3(.5,.48,.46)*(.85+.3*step(.5,fract(floor(q.x*5.)*.5+floor(q.z*6.)*.5)*2.)):vec3(.34,.23,.15)*(.8+.4*step(.5,fract(q.z*7.)));
  float ta=.42/rd.z,tb=.1/rd.z;if(ta<t){vec4 m=mid_((p+rd*ta).xy,k,id);c=mix(c,m.rgb,m.a);}if(tb<t){vec4 m=near_((p+rd*tb).xy,k,id);c=mix(c,m.rgb*1.15,m.a);}
