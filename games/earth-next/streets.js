@@ -1,19 +1,24 @@
 // Life on the streets: moving cars, parked cars and the pavements people walk on, for any network of streets.
 import * as THREE from 'three';
-import {pace} from './nav.js?v=40';
-import {RIM,TRACK} from './cars.js?v=40';
-const {hypot,atan2,min,max,abs,floor,sqrt,exp,sin,cos,PI,random}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
+import {pace} from './nav.js?v=42';
+import {RIM,TRACK} from './cars.js?v=42';
+const {hypot,atan2,min,max,abs,floor,ceil,sqrt,exp,sin,cos,PI,random}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const PAINTS=['#e8e4de','#15161b','#7d828c','#23426f','#b9bcc2','#f0f0f0','#7a1f2c','#2a5548','#c9c2b4','#33363d','#9aa0a8','#a8352c','#1d2f4a'],LEN={hatch:4.05,sedan:4.7,suv:4.55,van:5.3},BRAKE=60,AX={hatch:[-1.225,1.285],sedan:[-1.55,1.61],suv:[-1.475,1.535],van:[-1.72,1.6]};
-export function createStreets({S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,ready,touch,side,wet,lights,share}){
- const N=nav.nodes,TR=[],C3=new THREE.Color(),cm=fleet.drive,pm=fleet.park,kinds=['hatch','sedan','suv','van','hatch','sedan'],COUNT=touch?44:76,R=touch?300:400,meshes=[],parkG={};let people=null,T=0;
+export function createStreets({sight,S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,ready,touch,side,wet,lights,share}){
+ const N=nav.nodes,TR=[],C3=new THREE.Color(),cm=fleet.drive,pm=fleet.park,kinds=['hatch','sedan','suv','van','hatch','sedan'],COUNT=touch?44:76,R=touch?300:400,PARK=touch?140:300,DARK=touch?70:140;let people=null,T=0;
  for(let i=0;i<COUNT;i++)TR.push({kind:kinds[i%6],i,x:1e5,z:0,y:0,h:0,v:0,e:null,roll:0,px:0,pz:0});
- const inst=(g,n,A)=>{const m=LK.carMesh(g,cm,n,A);m.frustumCulled=false;m.matrixAutoUpdate=false;scene.add(m);return m;};
- for(const k in LEN){const L=TR.filter(t=>t.kind==k),A=new Float32Array(L.length*3);L.forEach((t,i)=>{t.slot=i;C3.set(k=='van'&&random()<.7?'#ece8e2':pick(PAINTS));A.set([C3.r,C3.g,C3.b],i*3);});meshes.push({k,m:inst(fleet.G[k],L.length,A)});parkG[k]=fleet.parked[k];}
- const wm=inst(fleet.wheel,COUNT*4,new Float32Array(COUNT*12));
+ const inst=(g,mat,n,s)=>{const m=LK.carMesh(g,mat,n,new Float32Array(n*3),s);m.frustumCulled=false;m.matrixAutoUpdate=false;scene.add(m);return m;};
+ for(const t of TR){C3.set(t.kind=='van'&&random()<.7?'#ece8e2':pick(PAINTS));t.P=C3.toArray();}
+ // a few meshes for all cars of the street, moving or parked: for every picture they are filled with the cars that can be seen, the nearest
+ // in full (step 0), further ones in simpler shapes (1, 2); the shadows are cast by a very simple shape (3) that is not drawn itself
+ const pool=(g,m,n,s)=>{const q=inst(g,m,n,s);q.count=0;q.visible=false;q.n=n;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);q.geometry.attributes.aPaint.setUsage(THREE.DynamicDrawUsage);return q;},
+  ROOM=touch?[16,30,60]:[40,90,200],STEP=touch?[15,42]:[30,80],go={},still={},cast={},wm=[0,1,2].map(s=>pool(fleet.moving.wheel,cm,COUNT*4,s));
+ for(const k in LEN){const n=TR.filter(t=>t.kind==k).length;go[k]=[0,1,2].map(s=>pool(fleet.moving[k],cm,n,s));still[k]=[0,1,2].map(s=>pool(fleet.parked[k],pm,ROOM[s],s));const c=cast[k]=pool(fleet.parked[k],pm,touch?70:160,3),g=c.geometry,d={...g.drawRange};c.castShadow=true;c.onBeforeRender=()=>g.setDrawRange(0,0);c.onBeforeShadow=()=>g.setDrawRange(d.start,d.count);}
+ const pools=[...wm,...[go,still].flatMap(o=>Object.values(o).flat()),...Object.values(cast)],give=(q,M,P)=>{if(q.count>=q.n)return false;q.setMatrixAt(q.count,M);if(P)q.geometry.attributes.aPaint.setXYZ(q.count,P[0],P[1],P[2]);q.count++;return true;};
  // soft dark under every car, so that it stands on the road
  const dark=(()=>{const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d'),I=g.createImageData(64,128);
   for(let y=0;y<128;y++)for(let x=0;x<64;x++){const u=max(0,abs(x-31.5)/32*1.45-.72),v=max(0,abs(y-63.5)/64*2.9-2.2),d=1-min(1,hypot(u,v)/.7);I.data[(y*64+x)*4+3]=255*d*d*(3-2*d);}g.putImageData(I,0,0);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),color:0,transparent:true,opacity:.88,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});})(),slab=new THREE.PlaneGeometry(2.9,1.26).rotateX(-PI/2).translate(0,.06,0);
- const under=n=>{const m=new THREE.InstancedMesh(slab,dark,n);m.frustumCulled=false;m.renderOrder=1;return m;},um=under(COUNT),ownDark=new THREE.Mesh(slab,dark);ownDark.renderOrder=1;scene.add(um);
+ const under=n=>{const m=new THREE.InstancedMesh(slab,dark,n);m.frustumCulled=false;m.renderOrder=1;return m;},um=under(COUNT+(touch?70:220)),ownDark=new THREE.Mesh(slab,dark);ownDark.renderOrder=1;scene.add(um);
  // ---------- which way next: mostly the bigger street, never back the same way unless it is the only one
  const wt=e=>e.r.k==0?.03:e.r.k==2?.5:e.r.l?.6:1;
  function next(e){const O=N[e.b].out.filter(q=>q.b!=e.a&&!q.r.t);if(!O.length)return N[e.b].out.find(q=>!q.r.t)||null;const A=N[e.a],M=N[e.b],wq=q=>{const C=N[q.b];return wt(q)*(((C.x-M.x)*(M.x-A.x)+(C.z-M.z)*(M.z-A.z))/(e.l*q.l)<-.5?.02:1);};let s=0;for(const q of O)s+=wq(q);s*=random();for(const q of O)if((s-=wq(q))<=0)return q;return O[0];}
@@ -40,14 +45,23 @@ export function createStreets({S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,rea
    const fy=surf(e.r,t.x-sin(t.h)*1.3,t.z-cos(t.h)*1.3),by=surf(e.r,t.x+sin(t.h)*1.3,t.z+cos(t.h)*1.3);t.y=(fy+by)/2;t.tilt=lerp(t.tilt||0,clamp(atan2(fy-by,2.6),-.35,.35),1-exp(-9*dt));
    if(!S.foot&&!S.fly&&abs(S.x-t.x)<5&&abs(S.z-t.z)<5&&abs(S.y-t.y)<1.5)for(const p of[-1.2,1.2])for(const q of[-1.2,1.2]){const ex=S.x-sin(S.h)*p-(t.x-sin(t.h)*q),ez=S.z-cos(S.h)*p-(t.z-cos(t.h)*q),d=hypot(ex,ez);if(d<(S.slim?1.45:1.95)&&d>.01){const im=max(0,-(S.vx*ex+S.vz*ez)/d);hit(ex/d,ez/d,((S.slim?1.45:1.95)-d)*.7,.15);t.px-=ex/d*im*.3;t.pz-=ez/d*im*.3;t.v*=.4;}}}}
  const o=new THREE.Object3D(),w4=new THREE.Matrix4(),m4=new THREE.Matrix4(),flip=new THREE.Matrix4().makeRotationY(PI),w1=new THREE.Vector3();o.rotation.order='YXZ';
- function draw(){for(const t of TR){o.position.set(t.x,t.y,t.z);o.rotation.set(t.tilt||0,t.h,0);o.updateMatrix();for(const q of meshes)if(q.k==t.kind)q.m.setMatrixAt(t.slot,o.matrix);for(let j=0;j<4;j++){const R=RIM[t.kind],q=R/.345;w4.makeRotationX(-t.roll/R);if(j%2)w4.multiply(flip);w4.scale(w1.set(1,q,q)).setPosition(j%2?TRACK[t.kind]:-TRACK[t.kind],R,AX[t.kind][j>>1]);wm.setMatrixAt(t.i*4+j,m4.multiplyMatrices(o.matrix,w4));}um.setMatrixAt(t.i,m4.copy(o.matrix).scale(w1.set(1,1,LEN[t.kind])));}um.instanceMatrix.needsUpdate=true;for(const q of meshes)q.m.instanceMatrix.needsUpdate=true;wm.instanceMatrix.needsUpdate=true;}
+ let near=[],nT=0;const at=new THREE.Vector3(1e9,0,0);
+ // dt: time since the last picture
+ function draw(dt=.016){const e=sight.eye;for(const q of pools)q.count=0;um.count=0;if(!S.deep){
+  // which parked cars are close: looked up now and then
+  if((nT-=dt)<0||at.distanceTo(e)>5){nT=.3;at.copy(e);near=[];const n=ceil(PARK/16),bx=floor(e.x/16),bz=floor(e.z/16);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)for(const c of BX.get((bx+a)*1e6+bz+b)||[])if(c.M){c.D=hypot(c.x-e.x,c.y-e.y,c.z-e.z);if(c.D<PARK)near.push(c);}near.sort((a,b)=>a.D-b.D);}
+  const step=D=>D<STEP[0]?0:D<STEP[1]?1:2,slab_=(M,k)=>{if(um.count<um.instanceMatrix.count)um.setMatrixAt(um.count++,m4.copy(M).scale(w1.set(1,1,LEN[k])));};
+  for(const t of TR){if(!t.e)continue;o.position.set(t.x,t.y,t.z);o.rotation.set(t.tilt||0,t.h,0);o.updateMatrix();const M=o.matrix;if(sight.shades(t.x,t.y+.8,t.z,2.9))give(cast[t.kind],M);if(!sight.sees(t.x,t.y+.8,t.z,2.9))continue;
+   const s=step(hypot(t.x-e.x,t.y-e.y,t.z-e.z));give(go[t.kind][s],M,t.P);slab_(M,t.kind);for(let j=0;j<4;j++){const R=RIM[t.kind],q=R/.345;w4.makeRotationX(-t.roll/R);if(j%2)w4.multiply(flip);w4.scale(w1.set(1,q,q)).setPosition(j%2?TRACK[t.kind]:-TRACK[t.kind],R,AX[t.kind][j>>1]);give(wm[s],m4.multiplyMatrices(M,w4));}}
+  for(const c of near){if(c.gone)continue;if(sight.shades(c.x,c.y+.8,c.z,2.9))give(cast[c.k],c.M);if(!sight.sees(c.x,c.y+.8,c.z,2.9))continue;const s=step(hypot(c.x-e.x,c.y-e.y,c.z-e.z)),G=still[c.k];if(!give(G[s],c.M,c.P)&&s<2)give(G[2],c.M,c.P);if(c.D<DARK)slab_(c.M,c.k);}}
+  um.visible=um.count>0;um.instanceMatrix.needsUpdate=true;for(const q of pools){q.visible=q.count>0;if(!q.count)continue;for(const a of[q.instanceMatrix,q.geometry.attributes.aPaint]){a.clearUpdateRanges();a.addUpdateRange(0,q.count*a.itemSize);a.needsUpdate=true;}}}
  // ---------- parked cars, worked out square by square
  const BX=new Map(),bk=(x,z)=>floor(x/16)*1e6+floor(z/16);
  const seat=(L,TS)=>{const h=new Set();for(let i=0;i<L.length;i+=4)h.add(floor(L[i]/3)*1e4+floor(L[i+2]/3));return(x,z)=>{for(const a of[-1,0,1])for(const b of[-1,0,1])if(h.has((floor(x/3)+a)*1e4+floor(z/3)+b))return true;return false;};};
- function park(t,add){const E=nav.squares.get(t.k)?.runs||[],spot=[],tree=seat(t.o.trees),jobs=[],P=touch?.36:.5;
+ function park(t){const E=nav.squares.get(t.k)?.runs||[],spot=[],tree=seat(t.o.trees),jobs=[],P=touch?.36:.5;
   for(let i=0;i<E.length;i+=12)jobs.push(()=>{for(const r of E.slice(i,i+12)){if(!r.pk)continue;let d=0;for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],l=hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l,m0=r.j[i-1]?r.j[i-1]/2+7:2.6,m1=r.j[i]?r.j[i]/2+7:2.6;for(let u=m0;u<=l-m1;u+=5.9){if(random()>P)continue;const k=pick(kinds),q=r.pk*(r.w/2+.75),x=a[0]+ux*u-uz*q,z=a[1]+uz*u+ux*q,h=atan2(-ux,-uz)+(r.o||random()<.9?0:PI)+(side()*r.pk<0&&!r.o?PI:0)+(random()-.5)*.05;
      if(wallDist(x,z)<1.3||tree(x-t.ox,z-t.oz)||wet(x,z))continue;const n=road(x,z);if(!n||n.d<-.35)continue;const f=H(x-sin(h)*1.3,z-cos(h)*1.3),g=H(x+sin(h)*1.3,z+cos(h)*1.3);if(abs(H(x+uz*q*.7,z-ux*q*.7)-(f+g)/2)>.5)continue;const c={x,z,h,k,y:(f+g)/2+.05,s:Math.sin(h),c:Math.cos(h),l:LEN[k]/2,tl:atan2(f-g,2.6)};spot.push(c);const K=bk(x,z);(BX.get(K)??BX.set(K,[]).get(K)).push(c);}}}});
-  jobs.push(()=>{const by=new Map(),n=touch?9:6,cs=t.ts/n;for(const c of spot){const k=c.k+floor((c.x-t.ox)/cs)+'_'+floor((c.z-t.oz)/cs);(by.get(k)??by.set(k,[]).get(k)).push(c);}t.spots=spot;for(const L of by.values()){const A=new Float32Array(L.length*3);L.forEach((c,i)=>{C3.set(c.k=='van'&&random()<.6?'#ece8e2':pick(PAINTS));A.set([C3.r,C3.g,C3.b],i*3);c.col='#'+C3.getHexString();});const m=LK.carMesh(parkG[L[0].k],pm,L.length,A);L.forEach((c,i)=>{c.m=m;c.i=i;o.position.set(c.x-t.ox,c.y,c.z-t.oz);o.rotation.set(c.tl,c.h,0);o.updateMatrix();m.setMatrixAt(i,o.matrix);});m.computeBoundingSphere();m.userData.far=touch?110:260;m.userData.solo=1;add(m);const u=under(L.length);for(let i=0;i<L.length;i++){m.getMatrixAt(i,m4);u.setMatrixAt(i,m4.scale(w1.set(1,1,LEN[L[0].k])));}u.computeBoundingSphere();u.frustumCulled=true;u.userData.far=touch?70:140;add(u);u.renderOrder=1;L.under=u;}});return jobs;}
+  jobs.push(()=>{t.spots=spot;for(const c of spot){C3.set(c.k=='van'&&random()<.6?'#ece8e2':pick(PAINTS));c.P=C3.toArray();c.col='#'+C3.getHexString();o.position.set(c.x,c.y,c.z);o.rotation.set(c.tl,c.h,0);o.updateMatrix();c.M=o.matrix.clone();}nT=0;});return jobs;}
  function unpark(t){for(const c of t.spots||[]){const K=bk(c.x,c.z),L=BX.get(K);if(L){const i=L.indexOf(c);if(i>=0)L.splice(i,1);if(!L.length)BX.delete(K);}}}
  // the player's car against parked ones: circles along the car against boxes
  function bump(o,r){const fx=-sin(S.h),fz=-cos(S.h);for(const q of o){const x=S.x+fx*q,z=S.z+fz*q;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const c of BX.get(bk(x+a*16,z+b*16))||[]){const dx=x-c.x,dz=z-c.z;if(abs(dx)>4||abs(dz)>4||abs(S.y-c.y)>1.6)continue;if(S.ease>0&&c.k&&abs((S.x-c.x)*c.c-(S.z-c.z)*c.s)<2.1){S.ease=max(S.ease,.3);continue;}const u=dx*c.c-dz*c.s,v=dx*c.s+dz*c.c,hw=c.hw||.88,cu=clamp(u,-hw,hw),cv=clamp(v,-c.l,c.l),eu=u-cu,ev=v-cv,d=hypot(eu,ev);if(d>=r)continue;let nu,nv,p;if(d>1e-4){nu=eu/d;nv=ev/d;p=r-d;}else{const s=u<0?-1:1;nu=s;nv=0;p=hw-abs(u)+r;}hit(nu*c.c+nv*c.s,-nu*c.s+nv*c.c,p,.15);}}}
@@ -55,5 +69,5 @@ export function createStreets({S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,rea
  const lift=c=>{const K=c.bk,L=BX.get(K??bk(c.x,c.z)),i=L?L.indexOf(c):-1;if(i>=0)L.splice(i,1);};
  const put=c=>{c.s=sin(c.h);c.c=cos(c.h);c.l=(c.len||4.6)/2;const K=c.bk=bk(c.x,c.z);(BX.get(K)??BX.set(K,[]).get(K)).push(c);};
  const boxes=(x,z,r)=>{const o=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const c of BX.get(bk(x+a*16,z+b*16))||[])if(abs(c.x-x)<r+3&&abs(c.z-z)<r+3){c.len=c.l*2;o.push(c);}return o;};
- const lose=t=>{free(t);t.e=null;t.x=1e5;},colour=t=>{const a=meshes.find(m=>m.k==t.kind).m.geometry.getAttribute('aPaint'),k=t.slot;return'#'+new THREE.Color(a.getX(k),a.getY(k),a.getZ(k)).getHexString();};
- return{ownDark,put,lift,boxes,lose,colour,LEN,TR,traffic,draw,park,unpark,bump,set people(p){people=p;},reset(){lights.reset();BX.clear();for(const t of TR){free(t);t.e=null;t.on=false;t.x=1e5;}},get parked(){let n=0;for(const L of BX.values())n+=L.length;return n;}};}
+ const lose=t=>{free(t);t.e=null;t.x=1e5;},colour=t=>'#'+C3.setRGB(...t.P).getHexString();
+ return{ownDark,put,lift,boxes,lose,colour,LEN,TR,traffic,draw,park,unpark,bump,set people(p){people=p;},reset(){lights.reset();BX.clear();near=[];nT=0;for(const t of TR){free(t);t.e=null;t.on=false;t.x=1e5;}},get parked(){let n=0;for(const L of BX.values())n+=L.length;return n;}};}

@@ -90,3 +90,23 @@ They are fetched when somebody first drives them (`parts()` in `garage.js`), and
 ## v40: night rides
 
 `rides.js` holds ready-made motorcycle tours through six cities after dark: the start, the sights, and for each sight a street from which it can really be seen in the direction one comes along (found by drawing small pictures with and without the landmark). One tap on the start page, or "Night rides" under "Go to", dives there, puts the player on the Nachtigall in the rider's view and sets off. Each sight is the end of one leg for `nav.js`; the next leg is worked out while the current one is ridden, so there is no pause, and 2×, 4× and Max stay on. `glance()` turns the rider's head towards a sight that comes near (not when the system asks for less motion). `weather.hold` in `sky.js` keeps the night until the player picks a time or goes elsewhere; then the own car and view come back too. Landmarks are floodlit after dark (`marble.js`).
+
+## v41: snow
+
+`snow.js` holds everything about snow; `weather.P.cov` in `sky.js` still says how much of it lies.
+
+- Falling: flakes fill three boxes around the camera, one inside the other: a few close by and out of focus, the many that one sees, and small ones up to 35 m away. Each is a ragged clump that turns and sways; after dark the headlamps pick them out.
+- Lying: `lie()` mixes the scanned relief at three sizes (two on phones) into grain and drifts, `glint()` lets single crystals flash in sunlight, `dent()` turns a height into a lean. `snowy()` puts this on whatever looks up: roofs, landmarks, awnings, window sills, street furniture, cars. Parked cars are snowed in, moving ones hardly; the player's car collects snow while it stands in a snowfall and loses it while driving (`uOwn`).
+- Streets have two worn ruts per lane. For that the worker adds the width of the street, in hundreds of metres, to the kind of surface in `aT`. Round it before use: an interpolated number flickers between two counts of lanes.
+- The eaves carry a soft roll of snow (`roll()` in `worker.js`, material `snow`), which is hidden and costs no drawing time without snow.
+- Tracks: `createTracks()` lays strips behind the wheels and prints behind the shoes, the oldest strip being used again for the newest. Falling snow fills them in after about two and a half minutes.
+
+## v42: less to draw, less to load
+
+After a video on speeding up games in the browser (culling, simpler shapes, pooling, smaller files). Most of its other techniques were in the game already: trees and people in steps of detail, one draw for many equal things, streets and houses made from numbers.
+
+What is out of sight is not drawn. `blocks()` in `worker.js` sorts the walls and roofs of a square into blocks of about 96 m and notes how far each reaches. `sight.js` tests them for every picture: is the block inside the picture, and does a row of houses stand in front of it? For the second question rays run out from the eye and remember how high the walls rise that they cross (the horizon), from where the camera is and from where it will be a moment later. The tests stop at walls that turn their back or do not reach the ground. In the air and at "Max" only the first test counts. Shadows have a list of blocks of their own. A camera other than the main one (mirrors) gets everything.
+
+Cars, moving and parked, share a few meshes that `draw()` in `streets.js` fills for every picture: the nearest in full, further ones with 1,200 and 600 instead of 3,300 triangles, shadows with 300. The simpler shapes are lists of corners of the full one, made by `tools/cars/steps.mjs` and kept at the end of `cars.bin`.
+
+`cars/seat.glb` and `cars/seats.glb` hold the older bodies that are still used for the driver's view, made from `../any-city/car.json` and `garage.json` by `tools/cars/seats.mjs`; the rest of those files is no longer loaded. The trees load while the player chooses a place, and three.js is the short version.

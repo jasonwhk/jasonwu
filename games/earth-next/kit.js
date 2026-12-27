@@ -1,6 +1,6 @@
 // Vehicles made of real parts instead of pictures: every corner carries its colour, shade, polish, metal and paint (made with tools/cars/kit.py).
 import * as THREE from 'three';
-import {carLights} from './looks.js?v=40';
+import {carLights} from './looks.js?v=42';
 // red, green, blue and shade in aC; roughness, metal, paint and kind in aX. Kind: .15 leather, .3 cloth, .45 rubber, .8 red lamp, 1 white lamp
 export function kitMaterial(paint){const m=new THREE.MeshStandardMaterial({envMapIntensity:1.35});m.name='kit';
  m.onBeforeCompile=s=>{s.uniforms.uL=carLights;s.uniforms.uP={value:paint.color};

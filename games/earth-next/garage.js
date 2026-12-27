@@ -1,9 +1,9 @@
 // The garage: which car the player drives, its colour and how it handles.
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {buildMoto} from './moto.js?v=40';
-import {loadKit} from './kit.js?v=40';
-import {RIM,TRACK} from './cars.js?v=40';
+import {buildMoto} from './moto.js?v=42';
+import {loadKit} from './kit.js?v=42';
+import {RIM,TRACK} from './cars.js?v=42';
 // top speed m/s, pull, grip; wheels: half track, front and rear axle, radius; plate: x, height, distance behind the middle; eye: height and distance ahead for the driver's view
 export const CARS=[
  {id:'loreley',name:'Loreley',kind:'Sports coupé',text:'The one you started with. Quick, low and friendly.',top:62,acc:13.5,grip:9,m:'car',wheel:'wheelb',tx:TRACK.coupe,zf:1.36,zr:1.33,r:0.345,plate:[0,.545,2.325],eye:[1.38,.2],len:4.6,cd:0,ch:0,roll:1,c:'#d8124f'},
@@ -26,7 +26,7 @@ export const COLOURS=[['Raspberry','#d8124f'],['Sun yellow','#f2b705'],['Orange'
 export function createGarage({solo,fleet,small,glb,car,body,paint,look,plate,S,moto,onOpen,onChange}){
  const $=id=>document.getElementById(id),mem=(()=>{try{return JSON.parse(localStorage.getItem('bonn-car')||'{}');}catch{return{};}})();mem.c??={};
  let lib=null,cur=CARS[0],open=false,busy=0;const wheels=[],shell=new THREE.Group();body.add(shell);body.add(plate);
- const load=()=>lib??=fetch('../any-city/garage.json').then(r=>{if(!r.ok)throw Error('garage');return r.json();}).then(p=>{const s=atob(p.join('')),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}).then(g=>{g.scene.children.forEach(o=>o.position.set(0,0,0));return g.scene;}).catch(e=>{lib=null;throw e;});
+ const load=()=>lib??=new GLTFLoader().loadAsync('cars/seats.glb?v=42').then(g=>{g.scene.children.forEach(o=>o.position.set(0,0,0));return g.scene;}).catch(e=>{lib=null;throw e;});
  const tint=c=>{paint.color.set(c);const l={h:0,s:0,l:0};paint.color.getHSL(l);paint.metalness=l.l>.7||l.l<.03?.15:.42;};
  let outer=null,inner=null,seen=false,bikeKit=null;
  // everything a car needs before it can be shown
