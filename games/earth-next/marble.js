@@ -1,7 +1,7 @@
 // What the landmarks are made of. The shapes in marks.js are plain; here their walls get courses of stone, pointed windows with
 // tracery, panes and mullions, seams, streaks and soot, all worked out from the place on the wall, without a single picture.
 import * as THREE from 'three';
-import {AGE} from './scans.js?v=39';
+import {AGE} from './scans.js?v=40';
 const LIB=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.55);}
 // a line of width w at distance d, never thinner than the picture can show, only fainter
 float ln(float d,float w,float f){return smoothstep(w+f,w*.4,d)*min(1.,w*1.6/f);}
@@ -51,7 +51,7 @@ vec3 dress(vec3 c){float k=floor(vK.x+.5),z=vK.y;vec2 p=vU.xy;float f=max(1e-3,m
   .replace('#include <color_fragment>','diffuseColor.rgb*=dress(vColor);')
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=mM;')
   .replace('#include <normal_fragment_maps>',`{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gr=sign(dt)*(dFdx(mH)*r1+dFdy(mH)*r2);if(abs(dt)>1e-9)normal=normalize(abs(dt)*normal-gr*clamp(1.6-length(vViewPosition)*.006,.35,1.));}`)
-  .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=(mL>0.?vec3(0.):vColor*vE*uG*(vK.x>5.5&&vK.x<6.5?.3:1.))+vec3(1.,.62,.27)*mL*smoothstep(.2,.8,uG)*.85;');};return m;}
+  .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=(mL>0.?vec3(0.):vColor*vE*uG*(vK.x>5.5&&vK.x<6.5?.3:1.))+vec3(1.,.62,.27)*mL*smoothstep(.2,.8,uG)*.85;\n // floodlights from the ground after dark, weaker higher up; glass has its own lights\n totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.54)*smoothstep(.35,1.4,uG)*(vK.x>5.5&&vK.x<6.5||vK.x>9.5&&vK.x<10.5?.12:.5)*mix(1.,.55,clamp(vO.y/160.,0.,1.))*(1.-.55*abs(normalize(vLN).y));');};return m;}
 
 // ordinary walls of stone: quays, parapets, chimneys and churches, whose larger walls ask for windows by picture places from 40 up
 export function masonry(m){const o=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);

@@ -84,13 +84,13 @@ void main(){vC=position.xy;vec3 q=mod(aS.xyz*uB+uOff,uB)-.5*uB;if(uSn>.5){q.x+=s
 export function createSky({touch,scene}){
  const pick={time:'real',season:'real',weather:'real'};try{const s=JSON.parse(localStorage.getItem('city-sky')||'{}');for(const k in pick)if(CHOICES[k].some(c=>c[0]==s[k]))pick[k]=s[k];}catch{}
  const P={el:6,az:258.2*RAD,am:0,...ZERO,cov:0,wet:0,mo:7},SUN=new THREE.Vector3(),MOON=new THREE.Vector3(-.35,.62,.7).normalize(),LD=new THREE.Vector3(),drops=falling(touch);scene.add(drops.m);
- let la=50,lo=7,live=null,liveAt=null,asking=0,ask_=0,failed=false,trip=null,snap=true,o=null,seen=null,quick=0,flash=0,bolt=6,boom=-1,onLive=null;
+ let la=50,lo=7,live=null,liveAt=null,asking=0,ask_=0,failed=false,trip=null,snap=true,o=null,seen=null,quick=0,flash=0,bolt=6,boom=-1,onLive=null,hold=null;const when=()=>hold||pick.time; // hold: a night ride keeps the night until the player picks a time
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const south=()=>la<0,now=()=>Date.now();
  // the calendar as a number from 1 to 13, moved by half a year south of the equator, so that 7 is always summer
  function month(){if(pick.season!='real')return MONTH[pick.season];const d=new Date(now()),m=1+d.getUTCMonth()+(d.getUTCDate()-1)/30.5;return south()?(m+5)%12+1:m;}
  function moment(){let t=now()+quick*180e3;if(pick.season!='real'){const m=(MONTH[pick.season]-1+(south()?6:0))%12,y=new Date(t).getUTCFullYear();t=Date.UTC(y,floor(m),1+floor(m%1*30))+t%864e5;}return t;}
- function goal(){const T={...ZERO};let el,az;const f=pick.time in FIXED?pick.time:pick.time=='real'&&trip;if(f){[el,az]=FIXED[f];if(f=='day'&&south())az=335;T.am=f=='dawn'?1:0;}else{[el,az]=sunAt(la,lo,moment());T.am=az<180?1:0;}T.el=el;T.az=az*RAD;
+ function goal(){const T={...ZERO};let el,az;const h=when(),f=h in FIXED?h:h=='real'&&trip;if(f){[el,az]=FIXED[f];if(f=='day'&&south())az=335;T.am=f=='dawn'?1:0;}else{[el,az]=sunAt(la,lo,moment());T.am=az<180?1:0;}T.el=el;T.az=az*RAD;
   const L=live;if(pick.weather!='real')Object.assign(T,WX[pick.weather]);else if(L){T.cl=L.cl;T.wi=L.wi;T.th=L.th;T.fo=L.fo;let f=L.ra+L.sn,s=L.sn>0;if(pick.season=='winter')s=f>0;else if(pick.season=='summer')s=false;T.ra=s?0:f;T.sn=s?f:0;if(f)T.fo=max(T.fo,s?.2:.06+.08*f);}
   T.mo=month();T.wet=T.ra>0?clamp(.45+T.ra,0,1):0;T.cov=pick.season=='winter'?(T.ra?.3:.85):pick.season=='real'&&L&&pick.weather!='snow'?clamp(L.snow/.07,0,1):0;if(T.sn)T.cov=max(T.cov,pick.weather=='snow'?1:.3+.4*T.sn);return T;}
  function shares(){const m=P.mo,s=pick.season!='real'?1:ss(18,36,abs(la)),bump=(c,w)=>exp(-((((m-c+18)%12-6)/w)**2));U.uAut.value=s*ss(9.55,10.5,m)*(1-ss(11.95,12.2,m));U.uBlo.value=s*bump(4.45,.75);U.uBare.value=s>.5&&(m>11.85||m<3.75)?1:0;U.uCov.value=P.cov;U.uWet.value=P.wet;
@@ -103,10 +103,10 @@ export function createSky({touch,scene}){
   at(a,b){la=a;lo=wrap(b*RAD)/RAD;if(pick.weather!='real'&&pick.season!='real')return;const t=now()-asking;if(far()?t>(failed?6e4:8e3):t>9e5)ask();},
   // a new place, out of sight: nothing has to change slowly
   arrive(a,b){la=a;lo=wrap(b*RAD)/RAD;if(far()){live=null;ask();}snap=true;},
-  settle(){snap=true;},mood(m){trip=m;},choose(k,v){pick[k]=v;if(k=='time')quick=0;try{localStorage.setItem('city-sky',JSON.stringify(pick));}catch{}if(v=='real')self.at(la,lo);},
-  words(){const L=live,l=[],off=L?L.off:round(lo/15)*3600;if(pick.time=='real'&&!trip||pick.time=='fast'){const d=new Date(now()+quick*180e3+off*1000);l.push(String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'));}else if(pick.time=='real')l.push('The day passes with the kilometres');if(pick.weather=='real')l.push(L?`${L.word}, ${round(L.temp)} °C`:failed?'the weather service is not answering':'asking for the weather');return l.join(', ');},
+  settle(){snap=true;},mood(m){trip=m;},get hold(){return hold;},set hold(v){hold=v;},choose(k,v){pick[k]=v;if(k=='time')hold=null;if(k=='time')quick=0;try{localStorage.setItem('city-sky',JSON.stringify(pick));}catch{}if(v=='real')self.at(la,lo);},
+  words(){const L=live,l=[],off=L?L.off:round(lo/15)*3600;if(hold)l.push('Night, for the ride');else if(pick.time=='real'&&!trip||pick.time=='fast'){const d=new Date(now()+quick*180e3+off*1000);l.push(String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'));}else if(pick.time=='real')l.push('The day passes with the kilometres');if(pick.weather=='real')l.push(L?`${L.word}, ${round(L.temp)} °C`:failed?'the weather service is not answering':'asking for the weather');return l.join(', ');},
   // the hour at the place, 0 to 24, and the day of the week: for the traffic
-  clock(){const f=pick.time in FIXED?pick.time:pick.time=='real'&&trip;if(f&&f in HOURS)return[HOURS[f],3];const d=new Date(now()+quick*180e3+(live?live.off:round(lo/15)*3600)*1000);return[d.getUTCHours()+d.getUTCMinutes()/60,d.getUTCDay()];},
+  clock(){const h=when(),f=h in FIXED?h:h=='real'&&trip;if(f&&f in HOURS)return[HOURS[f],3];const d=new Date(now()+quick*180e3+(live?live.off:round(lo/15)*3600)*1000);return[d.getUTCHours()+d.getUTCMinutes()/60,d.getUTCDay()];},
   // returns true when the light has changed
   step(dt,still){if(pick.time=='fast')quick+=dt;const T=goal(),k=snap?1:1-exp(-1.1*dt),q=snap?1:1-exp(-.55*dt);
    const de=T.el-P.el;P.el+=snap?de:pick.time=='fast'?de:clamp(de*k,-14*dt,14*dt);P.az+=wrap(T.az-P.az)*(pick.time=='fast'?1:k);P.am=lerp(P.am,T.am,pick.time=='fast'?1-exp(-dt):k);for(const n of['cl','fo','wi'])P[n]=lerp(P[n],T[n],q);for(const n of['ra','sn'])P[n]=lerp(P[n],T[n],k);P.th=T.th;
