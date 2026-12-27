@@ -1,6 +1,7 @@
 // What stands on the pavements: lamps, benches, bins, café tables, bicycles, hydrants, power boxes, signs, poles and their wires.
 // The map does not say where they are; they are set out along the streets in the manner of the place.
 import * as THREE from 'three';
+import {snowy} from './sky.js?v=41';
 const {PI,sin,cos,min,max,abs,floor,hypot,atan2,random}=Math,pick=a=>a[floor(random()*a.length)];
 const MOST={lamp:130,lampold:80,bench:40,table:46,hydrant:24,boxblue:22,boxgreen:22,board:24,can:30,bin:44,pole:44,polet:18,bollard:120,rack:50,bike:70,bike2:70,sign0:16,sign1:24,sign2:24,sign3:16,sign4:20,sign5:14};
 const FAR={lamp:1,lampold:1,pole:1,polet:1};
@@ -26,7 +27,7 @@ export function createProps({S,scene,nav,H,wallDist,wet,road,style,cc,small}){
    const m=new THREE.MeshStandardMaterial({map,normalMap:nor,roughness:q.r});m.onBeforeCompile=s=>{s.uniforms.uN=night;s.vertexShader='attribute float aE;varying float vE;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvE=aE;');s.fragmentShader='varying float vE;uniform float uN;\n'+s.fragmentShader
      .replace('#include <map_fragment>','vec3 Nn=texture2D(normalMap,vNormalMapUv).xyz;diffuseColor*=texture2D(map,vMapUv);diffuseColor.rgb*=mix(.35,1.,Nn.z);')
      .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/vec3 mapN = [^;]+;/,'vec3 mapN=vec3(Nn.xy*2.-1.,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));'))
-     .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(1.,.74,.44)*step(.5,vE)*(uN*6.+.03);');};m.customProgramCacheKey=()=>'props';
+     .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(1.,.74,.44)*step(.5,vE)*(uN*6.+.03);');};m.customProgramCacheKey=()=>'props';snowy(m,'propsS',{from:'.35',to:'.8'});
    const I=M[k]=new THREE.InstancedMesh(g,m,n);I.count=0;I.frustumCulled=false;I.castShadow=!small||!!FAR[k];I.receiveShadow=!small;scene.add(I);}
   ready=dirty=true;}).catch(e=>console.warn('props',e));
  // ---------- where: one square of the map at a time

@@ -2,7 +2,7 @@
 // suits the place, and three steps of detail: the nearest trees leaf spray by leaf spray, then coarser ones, and simple ones in the distance.
 // From one step to the next a tree dissolves point by point, so nothing pops up.
 import * as THREE from 'three';
-import {U as SEASON} from './sky.js?v=40';
+import {U as SEASON} from './sky.js?v=41';
 const {floor,min,max,hypot,sin,cos,abs}=Math,DIR=new URL('./trees/',import.meta.url).href,fr=x=>x-floor(x),hash=(a,b=0)=>fr(sin(a*127.1+b*311.7)*43758.5453);
 export const KINDS=['lime','beech','maple','oak','cypress','birch','fir'];
 // the colour that light leaves take, by kind
@@ -22,7 +22,7 @@ vShade=vec3(aK.w,cell_-16.,position.y*16.);`;
 const WIND=`{float h_=max(position.y*16.-1.2,0.),a_=uT*(1.1+vR*.5)+vR*40.+dot(position,vec3(7.,3.,9.));transformed.xz+=vec2(sin(a_),cos(a_*.83+1.))*h_*h_*(vCell>15.5?.00000:.000011)+vec2(sin(uT*.6+vR*9.),cos(uT*.5+vR*17.))*h_*h_*.000028;}`;
 const FADE=`float ign_=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(uAll<.5&&(ign_<1.-smoothstep(uIn.x,uIn.y,vDist)||ign_>=1.-smoothstep(uOut.x,uOut.y,vDist)))discard;`;
 
-export async function createTrees({scene,touch,T,H,road}){const [head,bin,...pics]=await Promise.all([fetch(DIR+'trees.json?v=40').then(r=>r.json()),fetch(DIR+'trees.bin?v=40').then(r=>r.arrayBuffer()),...['leaves','leaves-n','bark','bark-n'].map(async(n,i)=>{const b=await(await fetch(DIR+n+'.webp?v=40')).blob(),s=touch?[1024,512,256,256][i]:0,o={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none',...(s?{resizeWidth:s,resizeHeight:s,resizeQuality:'high'}:{})};
+export async function createTrees({scene,touch,T,H,road}){const [head,bin,...pics]=await Promise.all([fetch(DIR+'trees.json?v=41').then(r=>r.json()),fetch(DIR+'trees.bin?v=41').then(r=>r.arrayBuffer()),...['leaves','leaves-n','bark','bark-n'].map(async(n,i)=>{const b=await(await fetch(DIR+n+'.webp?v=41')).blob(),s=touch?[1024,512,256,256][i]:0,o={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none',...(s?{resizeWidth:s,resizeHeight:s,resizeQuality:'high'}:{})};
   const t=new THREE.Texture(await createImageBitmap(b,o));t.flipY=false;t.colorSpace=i%2?THREE.NoColorSpace:THREE.SRGBColorSpace;t.wrapS=t.wrapT=i>1?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;t.anisotropy=touch?2:6;t.needsUpdate=true;t.onUpdate=()=>{t.image.close?.();t.onUpdate=null;};return t;})]);
  const [leaf,leafN,bark,barkN]=pics,G={};
  for(const h of head){let o=h.o;const n=h.v*4,P=new Int16Array(bin,o,n);o+=n*2;const N=new Int8Array(bin,o,n);o+=n;const K=new Uint8Array(bin,o,n);o+=n;const I=new Uint16Array(bin,o,h.i),g=new THREE.BufferGeometry(),kind=KINDS.indexOf(h.name.slice(0,-1));if(kind>=0)for(let i=2;i<n;i+=4)if(K[i]==16)K[i]=16+kind;
@@ -46,7 +46,8 @@ else{lf=textureGrad(map,vA,gx,gy);vec2 px=vec2(textureSize(map,0));float mip=max
  if(vCell<7.5){if(uBare>.02)diffuseColor.rgb=l*vec3(.17,.13,.105);else{vec3 au=mix(vec3(.62,.3,.03),vec3(.46,.075,.02),smoothstep(.35,.75,r7));diffuseColor.rgb=mix(diffuseColor.rgb,au*l*(.75+.5*fract(vR*3.1)),uAut);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.95,.5,.6),vec3(.95,.86,.83),step(.86,vR))*l,uBlo*step(.7,vR));}}
  else if(vCell>9.5&&vCell<10.5||vCell>13.5)diffuseColor.rgb*=uGrass;
  else if(vCell>10.5&&vCell<11.5)diffuseColor.rgb=lf.rgb*.42;}
-diffuseColor.a=lf.a;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.97),uCov*smoothstep(-.1,.75,vUp)*(wood?.35:.6));`).replace('#include <color_fragment>','')
+diffuseColor.a=lf.a;if(uCov>.01){// it lies in clumps on the upper side of the boughs, the lower ones and the inside stay dark
+ float c1=fract(sin(dot(floor(vA*vec2(41.,37.)),vec2(12.98,78.2)))*43758.5),l_=dot(lf.rgb,vec3(.3,.6,.1)),k_=smoothstep(.12,.55,uCov*(vUp*.5+.5)+(c1-.5)*.45+(l_-.3)*.5-(1.-vShade.x)*.55-(wood?.25:0.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.95)*(.8+.4*min(l_*1.6,.7)),k_*(wood?.75:vCell<7.5?.72:.9));}`).replace('#include <color_fragment>','')
    .replace('#include <normal_fragment_begin>',`vec3 normal=normalize(vNormal);{vec3 P1=dFdx(vViewPosition),P2=dFdy(vViewPosition);float dt_=gx.x*gy.y-gx.y*gy.x;vec3 T_=(P1*gy.y-P2*gx.y)*sign(dt_),B_=(P2*gx.x-P1*gy.x)*sign(dt_);vec3 n_=(wood?textureGrad(tBN,vA,gx,gy):textureGrad(tLN,vA,gx,gy)).xyz*2.-1.;normal=normalize(normal-(T_/max(length(T_),1e-7)*n_.x+B_/max(length(B_),1e-7)*n_.y)*(wood?1.1:.62));}vec3 nonPerturbedNormal=normal;`)
    .replace('#include <lights_fragment_begin>',`#include <lights_fragment_begin>
 #if NUM_DIR_LIGHTS > 0

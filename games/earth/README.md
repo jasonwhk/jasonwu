@@ -90,3 +90,13 @@ They are fetched when somebody first drives them (`parts()` in `garage.js`), and
 ## v40: night rides
 
 `rides.js` holds ready-made motorcycle tours through six cities after dark: the start, the sights, and for each sight a street from which it can really be seen in the direction one comes along (found by drawing small pictures with and without the landmark). One tap on the start page, or "Night rides" under "Go to", dives there, puts the player on the Nachtigall in the rider's view and sets off. Each sight is the end of one leg for `nav.js`; the next leg is worked out while the current one is ridden, so there is no pause, and 2×, 4× and Max stay on. `glance()` turns the rider's head towards a sight that comes near (not when the system asks for less motion). `weather.hold` in `sky.js` keeps the night until the player picks a time or goes elsewhere; then the own car and view come back too. Landmarks are floodlit after dark (`marble.js`).
+
+## v41: snow
+
+`snow.js` holds everything about snow; `weather.P.cov` in `sky.js` still says how much of it lies.
+
+- Falling: flakes fill three boxes around the camera, one inside the other: a few close by and out of focus, the many that one sees, and small ones up to 35 m away. Each is a ragged clump that turns and sways; after dark the headlamps pick them out.
+- Lying: `lie()` mixes the scanned relief at three sizes (two on phones) into grain and drifts, `glint()` lets single crystals flash in sunlight, `dent()` turns a height into a lean. `snowy()` puts this on whatever looks up: roofs, landmarks, awnings, window sills, street furniture, cars. Parked cars are snowed in, moving ones hardly; the player's car collects snow while it stands in a snowfall and loses it while driving (`uOwn`).
+- Streets have two worn ruts per lane. For that the worker adds the width of the street, in hundreds of metres, to the kind of surface in `aT`. Round it before use: an interpolated number flickers between two counts of lanes.
+- The eaves carry a soft roll of snow (`roll()` in `worker.js`, material `snow`), which is hidden and costs no drawing time without snow.
+- Tracks: `createTracks()` lays strips behind the wheels and prints behind the shoes, the oldest strip being used again for the newest. Falling snow fills them in after about two and a half minutes.

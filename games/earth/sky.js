@@ -2,6 +2,7 @@
 // world.js asks once per frame and puts the result on its lights and materials. Without a choice by the player all of it is real:
 // the sun is computed for the place and the moment, the weather comes from Open-Meteo.
 import * as THREE from 'three';
+import {snowy as lay,falling} from './snow.js?v=41';
 const {PI,sin,cos,tan,asin,atan2,min,max,abs,exp,hypot,floor,round,random}=Math,RAD=PI/180;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 export const CHOICES={
@@ -59,31 +60,11 @@ export function twigs(){const c=document.createElement('canvas');c.width=c.heigh
  const arm=(x,y,a,l,w)=>{const n=3;for(let i=0;i<n;i++){const X=x+cos(a)*l/n,Y=y+sin(a)*l/n,v=150+r()*90|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=w*(1-i*.2);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();x=X;y=Y;a+=(r()-.5)*.5;if(w>1.6)arm(x,y,a+(r()<.5?-1:1)*(.45+r()*.5),l*.62,w*.62);}};
  for(let i=0;i<9;i++)arm(128+(r()-.5)*26,128+(r()-.5)*26,i*.7+r()*.4,100,5.2);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
 // snow on whatever looks up
-export function snowy(m,key){const o=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);s.uniforms.uCov=U.uCov;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vUp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvUp=normal.y;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vUp;uniform float uCov;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.97),uCov*.94*smoothstep(.12,.5,vUp));');};m.customProgramCacheKey=()=>key;return m;}
-
-// ---------- rain and snow: a box of drops that travels with the camera
-function falling(touch){const N=touch?3200:6000,B=new THREE.Vector3(25,17,25),g=new THREE.InstancedBufferGeometry(),a=new Float32Array(N*4);for(let i=0;i<a.length;i++)a[i]=random();
- g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);g.setAttribute('aS',new THREE.InstancedBufferAttribute(a,4));g.instanceCount=0;
- const u={uB:{value:B},uOff:{value:new THREE.Vector3()},uAx:{value:new THREE.Vector3(0,-1,0)},uLen:{value:.4},uSn:{value:0},uT:{value:0},uPx:{value:.001},uCol:{value:new THREE.Color()},uA:{value:.3}};
- const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide,uniforms:u,
-  vertexShader:`attribute vec4 aS;varying vec2 vC;varying float vA;uniform vec3 uB,uOff,uAx;uniform float uLen,uSn,uT,uPx;
-void main(){vC=position.xy;vec3 q=mod(aS.xyz*uB+uOff,uB)-.5*uB;if(uSn>.5){q.x+=sin(uT*(.7+aS.w)+aS.w*40.)*.35;q.z+=cos(uT*(.6+aS.w*.8)+aS.w*70.)*.35;}
- vec3 v=mat3(viewMatrix)*q;float d=max(.01,-v.z);vec3 a=mat3(viewMatrix)*uAx,s=cross(a,v);s=s/max(length(s),.001);vec3 p;
- if(uSn>.5){float r=max(.014+.02*aS.w,d*uPx*1.1);p=v+vec3(position.xy*r,0.)+a*position.y*uLen*.5;}else p=v+a*position.y*uLen*(.6+.8*aS.w)*.5+s*position.x*max(.0045,d*uPx*.75);
- vA=smoothstep(.7,2.4,d)*(1.-smoothstep(8.,12.4,length(q)));gl_Position=projectionMatrix*vec4(p,1.);}`,
-  fragmentShader:`varying vec2 vC;varying float vA;uniform vec3 uCol;uniform float uA,uSn;void main(){float f=uSn>.5?1.-smoothstep(.35,1.,length(vC)):(1.-abs(vC.x))*(1.-vC.y*vC.y);gl_FragColor=vec4(uCol,clamp(f*vA*uA,0.,1.));}`}));
- m.frustumCulled=false;m.renderOrder=6;m.visible=false;m.name='falling';
- const last=new THREE.Vector3(),cv=new THREE.Vector3(),off=new THREE.Vector3(),vel=new THREE.Vector3(),t=new THREE.Vector3();let first=true;
- return{m,step(dt,cam,p,o,on,h){const n=max(p.ra,p.sn);if(!on||n<.02){m.visible=false;first=true;return;}m.visible=true;const sn=p.sn>p.ra?1:0;g.instanceCount=floor(N*clamp(n,0,1));
-   t.copy(cam.position).sub(last);last.copy(cam.position);if(first||t.length()>60*max(dt,.016)*4)t.set(0,0,0);first=false;t.divideScalar(max(dt,.004));cv.lerp(t,1-exp(-9*dt));
-   const w=1+p.wi*(sn?3.4:5.5);vel.set(w*.8,sn?-1.5:-10.5,w*.45);off.addScaledVector(vel,dt);u.uOff.value.set(...['x','y','z'].map(k=>((off[k]-cam.position[k])%B[k]+B[k])%B[k]));for(const k of['x','y','z'])off[k]%=B[k];
-   t.copy(vel).sub(cv);const s=t.length();u.uAx.value.copy(t).divideScalar(max(s,.01));u.uLen.value=sn?clamp(s*.012-.03,0,.5):clamp(s*.034,.3,1.5);u.uSn.value=sn;u.uT.value=(u.uT.value+dt)%600;u.uPx.value=2*tan(cam.fov*RAD/2)/max(h,200);
-   const l=lum(o.hem)*o.hi*(sn?1.25:.85)+(sn?.12:.1);u.uCol.value.setRGB(l*.95,l,l*1.06);u.uA.value=sn?.95:.34/(1+max(0,s-40)*.012);}};}
+export const snowy=(m,key,o)=>lay(m,key,U,o);
 
 export function createSky({touch,scene}){
  const pick={time:'real',season:'real',weather:'real'};try{const s=JSON.parse(localStorage.getItem('city-sky')||'{}');for(const k in pick)if(CHOICES[k].some(c=>c[0]==s[k]))pick[k]=s[k];}catch{}
- const P={el:6,az:258.2*RAD,am:0,...ZERO,cov:0,wet:0,mo:7},SUN=new THREE.Vector3(),MOON=new THREE.Vector3(-.35,.62,.7).normalize(),LD=new THREE.Vector3(),drops=falling(touch);scene.add(drops.m);
+ const P={el:6,az:258.2*RAD,am:0,...ZERO,cov:0,wet:0,mo:7},SUN=new THREE.Vector3(),MOON=new THREE.Vector3(-.35,.62,.7).normalize(),LD=new THREE.Vector3(),drops=falling(touch,lum);scene.add(drops.m);
  let la=50,lo=7,live=null,liveAt=null,asking=0,ask_=0,failed=false,trip=null,snap=true,o=null,seen=null,quick=0,flash=0,bolt=6,boom=-1,onLive=null,hold=null;const when=()=>hold||pick.time; // hold: a night ride keeps the night until the player picks a time
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const south=()=>la<0,now=()=>Date.now();
@@ -99,7 +80,7 @@ export function createSky({touch,scene}){
  async function ask(){const k=[la,lo],n=++ask_;asking=now();try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(2)}&longitude=${lo.toFixed(2)}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,snow_depth&timezone=auto`);if(!r.ok)throw 0;const a=await r.json(),c=a.current;if(n!=ask_)return;const w=WMO[c.weather_code]||WMO[0];
    live={cl:clamp((c.cloud_cover||0)/100,0,1)**1.25,ra:w[1]||0,sn:w[2]||0,fo:w[3]||0,th:w[4]||0,wi:clamp((c.wind_speed_10m||0)/60,.05,1),snow:c.snow_depth||0,temp:c.temperature_2m,word:w[0],off:a.utc_offset_seconds||0};if(live.ra||live.sn)live.cl=max(live.cl,.7);liveAt=k;failed=false;}catch{if(n==ask_){failed=true;live=null;liveAt=null;}}onLive?.();}
  const far=()=>!liveAt||abs(la-liveAt[0])>.25||abs(wrap((lo-liveAt[1])*RAD))/RAD*cos(la*RAD)>.25;
- const self={P,SUN,LD,MOON,pick,U,get o(){return o;},get flash(){return flash;},get live(){return live;},get trip(){return trip;},set onLive(f){onLive=f;},drops:drops.m,
+ const self={P,SUN,LD,MOON,pick,U,get o(){return o;},get flash(){return flash;},get live(){return live;},get trip(){return trip;},set onLive(f){onLive=f;},drops:drops.m,lamps:drops.u,
   at(a,b){la=a;lo=wrap(b*RAD)/RAD;if(pick.weather!='real'&&pick.season!='real')return;const t=now()-asking;if(far()?t>(failed?6e4:8e3):t>9e5)ask();},
   // a new place, out of sight: nothing has to change slowly
   arrive(a,b){la=a;lo=wrap(b*RAD)/RAD;if(far()){live=null;ask();}snap=true;},

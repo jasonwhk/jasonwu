@@ -2,6 +2,7 @@
 // The worker only sends one short row of numbers per front (see FRONT_N); the boxes are made here when a front comes near, sit exactly on
 // the painted windows, and are thrown away again when it is far. Everything is one box shape, drawn many times.
 import * as THREE from 'three';
+import {snowy} from './sky.js?v=41';
 const {floor,min,max,hypot,ceil,round}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 // a front: ax az ex ez · height of the first floor line, bottom and top of the painted wall · kind · first column and row of the painting · bays ·
 // ground floor (0 none, 1 homes, 2 shops), its height above the sea · chance · red green blue
@@ -21,7 +22,7 @@ if(vMo>.5&&vMo<1.5){float a=max(line(q.x,.125,.028),max(step(vZ.y-.055,q.y),step
 else if(vMo>1.5&&vMo<2.5&&abs(vF.y)<.5){float n=max(1.,floor(wide/.75+.5)),x=fract(q.x/wide*n)*wide/n,y=q.y;float e=min(min(x,wide/n-x),min(y,vZ.y-y));e=min(e,abs(y-vZ.y*.72));pane=smoothstep(.045,.055+fwidth(q.x),e);diffuseColor.rgb=mix(vC,vec3(.028,.03,.04)+.03*fN(vec2(vR*91.,floor(q.x/wide*n))),pane);}
 else if(vMo>2.5){float n=fN(q*26.)*.6+fN(q*61.)*.4;diffuseColor.rgb=n>.86?mix(vec3(.75,.1,.16),vec3(.9,.55,.6),step(.5,vR)):vec3(.035,.085,.02)*(.5+1.3*n);}
 else diffuseColor.rgb*=.93+.1*fN(q*23.);
-diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.12,vB.z+step(.5,vF.z)));`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.07,pane);').replace('#include <metalnessmap_fragment>','float metalnessFactor=pane*.35;').replace('#include <emissivemap_fragment>','if(pane>.0&&vR<.42)totalEmissiveRadiance+=vec3(1.,.55,.24)*pane*uGlow*(.5+.5*smoothstep(0.,1.6,vB.y));');};m.customProgramCacheKey=()=>'fronts';
+diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.12,vB.z+step(.5,vF.z)));`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.07,pane);').replace('#include <metalnessmap_fragment>','float metalnessFactor=pane*.35;').replace('#include <emissivemap_fragment>','if(pane>.0&&vR<.42)totalEmissiveRadiance+=vec3(1.,.55,.24)*pane*uGlow*(.5+.5*smoothstep(0.,1.6,vB.y));');};m.customProgramCacheKey=()=>'fronts';snowy(m,'frontsS');
  // the same shape for the shadows; railings throw none
  const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dm.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HEAD).replace('#include <begin_vertex>',MOVE+'vec3 transformed=aP.xyz+(dA*position.x*aS.x+vec3(0.,position.y*aS.y,0.)+dN*(aD.z+position.z*aS.z)*near_)*(abs(aP.w-1.)<.5?0.:1.);');};dm.customProgramCacheKey=()=>'frontsD';
 
