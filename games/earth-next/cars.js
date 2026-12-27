@@ -1,0 +1,34 @@
+// The cars of the street: four bodies and a wheel on one set of pictures (made with tools/cars, see README).
+// cars-c: colours, cars-n: dents (red, green) and shade (blue), cars-x: where the paint goes, roughness, lamps.
+import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {carLights} from './looks.js?v=32';
+const PI=Math.PI;
+export const RIM={hatch:.345,sedan:.345,suv:.365,van:.345,coupe:.345},TRACK={coupe:.87,hatch:.83,sedan:.83,suv:.85,van:.88};
+// look: 0 many cars that drive, 1 many that are parked, 2 one car in the paint of the garage
+function material(T,look,paint){const m=new THREE.MeshStandardMaterial({map:T.c,normalMap:T.n,envMapIntensity:1.35});m.name='street';
+ m.onBeforeCompile=s=>{s.uniforms.uX={value:T.x};s.uniforms.uL=look==1?{value:.05}:carLights;if(look==2)s.uniforms.uP={value:paint.color};
+  if(look<2)s.vertexShader='attribute vec3 aPaint;varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=aPaint;');
+  s.fragmentShader=(look==2?'uniform vec3 uP;\n#define vP uP\n':'varying vec3 vP;\n')+'uniform sampler2D uX;uniform float uL;\n'+s.fragmentShader
+   .replace('#include <map_fragment>','vec4 X=texture2D(uX,vMapUv),K=texture2D(map,vMapUv);vec3 Nn=texture2D(normalMap,vNormalMapUv).xyz;vec3 lampC=K.rgb;diffuseColor.rgb=(max(K.rgb-X.r,0.)+vP*X.r)*mix(.28,1.,Nn.z);')
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=max(.04,X.g*.95);')
+   .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/vec3 mapN = [^;]+;/,'vec3 mapN=vec3(Nn.xy*2.-1.,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));'))
+   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=lampC*X.b*uL*(lampC.r>lampC.b*3.?5.:2.4);')
+   .replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=mix(.15,1.,Nn.z);');};
+ m.customProgramCacheKey=()=>'street'+(look==2?'1':'n')+(m.userData.mirror?'m':'');return m;}
+async function set(name,small){
+ const pic=(k,srgb)=>new Promise((ok,no)=>new THREE.TextureLoader().load(`cars/${name}-${k}${small?'-s':''}.jpg`,t=>{if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=small?2:8;ok(t);},0,no));
+ const[b,c,n,x]=await Promise.all([fetch(`cars/${name}.bin`).then(r=>{if(!r.ok)throw Error('cars');return r.arrayBuffer();}),pic('c',1),pic('n'),pic('x')]);
+ const l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k).slice(),G={};
+ for(const k in H){const q=H[k],g=G[k]=new THREE.BufferGeometry(),N=A(Int8Array,q.n),M=new Int8Array(N.length/4*3);for(let i=0,j=0;i<N.length;i+=4){M[j++]=N[i];M[j++]=N[i+1];M[j++]=N[i+2];}
+  g.setAttribute('position',new THREE.BufferAttribute(A(Float32Array,q.p),3));g.setAttribute('normal',new THREE.BufferAttribute(M,3,true));g.setAttribute('uv',new THREE.BufferAttribute(A(Uint16Array,q.u),2,true));g.setIndex(new THREE.BufferAttribute(A(Uint16Array,q.t),1));}
+ return{G,H,T:{c,n,x}};}
+export async function loadCars(small){
+ const[{G,H,T},own]=await Promise.all([set('cars',small),set('coupe',small)]);
+ // a parked car carries its wheels in the same mesh
+ const parked={};for(const k in G){if(k=='wheel')continue;const W=[];for(const z of H[k].ax)for(const s of[-1,1]){const w=G.wheel.clone();if(s>0)w.rotateY(PI);w.rotateX(z*3);w.scale(1,RIM[k]/.345,RIM[k]/.345);w.translate(s*TRACK[k],RIM[k],z);W.push(w);}parked[k]=mergeGeometries([G[k],...W]);}
+ const drive=material(T,0),park=material(T,1);
+ // for the garage: the same cars as single objects, dressed in the player's paint
+ const single=(name,g)=>{const m=new THREE.Mesh(g,park);m.name=name;m.castShadow=true;return m;};
+ const singles=[...Object.keys(G).filter(k=>k!='wheel').map(k=>single(k+'_t',G[k])),single('wheelb',G.wheel),single('coupe',own.G.coupe)],dressed=new WeakMap(),solo=(paint,mine)=>{let d=dressed.get(paint);if(!d)dressed.set(paint,d={});return d[mine?'mine':'street']??=material(mine?own.T:T,2,paint);};
+ return{G,parked,wheel:G.wheel,drive,park,singles,solo,swap:(m,a,b)=>{const d=dressed.get(a);return m==d?.mine?solo(b,true):m==d?.street?solo(b):m;}};}
