@@ -14,9 +14,10 @@ export function createTrip(X){const{W,S,nav,long,toW,toU,note,chime,show}=X;cons
  const name=()=>C?.mystery&&!C.there?'a secret place':C?.dest.name||'';
  function line(){const l=max(0,total-kNow);return`${l<10?l.toFixed(1):num(l)} km to ${name()}`;}
  // ---------- the long line on the light map
- const at=k=>{let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;P[m*4+3]<=k?a=m:b=m;}const s=P[b*4+3]-P[a*4+3]||1e-9,t=min(1,max(0,(k-P[a*4+3])/s)),u=P[a*4]+(P[b*4]-P[a*4])*t,v=P[a*4+1]+(P[b*4+1]-P[a*4+1])*t,[x,z]=toW(u,v),[x0,z0]=toW(P[a*4],P[a*4+1]),[x1,z1]=toW(P[b*4],P[b*4+1]),l=hypot(x1-x0,z1-z0)||1;return{x,z,u,v,k:P[b*4+2],dir:[(x1-x0)/l,(z1-z0)/l],i:b};};
- function closest(lo=-1e9,hi=1e9){let bd=1e18,o=kNow;for(let i=1;i<n;i++){if(P[i*4+3]<lo||P[(i-1)*4+3]>hi)continue;const[x0,z0]=toW(P[i*4-4],P[i*4-3]),[x1,z1]=toW(P[i*4],P[i*4+1]),dx=x1-x0,dz=z1-z0,t=min(1,max(0,((S.x-x0)*dx+(S.z-z0)*dz)/(dx*dx+dz*dz||1))),d=hypot(S.x-x0-dx*t,S.z-z0-dz*t);if(d<bd){bd=d;o=P[i*4-1]+(P[i*4+3]-P[i*4-1])*t;}}return{k:o,d:bd};}
- const here=()=>toU(S.x,S.z);
+ const at=k=>{let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;P[m*4+3]<=k?a=m:b=m;}const s=P[b*4+3]-P[a*4+3]||1e-9,t=min(1,max(0,(k-P[a*4+3])/s)),u=P[a*4]+(P[b*4]-P[a*4])*t,v=P[a*4+1]+(P[b*4+1]-P[a*4+1])*t,[x,z]=toW(u,v),dx=P[b*4]-P[a*4],dz=P[b*4+1]-P[a*4+1],l=hypot(dx,dz)||1;return{x,z,u,v,k:P[b*4+2],dir:[dx/l,dz/l],i:b};};
+ function closest(lo=-1e9,hi=1e9){let bd=1e18,o=kNow;for(let i=1;i<n;i++){if(P[i*4+3]<lo||P[(i-1)*4+3]>hi)continue;const[x0,z0]=toW(P[i*4-4],P[i*4-3]),dx=(P[i*4]-P[i*4-4])*16384*W.ts,dz=(P[i*4+1]-P[i*4-3])*16384*W.ts,t=min(1,max(0,((S.x-x0)*dx+(S.z-z0)*dz)/(dx*dx+dz*dz||1))),d=hypot(S.x-x0-dx*t,S.z-z0-dz*t);if(d<bd){bd=d;o=P[i*4-1]+(P[i*4+3]-P[i*4-1])*t;}}return{k:o,d:bd};}
+ // where the car is on the map; past the date line it counts on beyond 0 or 1, as the line of the trip does
+ const by=(u,r)=>u-round(u-r),here=()=>{const[u,v]=toU(S.x,S.z);return[n>1?by(u,at(kNow).u):u,v];};
  async function plot(join){const my=++job,k0=join?kNow:0,r=await long({wild:+C.wild||0,tight:join?1:0,via:C.via&&!join?C.via.map(([a,o])=>[X.mx(o),X.my(a)]):[],way:[here(),[X.mx(C.dest.lon),X.my(C.dest.lat)]]});if(my!=job)return null;if(!r)return false;
   // keep the part already driven for the picture of the journey
   let old=[];if(join){for(let i=0;i<n&&P[i*4+3]<k0-1;i++)old.push(...P.slice(i*4,i*4+4));for(let i=3;i<r.pts.length;i+=4)r.pts[i]+=k0;for(const c of r.places)c.km+=k0;}P=old.length?Float64Array.from([...old,...r.pts]):r.pts;n=P.length/4;total=r.km+k0;cities=old.length?cities.filter(c=>c.km<k0-5).concat(r.places):r.places;kNow=kEnd=k0;last=false;fails=0;lastPlot=k0;self.plan={km:r.km,h:r.h,kb:r.kb,z:r.z};return true;}
@@ -83,7 +84,7 @@ export function createTrip(X){const{W,S,nav,long,toW,toU,note,chime,show}=X;cons
  const kmOf=(a,b,c,d)=>hypot(a-c,b-d)*40075*Math.cos(X.lat(b)*PI/180);
  function trail(u,v){const L=C.trail??=[];u=+u.toFixed(6);v=+v.toFixed(6);const m=L.length;if(m&&kmOf(u,v,L[m-2],L[m-1])<(C.step??=.4))return;L.push(u,v);if(L.length>700){C.trail=L.filter((q,i)=>i%4<2);C.step*=2;}}
  function mini(){const cv=$('over'),w=cv.clientWidth,h=cv.clientHeight,q=min(2,devicePixelRatio);if(!P||!C||!w)return;if(cv.width!=round(w*q)||cv.height!=round(h*q)){cv.width=round(w*q);cv.height=round(h*q);base=null;}
-  const L=C.trail||[];if(!base||base.P!=P){let a=1e9,b=-1e9,c=1e9,d=-1e9;const eat=(u,v)=>{a=min(a,u);b=max(b,u);c=min(c,v);d=max(d,v);};for(let i=0;i<n;i++)eat(P[i*4],P[i*4+1]);for(let i=0;i<L.length;i+=2)eat(L[i],L[i+1]);const pad=15,k=min((w-2*pad)/(b-a||1e-9),(h-2*pad)/(d-c||1e-9));base={P,k,x:(w-(b-a)*k)/2-a*k,y:(h-(d-c)*k)/2-c*k};}
+  const L=(C.trail||[]).slice();for(let i=L.length-2,r=here()[0];i>=0;i-=2)r=L[i]=by(L[i],r);if(!base||base.P!=P){let a=1e9,b=-1e9,c=1e9,d=-1e9;const eat=(u,v)=>{a=min(a,u);b=max(b,u);c=min(c,v);d=max(d,v);};for(let i=0;i<n;i++)eat(P[i*4],P[i*4+1]);for(let i=0;i<L.length;i+=2)eat(L[i],L[i+1]);const pad=15,k=min((w-2*pad)/(b-a||1e-9),(h-2*pad)/(d-c||1e-9));base={P,k,x:(w-(b-a)*k)/2-a*k,y:(h-(d-c)*k)/2-c*k};}
   const g=cv.getContext('2d'),B=base,f=(u,v)=>[min(w-6,max(6,B.x+u*B.k)),min(h-6,max(6,B.y+v*B.k))];g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);g.lineCap=g.lineJoin='round';
   const now=at(kNow),me=S.deep?[now.u,now.v]:here(),M=f(...me),E=f(P[n*4-4],P[n*4-3]);
   const path=(pts,col,wd)=>{g.strokeStyle=col;g.lineWidth=wd;g.beginPath();let lx=-99,ly=-99;pts.forEach(([x,y],i)=>{if(!i)g.moveTo(x,y);else if(i==pts.length-1||hypot(x-lx,y-ly)>1)g.lineTo(x,y);else return;lx=x;ly=y;});g.stroke();};

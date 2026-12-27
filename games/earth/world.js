@@ -6,42 +6,42 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as LK from './looks.js?v=36';
-import {createGarage,CARS} from './garage.js?v=36';
-import {createNav,norm,FAR} from './nav.js?v=36';
-import {createStreets} from './streets.js?v=36';
-import {createPeople} from './people.js?v=36';
-import {loadCars} from './cars.js?v=36';
-import {createProps} from './props.js?v=36';
-import {createTrip} from './trip.js?v=36';
-import {styleOf} from './style.js?v=36';
-import * as LO from './local.js?v=36';
-import {MARKS,Shape} from './marks.js?v=36';
-import {markMaterial,masonry} from './marble.js?v=36';
-import {CLASSICS,landAt} from './classics.js?v=36';
-import {createAtlas} from './atlas.js?v=36';
-import * as SK from './sky.js?v=36';
-import {createSound} from './sound.js?v=36';
-import {createNames} from './names.js?v=36';
-import {createPlane} from './plane.js?v=36';
-import {createSpace} from './space.js?v=36';
-import {scanned,relief} from './scans.js?v=36';
-import * as LA from './land.js?v=36';
-import {AirPass} from './clouds.js?v=36';
-import {Mirror} from './light.js?v=36';
-import {createTrees} from './trees.js?v=36';
-import {createFronts} from './fronts.js?v=36';
-import {createPlay,clock} from './play.js?v=36';
-import {createRoar,BOOM} from './jet.js?v=36';
-import {createFriends} from './friends.js?v=36';
-import {createMoto} from './moto.js?v=36';
-import {createPuffs} from './puffs.js?v=36';
-import {createLights} from './lights.js?v=36';
-import {busy as traffic_} from './rush.js?v=36';
-import {createVoice} from './voice.js?v=36';
-import {createRadio,STATIONS} from './music.js?v=36';
-import * as GL from './glass.js?v=36';
-import {createPalm,palmTime} from './palms.js?v=36';
+import * as LK from './looks.js?v=37';
+import {createGarage,CARS} from './garage.js?v=37';
+import {createNav,norm,FAR} from './nav.js?v=37';
+import {createStreets} from './streets.js?v=37';
+import {createPeople} from './people.js?v=37';
+import {loadCars} from './cars.js?v=37';
+import {createProps} from './props.js?v=37';
+import {createTrip} from './trip.js?v=37';
+import {styleOf} from './style.js?v=37';
+import * as LO from './local.js?v=37';
+import {MARKS,Shape} from './marks.js?v=37';
+import {markMaterial,masonry} from './marble.js?v=37';
+import {CLASSICS,landAt} from './classics.js?v=37';
+import {createAtlas} from './atlas.js?v=37';
+import * as SK from './sky.js?v=37';
+import {createSound} from './sound.js?v=37';
+import {createNames} from './names.js?v=37';
+import {createPlane} from './plane.js?v=37';
+import {createSpace} from './space.js?v=37';
+import {scanned,relief} from './scans.js?v=37';
+import * as LA from './land.js?v=37';
+import {AirPass} from './clouds.js?v=37';
+import {Mirror} from './light.js?v=37';
+import {createTrees} from './trees.js?v=37';
+import {createFronts} from './fronts.js?v=37';
+import {createPlay,clock} from './play.js?v=37';
+import {createRoar,BOOM} from './jet.js?v=37';
+import {createFriends} from './friends.js?v=37';
+import {createMoto} from './moto.js?v=37';
+import {createPuffs} from './puffs.js?v=37';
+import {createLights} from './lights.js?v=37';
+import {busy as traffic_} from './rush.js?v=37';
+import {createVoice} from './voice.js?v=37';
+import {createRadio,STATIONS} from './music.js?v=37';
+import * as GL from './glass.js?v=37';
+import {createPalm,palmTime} from './palms.js?v=37';
 let space=null,planet=null,city3=null,air=null,trip=null,nav=null,streets=null,people=null,fast=1,left=false;const side=()=>left?-1:1;let film=null,glb=null,paused=false,night=false,playing=false,camSnap=true;
 const $=id=>document.getElementById(id), V3=THREE.Vector3, {PI,sin,cos,hypot,atan2,abs,min,max,exp,floor,round}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, wrap=a=>atan2(sin(a),cos(a));
@@ -145,14 +145,15 @@ const groundMat=t=>{const m=new THREE.MeshStandardMaterial({roughness:1,polygonO
 // ---------- the world: squares of the map around the player
 const TILES='https://tiles.openfreemap.org/planet',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const Z14=16384,W={ts:1541,X:0,Y:0,fx:0,fy:0,dem:null,url:null},T=new Map(),WK=[],jobs=[];let gen=0,TG={};
-const mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.tan(lat*PI/180))/PI)/2*Z14,lonOf=x=>(x/Z14)*360-180,latOf=y=>Math.atan(Math.sinh(PI*(1-2*y/Z14)))*180/PI;
+const wrap1=u=>u-floor(u),mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.tan(lat*PI/180))/PI)/2*Z14,lonOf=x=>(x/Z14-floor(x/Z14))*360-180,latOf=y=>Math.atan(Math.sinh(PI*(1-2*y/Z14)))*180/PI;
 const LOAD=touch?620:1100,DROP=LOAD+700,near=(X,Y,x=S.x,z=S.z)=>{const a=(X-W.X)*W.ts-W.fx,b=(Y-W.Y)*W.ts-W.fy;return hypot(max(0,a-x,x-a-W.ts),max(0,b-z,z-b-W.ts));};
 const S={x:0,z:0,y:0,vy:0,h:0,vx:0,vz:0,steer:0,yaw:0,pitch:0,roll:0,sunk:0,shake:0,rev:0,slip:0},key_={up:0,down:0,left:0,right:0,hand:0};let ctl=key_;
 const tileAt=(x,z)=>T.get(floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y));
-function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=36',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
+function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=37',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
 const shut=o=>{o?.paint?.close();o?.map?.close();};
 const NR=new Map(),NQ=new Map(),NL=new Map();let nr=0,nl=0;const long=q=>new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[WK.length-1].postMessage({long:i,...q});});
-const toW=(u,v)=>[(u*Z14-W.X)*W.ts-W.fx,(v*Z14-W.Y)*W.ts-W.fy],toU=(x,z)=>[(W.X+(x+W.fx)/W.ts)/Z14,(W.Y+(z+W.fy)/W.ts)/Z14];
+// the map ends at the date line, the world does not: of a place on the far side, the nearer copy counts
+const toW=(u,v)=>[((u-round(u-W.X/Z14))*Z14-W.X)*W.ts-W.fx,(v*Z14-W.Y)*W.ts-W.fy],toU=(x,z)=>[wrap1((W.X+(x+W.fx)/W.ts)/Z14),(W.Y+(z+W.fy)/W.ts)/Z14];
 // the street network of a square, with or without its houses
 const addNet=(k,g)=>{const[X,Y]=k.split(',').map(Number);nav.add(k,g,(X-W.X)*W.ts-W.fx,(Y-W.Y)*W.ts-W.fy);};
 function net(x,z,ask){const X=floor((x+W.fx)/W.ts)+W.X,Y=floor((z+W.fy)/W.ts)+W.Y,k=X+','+Y;if(ask)return nav.has(k)||NQ.has(k);if(nav.has(k))return Promise.resolve();let p=NQ.get(k);if(!p){const g=gen;p=new Promise((ok,no)=>{const id=++nr;NR.set(id,n=>{if(g!=gen)return no(0);if(!n){NQ.delete(k);return no(1);}addNet(k,n);ok();});WK[id%WK.length].postMessage({net:id,X,Y});});p.catch(()=>{});NQ.set(k,p);}return p;}
@@ -332,7 +333,7 @@ const land=a=>{const d=a.address||{};return/HK|MO$/.test(d['ISO3166-2-lvl3']||''
 // a destination: first near here, then anywhere
 async function find(q){const la=latOf(W.Y+(S.z+W.fy)/W.ts),lo=lonOf(W.X+(S.x+W.fx)/W.ts),dy=.13,dx=dy/cos(la*PI/180),ask=async b=>{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=1&accept-language=en&viewbox=${(lo-dx).toFixed(3)},${(la+dy).toFixed(3)},${(lo+dx).toFixed(3)},${(la-dy).toFixed(3)}&bounded=${b}&q=${encodeURIComponent(q)}`);if(!r.ok)throw 0;return r.json();};
  let A=await ask(1);if(!A.length){await new Promise(r=>setTimeout(r,1100));A=await ask(0);}
- const seen=new Set();return A.map(a=>{const x=(mx(+a.lon)-W.X)*W.ts-W.fx,z=(my(+a.lat)-W.Y)*W.ts-W.fy,d=a.address||{},st=d.road||'',nm=a.name||[st,d.house_number].filter(Boolean).join(' ')||a.display_name.split(',')[0],dist=hypot(x-S.x,z-S.z),sub=[a.name&&st!=a.name?st:'',d.suburb||d.city_district||d.neighbourhood||'',d.city||d.town||d.village||''].filter((v,i,L)=>v&&L.indexOf(v)==i).slice(0,2).join(', ');return{name:nm.slice(0,60),sub:[sub,dist<950?round(dist/10)*10+' m':dist>FAR?round(dist/1000)+' km away, start there':(dist/1000).toFixed(1)+' km'].filter(Boolean).join(', '),x,z,dist,lat:+a.lat,lon:+a.lon,cc:land(a),street:st?norm(st):''};}).filter(a=>{const k=a.name+a.sub;return!seen.has(k)&&seen.add(k);}).filter((a,i,L)=>!L.slice(0,i).some(b=>b.name==a.name&&hypot(a.x-b.x,a.z-b.z)<1500));}
+ const seen=new Set();return A.map(a=>{const[x,z]=toW(mx(+a.lon)/Z14,my(+a.lat)/Z14),d=a.address||{},st=d.road||'',nm=a.name||[st,d.house_number].filter(Boolean).join(' ')||a.display_name.split(',')[0],dist=hypot(x-S.x,z-S.z),sub=[a.name&&st!=a.name?st:'',d.suburb||d.city_district||d.neighbourhood||'',d.city||d.town||d.village||''].filter((v,i,L)=>v&&L.indexOf(v)==i).slice(0,2).join(', ');return{name:nm.slice(0,60),sub:[sub,dist<950?round(dist/10)*10+' m':dist>FAR?round(dist/1000)+' km away, start there':(dist/1000).toFixed(1)+' km'].filter(Boolean).join(', '),x,z,dist,lat:+a.lat,lon:+a.lon,cc:land(a),street:st?norm(st):''};}).filter(a=>{const k=a.name+a.sub;return!seen.has(k)&&seen.add(k);}).filter((a,i,L)=>!L.slice(0,i).some(b=>b.name==a.name&&hypot(a.x-b.x,a.z-b.z)<1500));}
 // ---------- famous landmarks: seen from afar, before their own square is there
 const glowU={value:.12},markMat=markMaterial(glowU);SK.snowy(markMat,'mark');
 const LM=new Map(),met=new Set();let lmT=0;
@@ -372,7 +373,7 @@ const atlas=createAtlas({ready,long:async q=>await ready()?long({...q,url:W.url}
  dist(la,lo){const[u,v]=toU(S.x,S.z),a=latOf(v*Z14)*PI/180,b=la*PI/180,d=(lo-lonOf(u*Z14))*PI/180;return 12742000*Math.asin(Math.sqrt(sin((b-a)/2)**2+cos(a)*cos(b)*sin(d/2)**2));},
  name:(...a)=>naming(...a)});
 async function naming(la,lo,zoom){const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=${zoom}&addressdetails=1&accept-language=en&lat=${la.toFixed(6)}&lon=${lo.toFixed(6)}`);if(!r.ok)throw 0;const a=await r.json();if(a.error)return{};const d=a.address||{},town=d.city||d.town||d.village||d.municipality||d.county||'',nm=a.name||[d.road,d.house_number].filter(Boolean).join(' ')||town||d.state||d.country||'';return{name:nm.slice(0,60),sub:[town,d.state,d.country].filter((v,i,L)=>v&&v!=nm&&L.indexOf(v)==i).slice(-2).join(', '),cc:d.country_code?land(a):''};}
-async function startAt(p){const r=await atlas.hold('Looking for the nearest street',()=>long({street:[p.u,p.v],url:W.url}));if(r===false)return;if(!r){atlas.say('No street was found anywhere near here. Try another spot.');return;}const la=latOf(r[1]*Z14),lo=lonOf(r[0]*Z14),d=hypot((r[0]-p.u)*cos(la*PI/180),(r[1]-p.v)*cos(la*PI/180))*40075;atlas.close();nav.close();if(playing)$('bCity').click();const ok=await go(p.name,la,lo,p.cc);if(ok&&d>2)note(p.name,`The nearest street is ${d<10?d.toFixed(1):round(d)} km from your pin`,6);}
+async function startAt(p){const r=await atlas.hold('Looking for the nearest street',()=>long({street:[p.u,p.v],url:W.url}));if(r===false)return;if(!r){atlas.say('No street was found anywhere near here. Try another spot.');return;}const la=latOf(r[1]*Z14),lo=lonOf(r[0]*Z14),d=hypot((r[0]-p.u-round(r[0]-p.u))*cos(la*PI/180),(r[1]-p.v)*cos(la*PI/180))*40075;atlas.close();nav.close();if(playing)$('bCity').click();const ok=await go(p.name,la,lo,p.cc);if(ok&&d>2)note(p.name,`The nearest street is ${d<10?d.toFixed(1):round(d)} km from your pin`,6);}
 function openMap(){if(!playing){$('q').blur();atlas.show({title:'Where to start?',me:null,acts:p=>p.wet?[]:[['Drive here',startAt]]});return;}
  atlas.show({title:'Where to?',me:toU(S.x,S.z),acts(p){const[x,z]=toW(p.u,p.v),it={name:p.name,sub:p.sub,lat:p.lat,lon:p.lon,cc:p.cc,x,z},off=f=>()=>{atlas.close();nav.close();f();};const fly=['Fly there',off(()=>air.flyTo(it))];if(S.plane)return p.wet?[fly]:[fly,['Start there now',startAt]];if(p.wet)return[fly,['Go off-road, across the water',off(()=>{pickCar();trip.start(it,false,true);})]];if(hypot(x-S.x,z-S.z)<=FAR)return[['Drive there',off(()=>nav.take(it))],fly];return[['Take a road trip there',off(()=>{pickCar();trip.start(it);})],fly,['Start there now',startAt]];}});}
 $('pinT').onclick=openMap;
@@ -462,16 +463,16 @@ function landed(){skyU.uA.value=far.material.opacity=1;sky.visible=far.visible=t
 let picked=null,pickN=0;
 async function onPick(p){picked=p;const n=++pickN;document.body.classList.toggle('picked',!!p);$('msg').textContent='';if(!p)return;const la=p.la*180/PI,lo=p.lo*180/PI;$('pickN').textContent=p.name||'Here';$('pickS').textContent=`${abs(la).toFixed(2)}° ${la<0?'S':'N'}, ${abs(lo).toFixed(2)}° ${lo<0?'W':'E'}`;if(p.name)return;try{const a=await naming(la,lo,p.d>2.5e6?5:p.d>4e5?8:p.d>6e4?10:14);if(n!=pickN)return;if(a.name){p.name=a.name;p.cc=a.cc;$('pickN').textContent=a.name;if(a.sub)$('pickS').textContent=a.sub;}else $('pickN').textContent='Open sea';}catch{}}
 async function diveIn(){const p=picked;if(!p||$('pickGo').disabled)return;const b=$('pickGo'),u=(p.lo/PI+1)/2,v=(1-Math.asinh(Math.tan(p.la))/PI)/2;b.disabled=true;$('pickS').textContent='Looking for the nearest street';let r=null;try{if(await ready())r=await long({street:[u,v],url:W.url});}catch{}b.disabled=false;if(picked!=p)return;if(!r){$('pickS').textContent='No street was found anywhere near here. Try another spot.';return;}
- const la=latOf(r[1]*Z14),lo=lonOf(r[0]*Z14),d=hypot((r[0]-u)*cos(la*PI/180),(r[1]-v)*cos(la*PI/180))*40075,far_=d>25||!p.name;let nm=p.name,cc=p.cc||'';if(far_)try{const a=await naming(la,lo,12);nm=a.name||'The nearest shore';cc=a.cc;}catch{nm='The nearest shore';cc='';}if(picked!=p)return;const ok=await go(nm,la,lo,cc);if(ok&&d>2)note($('street').lastChild.textContent,`The nearest street is ${d<10?d.toFixed(1):round(d)} km from your pin`,6);}
+ const la=latOf(r[1]*Z14),lo=lonOf(r[0]*Z14),d=hypot((r[0]-u-round(r[0]-u))*cos(la*PI/180),(r[1]-v)*cos(la*PI/180))*40075,far_=d>25||!p.name;let nm=p.name,cc=p.cc||'';if(far_)try{const a=await naming(la,lo,12);nm=a.name||'The nearest shore';cc=a.cc;}catch{nm='The nearest shore';cc='';}if(picked!=p)return;const ok=await go(nm,la,lo,cc);if(ok&&d>2)note($('street').lastChild.textContent,`The nearest street is ${d<10?d.toFixed(1):round(d)} km from your pin`,6);}
 function frame(t){requestAnimationFrame(frame);if(window.__stop)return;const raw=t-last;last=t;const dt=clamp(raw/1000,.001,.05);if(space?.on){spaceFrame(dt);if(raw<250){sft=lerp(sft,raw,.04);if(++sfN>50){sfN=0;if(sft>27&&dpr>.8){dpr0??=dpr;dpr*=.87;size();}}}return;}if(!playing)return;update(dt);draw3(dt);if(raw<200&&fast!=99){ft=lerp(ft,raw,.05);if(++ftN>90){ftN=0;const d=dpr;if(ft>24&&dpr>.75)dpr*=.85;else if(ft>27&&tier<2){tier++;if(tier==1){sun.shadow.mapSize.setScalar(1024);sun.shadow.map?.dispose();sun.shadow.map=null;}else{bloom.enabled=false;people.P.forEach((p,i)=>{if(i%2)p.off=1;});}}else if(ft<14&&dpr<min(devicePixelRatio,1.6)&&up++<3)dpr*=1.1;if(d!=dpr)size();}}}
 let up=0;const far=new THREE.Mesh(new THREE.CircleGeometry(9000,48).rotateX(-PI/2),new THREE.MeshStandardMaterial({color:0x6b625c,roughness:1,transparent:true}));far.renderOrder=-9.5;const SEA=new THREE.Color(0x2b4a5c);scene.add(far);
 const pickCar=()=>{if(S.plane){air.drop();return;}if(S.foot){if(boxDist(S.own)>30)bring();getIn({own:1});}};
-let fleet=null,props=null;async function boot(){const fleetP=loadCars(touch);fleetP.catch(()=>0);const g=await Promise.all([fetch('../any-city/car.json?v=36').then(r=>r.json()).then(s=>{const q=atob(s),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}),...['400 40px Shrikhand','600 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0))]);glb=g[0].scene;glb.children.forEach(o=>o.position.set(0,0,0));fleet=await fleetP;for(const o of fleet.singles){glb.getObjectByName(o.name)?.removeFromParent();glb.add(o);}buildCar();
+let fleet=null,props=null;async function boot(){const fleetP=loadCars(touch);fleetP.catch(()=>0);const g=await Promise.all([fetch('../any-city/car.json?v=37').then(r=>r.json()).then(s=>{const q=atob(s),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}),...['400 40px Shrikhand','600 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0))]);glb=g[0].scene;glb.children.forEach(o=>o.position.set(0,0,0));fleet=await fleetP;for(const o of fleet.singles){glb.getObjectByName(o.name)?.removeFromParent();glb.add(o);}buildCar();
  wood=await createTrees({scene,touch,T,H,road});
  const moving=[];nav=createNav({onArrive:()=>play?.arrive(),onQuit:()=>play?.on&&(play.quit(),true),air:()=>air?.on,onFly:it=>air.flyTo(it),onSelf:()=>air.self(),onForget:()=>air.forget(),flight:()=>air?.saved(),W,S,scene,H,surf,wallDist,net,note,chime,side,find,lights:()=>lights,onRoute:(n,l,off)=>l?voice.begin(n,l):voice.arrive(n,off),onGuide(R,m,d,then,to){if(!flying()&&!S.foot&&!S.plane)voice.guide(R,m,d,then,to,hypot(S.vx,S.vz)*min(fast,4));},far:(x,z,k)=>floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y)!=k,TR:moving,cars:moving,trip:()=>trip,onMap:openMap,onMystery(){pickCar();trip.mystery();},onClassics:()=>CLASSICS.map(c=>({name:c.t,sub:c.s,run(){pickCar();trip.classic(c);}})),onFar(it,drive){if(drive){pickCar();trip.start(it);}else{$('bCity').click();go(it.name,it.lat,it.lon,it.cc);}},onPick:pickCar,onAuto:on=>{if(!on)setFast(1);},onPlace:(x,z,y,h)=>{Object.assign(S,{x,z,y,h,vx:0,vz:0,vy:0,yaw:0,sunk:0});camSnap=true;},onOpen:o=>{paused=o;for(const k in key_)key_[k]=0;if(ac)o?ac.suspend():ac.resume();}});
  trip=createTrip({touch,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},W,S,nav,long,toW,toU,mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,lon:u=>lonOf(u*Z14),lat:v=>latOf(v*Z14),go,land,LEFT,isLeft:()=>left,note,chime,mood,flying,setFast,getFast:()=>fast,place:()=>place,snap(){camSnap=true;},show,isPlaying:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;}});
  lights=createLights({S,scene,nav,H,touch,side,style:()=>STY,wet:wetAt,wallDist});streets=createStreets({lights,share:()=>rush.cars,S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,ready:(x,z)=>!!tileAt(x,z)?.solid,touch,side,wet:wetAt});people=createPeople({H,scene,S,nearRoad:nav.walkway,wallDist,TR:streets.TR,count:touch?64:130,small:touch,where:()=>{const[u,v]=toU(S.x,S.z),lat=latOf(v*Z14),lon=lonOf(u*Z14),mo=weather.P.mo??6;return{lat,lon,cold:(weather.P.sn||0)>.15||abs(lat)>30&&(lat>0?mo<2.6||mo>9.8:mo>4.2&&mo<8)};},sound:()=>0});streets.people=people.P;car.add(streets.ownDark);props=createProps({S,scene,nav,H,wallDist,wet:wetAt,road,style:()=>STY,cc:()=>W.cc||'',small:touch});props.side=side;names=createNames({scene,renderer,touch});moving.push(...streets.TR);air=createPlane({season:SK.U,waves:waterN,space:()=>space,W,S,T,scene,touch,key_,stick,nav,streets,H,wetAt,level,walls,surf,long,toW,toU,tileAt,groundY,glow,note,chime,show,thud,splash,go,side,setFast,pickCar,lat:v=>latOf(v*Z14),lon:u=>lonOf(u*Z14),mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,paint:()=>paint,car:()=>car,trip:()=>trip,shiftKey:()=>runK,region,shift,mood,place:()=>place,playing:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;},time:()=>TT,fog:haze,snap(){camSnap=true;},street(n){lastN=n;},boom:()=>roar?.boom(),soil:()=>landU.uDry.value.w?{c:landU.uDry.value.toArray().slice(0,3),a:landU.uDry.value.w}:null,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},onStreet(x,z,y,h,v){Object.assign(S,{x,z,y,g:y,h,vx:-sin(h)*v,vz:-cos(h)*v,vf:v,vy:0,wet:false});S.nr=road(x,z,y);safe={x,z,y,h};camH=h;acc=0;S.ease=2;lastN='';}});
- const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)});comp=new EffectComposer(renderer,rt);space=createSpace({cov:SK.U.uCov,touch,scene,cam,S,v:'?v=36',view:$('view'),pixels:()=>innerHeight*dpr,work(q){workers();return new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[i%WK.length].postMessage({long:i,...q});});},async url(){for(let i=0;i<4;i++){if(await ready())return W.url;await new Promise(r=>setTimeout(r,1500));}return null;},
+ const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)});comp=new EffectComposer(renderer,rt);space=createSpace({cov:SK.U.uCov,touch,scene,cam,S,v:'?v=37',view:$('view'),pixels:()=>innerHeight*dpr,work(q){workers();return new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[i%WK.length].postMessage({long:i,...q});});},async url(){for(let i=0;i<4;i++){if(await ready())return W.url;await new Promise(r=>setTimeout(r,1500));}return null;},
   focus:o=>o.set(S.x,S.y+1.2,S.z),here(){const[u,v]=toU(S.x,S.z);return{la:latOf(v*Z14)*PI/180,lo:lonOf(u*Z14)*PI/180,gh:(W.e0||0)+S.y+1.2,e0:W.e0||0};},sun:()=>SUN,leave:leaveCity,landed,
   // how far out the city is finished, and the light it stands in
   reach(){let m=1e9;const cx=floor((S.x+W.fx)/W.ts)+W.X,cy=floor((S.z+W.fy)/W.ts)+W.Y;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(!T.get(cx+a+','+(cy+b))?.done)m=min(m,near(cx+a,cy+b));return max(120,m);},

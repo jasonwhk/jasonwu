@@ -5,7 +5,7 @@ const DIR=new URL('../any-city/scans/',import.meta.url).href,have=new Map();
 const shots={n:0,of:0};export{shots};
 // phones get all but the asphalt and the bricks at half size, a quarter of the memory
 const LITE=matchMedia('(pointer:coarse)').matches,half=im=>{const c=document.createElement('canvas');c.width=im.width/2;c.height=im.height/2;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c;};
-function fetchInto(t,name){shots.of++;new THREE.ImageLoader().load(DIR+name+'.jpg?v=23',im=>{const c=t.image;t.dispose();t.image=LITE&&!/^(asphalt|brick)$/.test(name)?half(im):im;t.onUpdate=()=>{t.onUpdate=null;if(t.image?.getContext)t.image.width=t.image.height=0;};t.needsUpdate=true;shots.n++;if(c?.getContext)c.width=c.height=0;},undefined,()=>{});return t;}
+function fetchInto(t,name){shots.of++;new THREE.ImageLoader().load(DIR+name+'.jpg?v=24',im=>{const c=t.image;t.dispose();t.image=LITE&&!/^(asphalt|brick)$/.test(name)?half(im):im;t.onUpdate=()=>{t.onUpdate=null;if(t.image?.getContext)t.image.width=t.image.height=0;};t.needsUpdate=true;shots.n++;if(c?.getContext)c.width=c.height=0;},undefined,()=>{});return t;}
 const grey=(r,g,b)=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle=`rgb(${r},${g},${b})`;x.fillRect(0,0,4,4);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;};
 // swap a painted texture for its scan
 export const scanned=(name,t)=>fetchInto(t,name);

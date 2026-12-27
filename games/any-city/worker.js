@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=23';
-import {choose} from './style.js?v=23';
-import {MARKS,turn} from './marks.js?v=23';
+import {plan,pick,nameOf} from './plan.js?v=24';
+import {choose} from './style.js?v=24';
+import {MARKS,turn} from './marks.js?v=24';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -22,7 +22,7 @@ function clip(r){for(const[a,k,s]of[[0,0,1],[0,1,-1],[1,0,1],[1,1,-1]]){const o=
 function polys(f){const P=[];for(const r of f.g){if(r.length<3)continue;const a=area(r);if(a==0)continue;let inside=true;for(const p of r)if(p[0]<0||p[0]>1||p[1]<0||p[1]>1){inside=false;break;}const c=inside?r:clip(r);if(a>0)P.push(c.length>2?[c]:null);else if(P.at(-1)&&c.length>2)P.at(-1).push(c);}return P.filter(Boolean);}
 // ---------- heights: zoom 12, about 25 m a pixel
 const dem=new Map();
-function demTile(x,y){const k=x+','+y;if(!dem.has(k))dem.set(k,(async()=>{for(let i=0;;i++)try{const r=await fetch(CFG.dem.replace('{z}',12).replace('{x}',x).replace('{y}',y));if(!r.ok)throw Error(r.status);const b=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(256,256),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0);const d=g.getImageData(0,0,256,256).data,o=new Float32Array(65536);b.close();c.width=c.height=0;for(let j=0;j<65536;j++){const v=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;o[j]=v<0?max(v,-10)*.2:v;}   // the sea floor is not a place to build on
+function demTile(x,y){x=round_(x,4096);const k=x+','+y;if(!dem.has(k))dem.set(k,(async()=>{for(let i=0;;i++)try{const r=await fetch(CFG.dem.replace('{z}',12).replace('{x}',x).replace('{y}',y));if(!r.ok)throw Error(r.status);const b=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(256,256),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0);const d=g.getImageData(0,0,256,256).data,o=new Float32Array(65536);b.close();c.width=c.height=0;for(let j=0;j<65536;j++){const v=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;o[j]=v<0?max(v,-10)*.2:v;}   // the sea floor is not a place to build on
     return o;}catch(e){if(i>2){dem.delete(k);if(CFG.e0){console.warn('no heights for',k);return new Float32Array(65536).fill(CFG.e0);}throw e;}await new Promise(r=>setTimeout(r,800*(i+1)));}})());return dem.get(k);}
 const N=64,MG=18,PW=N+1+2*MG;
 const blur=(a,n)=>{for(;n>0;n--){const t=new Float32Array(a.length);for(let j=0;j<PW;j++)for(let i=0;i<PW;i++){const c=j*PW+i;t[c]=(a[j*PW+max(0,i-1)]+2*a[c]+a[j*PW+min(PW-1,i+1)])/4;}for(let j=0;j<PW;j++)for(let i=0;i<PW;i++)a[j*PW+i]=(t[max(0,j-1)*PW+i]+2*t[j*PW+i]+t[min(PW-1,j+1)*PW+i])/4;}return a;};
@@ -57,10 +57,12 @@ function graph(roads,nameAt,TS,urban,walk){const P=[],id=new Map(),up=[],find=i=
  const E=[],used=new Map(),nn=[],ix=i=>{i=find(i);let k=used.get(i);if(k==null){used.set(i,k=nn.length/3);nn.push(P[i][0],P[i][1],P[i][2]);}return k;};for(const s of S){s.sp.sort((a,b)=>a[0]-b[0]);let a=ix(s.a);for(const[,n]of[...s.sp,[1,s.b]]){const b=ix(n);if(b!=a)E.push(a,b,s.ri);a=b;}}
  const p=[];for(const[G,w,br]of walk)if(w>5&&!br)for(const g of G){let q=[];for(let i=1;i<g.length;i++){const c=cut(g[i-1],g[i]);if(!c){if(q.length>2)p.push([w,q]);q=[];continue;}const at=t=>[lerp(g[i-1][0],g[i][0],t)*TS,lerp(g[i-1][1],g[i][1],t)*TS];if(!q.length)q.push(...at(c[0]));q.push(...at(c[1]));}if(q.length>2)p.push([w,q]);}
  return{n:new Float32Array(nn),e:new Uint32Array(E),r:R_,p};}
-const load=(X,Y)=>fetch(CFG.tiles.replace('{z}',14).replace('{x}',X).replace('{y}',Y)).then(async r=>{if(r.status==204||r.status==404)return new Uint8Array();if(!r.ok)throw Error(r.status);return new Uint8Array(await r.arrayBuffer());});
+// squares beyond the edge of the map, the date line, are those at its other end
+const round_=(x,n)=>((x%n)+n)%n;
+const load=(X,Y)=>fetch(CFG.tiles.replace('{z}',14).replace('{x}',round_(X,16384)).replace('{y}',Y)).then(async r=>{if(r.status==204||r.status==404)return new Uint8Array();if(!r.ok)throw Error(r.status);return new Uint8Array(await r.arrayBuffer());});
 const dense=BF=>{let b=0;for(const f of BF)if(f.t==3)for(const r of f.g)b+=max(0,area(r));return b>.1;};
 // the small-scale map, for long drives
-const small=async(z,X,Y,want)=>{const r=await fetch(CFG.tiles.replace('{z}',z).replace('{x}',X).replace('{y}',Y));if(r.status==204||r.status==404)return{};if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer()),L=readTile(b,new Set(want));L.kb=b.length/1024;return L;};
+const small=async(z,X,Y,want)=>{const r=await fetch(CFG.tiles.replace('{z}',z).replace('{x}',round_(X,2**z)).replace('{y}',Y));if(r.status==204||r.status==404)return{};if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer()),L=readTile(b,new Set(want));L.kb=b.length/1024;return L;};
 // one square of the world map: lines and names only
 const flat=G=>{const n=[],p=[];for(const r of G){if(r.length<2)continue;n.push(r.length);for(const c of r)p.push(c[0],c[1]);}return{p:Float32Array.from(p),n};};
 async function atlas(z,X,Y){const L=await small(z,X,Y,['water','boundary','transportation','place']),n=2**z,R=[[],[],[]],B=[[],[]],W=[],C={motorway:2,trunk:2,primary:1,secondary:1,tertiary:0,minor:0};for(const f of L.water||[])if(f.t==3&&f.p.brunnel!='tunnel')W.push(...f.g);

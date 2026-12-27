@@ -6,22 +6,22 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as LK from './looks.js?v=23';
-import {createGarage,CARS} from './garage.js?v=23';
-import {createNav,norm,FAR} from './nav.js?v=23';
-import {createStreets} from './streets.js?v=23';
-import {createPeople} from './people.js?v=23';
-import {createTrip} from './trip.js?v=23';
-import {styleOf} from './style.js?v=23';
-import * as LO from './local.js?v=23';
-import {MARKS,Shape} from './marks.js?v=23';
-import {CLASSICS,landAt} from './classics.js?v=23';
-import {createAtlas} from './atlas.js?v=23';
-import * as SK from './sky.js?v=23';
-import {createSound} from './sound.js?v=23';
-import {createNames} from './names.js?v=23';
-import {createPlane} from './plane.js?v=23';
-import {scanned,relief} from './scans.js?v=23';
+import * as LK from './looks.js?v=24';
+import {createGarage,CARS} from './garage.js?v=24';
+import {createNav,norm,FAR} from './nav.js?v=24';
+import {createStreets} from './streets.js?v=24';
+import {createPeople} from './people.js?v=24';
+import {createTrip} from './trip.js?v=24';
+import {styleOf} from './style.js?v=24';
+import * as LO from './local.js?v=24';
+import {MARKS,Shape} from './marks.js?v=24';
+import {CLASSICS,landAt} from './classics.js?v=24';
+import {createAtlas} from './atlas.js?v=24';
+import * as SK from './sky.js?v=24';
+import {createSound} from './sound.js?v=24';
+import {createNames} from './names.js?v=24';
+import {createPlane} from './plane.js?v=24';
+import {scanned,relief} from './scans.js?v=24';
 let air=null,trip=null,nav=null,streets=null,people=null,fast=1,left=false;const side=()=>left?-1:1;let film=null,glb=null,paused=false,night=false,playing=false,camSnap=true;
 const $=id=>document.getElementById(id), V3=THREE.Vector3, {PI,sin,cos,hypot,atan2,abs,min,max,exp,floor,round}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, wrap=a=>atan2(sin(a),cos(a));
@@ -108,14 +108,15 @@ const groundMat=t=>{const m=new THREE.MeshStandardMaterial({roughness:1,polygonO
 // ---------- the world: squares of the map around the player
 const TILES='https://tiles.openfreemap.org/planet',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const Z14=16384,W={ts:1541,X:0,Y:0,fx:0,fy:0,dem:null,url:null},T=new Map(),WK=[],jobs=[];let gen=0,TG={};
-const mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.tan(lat*PI/180))/PI)/2*Z14,lonOf=x=>(x/Z14)*360-180,latOf=y=>Math.atan(Math.sinh(PI*(1-2*y/Z14)))*180/PI;
+const wrap1=u=>u-floor(u),mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.tan(lat*PI/180))/PI)/2*Z14,lonOf=x=>(x/Z14-floor(x/Z14))*360-180,latOf=y=>Math.atan(Math.sinh(PI*(1-2*y/Z14)))*180/PI;
 const LOAD=touch?620:1100,DROP=LOAD+700,near=(X,Y,x=S.x,z=S.z)=>{const a=(X-W.X)*W.ts-W.fx,b=(Y-W.Y)*W.ts-W.fy;return hypot(max(0,a-x,x-a-W.ts),max(0,b-z,z-b-W.ts));};
 const S={x:0,z:0,y:0,vy:0,h:0,vx:0,vz:0,steer:0,yaw:0,pitch:0,roll:0,sunk:0,shake:0,rev:0,slip:0},key_={up:0,down:0,left:0,right:0,hand:0};let ctl=key_;
 const tileAt=(x,z)=>T.get(floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y));
-function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=23',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
+function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=24',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
 const shut=o=>{o?.paint?.close();o?.map?.close();};
 const NR=new Map(),NQ=new Map(),NL=new Map();let nr=0,nl=0;const long=q=>new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[WK.length-1].postMessage({long:i,...q});});
-const toW=(u,v)=>[(u*Z14-W.X)*W.ts-W.fx,(v*Z14-W.Y)*W.ts-W.fy],toU=(x,z)=>[(W.X+(x+W.fx)/W.ts)/Z14,(W.Y+(z+W.fy)/W.ts)/Z14];
+// the map ends at the date line, the world does not: of a place on the far side, the nearer copy counts
+const toW=(u,v)=>[((u-round(u-W.X/Z14))*Z14-W.X)*W.ts-W.fx,(v*Z14-W.Y)*W.ts-W.fy],toU=(x,z)=>[wrap1((W.X+(x+W.fx)/W.ts)/Z14),(W.Y+(z+W.fy)/W.ts)/Z14];
 // the street network of a square, with or without its houses
 const addNet=(k,g)=>{const[X,Y]=k.split(',').map(Number);nav.add(k,g,(X-W.X)*W.ts-W.fx,(Y-W.Y)*W.ts-W.fy);};
 function net(x,z,ask){const X=floor((x+W.fx)/W.ts)+W.X,Y=floor((z+W.fy)/W.ts)+W.Y,k=X+','+Y;if(ask)return nav.has(k)||NQ.has(k);if(nav.has(k))return Promise.resolve();let p=NQ.get(k);if(!p){const g=gen;p=new Promise((ok,no)=>{const id=++nr;NR.set(id,n=>{if(g!=gen)return no(0);if(!n){NQ.delete(k);return no(1);}addNet(k,n);ok();});WK[id%WK.length].postMessage({net:id,X,Y});});p.catch(()=>{});NQ.set(k,p);}return p;}
@@ -278,7 +279,7 @@ const land=a=>{const d=a.address||{};return/HK|MO$/.test(d['ISO3166-2-lvl3']||''
 // a destination: first near here, then anywhere
 async function find(q){const la=latOf(W.Y+(S.z+W.fy)/W.ts),lo=lonOf(W.X+(S.x+W.fx)/W.ts),dy=.13,dx=dy/cos(la*PI/180),ask=async b=>{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&addressdetails=1&accept-language=en&viewbox=${(lo-dx).toFixed(3)},${(la+dy).toFixed(3)},${(lo+dx).toFixed(3)},${(la-dy).toFixed(3)}&bounded=${b}&q=${encodeURIComponent(q)}`);if(!r.ok)throw 0;return r.json();};
  let A=await ask(1);if(!A.length){await new Promise(r=>setTimeout(r,1100));A=await ask(0);}
- const seen=new Set();return A.map(a=>{const x=(mx(+a.lon)-W.X)*W.ts-W.fx,z=(my(+a.lat)-W.Y)*W.ts-W.fy,d=a.address||{},st=d.road||'',nm=a.name||[st,d.house_number].filter(Boolean).join(' ')||a.display_name.split(',')[0],dist=hypot(x-S.x,z-S.z),sub=[a.name&&st!=a.name?st:'',d.suburb||d.city_district||d.neighbourhood||'',d.city||d.town||d.village||''].filter((v,i,L)=>v&&L.indexOf(v)==i).slice(0,2).join(', ');return{name:nm.slice(0,60),sub:[sub,dist<950?round(dist/10)*10+' m':dist>FAR?round(dist/1000)+' km away, start there':(dist/1000).toFixed(1)+' km'].filter(Boolean).join(', '),x,z,dist,lat:+a.lat,lon:+a.lon,cc:land(a),street:st?norm(st):''};}).filter(a=>{const k=a.name+a.sub;return!seen.has(k)&&seen.add(k);}).filter((a,i,L)=>!L.slice(0,i).some(b=>b.name==a.name&&hypot(a.x-b.x,a.z-b.z)<1500));}
+ const seen=new Set();return A.map(a=>{const[x,z]=toW(mx(+a.lon)/Z14,my(+a.lat)/Z14),d=a.address||{},st=d.road||'',nm=a.name||[st,d.house_number].filter(Boolean).join(' ')||a.display_name.split(',')[0],dist=hypot(x-S.x,z-S.z),sub=[a.name&&st!=a.name?st:'',d.suburb||d.city_district||d.neighbourhood||'',d.city||d.town||d.village||''].filter((v,i,L)=>v&&L.indexOf(v)==i).slice(0,2).join(', ');return{name:nm.slice(0,60),sub:[sub,dist<950?round(dist/10)*10+' m':dist>FAR?round(dist/1000)+' km away, start there':(dist/1000).toFixed(1)+' km'].filter(Boolean).join(', '),x,z,dist,lat:+a.lat,lon:+a.lon,cc:land(a),street:st?norm(st):''};}).filter(a=>{const k=a.name+a.sub;return!seen.has(k)&&seen.add(k);}).filter((a,i,L)=>!L.slice(0,i).some(b=>b.name==a.name&&hypot(a.x-b.x,a.z-b.z)<1500));}
 // ---------- famous landmarks: seen from afar, before their own square is there
 const glowU={value:.12},markMat=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.75,metalness:.05});markMat.onBeforeCompile=s=>{s.uniforms.uG=glowU;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aE;varying float vE;').replace('#include <begin_vertex>','#include <begin_vertex>\nvE=aE;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vE;uniform float uG;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vColor*vE*uG;');};SK.snowy(markMat,'mark');
 const LM=new Map(),met=new Set();let lmT=0;
@@ -317,7 +318,7 @@ const ready=async()=>{workers();if(!W.url){try{W.url=(await(await fetch(TILES)).
 const atlas=createAtlas({ready,long:async q=>await ready()?long({...q,url:W.url}):null,lat:v=>latOf(v*Z14),lon:u=>lonOf(u*Z14),
  dist(la,lo){const[u,v]=toU(S.x,S.z),a=latOf(v*Z14)*PI/180,b=la*PI/180,d=(lo-lonOf(u*Z14))*PI/180;return 12742000*Math.asin(Math.sqrt(sin((b-a)/2)**2+cos(a)*cos(b)*sin(d/2)**2));},
  async name(la,lo,zoom){const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=${zoom}&addressdetails=1&accept-language=en&lat=${la.toFixed(6)}&lon=${lo.toFixed(6)}`);if(!r.ok)throw 0;const a=await r.json();if(a.error)return{};const d=a.address||{},town=d.city||d.town||d.village||d.municipality||d.county||'',nm=a.name||[d.road,d.house_number].filter(Boolean).join(' ')||town||d.state||d.country||'';return{name:nm.slice(0,60),sub:[town,d.state,d.country].filter((v,i,L)=>v&&v!=nm&&L.indexOf(v)==i).slice(-2).join(', '),cc:d.country_code?land(a):''};}});
-async function startAt(p){const r=await atlas.hold('Looking for the nearest street',()=>long({street:[p.u,p.v],url:W.url}));if(r===false)return;if(!r){atlas.say('No street was found anywhere near here. Try another spot.');return;}const la=latOf(r[1]*Z14),lo=lonOf(r[0]*Z14),d=hypot((r[0]-p.u)*cos(la*PI/180),(r[1]-p.v)*cos(la*PI/180))*40075;atlas.close();nav.close();if(playing)$('bCity').click();const ok=await go(p.name,la,lo,p.cc);if(ok&&d>2)note(p.name,`The nearest street is ${d<10?d.toFixed(1):round(d)} km from your pin`,6);}
+async function startAt(p){const r=await atlas.hold('Looking for the nearest street',()=>long({street:[p.u,p.v],url:W.url}));if(r===false)return;if(!r){atlas.say('No street was found anywhere near here. Try another spot.');return;}const la=latOf(r[1]*Z14),lo=lonOf(r[0]*Z14),d=hypot((r[0]-p.u-round(r[0]-p.u))*cos(la*PI/180),(r[1]-p.v)*cos(la*PI/180))*40075;atlas.close();nav.close();if(playing)$('bCity').click();const ok=await go(p.name,la,lo,p.cc);if(ok&&d>2)note(p.name,`The nearest street is ${d<10?d.toFixed(1):round(d)} km from your pin`,6);}
 function openMap(){if(!playing){$('q').blur();atlas.show({title:'Where to start?',me:null,acts:p=>p.wet?[]:[['Drive here',startAt]]});return;}
  atlas.show({title:'Where to?',me:toU(S.x,S.z),acts(p){const[x,z]=toW(p.u,p.v),it={name:p.name,sub:p.sub,lat:p.lat,lon:p.lon,cc:p.cc,x,z},off=f=>()=>{atlas.close();nav.close();f();};const fly=['Fly there',off(()=>air.flyTo(it))];if(S.plane)return p.wet?[fly]:[fly,['Start there now',startAt]];if(p.wet)return[fly,['Go off-road, across the water',off(()=>{pickCar();trip.start(it,false,true);})]];if(hypot(x-S.x,z-S.z)<=FAR)return[['Drive there',off(()=>nav.take(it))],fly];return[['Take a road trip there',off(()=>{pickCar();trip.start(it);})],fly,['Start there now',startAt]];}});}
 $('pinT').onclick=openMap;
@@ -374,7 +375,7 @@ let up=0;const far=new THREE.Mesh(new THREE.CircleGeometry(9000,48).rotateX(-PI/
 const pickCar=()=>{if(S.plane){air.drop();return;}if(S.foot){if(boxDist(S.own)>30)bring();getIn({own:1});}};
 // a trunk with a few limbs, seen once the leaves are down
 function trunk(){const G=[new THREE.CylinderGeometry(.13,.26,4.8,6).translate(0,2.4,0)];for(let i=0;i<6;i++){const l=2.2+(i%3)*.5;G.push(new THREE.CylinderGeometry(.03,.1,l,4).translate(0,l/2,0).rotateZ(i==5?.1:.55+(i%2)*.3).rotateY(i*1.26).translate(0,4+(i%3)*.35,0));}return mergeGeometries(G);}
-async function boot(){const g=await Promise.all([fetch('car.json?v=23').then(r=>r.json()).then(s=>{const q=atob(s),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}),...['400 40px Shrikhand','600 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0))]);glb=g[0].scene;glb.children.forEach(o=>o.position.set(0,0,0));buildCar();
+async function boot(){const g=await Promise.all([fetch('car.json?v=24').then(r=>r.json()).then(s=>{const q=atob(s),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return new GLTFLoader().parseAsync(b.buffer,'');}),...['400 40px Shrikhand','600 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0))]);glb=g[0].scene;glb.children.forEach(o=>o.position.set(0,0,0));buildCar();
  TG={crown:LK.leafCrown(false,touch?26:40,1.6),leaf:LK.leafMaterial(),bark:new THREE.MeshStandardMaterial({color:0x4a3830,roughness:1}),trunk:trunk()};turnTree=SK.leafSeasons(TG.leaf,TG.leaf.map,SK.twigs());
  const moving=[];nav=createNav({air:()=>air?.on,onFly:it=>air.flyTo(it),onSelf:()=>air.self(),onForget:()=>air.forget(),flight:()=>air?.saved(),W,S,scene,H,surf,wallDist,net,note,chime,side,find,far:(x,z,k)=>floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y)!=k,TR:moving,cars:moving,trip:()=>trip,onMap:openMap,onMystery(){pickCar();trip.mystery();},onClassics:()=>CLASSICS.map(c=>({name:c.t,sub:c.s,run(){pickCar();trip.classic(c);}})),onFar(it,drive){if(drive){pickCar();trip.start(it);}else{$('bCity').click();go(it.name,it.lat,it.lon,it.cc);}},onPick:pickCar,onAuto:on=>{if(!on)setFast(1);},onPlace:(x,z,y,h)=>{Object.assign(S,{x,z,y,h,vx:0,vz:0,vy:0,yaw:0,sunk:0});camSnap=true;},onOpen:o=>{paused=o;for(const k in key_)key_[k]=0;if(ac)o?ac.suspend():ac.resume();}});
  trip=createTrip({touch,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},W,S,nav,long,toW,toU,mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,lon:u=>lonOf(u*Z14),lat:v=>latOf(v*Z14),go,land,LEFT,isLeft:()=>left,note,chime,mood,flying,setFast,getFast:()=>fast,place:()=>place,snap(){camSnap=true;},show,isPlaying:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;}});
