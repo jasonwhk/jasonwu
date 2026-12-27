@@ -15,6 +15,7 @@ const ZERO={cl:0,ra:0,sn:0,fo:0,th:0,wi:.15};
 const WMO={0:['clear'],1:['mostly clear'],2:['partly cloudy'],3:['overcast'],45:['fog',0,0,.8],48:['freezing fog',0,0,.8],51:['light drizzle',.16],53:['drizzle',.26],55:['heavy drizzle',.38],56:['freezing drizzle',.2],57:['freezing drizzle',.35],61:['light rain',.4],63:['rain',.65],65:['heavy rain',1],66:['freezing rain',.35],67:['freezing rain',.7],71:['light snow',0,.35],73:['snow',0,.65],75:['heavy snow',0,1],77:['snow grains',0,.3],80:['light showers',.4],81:['showers',.65],82:['heavy showers',1],85:['snow showers',0,.45],86:['heavy snow showers',0,.95],95:['thunderstorm',.75,0,0,1],96:['thunderstorm with hail',.9,0,0,1],99:['thunderstorm with hail',1,0,0,1]};
 // fixed times: height of the sun in degrees and its compass direction
 const FIXED={dawn:[8,100],day:[31,222],dusk:[6.03,258.2],night:[-19,300]};
+const HOURS={dawn:7.8,day:13,dusk:17.6,night:23};
 const MONTH={spring:4.5,summer:7.5,autumn:10.75,winter:1.6};
 
 // the sun for a place (degrees) and a moment (ms): height and direction in degrees
@@ -104,6 +105,8 @@ export function createSky({touch,scene}){
   arrive(a,b){la=a;lo=wrap(b*RAD)/RAD;if(far()){live=null;ask();}snap=true;},
   settle(){snap=true;},mood(m){trip=m;},choose(k,v){pick[k]=v;if(k=='time')quick=0;try{localStorage.setItem('city-sky',JSON.stringify(pick));}catch{}if(v=='real')self.at(la,lo);},
   words(){const L=live,l=[],off=L?L.off:round(lo/15)*3600;if(pick.time=='real'&&!trip||pick.time=='fast'){const d=new Date(now()+quick*180e3+off*1000);l.push(String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'));}else if(pick.time=='real')l.push('The day passes with the kilometres');if(pick.weather=='real')l.push(L?`${L.word}, ${round(L.temp)} °C`:failed?'the weather service is not answering':'asking for the weather');return l.join(', ');},
+  // the hour at the place, 0 to 24, and the day of the week: for the traffic
+  clock(){const f=pick.time in FIXED?pick.time:pick.time=='real'&&trip;if(f&&f in HOURS)return[HOURS[f],3];const d=new Date(now()+quick*180e3+(live?live.off:round(lo/15)*3600)*1000);return[d.getUTCHours()+d.getUTCMinutes()/60,d.getUTCDay()];},
   // returns true when the light has changed
   step(dt,still){if(pick.time=='fast')quick+=dt;const T=goal(),k=snap?1:1-exp(-1.1*dt),q=snap?1:1-exp(-.55*dt);
    const de=T.el-P.el;P.el+=snap?de:pick.time=='fast'?de:clamp(de*k,-14*dt,14*dt);P.az+=wrap(T.az-P.az)*(pick.time=='fast'?1:k);P.am=lerp(P.am,T.am,pick.time=='fast'?1-exp(-dt):k);for(const n of['cl','fo','wi'])P[n]=lerp(P[n],T[n],q);for(const n of['ra','sn'])P[n]=lerp(P[n],T[n],k);P.th=T.th;

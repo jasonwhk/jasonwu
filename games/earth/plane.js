@@ -1,8 +1,8 @@
 // The airplane: take off from any street, fly over the city, fly to any place on earth and land again.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as LA from './land.js?v=28';
-import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=28';
+import * as LA from './land.js?v=32';
+import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=32';
 const $=id=>document.getElementById(id),{PI,sin,cos,atan2,asin,hypot,min,max,abs,exp,floor,round,sqrt,log2}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),RAD=PI/180;
 // speeds in m/s; a flight of more than HOP metres is a trip with checkpoints, flown the whole way
@@ -167,7 +167,7 @@ float sn=max(snowAt(vW,gN,k2),uCov*smoothstep(.45,.75,gN.y+k2*.1)*(1.-.45*wod))*
  function locate(p){const a=here(),b=rad(p),A=arc(a,b),d=A.d;if(d<HOP){let u=mx(p.lon);const[u0]=toU(S.x,S.z);u+=round(u0-u);const[x,z]=toW(u,my(p.lat));return{x,z,d};}const h=course(a,A.at(min(.5,3e4/d)));return{x:S.x-sin(h)*d,z:S.z-cos(h)*d,d};}
  function towards(dt){const c=Tr?.cps[Tr.i],q=locate(c||dest);aim={...q,cp:!!c,open:c?.open,name:(c||dest).name};const d=aim.d;if(c){const o=locate(dest);dest.x=o.x;dest.z=o.z;}else{dest.x=q.x;dest.z=q.z;}
   if(c&&d<max(c.open?3000:900,v*1.3)){reach();return;}
-  if((hudT-=dt)<0){hudT=.15;if(!shown)panel(true);if(Tr&&!auto)pass();const big=d>HOP;$('navA').setAttribute('d','M30 52V12M18 24 30 11l12 13');$('navA').style.transformOrigin='30px 30px';$('navA').style.transform=`rotate(${-wrap(atan2(-(aim.x-S.x),-(aim.z-S.z))-S.h)/RAD}deg)`;const s=[km(d),aim.name,Tr&&c?km(left()*1000)+' to '+dest.name:auto?'The plane flies by itself':d<1500?'Press Land to go down here':big?'Self-fly takes you there':'You are flying'].join('|');if(s!=shown){shown=s;const[a,b,e]=s.split('|');$('navD').textContent=a;$('navT').textContent=b;$('navR').textContent=e;}}
+  if((hudT-=dt)<0){hudT=.15;if(!shown)panel(true);if(Tr&&!auto)pass();const big=d>HOP;$('navA').setAttribute('d','M30 52V12M18 24 30 11l12 13');$('navA').style.transformOrigin='30px 30px';$('navA').style.transform=`rotate(${-wrap(atan2(-(aim.x-S.x),-(aim.z-S.z))-S.h)/RAD}deg)`;const s=[km(d),aim.name,Tr&&c?km(left()*1000)+' to '+dest.name:auto?'The plane flies by itself':dest.hand?'Set it down by hand, not with Land':d<1500?'Press Land to go down here':big?'Self-fly takes you there':'You are flying'].join('|');if(s!=shown){shown=s;const[a,b,e]=s.split('|');$('navD').textContent=a;$('navT').textContent=b;$('navR').textContent=e;}}
   if(!c&&auto&&d<1000){const q=spot(dest.x,dest.z);if(q&&q.d<1400&&X.tileAt(dest.x,dest.z)?.solid)land();else if(X.tileAt(dest.x,dest.z)?.done){nope(dest.name,'There is no street to land on. Take over and set it down on the water.');warn=20;}}}
  // ---------- skipping ahead: the world is taken down here and set up again a little before the checkpoint
  async function skip(i){if(moving||!Tr)return;const tr=Tr,it=tr.cps[i]||tr.to,w=warp,a=here(),b=rad(it),A=arc(a,b),p=A.at(max(0,1-NEAR/A.d)),h=course(p,b),d0=dest,l0=left();plan++;moving=true;
@@ -203,7 +203,7 @@ float sn=max(snowAt(vW,gN,k2),uCov*smoothstep(.45,.75,gN.y+k2*.1)*(1.-.45*wod))*
   if(!X.trip().ownTime){const k=((Tr.flown+Tr.skipped)/1600)%1;X.mood(DAY.find(d=>k<d[0])[1]);}
   if((miniT-=1)<0){miniT=2;show('over',true);document.body.classList.add('tripping');mini($('over'),Tr.line,mePt(),Tr.cps);}}
  for(const[id,f]of[['fastB',o=>fast=o],['slowB',o=>slow=o]]){const b=$(id),s=o=>{f(o);b.classList.toggle('on',!!o);};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch{}s(1);});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>s(0));b.addEventListener('contextmenu',e=>e.preventDefault());}
- return{get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},wood,strip,get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,effects,mark,icon,gy,low,skip,rebase,build,sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
+ return{get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get bank(){return bank;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},wood,strip,get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,effects,mark,icon,gy,low,skip,rebase,build,sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
   warp(x){if(!dest||moving)return;if(!auto){if(x==1)return;auto=true;circ=0;pass();label();note('Self-flying','Move the stick to take over',2.6);}mark_(warp==x?1:x);},
   self(){if(!dest)return;auto=!auto;circ=0;if(auto)pass();label();note(auto?'Self-flying':'You’re flying',auto?'Move the stick to take over':dest.name+' is still marked',2.6);},
   // on the ground right away, for whatever needs a car now
