@@ -70,3 +70,9 @@ Street furniture (v33): `props.js` with `props/`: lamps, benches, café tables, 
 Water (v33): five layers of waves in `land.js`. The water writes no alpha, and by that the last pass in `clouds.js` (`banks()`) finds it and mirrors what the picture already shows of the banks, bridges and lights.
 
 Landmarks (v33): `marble.js` works out what walls are made of from the place on the wall, without pictures: courses of stone, pointed windows with tracery, marble, concrete, riveted iron, panes, steel, tiles. `MADE` in `marks.js` names the material of each landmark; `masonry()` does the same for quays, chimneys and ordinary churches.
+
+## v34: the jet
+
+`jet.js` builds a twin-engined jet in the paint of the car, with its flames, the shell of vapour at the speed of sound and its sound (`createRoar`). `hull.js` holds the parts that both aircraft share. `CRAFT` in `plane.js` has the numbers of each: the jet cruises at 270 m/s, reaches 480 m/s near the ground and 950 m/s high up with the afterburner, and climbs to 20,000 m. The button Jet / Propeller in the bar (key J) changes the aircraft in the air; the choice is kept in `city-craft`. Pressing Land from high up lets the jet come down by itself first.
+
+From about 1,000 m the globe of `space.js` is drawn behind the city by the game's own camera (`under`), and from 6,500 m alone; the painted squares fade at their rim (`EDGE`). `space.height` gives the height of the land where no square is loaded. `below` and `flightFrame` in `world.js` hold it together.

@@ -37,7 +37,7 @@ void main(){vec3 n=normalize(vN);vec3 land=texture2D(tLand,vB).rgb;land=pow(max(
  o=mix(o,mix(c*uTint*mix(1.,sh,.6),uHaze,.2),uLow);gl_FragColor=vec4(clean(o),1.);}`;
 
 const airVS=`varying vec3 vD;uniform vec3 uRx,uRy,uRz;uniform vec2 uOff;void main(){vD=uRx*(position.x+uOff.x)+uRy*(position.y+uOff.y)-uRz;gl_Position=vec4(position.xy,1.,1.);}`;
-const airFS=`varying vec3 vD;uniform vec3 uC,uS,uHole;uniform float uLow,uH,uPix,uT,uHoleR,uCl,uSky;uniform sampler2D tAux;${SCATTER}
+const airFS=`varying vec3 vD;uniform vec3 uC,uS,uHole;uniform float uFly,uLow,uH,uPix,uT,uHoleR,uCl,uSky;uniform sampler2D tAux;${SCATTER}
 ${CLEAN}
 float hs(ivec3 p){uvec3 q=uvec3(p)*uvec3(1597334673u,3812015801u,2798796415u);uint n=(q.x^q.y^q.z)*1597334673u;n^=n>>16;n*=0x7feb352du;n^=n>>15;n*=0x846ca68bu;n^=n>>16;return float(n)*2.3283064e-10;}
 float ns(vec3 p){ivec3 i=ivec3(floor(p));vec3 f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0,1);return mix(mix(mix(hs(i),hs(i+ivec3(1,0,0)),f.x),mix(hs(i+ivec3(0,1,0)),hs(i+ivec3(1,1,0)),f.x),f.y),mix(mix(hs(i+ivec3(0,0,1)),hs(i+ivec3(1,0,1)),f.x),mix(hs(i+ivec3(0,1,1)),hs(i+ivec3(1,1,1)),f.x),f.y),f.z);}
@@ -50,7 +50,7 @@ void main(){vec3 d=normalize(vD);float b=dot(uC,d),disc=b*b-uH*(2.*RG+uH);bool h
    float e=dot(n,uS);vec3 st=sunT(CH,max(e,-.15));cc=st*(smoothstep(-.12,.45,e)*2.1+.25*smoothstep(-.12,.05,e))*(.8+.35*s)+vec3(.05,.07,.13)*smoothstep(-.25,.2,e)+vec3(.0015,.002,.004);}}}
  if(dt_>0.&&(uH<TOP||b<0.)){float r=sqrt(dt_),t0=uH>TOP?max(0.,-b-r):0.,t1=min(tg,-b+r),L=t1-t0;const int M=12;vec3 od=vec3(0.);float pr=.0597*(1.+mu*mu),g=.76,pm=.0796*(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5);float prev=0.;
   for(int i=0;i<M;i++){float u=(float(i)+1.)/float(M);u=hit&&uH<TOP?u:hit?1.-(1.-u)*(1.-u):uH<TOP?u*u:u;float ds=(u-prev)*L,tm=t0+(u+prev)*.5*L;prev=u;vec3 p=uC+d*tm;float l=length(p),h=max(0.,l-RG),c=dot(p,uS)/l;float dr=exp(-h/8.)*ds,dm=exp(-h/1.2)*ds;vec3 e=BR*dr+BM*1.1*dm;vec3 tt=exp(-(od+e*.5))*sunT(h,c);S+=tt*(BR*dr*pr+BM*dm*pm);od+=e;}
-  T=exp(-od);S*=hit?mix(11.5,5.5,smoothstep(3000.,200.,uH))*(1.-uLow):11.5;T=mix(T,vec3(1.),hit?uLow:0.);}
+  T=exp(-od);S*=hit?mix(5.5,11.5,max(smoothstep(200.,3000.,uH),uFly*(1.-exp(-tg/110.))))*(1.-uLow):11.5;T=mix(T,vec3(1.),hit?uLow:0.);}
  vec3 add=S;float al=1.-dot(T,vec3(.333));
  if(!hit){float sd=smoothstep(.99985,.99993,mu)*40.+pow(max(mu,0.),900.)*1.2+pow(max(mu,0.),60.)*.05;add+=T*sd*vec3(1.,.93,.82)*(1.-ca);
   vec3 g=d*190.;ivec3 i=ivec3(floor(g));float h=hs(i);vec3 f=fract(g)-.5;float st=step(.985,h)*smoothstep(.22,.0,length(f-(vec3(hs(i+7),hs(i+13),hs(i+29))-.5)*.5));add+=T*st*(.25+2.*pow(fract(h*917.),6.))*mix(vec3(.75,.85,1.),vec3(1.,.86,.7),fract(h*331.))*max(0.,1.-dot(S,vec3(4.)))*(1.-ca);}
@@ -58,11 +58,11 @@ void main(){vec3 d=normalize(vD);float b=dot(uC,d),disc=b*b-uH*(2.*RG+uH);bool h
 
 export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElementById(id);
  const ps=new THREE.Scene(),pc=new THREE.PerspectiveCamera(58,1,1,1e8),K=new Map(),used=[];ps.matrixWorldAutoUpdate=true;
- let on=false,mode='free',la=.6,lo=.1,ld=log(3e7),v=0,hd=0,gh=0,th=PI/2,goal=null,end=null,url=null,live=0,frameN=0,spin=touch?.02:.02,vx=0,vy=0,tt=0,ready=false,built=false,from=null,holding=false,outs=[],after=null,texs=null,lastPick=null,left=0,maxZ=13,blendT=0;
+ let on=false,mode='free',la=.6,lo=.1,ld=log(3e7),v=0,hd=0,gh=0,th=PI/2,goal=null,end=null,url=null,live=0,frameN=0,spin=touch?.02:.02,vx=0,vy=0,tt=0,ready=false,built=false,from=null,holding=false,outs=[],after=null,texs=null,lastPick=null,left=0,maxZ=13,blendT=0,flying=false;
  const sunv=new V3(1,0,0),sunL=new V3(),q=new V3(),q2=new V3(),fr=new THREE.Frustum(),m4=new THREE.Matrix4(),P=new V3(),tE=new V3(),up=new V3(),east=new V3(),south=new V3(),M=new THREE.Matrix4(),QM=new THREE.Quaternion(),qa=new THREE.Quaternion(),qb=new THREE.Quaternion();
  const none=(a)=>{const t=new THREE.DataTexture(new Uint8Array(a),1,1);t.needsUpdate=true;return t;},nil=none([0,0,0,0]),nilA=none([0,90,0,255]);
  const U={tLand:{value:nilA},tAux:{value:nil},uS:{value:sunv},uV:{value:new V3()},uLow:{value:0},uCov:X.cov,uTint:{value:new THREE.Color()},uHaze:{value:new THREE.Color()}};
- const air={uC:{value:new V3()},uS:{value:sunv},uH:{value:1e4},uPix:{value:.001},uT:{value:0},uHole:{value:new V3()},uHoleR:{value:0},uCl:{value:1},uSky:{value:1},tAux:U.tAux,uLow:U.uLow,uOff:{value:new THREE.Vector2()},uRx:{value:new V3()},uRy:{value:new V3()},uRz:{value:new V3()}};
+ const air={uC:{value:new V3()},uS:{value:sunv},uH:{value:1e4},uPix:{value:.001},uT:{value:0},uHole:{value:new V3()},uHoleR:{value:0},uCl:{value:1},uSky:{value:1},uFly:{value:0},tAux:U.tAux,uLow:U.uLow,uOff:{value:new THREE.Vector2()},uRx:{value:new V3()},uRy:{value:new V3()},uRz:{value:new V3()}};
  const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({vertexShader:airVS,fragmentShader:airFS,uniforms:air,depthTest:false,depthWrite:false,transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,premultipliedAlpha:true}));quad.frustumCulled=false;quad.renderOrder=5;ps.add(quad);
  // ---------- a few real clouds to fall through
  const puffs=[];{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const a=r()*2*PI,e=sqrt(r())*70,x=128+cos(a)*e*1.25,y=128+sin(a)*e*.75,w=22+r()*34,k=g.createRadialGradient(x,y,0,x,y,w);k.addColorStop(0,'rgba(255,255,255,.17)');k.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=k;g.fillRect(0,0,256,256);}
@@ -92,7 +92,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
   sph.center.copy(q);sph.radius=n.r;if(!fr.intersectsSphere(sph))return;const px=n.w/max(D-n.r*.8,H_*.9,30)*foc;
   if(n.z<maxZ&&px>lim){for(let i=0;i<4;i++)walk(node(n.z+1,n.x*2+(i&1),n.y*2+(i>>1)),foc,lim);return;}n.px=px;n.t=frameN;used.push(n);}
  const sph=new THREE.Sphere();
- function globe(dt){frameN++;used.length=0;m4.multiplyMatrices(pc.projectionMatrix,pc.matrixWorldInverse);fr.setFromProjectionMatrix(m4);const h=X.pixels(),foc=h/2/tan(pc.fov*RAD/2);for(let i=0;i<16;i++)walk(node(2,i&3,i>>2),foc,touch?900:760);
+ function globe(dt){frameN++;used.length=0;m4.multiplyMatrices(pc.projectionMatrix,pc.matrixWorldInverse);fr.setFromProjectionMatrix(m4);const h=X.pixels(),foc=h/2/tan(pc.fov*RAD/2);for(let i=0;i<16;i++)walk(node(2,i&3,i>>2),foc,touch?flying&&!on?1500:900:760);
   for(const n of K.values())if(n.m)n.m.visible=false;want.length=0;for(const n of used){if(!n.m)mesh(n);const u=n.m.material.uniforms;n.m.visible=true;n.m.position.copy(n.c).sub(P);if(n.st=='ok'){n.f=min(1,n.f+dt*2.6);u.tO.value=n.a;u.tOx.value=n.b;u.uFo.value=n.f;}else want.push(n);u.uLite.value=ss(9,5,n.z);
    if(n.f<1){let p=n,a=null;while(p.z>2){p=K.get(p.z-1+'/'+(p.x>>1)+'/'+(p.y>>1));if(!p)break;if(p.st=='ok'){a=p;p.t=frameN;break;}if(p.z%2==0&&!p.st)want.push(p);}if(a){const f=2**(n.z-a.z);u.tA.value=a.a;u.tAx.value=a.b;u.uA.value.set((n.x-a.x*f)/f,(n.y-a.y*f)/f,1/f);u.uFa.value=1;if(n.m&&n.st!='ok'&&n.hs!=a.z)geom(n);}else bare(u);}else bare(u);}
   if(goal&&url){const u=(goal.lo/PI+1)/2,w=(1-Math.asinh(tan(goal.la))/PI)/2;for(const z of[5,7,9,11,12,13]){const s=2**z,x=u*s,y=w*s,a=x%1>.5?1:-1,b=y%1>.5?1:-1;if(CIRC*cos(goal.la)/s>exp(ld)*1.7)continue;for(const[i,j]of z<11?[[0,0],[a,0],[0,b]]:z<13?[[0,0],[a,0],[0,b],[a,b]]:[[0,0],[a,0],[0,b],[a,b],[-a,0],[0,-b]]){const n=node(z,(floor(x)+i+s)%s,clamp(floor(y)+j,0,s-1));n.t=frameN;if(n.st!='ok'){n.pre=1;want.push(n);}}}
@@ -100,7 +100,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
    upOf(goal.la,goal.lo,tE).multiplyScalar(R);want=want.filter(n=>n.pre||n.z<6||tE.distanceTo(n.c)<n.w*1.6);}
   if(url&&ready){want.sort((a,b)=>(a.z-(a.pre?3:0))-(b.z-(b.pre?3:0))||((b.px||0)-(a.px||0)));const now=performance.now();for(const n of want){if(live>=(goal?8:touch?5:8))break;if(!n.st||n.st=='err'&&now>n.again)fetchTile(n);}}
   // let go of what has not been looked at the longest; the pictures are what weighs
-  const low=built&&exp(ld)<NEARW,cap=touch?low?0:goal?10:20:low?24:90;let pics=0;const L=[];for(const n of K.values()){if(n.st=='load'||n.t>=frameN-1)continue;if(n.a)L.push(n);else if(n.s<frameN-60||n.m&&n.t<frameN-60)free(n);}pics=L.length;if(pics>cap){L.sort((a,b)=>a.t-b.t);for(const n of L){if(pics--<=cap)break;free(n);}}}
+  const low=on&&built&&exp(ld)<NEARW,cap=touch?low?0:goal?10:flying&&!on?6:20:low?24:90;let pics=0;const L=[];for(const n of K.values()){if(n.st=='load'||n.t>=frameN-1)continue;if(n.a)L.push(n);else if(n.s<frameN-60||n.m&&n.t<frameN-60)free(n);}pics=L.length;if(pics>cap){L.sort((a,b)=>a.t-b.t);for(const n of L){if(pics--<=cap)break;free(n);}}}
  // ---------- names on the globe
  const nc=$('names'),ng=nc.getContext('2d');let labels=[],nameT=0;
  // boxes of the words on the page, which names keep clear of
@@ -158,7 +158,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
   if(mode=='rise'&&built&&d>NEARW){built=false;end=null;X.leave();}
   if(mode=='dive'&&built&&d<end.d*1.03){done();return{city:true,sky:1,d};}
   return{city,sky:sk,d};}
- function done(){on=false;mist.visible=false;mode='';goal=null;v=0;lastPick=null;setTimeout(()=>{if(!on)drop();},1500);const f=after;after=null;X.landed();f?.();}
+ function done(){on=false;mist.visible=false;mode='';goal=null;v=0;lastPick=null;setTimeout(()=>{if(!on&&!flying)drop();},1500);const f=after;after=null;X.landed();f?.();}
  function drop(){for(const n of[...K.values()])free(n);if(texs){U.tLand.value=nilA;U.tAux.value=nil;const t=texs;texs=null;ready=false;t.then(L=>L.forEach(x=>x.dispose())).catch(()=>{});}}
  async function begin(){base().catch(e=>console.warn('globe',e));url=await X.url();}
  // ---------- fingers
@@ -172,7 +172,18 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
  el.addEventListener('wheel',e=>{if(on&&mode=='free'){e.preventDefault();zoom(exp(clamp(e.deltaY,-120,120)*.0022));from=ld;}},{passive:false});
  function touchAt(x,y){const l=labels.filter(l=>l.c!='country').find(l=>x>l.b[0]-8&&x<l.b[2]+8&&y>l.b[1]-6&&y<l.b[3]+18),p=l||at(x,y);if(!p){pick(null);return;}pick({la:p.la,lo:p.lo,name:l?.n||'',d:exp(ld)});}
  function pick(p){lastPick=p;X.picked(p);}
- return{get on(){return on;},get mode(){return mode;},get built(){return built;},get d(){return exp(ld);},get v(){return v;},get live(){return live;},get K(){return K;},get used(){return used;},ps,pc,frame,pick,zoom,touchAt,sunv,
+ // ---------- the Earth below a jet: seen by the game's own camera, k = 0 near the ground to 1 high up, cl = how cloudy it is
+ function under(dt,k,cl){if(on)return;if(!flying){flying=true;goal=null;T.clear();begin();}const g=X.here(),y=cam.position.y+g.e0;la=g.la;lo=g.lo;upOf(la,lo,up);east.set(-sin(lo),0,-cos(lo));south.crossVectors(east,up);M.makeBasis(east,up,south);QM.setFromRotationMatrix(M);
+  P.copy(up).multiplyScalar(R+y).add(q.set(cam.position.x-S.x,0,cam.position.z-S.z).applyQuaternion(QM));pc.position.set(0,0,0);pc.quaternion.copy(QM).multiply(cam.quaternion);pc.fov=cam.fov;pc.aspect=cam.aspect;H_=P.length()-R;pc.near=max(2,(y-height_())*.15);pc.far=sqrt(2*R*max(H_,10)+H_*H_)*1.15+3e5;pc.updateProjectionMatrix();pc.updateMatrixWorld(true);
+  sunv.copy(X.sun()).applyQuaternion(QM).normalize();const L=X.look();U.uTint.value.copy(L.tint);U.uHaze.value.copy(L.haze);U.uLow.value=max((1-k)*.3,.45*(1-ss(.08,.4,X.sun().y)));U.uV.value.copy(P).normalize();
+  air.uC.value.copy(P).multiplyScalar(.001);air.uH.value=max(.002,H_*.001);air.uT.value=tt+=dt;air.uPix.value=2*tan(pc.fov*RAD/2)/X.pixels();const ty=tan(pc.fov*RAD/2);m4.makeRotationFromQuaternion(pc.quaternion).extractBasis(air.uRx.value,air.uRy.value,air.uRz.value);air.uRx.value.multiplyScalar(ty*pc.aspect);air.uRy.value.multiplyScalar(ty);air.uOff.value.set(0,0);
+  // the shell of far clouds begins where the ones with volume end
+  upOf(la,lo,air.uHole.value).multiplyScalar(R*.001+6);air.uHoleR.value=70;air.uCl.value=cl;air.uSky.value=air.uFly.value=1;for(const m of puffs)m.visible=false;mist.visible=false;ps.visible=true;globe(dt);}
+ const height_=()=>H_g??0;let H_g=null;
+ // the height of the land (m above the sea) at a point of the map, 0…1, as finely as it is known
+ function height(u,w,e0=0){if(!flying&&!on)return null;for(let z=13;z>3;z--){const s=2**z,x=u*s,y=w*s,n=K.get(z+'/'+floor(x)+'/'+floor(y));if(!n?.H)continue;const a=(x-n.x)*N,b=(y-n.y)*N,i=min(N-1,floor(a)),j=min(N-1,floor(b)),k=j*(N+1)+i,p=a-i,r=b-j,H=n.H;return H_g=lerp(lerp(H[k],H[k+1],p),lerp(H[k+N+1],H[k+N+2],p),r),H_g-e0;}return null;}
+ function low(){if(!flying)return;flying=false;air.uFly.value=0;H_g=null;if(!on)drop();}
+ return{under,height,low,get flying(){return flying;},get has(){return ready&&used.length>0&&used.filter(n=>n.f>.3).length>used.length*.6;},get on(){return on;},get mode(){return mode;},get built(){return built;},get d(){return exp(ld);},get v(){return v;},get live(){return live;},get K(){return K;},get used(){return used;},ps,pc,frame,pick,zoom,touchAt,sunv,
   set(o){if('la'in o){la=o.la;lo=o.lo;}if(o.d){ld=log(o.d);from=ld;}spin=0;vx=vy=0;},look:()=>({la,lo,d:exp(ld),th,hd,gh}),
   // the opening: in orbit, over the visitor's part of the world
   open(){on=true;mode='free';built=false;end=goal=null;la=.62;lo=clamp(-new Date().getTimezoneOffset()/4*RAD,-PI,PI);ld=log(orbitD()*1.5);from='far';spin=.03;X.state('free');return begin();},
