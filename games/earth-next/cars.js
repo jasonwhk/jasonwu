@@ -10,7 +10,7 @@ function material(T,look,paint){const m=new THREE.MeshStandardMaterial({map:T.c,
  m.onBeforeCompile=s=>{s.uniforms.uX={value:T.x};s.uniforms.uL=look==1?{value:.05}:carLights;if(look==2)s.uniforms.uP={value:paint.color};
   if(look<2)s.vertexShader='attribute vec3 aPaint;varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=aPaint;');
   s.fragmentShader=(look==2?'uniform vec3 uP;\n#define vP uP\n':'varying vec3 vP;\n')+'uniform sampler2D uX;uniform float uL;\n'+s.fragmentShader
-   .replace('#include <map_fragment>','vec4 X=texture2D(uX,vMapUv),K=texture2D(map,vMapUv);vec3 Nn=texture2D(normalMap,vNormalMapUv).xyz;vec3 lampC=K.rgb;diffuseColor.rgb=(max(K.rgb-X.r,0.)+vP*X.r)*mix(.28,1.,Nn.z);')
+   .replace('#include <map_fragment>','vec4 X=texture2D(uX,vMapUv),K=texture2D(map,vMapUv);vec3 Nn=texture2D(normalMap,vNormalMapUv).xyz;vec3 lampC=K.rgb;diffuseColor.rgb=(max(K.rgb-X.r,0.)+min(vP,vec3(.66))*X.r)*mix(.28,1.,Nn.z);')
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=max(.04,X.g*.95);')
    .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/vec3 mapN = [^;]+;/,'vec3 mapN=vec3(Nn.xy*2.-1.,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));'))
    .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=lampC*X.b*uL*(lampC.r>lampC.b*3.?5.:2.4);')
