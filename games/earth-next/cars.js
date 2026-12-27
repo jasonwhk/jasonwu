@@ -2,7 +2,8 @@
 // cars-c: colours, cars-n: dents (red, green) and shade (blue), cars-x: where the paint goes, roughness, lamps.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {carLights} from './looks.js?v=38';
+import {kitMaterial,loadKit} from './kit.js?v=39';
+import {carLights} from './looks.js?v=39';
 const PI=Math.PI;
 export const RIM={hatch:.345,sedan:.345,suv:.365,van:.345,coupe:.345},TRACK={coupe:.87,hatch:.83,sedan:.83,suv:.85,van:.88};
 // look: 0 many cars that drive, 1 many that are parked, 2 one car in the paint of the garage
@@ -30,5 +31,10 @@ export async function loadCars(small){
  const drive=material(T,0),park=material(T,1);
  // for the garage: the same cars as single objects, dressed in the player's paint
  const single=(name,g)=>{const m=new THREE.Mesh(g,park);m.name=name;m.castShadow=true;return m;};
- const singles=[...Object.keys(G).filter(k=>k!='wheel').map(k=>single(k+'_t',G[k])),single('wheelb',G.wheel),single('coupe',own.G.coupe)],dressed=new WeakMap(),solo=(paint,mine)=>{let d=dressed.get(paint);if(!d)dressed.set(paint,d={});return d[mine?'mine':'street']??=material(mine?own.T:T,2,paint);};
- return{G,parked,wheel:G.wheel,drive,park,singles,solo,swap:(m,a,b)=>{const d=dressed.get(a);return m==d?.mine?solo(b,true):m==d?.street?solo(b):m;}};}
+ const singles=[...Object.keys(G).filter(k=>k!='wheel').map(k=>single(k+'_t',G[k])),single('wheelb',G.wheel),single('coupe',own.G.coupe)],dressed=new WeakMap(),solo=(paint,k='street')=>{let d=dressed.get(paint);if(!d)dressed.set(paint,d={});return d[k]??=k=='kit'?kitMaterial(paint):material(sets[k].T,2,paint);};
+ // the finer cars have pictures of their own, fetched when somebody first drives one
+ const sets={street:{T},coupe:own},wait={},fetchCar=k=>wait[k]??=Promise.all([set(k,small),loadKit(k+'-kit',small)]).then(([s,K])=>sets[k]={G:s.G,T:s.T,K}).catch(e=>{delete wait[k];throw e;});
+ return{G,parked,wheel:G.wheel,drive,park,singles,solo,fetchCar,sets,
+  // pictures that the player's car does not wear leave the graphics memory; they come back by themselves when needed
+  rest(k){for(const n in sets)if(n!='street'&&n!=k)for(const t of Object.values(sets[n].T))t.dispose();},
+  swap:(m,a,b)=>{const d=dressed.get(a);for(const k in d)if(d[k]==m)return solo(b,k);return m;}};}
