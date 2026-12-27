@@ -1,10 +1,10 @@
 // The airplane: take off from any street, fly over the city, fly to any place on earth and land again.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {join,loft,wing,bar,worn} from './hull.js?v=34';
-import {buildJet,BOOM} from './jet.js?v=34';
-import * as LA from './land.js?v=34';
-import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=34';
+import {join,loft,wing,bar,worn} from './hull.js?v=35';
+import {buildJet,BOOM} from './jet.js?v=35';
+import * as LA from './land.js?v=35';
+import {arc,course,rad,km,checkpoints,line,nearLine,picture,mini,icon} from './flight.js?v=35';
 const $=id=>document.getElementById(id),{PI,sin,cos,atan2,asin,hypot,min,max,abs,exp,floor,round,sqrt,log2}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),RAD=PI/180;
 // speeds in m/s; a flight of more than HOP metres is a trip with checkpoints, flown the whole way
@@ -59,14 +59,16 @@ export function createPlane(X){const{W,S,T,scene,touch,key_,stick,nav,streets,H,
   for(const c of C.values())if(c.m)for(let j=0;j<4;j++)for(let i=0;i<4;i++){const q=T.get(c.x*4+i+','+(c.y*4+j));c.mask[j*4+i]=q?.solid?1:0;}}
  // from high up the painted land melts into the globe under it: how much of it is left, whether its rim is soft, how far it reaches
  const EDGE={value:new THREE.Vector3(1,0,9000)};
- function fade(a,b){EDGE.value.set(a,b,8800);for(const c of C.values())if(c.m)c.m.visible=a>.01;}
+ // how far it is from the plane to the nearest square that is not painted yet
+ function painted(){const s=W.ts*4,[a,b]=cell(S.x,S.z);let r=8800;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)if(!C.get(a+i+','+(b+j))?.m){const[ox,oz]=org({x:a+i,y:b+j});r=min(r,hypot(max(0,ox-S.x,S.x-ox-s),max(0,oz-S.z,S.z-oz-s)));}return max(400,r);}
+ function fade(a,b,dt){const r=b>0?painted():8800,z=EDGE.value.z;EDGE.value.set(a,b,r<z?r:lerp(z,r,1-exp(-1.5*dt)));for(const c of C.values())if(c.m)c.m.visible=a>.01;}
  function lay(c,r){c.h=r.h;c.low=r.h.reduce((a,b)=>min(a,b),1e9);const s=W.ts*4,E=4*N,V=(N+1)**2+E*2,P=new Float32Array(V*3),U=new Float32Array(V*2),I=[];for(let j=0,k=0;j<=N;j++)for(let i=0;i<=N;i++,k++){P.set([i/N*s,r.h[k]-2,j/N*s],k*3);U.set([i/N,j/N],k*2);if(i<N&&j<N)I.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2);}
   // a hem all around, so that no gap shows where two squares meet
   {const at=(j,i)=>j*(N+1)+i,R=[];for(let i=0;i<N;i++)R.push(at(0,i));for(let i=0;i<N;i++)R.push(at(i,N));for(let i=N;i>0;i--)R.push(at(N,i));for(let i=N;i>0;i--)R.push(at(i,0));const o=(N+1)**2;R.forEach((k,i)=>{for(const[b,dy]of[[0,0],[1,70]]){const v=o+i*2+b;P.set([P[k*3],P[k*3+1]-dy,P[k*3+2]],v*3);U.set([U[k*2],U[k*2+1]],v*2);}const a=o+i*2,b=o+(i+1)%E*2;I.push(a,b,a+1,b,b+1,a+1,a,a+1,b,b,a+1,b+1);});}
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('uv',new THREE.BufferAttribute(U,2));{const n=new Int8Array(V*3);for(let k=0;k<V;k++)n[k*3+1]=127;q.setAttribute('normal',new THREE.BufferAttribute(n,3,true));}q.setIndex(V>65535?new THREE.BufferAttribute(new Uint32Array(I),1):I);const x=new THREE.Texture(r.img);x.flipY=false;x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;x.onUpdate=()=>{r.img.close();x.onUpdate=null;};x.needsUpdate=true;
   const y=new THREE.DataTexture(r.x,256,256);y.minFilter=THREE.LinearMipmapLinearFilter;y.magFilter=THREE.LinearFilter;y.generateMipmaps=true;y.anisotropy=4;y.needsUpdate=true;c.aux=r.x;{const la=lat((c.y+.5)/4096),t=LA.treeLine(la);c.tree=t-(W.e0||0);c.fir=h=>clamp((abs(la)-42)/22+(h+(W.e0||0)-500)/900,.12,.96);}
   c.mask=new Float32Array(16);c.s0=s;const m=new THREE.MeshStandardMaterial({map:x,roughness:1,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor});m.onBeforeCompile=s=>{s.uniforms.uM={value:c.mask};s.uniforms.uEdge=EDGE;s.uniforms.tX={value:y};s.uniforms.tW={value:X.waves};s.uniforms.uWo={value:X.waves.offset};Object.assign(s.uniforms,X.season,LA.landU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
-   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform vec3 uEdge;uniform sampler2D tX;uniform float uM[16];uniform float uCov;uniform vec3 uGrass;'+LA.ROCK+LA.WAVES).replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.a=uEdge.x*(1.-uEdge.y*smoothstep(uEdge.z*.55,uEdge.z,length(vViewPosition)));').replace('#include <map_fragment>',`ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;
+   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform vec3 uEdge;uniform sampler2D tX;uniform float uM[16];uniform float uCov;uniform vec3 uGrass;'+LA.ROCK+LA.WAVES).replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.a=uEdge.x*(1.-uEdge.y*smoothstep(uEdge.z*.45,uEdge.z,length(vW.xz-cameraPosition.xz)));').replace('#include <map_fragment>',`ivec2 kM=ivec2(clamp(vMapUv*4.,0.,3.99));if(uM[kM.y*4+kM.x]>.5)discard;
 vec4 aX=texture2D(tX,vMapUv);vec2 nX=(aX.xy*255.-127.5)/127.;vec3 gN=normalize(vec3(nX.x,sqrt(max(.04,1.-dot(nX,nX))),nX.y));float wat=smoothstep(.35,.65,aX.a),wod=smoothstep(.3,.7,aX.b)*(1.-wat);
 #include <map_fragment>
 Rock rk=rock(vW,gN,.8,.66);float rA=rk.a*(1.-wat),k2=rk.s;vec3 gr=diffuseColor.rgb*(1.+k2*.35)*uGrass;gr=mix(gr,gr*vec3(.42,.5,.42)*(1.+k2*.9),wod);gr=alp(gr,vW,k2);gr=mix(gr,rk.c,rA);
@@ -210,7 +212,7 @@ float sn=max(snowAt(vW,gN,k2),uCov*smoothstep(.45,.75,gN.y+k2*.1)*(1.-.45*wod))*
   if(!X.trip().ownTime){const k=((Tr.flown+Tr.skipped)/1600)%1;X.mood(DAY.find(d=>k<d[0])[1]);}
   if((miniT-=1)<0){miniT=2;show('over',true);document.body.classList.add('tripping');mini($('over'),Tr.line,mePt(),Tr.cps);}}
  for(const[id,f]of[['fastB',o=>fast=o],['slowB',o=>slow=o]]){const b=$(id),s=o=>{f(o);b.classList.toggle('on',!!o);};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch{}s(1);});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>s(0));b.addEventListener('contextmenu',e=>e.preventDefault());}
- return{get jet(){return jet();},get burn(){return g?.userData.burn||0;},get top(){return K.ceil;},change,fade,test(a,b){v=a;pitch=b;},get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get bank(){return bank;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},wood,strip:()=>{strip();fade(1,0);},get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,effects,mark,icon:(c,k)=>icon(c,k,jet()),gy,low,skip,rebase,build:(p,q,j)=>(j?buildJet:build)(p,q),sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
+ return{get jet(){return jet();},get burn(){return g?.userData.burn||0;},get top(){return K.ceil;},change,fade,test(a,b){v=a;pitch=b;},get on(){return on;},get moving(){return moving;},get alt(){return S.y-gy(S.x,S.z);},get ground(){return ground;},get bank(){return bank;},get auto(){return auto;},get dest(){return dest;},get phase(){return phase;},get C(){return C;},wood,strip:()=>{strip();fade(1,0,1);},get v(){return v;},get Tr(){return Tr;},get aim(){return aim;},get shifting(){return shifting;},launch,land,end,step,flyTo,camera,draw,tick,effects,mark,icon:(c,k)=>icon(c,k,jet()),gy,low,skip,rebase,build:(p,q,j)=>(j?buildJet:build)(p,q),sheet,resume,saved,offer,forget,left:()=>Tr?left():0,
   warp(x){if(!dest||moving)return;if(!auto){if(x==1)return;auto=true;circ=0;pass();label();note('Self-flying','Move the stick to take over',2.6);}mark_(warp==x?1:x);},
   self(){if(!dest)return;auto=!auto;circ=0;if(auto)pass();label();note(auto?'Self-flying':'You’re flying',auto?'Move the stick to take over':dest.name+' is still marked',2.6);},
   // on the ground right away, for whatever needs a car now
