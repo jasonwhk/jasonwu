@@ -2,8 +2,8 @@
 // cars-c: colours, cars-n: dents (red, green) and shade (blue), cars-x: where the paint goes, roughness, lamps.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {kitMaterial,loadKit} from './kit.js?v=39';
-import {carLights} from './looks.js?v=39';
+import {kitMaterial,loadKit} from './kit.js?v=40';
+import {carLights} from './looks.js?v=40';
 const PI=Math.PI;
 export const RIM={hatch:.345,sedan:.345,suv:.365,van:.345,coupe:.345},TRACK={coupe:.87,hatch:.83,sedan:.83,suv:.85,van:.88};
 // look: 0 many cars that drive, 1 many that are parked, 2 one car in the paint of the garage
