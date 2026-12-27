@@ -30,6 +30,7 @@ export function createFriends(X){const{S,W,scene,note,chime,show,toU,toW,play,H,
    if(want&&want==room&&!X.playing()&&p.i?.p){want=null;goTo(p);}}
   else if(m.i){const i=m.i,n=word(i.n,16)||'Somebody',first=!p.n;p.i={c:word(i.c,20),k:/^#[0-9a-f]{6}$/i.test(i.k)?i.k:'#7d828c',a:i.a?1:0,p:Array.isArray(i.p)&&ok(i.p[1],i.p[2])&&abs(i.p[1])<85&&abs(i.p[2])<=180?[word(i.p[0],60),i.p[1],i.p[2],/^[a-z]{2}$/.test(i.p[3])?i.p[3]:'']:null};if(n!=p.n){p.n=n;tag(p);}if(first){chime();note(n+' is here','',3);}const k=p.i.c+p.i.k+p.i.a;if(p.key!=k){p.key=k;strip(p);}flag();}
   else if(m.r){const c=course(m.r);if(!c||!ok(m.at)||m.at<now()-1000||m.at>now()+6e4||!p.n)return;const[x,z]=toW(...c.at);if(!X.playing()||hypot(x-S.x,z-S.z)>12000)return;ask({who:p.n,c,at:m.at});}
+  else if(m.j){const c=play().aces.read(m.j);if(!c||!ok(m.at)||m.at<now()-1000||m.at>now()+6e4||!p.n||!X.playing())return;ask({who:p.n,c,at:m.at,jet:1});}
   else if(m.g){const[c,q]=m.g;if(ok(q))p.g=[word(c,20),q];}
   else if(m.d){const[c,t,help]=m.d;if(!ok(t)||t<0||t>9e3||!p.n)return;p.done=[word(c,20),t];if(racing==p.done[0]||play().J?.course?.id==p.done[0])note(p.n+': '+X.clock(t),help?'with self-drive':'',3.5);board();}}
  const course=c=>c&&Array.isArray(c.gates)&&c.gates.length>1&&c.gates.length<13&&[c.at,...c.gates].every(q=>Array.isArray(q)&&ok(q[0],q[1])&&q[0]>=0&&q[0]<=1&&q[1]>=0&&q[1]<=1)&&ok(c.h,c.w,c.L)?{id:word(c.id,20),name:word(c.name,60),city:word(W.name,60),at:c.at.slice(0,2),h:c.h,w:clamp(c.w,2,60),gates:c.gates.map(q=>q.slice(0,2)),L:c.L}:null;
@@ -41,10 +42,10 @@ export function createFriends(X){const{S,W,scene,note,chime,show,toU,toW,play,H,
  function at(p,t){const B=p.B;if(!B.length)return null;let i=B.length-1;while(i>0&&B[i].t>t)i--;const a=B[i],b=B[i+1];const[ax,az]=toW(a.u,a.v);if(!b||t<=a.t){const d=clamp((t-a.t)/1000,0,.5);return{...a,x:ax-(a.k==2?0:sin(a.h)*a.vf*d),z:az-(a.k==2?0:cos(a.h)*a.vf*d)};}const f=clamp((t-a.t)/(b.t-a.t),0,1),[bx,bz]=toW(b.u,b.v),m=(q,r)=>q+(r-q)*f;if(hypot(bx-ax,bz-az)>(b.k==1?2500:400))return{...b,x:bx,z:bz};return{x:m(ax,bx),z:m(az,bz),y:m(a.y,b.y),h:a.h+wrap(b.h-a.h)*f,vf:m(a.vf,b.vf),l:m(a.l,b.l),st:m(a.st,b.st),k:b.k};}
  function update(dt,cam,on){if(askT&&(askT-=dt)<=0)ask(null);if(!room)return;const T=performance.now();
   if((sendT-=dt)<0&&X.playing()&&ws?.readyState==1){const k=S.plane?1:S.foot?2:0,mv=abs(S.vf||0)>.05||k==1,[u,v]=where(),s=[u.toFixed(10),v.toFixed(10),(S.y+(W.e0||0)).toFixed(1),wrap(S.h).toFixed(2),(S.vf||0).toFixed(1),(k==1?X.bank():X.lean()).toFixed(2),k,(S.steer||0).toFixed(1)].join();sendT=mv?.125:1;if(s!=sent||(dead-=1)<0){sent=s;dead=3;say({s:[round(T),...s.split(',').map(Number)]});}
-   if(racing){const J=play().J;if(J?.kind=='race'&&J.phase=='race')say({g:[racing,J.i*1e4-min(9e3,nav.R?nav.R.L-nav.prog:0)]});}}
+   if(racing){const J=play().J;if((J?.kind=='race'||J?.kind=='jet')&&J.phase=='race')say({g:[racing,round(play().progress())]});}}
   if((infoT-=dt)<0){infoT=4;const i=JSON.stringify(info());if(i!=info.last){info.last=i;say(JSON.parse(i));}}
   for(const p of P.values()){const q=p.off==null||!p.i?null:at(p,T-p.off-LAG),far=q?hypot(q.x-S.x,q.z-S.z):1e9;p.q=q;p.far=far;const show_=on&&q&&far<2600&&T-p.seen<15000;
-   if(show_&&!(p.wait>T))dress(p,q.k);for(const[i,k]of['car','air','foot'].entries())if(p[k])p[k].g.visible=show_&&q.k==i;if(p.tag){p.tag.visible=on&&!!q&&far<6000&&T-p.seen<15000;}if(!q)continue;
+   if(show_&&!(p.wait>T))dress(p,q.k);for(const[i,k]of['car','air','foot'].entries())if(p[k])p[k].g.visible=show_&&q.k==i;if(p.tag){p.tag.visible=on&&!!q&&far<(q.k==1&&S.plane?4e4:6000)&&T-p.seen<15000;}if(!q)continue;
    let y=q.y-(W.e0||0);const solid=tileAt(q.x,q.z)?.HG;if(q.k!=1&&solid){const g=groundY(q.x,q.z,y+.6);if(abs(g-y)<3)y=g;}q.gy=y;const m=p[['car','air','foot'][q.k]];
    if(show_&&m){m.g.position.set(q.x,y,q.z);
     if(q.k==0){p.spin=(p.spin||0)+q.vf*dt/m.C.r;const a=solid?groundY(q.x-sin(q.h)*1.3,q.z-cos(q.h)*1.3,y+.4):y,b=solid?groundY(q.x+sin(q.h)*1.3,q.z+cos(q.h)*1.3,y+.4):y;p.tl=(p.tl||0)+((abs(a-b)<1.4?atan2(a-b,2.6):0)-(p.tl||0))*(1-exp(-10*dt));m.g.rotation.set(p.tl,q.h,m.bike?q.l:0);if(m.bike)m.bike.pose(q.st*.3,p.spin,true);else for(const[i,w]of m.W.entries()){w.rotation.set(-p.spin,0,0);if(i<2)w.rotation.set(-p.spin,q.st*.42,0,'YXZ');}}
@@ -55,9 +56,9 @@ export function createFriends(X){const{S,W,scene,note,chime,show,toU,toW,play,H,
  function bump(hit){if(!room||S.foot||S.plane||S.fly||S.deep||play().hold)return;for(const p of P.values()){const q=p.q;if(!q||q.k!=0||!p.car||p.far>5||abs(q.gy-S.y)>1.5)continue;const slim=p.car.C.bike,R=(S.slim?.5:.98)+(slim?.5:.98);for(const a of S.slim?[0]:[-1.2,1.2])for(const b of slim?[0]:[-1.2,1.2]){const ex=S.x-sin(S.h)*a-(q.x-sin(q.h)*b),ez=S.z-cos(S.h)*a-(q.z-cos(q.h)*b),d=hypot(ex,ez);if(d<R&&d>.05)hit(ex/d,ez/d,min(.12,(R-d)*.4),0);}}}
  function mark(g,z){for(const p of P.values()){if(!p.q)continue;const dx=p.q.x-S.x,dz=p.q.z-S.z,d=hypot(dx,dz),k=min(1,150/z/(d||1));g.fillStyle=p.col;g.strokeStyle='#1a0620';g.lineWidth=3/z;g.beginPath();g.arc(dx*k,dz*k,(k<1?7:10)/z,0,7);g.fill();g.stroke();}}
  // ---------- races together
- function ask(a){asked=a;show('dare',!!a);askT=a?max(3,(a.at-now())/1000-2.5):0;if(a){$('dareT').textContent=a.who+' wants to race';$('dareS').textContent=`${a.c.name}, ${(a.c.L/1000).toFixed(1)} km`;chime();}}
- $('dareGo').onclick=()=>{const a=asked;ask(null);if(!a)return;racing=a.c.id;for(const p of P.values())p.g=p.done=null;play().race(a.c,a.at);};$('dareNo').onclick=()=>ask(null);
- const place=()=>{const J=play().J;if(!racing||J?.course?.id!=racing)return'';const mine=J.i*1e4-min(9e3,nav.R?nav.R.L-nav.prog:0);let n=0,b=0;for(const p of P.values()){if(p.done?.[0]==racing){n++;b++;}else if(p.g?.[0]==racing){n++;if(p.g[1]>mine)b++;}}return n?`${['1st','2nd','3rd'][b]||b+1+'th'} of ${n+1}, `:'';};
+ function ask(a){asked=a;show('dare',!!a);askT=a?max(3,(a.at-now())/1000-2.5):0;if(a){$('dareT').textContent=a.who+' wants to race';$('dareS').textContent=`${a.c.name}, ${(a.c.L/1000).toFixed(a.c.L>1e5?0:1)} km${a.jet?', by jet':''}`;chime();}}
+ $('dareGo').onclick=()=>{const a=asked;ask(null);if(!a)return;racing=a.c.id;for(const p of P.values())p.g=p.done=null;a.jet?play().jet(a.c,a.at):play().race(a.c,a.at);};$('dareNo').onclick=()=>ask(null);
+ const place=()=>{const J=play().J;if(!racing||J?.course?.id!=racing)return'';const mine=play().progress();let n=0,b=0;for(const p of P.values()){if(p.done?.[0]==racing){n++;b++;}else if(p.g?.[0]==racing){n++;if(p.g[1]>mine)b++;}}return n?`${['1st','2nd','3rd'][b]||b+1+'th'} of ${n+1}, `:'';};
  let last=null;function board(){const B=$('wonF');B.textContent='';if(!last)return;const L=[[name||'You',last[1]],...[...P.values()].filter(p=>p.done?.[0]==last[0]).map(p=>[p.n,p.done[1]])].sort((a,b)=>a[1]-b[1]);if(L.length<2&&!P.size)return;L.forEach(([n,t],i)=>{const r=el('div');r.append(el('span',i+1+'. '+n),el('b',X.clock(t)));B.append(r);});}
  // ---------- getting together
  const link=()=>location.origin+location.pathname+'?room='+room+(local?'&relay='+encodeURIComponent(RELAY):'');
@@ -71,8 +72,10 @@ export function createFriends(X){const{S,W,scene,note,chime,show,toU,toW,play,H,
  // someone opened a link to a room
  function arrive(){if(!RELAY)return;const k=codeOf(new URLSearchParams(location.search).get('room'));if(!k)return;const b=$('joinB');b.hidden=false;b.textContent='Join room '+k;b.onclick=()=>{connect(k);want=k;b.textContent='Looking for your friends';setTimeout(()=>{if(want){want=null;b.textContent='Join room '+k;$('msg').textContent=P.size?'Your friend has not started yet. Pick a place, and they can come to you.':'Nobody is there yet. Pick a place, and they can come to you.';}},7000);};}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&room&&(!ws||ws.readyState>1)){tries=0;dial();}});
- return{update,bump,mark,list,arrive,place,connect,leave,get room(){return room;},get P(){return P;},get on(){return!!RELAY;},now,
+ return{update,bump,mark,list,arrive,place,connect,leave,get room(){return room;},get P(){return P;},get on(){return!!RELAY;},now,get me(){return me;},
   race(c,at){if(at){return;}racing=null;},
+  // a race by jet, wherever the friends are: with a journey to the start it begins later
+  fly(c){if(racing!=c.id)racing=null;},challenge(c,away){if(!room||!P.size||ws?.readyState!=1)return 0;racing=c.id;let far=away;for(const p of P.values()){p.g=p.done=null;if(!(p.far<9000))far=true;}const at=now()+(far?45000:18000);say({j:play().aces.wire(c),at});return at;},
   // a race that I begin is offered to everybody near enough
   invite(c){if(!room||!P.size||ws?.readyState!=1)return 0;racing=c.id;for(const p of P.values())p.g=p.done=null;const at=now()+14000,{id,name:n,at:a,h,w,gates,L}=c;say({r:{id,name:n,at:a,h,w,gates,L},at});return at;},
   finished(c,t,h){last=[c.id,t];if(racing==c.id)say({d:[c.id,round(t*10)/10,h?1:0]});},board,quit(){last=null;racing=null;}};}
