@@ -183,7 +183,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
  // the height of the land (m above the sea) at a point of the map, 0…1, as finely as it is known
  function height(u,w,e0=0){if(!flying&&!on)return null;for(let z=13;z>3;z--){const s=2**z,x=u*s,y=w*s,n=K.get(z+'/'+floor(x)+'/'+floor(y));if(!n?.H)continue;const a=(x-n.x)*N,b=(y-n.y)*N,i=min(N-1,floor(a)),j=min(N-1,floor(b)),k=j*(N+1)+i,p=a-i,r=b-j,H=n.H;return H_g=lerp(lerp(H[k],H[k+1],p),lerp(H[k+N+1],H[k+N+2],p),r),H_g-e0;}return null;}
  function low(){if(!flying)return;flying=false;air.uFly.value=0;H_g=null;if(!on)drop();}
- return{under,height,low,get flying(){return flying;},get has(){return ready&&used.length>0&&used.filter(n=>n.f>.3).length>used.length*.6;},get on(){return on;},get mode(){return mode;},get built(){return built;},get d(){return exp(ld);},get v(){return v;},get live(){return live;},get K(){return K;},get used(){return used;},ps,pc,frame,pick,zoom,touchAt,sunv,
+ return{under,height,low,get flying(){return flying;},get has(){return ready&&used.length>0&&used.filter(n=>n.f>.3||n.m?.material.uniforms.uFa.value>0).length>used.length*.85;},get on(){return on;},get mode(){return mode;},get built(){return built;},get d(){return exp(ld);},get v(){return v;},get live(){return live;},get K(){return K;},get used(){return used;},ps,pc,frame,pick,zoom,touchAt,sunv,
   set(o){if('la'in o){la=o.la;lo=o.lo;}if(o.d){ld=log(o.d);from=ld;}spin=0;vx=vy=0;},look:()=>({la,lo,d:exp(ld),th,hd,gh}),
   // the opening: in orbit, over the visitor's part of the world
   open(){on=true;mode='free';built=false;end=goal=null;la=.62;lo=clamp(-new Date().getTimezoneOffset()/4*RAD,-PI,PI);ld=log(orbitD()*1.5);from='far';spin=.03;X.state('free');return begin();},

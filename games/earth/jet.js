@@ -1,14 +1,14 @@
 // The jet: a twin-engined fighter with the paint of the car, nose towards -z, wheels at y=0; its flames, its vapour and its roar.
 import * as THREE from 'three';
-import {join,loft,wing,bar} from './hull.js?v=34';
+import {join,loft,wing,bar} from './hull.js?v=35';
 const {PI,sin,cos,min,max,abs,exp}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 export const BOOM=340;
 
 const VS='varying vec2 q;varying vec3 vN,vV;void main(){q=uv;vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-p.xyz;gl_Position=projectionMatrix*p;}';
 // the flame: thin at its edge, blue-white at the nozzle, orange behind, with the bright knots that stand in the jet of an afterburner
-const flameMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uP:{value:0},uT:{value:0}},vertexShader:VS,fragmentShader:`varying vec2 q;varying vec3 vN,vV;uniform float uP,uT;
-void main(){float x=q.y,e=abs(dot(normalize(vN),normalize(vV))),k=pow(.5+.5*cos(x*31.),4.)*exp(-x*2.6);float a=smoothstep(.12,.9,e)*(1.-smoothstep(.15,1.,x))*(.86+.14*sin(uT*71.+x*23.));
- vec3 c=mix(vec3(.55,.72,1.6),vec3(1.7,.62,.2),smoothstep(0.,.55,x))*a*(.85+2.2*k);gl_FragColor=vec4(c*uP,0.);}`});
+const flameMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,side:THREE.DoubleSide,uniforms:{uP:{value:0},uT:{value:0}},vertexShader:VS,fragmentShader:`varying vec2 q;varying vec3 vN,vV;uniform float uP,uT;
+void main(){float x=q.y,e=abs(dot(normalize(vN),normalize(vV))),k=pow(max(0.,.5+.5*cos(x*31.)),4.)*exp(-x*2.6);float a=smoothstep(.12,.9,e)*(1.-smoothstep(.15,1.,x))*(.86+.14*sin(uT*71.+x*23.));
+ vec3 c=mix(vec3(.55,.72,1.6),vec3(1.7,.62,.2),smoothstep(0.,.55,x))*a*(.3+.9*k);gl_FragColor=vec4(c*uP,0.);}`});
 // the shell of vapour that stands around the jet for a moment on the way through the speed of sound
 const coneMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uP:{value:0},uL:{value:new THREE.Color(1,1,1)}},vertexShader:VS,fragmentShader:`varying vec2 q;varying vec3 vN,vV;uniform float uP;uniform vec3 uL;
 void main(){float e=1.-abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(uL,uP*smoothstep(0.,.35,q.y)*(1.-smoothstep(.55,1.,q.y))*(.25+.75*e*e));}`});
