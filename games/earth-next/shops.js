@@ -1,6 +1,6 @@
 // Shop windows: thirteen kinds of shops, each with a room, goods and a front of its own. The rooms are not modelled: the shader
 // follows the line of sight through the glass and works out what it meets, so they move properly as one drives past.
-import {Painter,finish} from './looks.js?v=31';
+import {Painter,finish} from './looks.js?v=32';
 // the order counts: worker.js sends the number of the kind in the red of the wall's colour, and a chance in the green
 export const SHOPS=['grocery','bakery','cafe','bar','clothes','books','pharmacy','hair','office','flowers','phones','butcher','laundry'];
 const ROOM=`

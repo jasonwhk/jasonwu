@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 const $=id=>document.getElementById(id),{PI,sin,cos,abs,min,max,hypot,atan2,floor,round,exp,random}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),wrap=a=>atan2(sin(a),cos(a)),el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e;};
-const local=/^(localhost|127\.)/.test(location.hostname),RELAY=local?new URLSearchParams(location.search).get('relay')||'':'';
+const local=/^(localhost|127\.)/.test(location.hostname),RELAY=local?new URLSearchParams(location.search).get('relay')||'':'wss://any-city-relay.wuhkjason.workers.dev';
 const ABC='BCDFGHJKLMNPQRSTVWXZ',MOST=8,LAG=260,COL=['#46e6ff','#ffb45e','#8dff7a','#ff7ab8','#c39bff','#fff06a','#ff8a5c','#9ad0ff'];
 const ok=(...v)=>v.every(Number.isFinite),word=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,n);
 export const codeOf=s=>{const c=String(s||'').toUpperCase().replace(/[^A-Z]/g,'');return c.length==5&&[...c].every(q=>ABC.includes(q))?c:'';};
