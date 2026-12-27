@@ -52,7 +52,7 @@ void main(){vC=position.xy;vF=vec4(0.);float w=aS.w;
  if(uSn>.5){float t=fract(w*37.),k=t<.04?.25:t<.66?1.:3.;vec3 b=uB*k,s=aS.xyz*b+uOff;s.y-=uT*b.y/600.*floor(w*(k>2.?6.:k<.5?90.:22.));
   // every flake sways in its own way, and gusts carry whole swarms along
   s.x+=sin(uT*(.7+w)+w*40.)*.3+sin(uT*.31+aS.z*6.28)*.5*k;s.z+=cos(uT*(.6+w*.8)+w*70.)*.3+cos(uT*.23+aS.x*6.28)*.5*k;
-  vec3 q=mod(s,b)-.5*b,v=mat3(viewMatrix)*q;float d=max(.01,-v.z),L=length(q),r=k<.5?.008+.008*fract(w*91.):k<2.?.02+.028*pow(fract(w*91.),2.):.07+.06*fract(w*91.);
+  vec3 q=mod(s,b)-.5*b,v=mat3(viewMatrix)*q;float d=max(.01,-v.z),L=length(q),r=k<.5?.008+.008*fract(w*91.):k<2.?.026+.03*pow(fract(w*91.),2.):.07+.06*fract(w*91.);
   // what comes very close goes out of focus, what is smaller than a dot of the picture grows faint instead
   float bl=.0035*max(0.,1.6/d-1.),R=r+bl,m_=d*uPx*.9,f=R<m_?pow(R/m_,1.3):1.;vF=vec4(clamp(bl/r,0.,1.),fract(w*17.),k>2.?1.:0.,0.);R=max(R,m_);
   float o=uT*(fract(w*53.)-.5)*3.+w*50.,c=cos(o),n=sin(o);vec2 p=mat2(c,n,-n,c)*(position.xy*vec2(1.,.72+.28*sin(uT*2.*fract(w*7.)+w*9.)));vec3 a=mat3(viewMatrix)*uAx;
