@@ -1,7 +1,7 @@
 // The land beyond the streets: bare rock on whatever is steep, snow above the snow line, waves on the water, and forests of simple trees
 // that stand wherever the map says "wood". The same shading is used for the squares with streets and for the painted land around them.
 import * as THREE from 'three';
-import {scanned,relief} from './scans.js?v=32';
+import {scanned,relief} from './scans.js?v=33';
 const {floor,min,max,hypot,ceil,abs,sqrt}=Math,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>min(b,max(a,v));
 const mid=()=>{const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,4,4);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 
@@ -32,12 +32,19 @@ float snowAt(vec3 p,vec3 n,float k){return smoothstep(-230.,260.,p.y-uLine.y+k*4
 vec3 alp(vec3 c,vec3 p,float k){float t=smoothstep(uLine.x-300.,uLine.x+500.,p.y+k*220.);return mix(c,vec3(.115,.108,.05)*(1.+k*.6),t*.75);}`;
 // lean the surface by a relief given in world directions
 export const BEND=(v,k)=>`normal=normalize(normal+(viewMatrix*vec4(${v},0.)).xyz*(${k}));`;
-// waves: three layers of the same relief at different sizes and speeds, fading with distance so that far water stays calm
+// waves: five layers of the same relief at different sizes and speeds, from the swell to the ripples at one's feet;
+// each fades out where it gets smaller than the picture can show
 export const WAVES=`uniform sampler2D tW;uniform vec2 uWo;
-vec3 waves(vec2 p,float d,vec2 X,vec2 Y){mat2 R1=mat2(.8,.6,-.6,.8),R2=mat2(.28,-.96,.96,.28);vec2 a=(textureGrad(tW,p/83.+uWo,X/83.,Y/83.).xy-.502)*1.1,b=(textureGrad(tW,R1*p/391.-uWo*.37,R1*X/391.,R1*Y/391.).xy-.502)*1.4,c=(textureGrad(tW,R2*p/23.+uWo*2.3,R2*X/23.,R2*Y/23.).xy-.502);float f=1./(1.+d*.0011);vec2 s=(a*f+b*(.35+.65*f)+c*exp(-d*.006))*.17;return vec3(s.x,0.,s.y);}`;
-// open water for the squares with streets
+vec3 waves(vec2 p,float d,vec2 X,vec2 Y){mat2 R1=mat2(.8,.6,-.6,.8),R2=mat2(.28,-.96,.96,.28),R3=mat2(-.52,.85,-.85,-.52);
+#define LAYER(q,l,o) (textureGrad(tW,(q)*p/l+uWo*o,(q)*X/l,(q)*Y/l).xy-.502)
+ vec2 a=(textureGrad(tW,p/83.+uWo,X/83.,Y/83.).xy-.502)*.55,b=LAYER(R1,391.,-.37)*.5,c=LAYER(R2,23.,2.3)*.75,e=LAYER(R3,7.7,5.1)*.8,g=LAYER(R1,2.6,-9.)*.6;
+ // calmer and rougher patches, as gusts leave them
+ float w=.55+.9*smoothstep(.40,.62,textureGrad(tW,p/640.+uWo*.1,X/640.,Y/640.).x);float f=1./(1.+d*.0011);
+ vec2 s=(a*f+b*(.35+.65*f)+(c*exp(-d*.004)+e*exp(-d*.010)+g*exp(-d*.035))*w)*.2;return vec3(s.x,0.,s.y);}`;
+// open water for the squares with streets. It writes no alpha: by that the last pass knows where the banks are to be mirrored
 export function water(m,tW){const uWo={value:tW.offset};m.normalMap=null;m.onBeforeCompile=s=>{s.uniforms.tW={value:tW};s.uniforms.uWo=uWo;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=(modelMatrix*vec4(position,1.)).xz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vQ;'+WAVES).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+BEND('waves(vQ,length(vViewPosition),dFdx(vQ),dFdy(vQ))','1.'));};m.customProgramCacheKey=()=>'waves';return m;}
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vQ;'+WAVES).replace('#include <roughnessmap_fragment>','float wd=length(vViewPosition),roughnessFactor=mix(.07,.34,1.-exp(-wd*.006));').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+BEND('waves(vQ,wd,dFdx(vQ),dFdy(vQ))','1.'))
+   .replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a=0.;');};m.customProgramCacheKey=()=>'waves';return m;}
 
 // ---------- forests
 // one simple tree of 25 triangles that is either a fir or a round crown: the vertices know both shapes

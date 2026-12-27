@@ -1,8 +1,8 @@
 // The garage: which car the player drives, its colour and how it handles.
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {buildMoto} from './moto.js?v=32';
-import {RIM,TRACK} from './cars.js?v=32';
+import {buildMoto} from './moto.js?v=33';
+import {RIM,TRACK} from './cars.js?v=33';
 // top speed m/s, pull, grip; wheels: half track, front and rear axle, radius; plate: x, height, distance behind the middle; eye: height and distance ahead for the driver's view
 export const CARS=[
  {id:'loreley',name:'Loreley',kind:'Sports coupé',text:'The one you started with. Quick, low and friendly.',top:62,acc:13.5,grip:9,m:'car',wheel:'wheelb',tx:TRACK.coupe,zf:1.36,zr:1.33,r:0.345,plate:[0,.545,2.325],eye:[1.38,.2],len:4.6,cd:0,ch:0,roll:1,c:'#d8124f'},
