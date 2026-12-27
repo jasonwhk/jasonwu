@@ -3,8 +3,8 @@
 // scene) and are then laid over the picture, taking care of edges.
 import * as THREE from 'three';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import {Shade,SHADE} from './light.js?v=35';
-import {WAVES} from './land.js?v=35';
+import {Shade,SHADE} from './light.js?v=36';
+import {WAVES} from './land.js?v=36';
 const {min,max,exp,hypot}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const DEPTH='uniform highp sampler2D tDepth;uniform vec2 uNF;float dist(vec2 u){float z=texture2D(tDepth,u).r;return uNF.x*uNF.y/(uNF.y-z*(uNF.y-uNF.x));}';
@@ -46,7 +46,7 @@ vec3 banks(vec3 c,vec2 q){float z=dist(q);vec3 P=vec3((q*2.-1.)*uK*z,-z),W=uCW*P
   if(-A.z>y&&y<uNF.y*.9){float a=o,b=t;for(int k=0;k<5;k++){float m=(a+b)*.5;A=P+r*m;e=A.xy/(-A.z*uK)*.5+.5;if(-A.z>dist(e))b=m;else a=m;}A=P+r*b;e=A.xy/(-A.z*uK)*.5+.5;y=dist(e);
    if(-A.z-y>max(2.5,(b-o)*.6+y*.03))continue;vec4 h=texture2D(tDiffuse,e);vec2 g=smoothstep(vec2(0.),vec2(.07),e)*smoothstep(vec2(0.),vec2(.07),1.-e);return mix(c,min(h.rgb,vec3(6.)),F*g.x*smoothstep(0.,.04,1.-e.y)*step(.5,h.a));}}
  return c;}
-void main(){vec4 c=texture2D(tDiffuse,u);if(c.a<.5){if(uMir>.01)c.rgb=banks(c.rgb,u);}else if(uShade>.01){float z=dist(u);if(z<420.)c.rgb=shaded(c.rgb,u,z);}if(uOn>.004){float z=dist(u);vec2 p=u*uLow,i=floor(p);vec4 s=vec4(0.);float w=0.;for(int k=0;k<9;k++){vec2 q=i+vec2(float(k%3)-.5,float(k/3)-.5),d=abs(q-p);float g=max(0.,1.5-d.x)*max(0.,1.5-d.y);q/=uLow;float y=dist(q);g*=1./(.02+abs(y-z)/max(min(y,z),1.));s+=texture2D(tCloud,q)*g;w+=g;}s/=max(w,1e-5);c.rgb=c.rgb*(1.-s.a)+s.rgb;}gl_FragColor=vec4(c.rgb,1.);}`}));}
+void main(){vec4 c=texture2D(tDiffuse,u);if(c.a<.5){if(uMir>.01)c.rgb=banks(c.rgb,u);}else if(uShade>.01){float z=dist(u);if(z<420.)c.rgb=shaded(c.rgb,u,z);}if(uOn>.004){float z=dist(u);vec2 p=u*uLow,i=floor(p);vec4 s=vec4(0.);float w=0.;for(int k=0;k<9;k++){vec2 q=i+vec2(float(k%3)-.5,float(k/3)-.5),d=abs(q-p);float g=max(0.,1.5-d.x)*max(0.,1.5-d.y);q/=uLow;float y=dist(q);g*=1./(.02+abs(y-z)/max(min(y,z),1.));s+=texture2D(tCloud,q)*g;w+=g;}s/=max(w,1e-5);c.rgb=c.rgb*(1.-s.a)+s.rgb;}uvec3 nf=floatBitsToUint(c.rgb)&0x7f800000u;/* a broken pixel stops here, before the glow can spread it */if(any(equal(nf,uvec3(0x7f800000u))))c.rgb=vec3(0.);gl_FragColor=vec4(min(c.rgb,vec3(6e4)),1.);}`}));}
  setSize(w,h){const a=max(2,Math.round(w/this.div)),b=max(2,Math.round(h/this.div));this.rt.setSize(a,b);this.rt2.setSize(a,b);this.soft.material.uniforms.uLow.value.set(a,b);this.lay.material.uniforms.uLow.value.set(a,b);this.shade.setSize(w,h);this.lay.material.uniforms.uLow2.value.set(this.shade.rt.width,this.shade.rt.height);}
  // everything that the shaders need for this picture; cover 0…1, ground = height of the land below, on = should there be clouds
  update(dt,{cam,S,sun,LD,sky,fog,cover,wind,ground,on,film,keep,still,shade,thin=0}){const U=this.U;this.shade.on=this.lay.material.uniforms.uShade.value=shade;this.shade.wait+=dt;this.cam=cam;if(this.last){const x=S.x-this.last.x,z=S.z-this.last.z;if(hypot(x,z)>1500){this.off.x-=x;this.off.z-=z;this.first=true;}}(this.last??=new THREE.Vector3()).copy(S);

@@ -1,17 +1,18 @@
 // The jet: a twin-engined fighter with the paint of the car, nose towards -z, wheels at y=0; its flames, its vapour and its roar.
 import * as THREE from 'three';
-import {join,loft,wing,bar} from './hull.js?v=35';
+import {join,loft,wing,bar} from './hull.js?v=36';
 const {PI,sin,cos,min,max,abs,exp}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 export const BOOM=340;
 
 const VS='varying vec2 q;varying vec3 vN,vV;void main(){q=uv;vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-p.xyz;gl_Position=projectionMatrix*p;}';
 // the flame: thin at its edge, blue-white at the nozzle, orange behind, with the bright knots that stand in the jet of an afterburner
 const flameMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,side:THREE.DoubleSide,uniforms:{uP:{value:0},uT:{value:0}},vertexShader:VS,fragmentShader:`varying vec2 q;varying vec3 vN,vV;uniform float uP,uT;
-void main(){float x=q.y,e=abs(dot(normalize(vN),normalize(vV))),k=pow(max(0.,.5+.5*cos(x*31.)),4.)*exp(-x*2.6);float a=smoothstep(.12,.9,e)*(1.-smoothstep(.15,1.,x))*(.86+.14*sin(uT*71.+x*23.));
+void main(){float x=clamp(q.y,0.,1.),e=abs(dot(vN,vV))/max(length(vN)*length(vV),1e-4),k=.5+.5*cos(x*31.);k*=k;k*=k*exp(-x*2.6);// no pow: Apple's chips make a broken pixel of pow(0.,4.), and the glow spreads it into a black box
+ float a=smoothstep(.12,.9,e)*(1.-smoothstep(.15,1.,x))*(.86+.14*sin(uT*71.+x*23.));
  vec3 c=mix(vec3(.55,.72,1.6),vec3(1.7,.62,.2),smoothstep(0.,.55,x))*a*(.3+.9*k);gl_FragColor=vec4(c*uP,0.);}`});
 // the shell of vapour that stands around the jet for a moment on the way through the speed of sound
 const coneMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uP:{value:0},uL:{value:new THREE.Color(1,1,1)}},vertexShader:VS,fragmentShader:`varying vec2 q;varying vec3 vN,vV;uniform float uP;uniform vec3 uL;
-void main(){float e=1.-abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(uL,uP*smoothstep(0.,.35,q.y)*(1.-smoothstep(.55,1.,q.y))*(.25+.75*e*e));}`});
+void main(){float e=1.-abs(dot(vN,vV))/max(length(vN)*length(vV),1e-4);gl_FragColor=vec4(uL,uP*smoothstep(0.,.35,q.y)*(1.-smoothstep(.55,1.,q.y))*(.25+.75*e*e));}`});
 
 export function buildJet(paint,glow){const g=new THREE.Group(),M=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.5,...o}),add=(m,...G)=>join(g,m,G),both=f=>[-1,1].map(f);
  const dark=M('#1b1c21',{roughness:.6}),grey=M('#8d939b',{metalness:.35,roughness:.42}),steel=M('#6d655d',{metalness:.9,roughness:.36,side:THREE.DoubleSide}),glass=M('#1a1a16',{metalness:.85,roughness:.07,envMapIntensity:1.9}),black=M('#08080a',{roughness:.95});
