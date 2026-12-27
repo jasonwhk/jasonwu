@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=41';
-import {choose} from './style.js?v=41';
-import {MARKS,turn} from './marks.js?v=41';
+import {plan,pick,nameOf} from './plan.js?v=42';
+import {choose} from './style.js?v=42';
+import {MARKS,turn} from './marks.js?v=42';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -39,6 +39,12 @@ const PAL=new Map(),shades=L=>{const k=L.join();if(!PAL.has(k))PAL.set(k,L.map(c
 class Geo{constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];this.t=[];}
  quad(a,b,c,d,n,u,col){const k=this.p.length/3;this.p.push(...a,...b,...c,...d);for(let i=0;i<4;i++){this.n.push(n[0],n[1],n[2]);this.c.push(col[0],col[1],col[2]);}this.u.push(...u);this.i.push(k,k+1,k+2,k,k+2,k+3);}
  out(m,cell){const q=this.p.length/3;return{m,cell,p:new Float32Array(this.p),n:Int8Array.from(this.n,v=>round(max(-1,min(1,v))*127)),u:new Float32Array(this.u),c:this.c.length?Uint8Array.from(this.c,v=>min(255,round(v*170))):null,t:this.t.length?new Float32Array(this.t):null,i:q>65535?new Uint32Array(this.i):new Uint16Array(this.i)};}}
+
+// sort the corners of the walls and roofs into 4 x 4 blocks per part and note how far each block reaches: sight.js leaves out what cannot be seen
+function blocks(parts,TS){const R=new Float32Array(256*6),cs=TS/16;for(let i=0;i<256;i++)R.set([1e9,1e9,1e9,-1e9,-1e9,-1e9],i*6);
+ for(const q of parts){if(/^(r\d|b0|water)$/.test(q.m))continue;const I=q.i,P=q.p,n=I.length/3,K=new Uint8Array(n),s=new Uint32Array(17),cx=q.cell%4*4,cz=floor(q.cell/4)*4;
+  for(let i=0;i<n;i++){const a=I[i*3]*3,k=min(3,max(0,floor(P[a]/cs)-cx))+min(3,max(0,floor(P[a+2]/cs)-cz))*4,o=(q.cell*16+k)*6;K[i]=k;s[k+1]+=3;for(let j=0;j<3;j++){const v=I[i*3+j]*3;for(let d=0;d<3;d++){const w=P[v+d];if(w<R[o+d])R[o+d]=w;if(w>R[o+d+3])R[o+d+3]=w;}}}
+  for(let i=0;i<16;i++)s[i+1]+=s[i];const at=s.slice(),J=new I.constructor(I.length);for(let i=0;i<n;i++){const o=at[K[i]];J[o]=I[i*3];J[o+1]=I[i*3+1];J[o+2]=I[i*3+2];at[K[i]]+=3;}q.i=J;q.s=s;}return R;}
 
 const cut=(a,b)=>{let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1];for(const[p,q]of[[-dx,a[0]],[dx,1-a[0]],[-dy,a[1]],[dy,1-a[1]]]){if(p==0){if(q<0)return null;}else{const r=q/p;if(p<0)t0=max(t0,r);else t1=min(t1,r);}}return t0<t1?[t0,t1]:null;};
 function streets(F,TS){const roads=[],deep=[],LN=[];for(const f of F('transportation_name'))if(f.t==2&&(f.p.name||f.p.ref)&&f.p.class!='path')for(const g of f.g)LN.push([g,f.p['name:latin']||f.p['name:en']||f.p.name||f.p.ref]);
@@ -211,6 +217,8 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  const next=(b,x,z)=>{const u=x/TS,v=z/TS;let o=null;for(const q of BG.get(floor(x/40)*4096+floor(z/40))||[])if(q!=b&&q.m<=b.m+.1&&u>=q.bb[0]&&u<=q.bb[1]&&v>=q.bb[2]&&v<=q.bb[3]&&(!o||q.h>o.h)&&PIP(q.P,u,v))o=q;return o;};
  for(const b of B){for(const R_ of b.P)for(let i=0;i<R_.length;i++){const k=ek(R_[i],R_[(i+1)%R_.length]);let q=EK.get(k);if(!q)EK.set(k,q=[]);q.push(b);}}
  for(const l of LM)for(const[x,z,w,d]of l.m.solid){const C=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>turn(l.m,x+i*w/2,z+j*d/2)),g=H(l.x,l.z);for(let i=0;i<4;i++){const a=C[i],e=C[(i+1)%4],L=hypot(e[0]-a[0],e[1]-a[1]);const Q=t=>[l.x+lerp(a[0],e[0],t),l.z+lerp(a[1],e[1],t)];for(const[t0,t1,open]of gates(...Q(0),...Q(1))||WHOLE)if(!open)WL.push([...Q(t0),...Q(t1),(e[1]-a[1])/L,-(e[0]-a[0])/L,g-2,g+9]);}}
+ // these keep cars out of landmarks but are not drawn: nothing hides behind them
+ const posts=WL.length;
  // houses of worship, and the steep roofs of cities like Paris: a ring drawn in from the street side, straight up along the neighbours
  const at_=(x,z)=>{const u=x/TS,v=z/TS;return holy.find(q=>u>=q[1]&&u<=q[2]&&v>=q[3]&&v<=q[4]&&PIP([q[0]],u,v));},parted=new Set();for(const b of B){b.ch=at_(b.cx,b.cz);if(b.ch&&b.m)parted.add(b.ch);}
  const inset=(R_,D)=>{const n=R_.length,o=[],p=R_.map(q=>[q[0]*TS,q[1]*TS]),N_=p.map((a,i)=>{const e=p[(i+1)%n],l=hypot(e[0]-a[0],e[1]-a[1])||1;return[-(e[1]-a[1])/l,(e[0]-a[0])/l,l];});for(let i=0;i<n;i++){const j=(i+n-1)%n,a=N_[j],b=N_[i],d=a[0]*b[1]-a[1]*b[0],u=D[j],v=D[i];let x,z;if(abs(d)<.12){const w=max(u,v);x=b[0]*w;z=b[1]*w;}else{x=(u*b[1]-v*a[1])/d;z=(v*a[0]-u*b[0])/d;}if(hypot(x,z)>6.5)return null;o.push([p[i][0]+x,p[i][1]+z]);}for(let i=0;i<n;i++){const a=o[i],e=o[(i+1)%n];if((e[0]-a[0])*N_[i][1]-(e[1]-a[1])*N_[i][0]<(N_[i][2]>1?.15:-.05))return null;}return o;};
@@ -306,9 +314,9 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  const MR=512,mc=new OffscreenCanvas(MR,MR),m=mc.getContext('2d');m.fillStyle='#4a2f55';m.fillRect(0,0,MR,MR);m.fillStyle='#5f8a5a';for(const k of['park','landcover'])for(const f of F(k))if(f.t==3)for(const P of polys(f)){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#3f7fb4';for(const P of WP){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#6d4a78';for(const b of B){path(m,b.P,MR);m.fill('evenodd');}m.lineCap=m.lineJoin='round';for(const[c,e]of[['#2a1532',1.6],['',0]])for(const r of roads){if(e&&!r.r)continue;m.strokeStyle=c||(r.r?'#fff1e4':'#a58aa6');m.lineWidth=max(r.r?1.6:.8,r.w*(r.r?.9:.6)/TS*MR)+e;m.beginPath();r.g.forEach((p,i)=>m[i?'lineTo':'moveTo'](p[0]*MR,p[1]*MR));m.stroke();}
  // ---------- ground
  const gp=new Float32Array((N+1)**2*3),gn=new Int8Array((N+1)**2*3),st=TS/N;for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,c=(j+MG)*PW+i+MG,y=HG[k];gp.set([i*st,y,j*st],k*3);const X_=(A0[c-1]-A0[c+1])/(2*st),Z_=(A0[c-PW]-A0[c+PW])/(2*st),l=hypot(X_,1,Z_);gn.set([round(X_/l*127),round(127/l),round(Z_/l*127)],k*3);}
- const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
- const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,fronts:flat(FA,17),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
- const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
+ const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),sub=blocks(parts,TS),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
+ const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,17),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
+ const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.sub.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i','s'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
 self.onmessage=async e=>{const d=e.data;if(d.cfg){CFG=d.cfg;dem.clear();return;}if(d.probe){try{const a=await demTile(floor(d.probe[0]),floor(d.probe[1]));postMessage({probe:a[floor(d.probe[1]%1*256)*256+floor(d.probe[0]%1*256)]});}catch(x){postMessage({probe:null});}return;}
  if(d.long){try{const r=await long(d);postMessage({long:d.long,r},r?.img?[r.img]:r?.x?.buffer?[r.c.buffer,r.x.buffer,r.h.buffer]:[]);}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
  if(d.net){try{const g=await net(d.X,d.Y);postMessage({net:d.net,g},[g.n.buffer,g.e.buffer]);}catch(x){postMessage({net:d.net,err:String(x)});}return;}

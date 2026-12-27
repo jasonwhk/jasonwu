@@ -1,7 +1,7 @@
 // Materials and set dressing: façades with relief, shop interiors, leaf-card trees, baked car paint, the final film pass.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {overWall} from './scans.js?v=41';
+import {overWall} from './scans.js?v=42';
 const {PI,sin,cos,min,max,floor,hypot,sqrt}=Math;
 let sd=4711;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R(),pick=a=>a[floor(R()*a.length)];
 const canvas=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -67,7 +67,7 @@ export function groundFloor(){const W=1024,H=256,P=Painter(W,H),{c}=P;c.fillStyl
   else{P.box(x+62,44,132,158,'#f4ecdf',186);P.box(x+54,196,148,11,'#fbf4ea',232);P.shade(x+58,207,140,12,.4);P.box(x+118,34,20,30,'#fff8ee',220);P.glass(x+78,58,100,136,lit,true,(a,b,w,l)=>{P.bar(a,b,5,l);P.bar(a+w-5,b,5,l);P.bar(a+w/2-4,b,8,l);P.bar(a,b+l*.3,w,6);P.bar(a,b,w,5);P.bar(a,b+l-6,w,6);});P.box(x+94,232,68,18,'#26232a',70);for(let k=0;k<6;k++)P.box(x+98+k*11,232,3,18,'#6d6870',110);}}
  return finish(P,2.4,{emissiveIntensity:.7});}
 
-export{shopFront}from './shops.js?v=41';
+export{shopFront}from './shops.js?v=42';
 
 // ---------- trees made of leaf cards
 export function leafCrown(blossom,n=74,big=1){const g=[],up=new THREE.Vector3(),q=new THREE.Quaternion(),m=new THREE.Matrix4(),lobes=[[0,6.7,0,2.3],[1.6,5.7,.5,1.7],[-1.5,5.8,.9,1.7],[.1,5.5,-1.6,1.7],[.3,8.2,-.2,1.5]];
@@ -84,8 +84,7 @@ export const carLights={value:1};
 export function carMaterial(off){const lamp=off?{value:.0}:carLights;const m=new THREE.MeshStandardMaterial({vertexColors:true,envMapIntensity:1.5});m.onBeforeCompile=s=>{s.uniforms.uL=lamp;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aM;attribute vec3 aPaint;varying vec4 vM;').replace('#include <color_vertex>','vColor=mix(color,aPaint,aM.w);vM=aM;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vM;uniform float uL;').replace('#include <roughnessmap_fragment>','float roughnessFactor=vM.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vM.y;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vColor*vM.z*uL;diffuseColor.rgb*=mix(1.,.45,step(.5,vM.z));');};return m;}
 // every group of cars shares the one model and has only its paint to itself
-export const carFree=g=>{g.setIndex(null);for(const k of Object.keys(g.attributes))if(k!='aPaint')g.deleteAttribute(k);g.dispose();};
-export function carMesh(geo,mat,n,paint){if(!geo.boundingSphere)geo.computeBoundingSphere();const g=new THREE.BufferGeometry();g.setIndex(geo.index);for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);g.boundingSphere=geo.boundingSphere.clone();g.setAttribute('aPaint',new THREE.InstancedBufferAttribute(paint,3));const m=new THREE.InstancedMesh(g,mat,n);m.castShadow=true;m.receiveShadow=false;return m;}
+export function carMesh(geo,mat,n,paint,step=0){if(!geo.boundingSphere)geo.computeBoundingSphere();const g=new THREE.BufferGeometry();g.setIndex(geo.index);for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);g.boundingSphere=geo.boundingSphere.clone();g.setAttribute('aPaint',new THREE.InstancedBufferAttribute(paint,3));g.setDrawRange(...geo.userData.steps[step]);const m=new THREE.InstancedMesh(g,mat,n);m.castShadow=false;m.receiveShadow=false;return m;}
 
 // ---------- small textures
 export function railing(){const c=canvas(256,128),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,9);g.fillRect(0,112,256,8);for(let i=0;i<16;i++)g.fillRect(i*16+5,0,5,128);for(let i=0;i<8;i++){g.lineWidth=4;g.strokeStyle='#fff';g.beginPath();g.arc(i*32+16,60,11,0,7);g.stroke();}const t=asTex(c);return new THREE.MeshStandardMaterial({map:t,alphaTest:.4,color:0x1c1b20,roughness:.4,metalness:.7,side:THREE.DoubleSide});}
