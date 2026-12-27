@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=32';
-import {choose} from './style.js?v=32';
-import {MARKS,turn} from './marks.js?v=32';
+import {plan,pick,nameOf} from './plan.js?v=34';
+import {choose} from './style.js?v=34';
+import {MARKS,turn} from './marks.js?v=34';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -260,7 +260,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
    const eav=eave+up+(flatTop?lipH:0);
    if(!ch&&!small&&!b.m&&from<=yb&&l>2.4&&b.h>5.2){const shop=b.h>6&&shopNear((ax+ex)/2,(az+ez)/2),rd=(shop||b.h>ST.ground)&&roadNear((ax+ex)/2+nx*3,(az+ez)/2+nz*3,11);if(rd){const gy=max(H(ax,az),H(ex,ez)),n=max(1,round(l/4.2))/4;if(shop&&ST.sign&&l>3.4&&low-gy>8.6&&TOP.length<5000){const q=hash(id,i+20);if(q<ST.sign)TOP.push([ax+(ex-ax)*.5,az+(ez-az)*.5,nx,nz,gy+4.1,min(4.6,low-gy-4.4),floor(q*97%8)]);}if(shop){FRONT.push([ax,az,ex,ez,nx,nz,gy,l]);awn(ax,az,ex,ez,nx,nz,gy,l,hash(id,i+40));}gk=shop?2:1;gyy=gy;shop?windows(ax,az,ex,ez,nx,nz,l,gy,G,uo,id+i*3.7+rn):wall('H',gy,gy+G,uo,uo+n,0,1,kd=='Q'?[.55,.54,.52]:col);if(gy>yb+.05)wall('stone',yb,gy,0,l/4,0,.3);ys=gy+G;}}
    if(open&&!small&&!b.m&&!gate&&!pier&&kd!='Q'&&eave-ys>2.4&&(!ch)){const by=ys>yb+1?ys-G:base;FA.push([ax,az,ex,ez,by+G,ys,eave+up,KN.indexOf(kd),uo,vo,round(u*4),gk,gyy,rn,...col]);}
-   if(eav-ys>.1){if(ch)wall(W,ys,eave,0,l/4,ys/4,eave/4);else{const by=from>yb?base:ys>yb+1?ys-G:base;wall(W,ys,eav,small?0:uo,(small?0:uo)+u,small?.01:vo+(ys-by-G)/12.8,small?.03:vo+(eav-by-G)/12.8);}}
+   if(eav-ys>.1){if(ch){const n=max(1,round(l/4.6)),h=eave-ys;if(!pier&&!b.m&&l>3&&h>4.5)wall(W,ys,eave,40,40+n,40,40+max(1,round(h/15)));else wall(W,ys,eave,0,l/4,ys/4,eave/4);}else{const by=from>yb?base:ys>yb+1?ys-G:base;wall(W,ys,eav,small?0:uo,(small?0:uo)+u,small?.01:vo+(ys-by-G)/12.8,small?.03:vo+(eav-by-G)/12.8);}}
    if(up)block('stone',(ax+ex)/2-nx*4.26,(az+ez)/2-nz*4.26,(ex-ax)/l,(ez-az)/l,l/2,4.24,yt-.1,yt+up,col.map(v=>v*.7)),block('stone',(ax+ex)/2-nx*4.26,(az+ez)/2-nz*4.26,(ex-ax)/l,(ez-az)/l,l/2+.05,4.27,yt+up-.3,yt+up+.03,[.24,.23,.23]);
    // the edge of the roof: a ledge that sticks out, or a gutter under the tiles
    if(flatTop&&!ch&&l>(CFG.touch?3.4:2.2)){const lite=CFG.touch||l<5,o=kd=='D'||kd=='Q'||kd=='J'||kd=='T'?.1:kd=='K'?.06:lerp(.3,.55,rn),h=o>.2?.42:.16,y=eav,C=/[CGN]/.test(kd)?[.6,.55,.47]:col.map(v=>lerp(v,.85,.45)),g=geo('stone',ax,az),q=(t,o)=>[lerp(ax,ex,t)+nx*o,lerp(az,ez,t)+nz*o],k=(p,y)=>[p[0],y,p[1]],A=q(0,o),E=q(1,o),a=q(0,-.28),e=q(1,-.28),A0=q(0,0),E0=q(1,0),U=[0,0,l/4,0,l/4,.12,0,.12];

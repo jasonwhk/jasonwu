@@ -60,3 +60,19 @@ Motorcycle (v31): `moto.js` builds the Nachtigall and its rider from code. It le
 Challenges (v31): `play.js`, opened with "Play" or the L key. Parcel run: five deliveries, each with a clock worked out from the length of its route. Time attack: a round of seven gates through the streets around the player, with the ghost of the best run; the course is kept, so times can be compared. Land it: three landings by hand on a target, points for close, soft and level. Best results stay on the device. Rounds that self-drive helped with do not count as a best.
 
 Playing with friends (v31): `friends.js`. A room has a code of five letters and holds eight players; the link with `?room=CODE` lands a friend in the same city, next to the others. Everybody sees the others' cars, bikes, planes and walkers, and a time attack can be raced together. Phones reach each other through the small relay in `../any-city-relay`, which passes messages on and keeps nothing. Sent are the name one typed, the vehicle and the place in the game, never the real place of the player. `RELAY` in `friends.js` holds its address; without one this part stays hidden. On localhost `?relay=ws://localhost:8787` sets it for tests.
+
+People (v33): `people.js` with the files in `people/`. Eight people were made once, offline, with `tools/people`: bodies, clothes, hair and skins from [MakeHuman](http://www.makehumancommunity.org/) (assets CC0), posed, the cloth let fall in Blender, then baked to a small shape and one picture. The walk bends hips, knees, shoulders and elbows in the vertex shader; far away a lighter shape stands in. Who is about depends on region and season (`cast()`).
+
+Cars (v33): `cars.js` with `cars/`, made by `tools/cars`: bodies drawn from a few outlines per kind, seams, lamps, windows and handles painted by formula. Traffic, parked cars and five cars of the garage share them; the older bodies stay for the view from the driver's seat. Paint is a mask, so every colour works. A soft dark slab under each car stands in for the shade that a shadow map is too coarse for.
+
+Street furniture (v33): `props.js` with `props/`: lamps, benches, café tables, hydrants, junction boxes, boards, bins and electricity poles from Poly Haven (CC0: street_lamp_01, modular_street_seating, outdoor_table_chair_set_01, fire_hydrant, utility_box_01, utility_box_02, standing_chalkboard_01, metal_trash_can, modular_electricity_poles), made lighter by `tools/props`; bicycles, racks, bollards and signs are our own. `WAY` says what is usual where.
+
+Water (v33): five layers of waves in `land.js`. The water writes no alpha, and by that the last pass in `clouds.js` (`banks()`) finds it and mirrors what the picture already shows of the banks, bridges and lights.
+
+Landmarks (v33): `marble.js` works out what walls are made of from the place on the wall, without pictures: courses of stone, pointed windows with tracery, marble, concrete, riveted iron, panes, steel, tiles. `MADE` in `marks.js` names the material of each landmark; `masonry()` does the same for quays, chimneys and ordinary churches.
+
+## v34: the jet
+
+`jet.js` builds a twin-engined jet in the paint of the car, with its flames, the shell of vapour at the speed of sound and its sound (`createRoar`). `hull.js` holds the parts that both aircraft share. `CRAFT` in `plane.js` has the numbers of each: the jet cruises at 270 m/s, reaches 480 m/s near the ground and 950 m/s high up with the afterburner, and climbs to 20,000 m. The button Jet / Propeller in the bar (key J) changes the aircraft in the air; the choice is kept in `city-craft`. Pressing Land from high up lets the jet come down by itself first.
+
+From about 1,000 m the globe of `space.js` is drawn behind the city by the game's own camera (`under`), and from 6,500 m alone; the painted squares fade at their rim (`EDGE`). `space.height` gives the height of the land where no square is loaded. `below` and `flightFrame` in `world.js` hold it together.
