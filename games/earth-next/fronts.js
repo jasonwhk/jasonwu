@@ -2,7 +2,7 @@
 // The worker only sends one short row of numbers per front (see FRONT_N); the boxes are made here when a front comes near, sit exactly on
 // the painted windows, and are thrown away again when it is far. Everything is one box shape, drawn many times.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=43';
+import {snowy} from './sky.js?v=44';
 const {floor,min,max,hypot,ceil,round}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 // a front: ax az ex ez · height of the first floor line, bottom and top of the painted wall · kind · first column and row of the painting · bays ·
 // ground floor (0 none, 1 homes, 2 shops), its height above the sea · chance · red green blue

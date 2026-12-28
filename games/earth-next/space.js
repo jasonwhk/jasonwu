@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 const {PI,sin,cos,tan,asin,atan2,atan,sinh,sqrt,hypot,min,max,abs,exp,log,floor,round}=Math,RAD=PI/180,R=6378137,CIRC=2*PI*R;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);},ls=(a,b,d)=>ss(log(a),log(b),log(d));
-const V3=THREE.Vector3,N=32,PUFF=[2600,7600],HOLD=9500,NEARW=11000,SHOW=4800;
+const V3=THREE.Vector3,N=32,PUFF=[2600,7600],HOLD=9500,WAIT=5300,NEARW=11000,SHOW=4800;
 // axes at a point: east, up, south (the same as x, y, z in the city)
 const upOf=(la,lo,o=new V3())=>o.set(cos(la)*cos(lo),sin(la),-cos(la)*sin(lo));
 const latY=v=>atan(sinh(PI*(1-2*v)));
@@ -126,8 +126,9 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
   if(mode=='free'){lo=wrap(lo+(spin+vx)*dt*(spin&&!vx?1:1));la=clamp(la+vy*dt,-1.35,1.35);const k=exp(-3.2*dt);vx*=k;vy*=k;if(from!=null){ld+=((from=='far'?log(orbitD()):from)-ld)*(1-exp(-6*dt));}v=0;hd*=exp(-2*dt);}
   else{// where to: the way over the globe, and how high one has to be for it
    if(goal){if(built){const g=X.here();goal.la=g.la;goal.lo=g.lo;goal.gh=g.gh;}
-    const A=upOf(la,lo,q),B=upOf(goal.la,goal.lo,q2),an=Math.acos(clamp(A.dot(B),-1,1)),need=an*R*(an>.02?1.05:2.2),low=built?end.d:HOLD,to=max(low,need>40?min(1.6e7,need):0),wantV=clamp(log(to/d)*1.5,-goal.fast,goal.fast);
-    v+=clamp(wantV-v,-3.4*dt,3.4*dt);if(mode=='dive'&&d<2.5e4&&!built)v=max(v,-max(0,log(d/HOLD))*1.3);
+    const A=upOf(la,lo,q),B=upOf(goal.la,goal.lo,q2),an=Math.acos(clamp(A.dot(B),-1,1)),need=an*R*(an>.02?1.05:2.2),open_=built&&X.set(),low=open_?end.d:WAIT,to=max(low,need>40?min(1.6e7,need):0),wantV=clamp(log(to/d)*1.5,-goal.fast,goal.fast);
+    v+=clamp(wantV-v,-3.4*dt,3.4*dt);// until the city is there the fall slows down, but it does not stop: slowly on through the clouds
+    if(mode=='dive'&&!open_&&d<9e4)v=max(v,-min(max(.22,log(d/HOLD)*1.15),max(0,log(d/WAIT))*1.1));
     if(an>1e-9){const st=min(an,max(an*(1-exp(-1.7*dt)),0)*1,max(d/R*1.15*dt,1e-9)),f=st/an,sn=sin(an);if(sn>1e-5)cur.copy(A).multiplyScalar(sin((1-f)*an)/sn).addScaledVector(B,sin(f*an)/sn).normalize();else cur.copy(A).lerp(B,f).normalize();la=asin(clamp(cur.y,-1,1));lo=atan2(-cur.z,cur.x);if(an<2e-7){la=goal.la;lo=goal.lo;}}
     gh=lerp(gh,goal.gh??gh,1-exp(-2.5*dt));if(built&&d<4000){la=goal.la;lo=goal.lo;gh=goal.gh;}hd+=wrap((built?end.h:goal.h||0)-hd)*(1-exp(-(d<3e4?1.8:0)*dt))+(built?0:wrap(0-hd)*(1-exp(-1.2*dt)));}
    else{v+=clamp(clamp(log(orbitD()/d)*1.3,0,2.3)-v,-3*dt,3*dt);if(d>3e4)hd+=wrap(0-hd)*(1-exp(-1.4*dt));if(d>orbitD()*.97){mode='free';from='far';spin=.012;X.state('free');}}
