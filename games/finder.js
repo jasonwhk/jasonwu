@@ -31,6 +31,7 @@
       "two-by-two",
       "birds-on-a-wire",
       "gravity-duel",
+      "bad-day-for-hats",
       "pop-goes-the-weasel",
     ].includes(slug)
       ? 2
