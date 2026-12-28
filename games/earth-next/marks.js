@@ -8,7 +8,8 @@ const KIND={stone:1,gothic:2,marble:3,concrete:4,iron:5,glass:6,steel:7,gold:8,l
 export function Shape(made=['stone',1]){const p=[],c=[],e=[],n_=[],u_=[],k_=[];let col=[1,1,1],glow=0,M=null,kind=[1,1];const base=[KIND[made[0]],made[1]||1],wall=base[0]<4;
  // on a building of stone the other colours tell what they are: gold, lead and copper roofs, dark openings
  const guess=()=>{const[r,g,b]=col,l=r*.3+g*.6+b*.1;if(!wall)return base;if(l<.035)return[10,1];if(r>.55&&g>.3&&b<.08)return[8,1];if(b>r*.98&&l<.4)return[9,1];return base;};
- const put=(P,N,U)=>{const o=O(...P),t=O(P[0]+N[0]*.01,P[1]+N[1]*.01,P[2]+N[2]*.01),d=[t[0]-o[0],t[1]-o[1],t[2]-o[2]],l=hypot(...d)||1;p.push(...o);n_.push(d[0]/l,d[1]/l,d[2]/l);u_.push(...U);c.push(...col);e.push(glow);k_.push(...kind);};
+ const put=(P,N,U)=>{if(!(hypot(...N)>.1))N=[0,1,0]; // a point without a slope would turn black on Apple graphics
+  const o=O(...P),t=O(P[0]+N[0]*.01,P[1]+N[1]*.01,P[2]+N[2]*.01),d=[t[0]-o[0],t[1]-o[1],t[2]-o[2]],l=hypot(...d)||1;p.push(...o);n_.push(d[0]/l,d[1]/l,d[2]/l);u_.push(...U);c.push(...col);e.push(glow);k_.push(...kind);};
  const flat=(a,b,d)=>{const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=d[0]-a[0],v=d[1]-a[1],w=d[2]-a[2],q=[y*w-z*v,z*u-x*w,x*v-y*u],l=hypot(...q)||1;return q.map(k=>k/l);};
  // the place on a wall in metres: along it and up
  const lie=(N,P)=>{if(abs(N[1])>.92)return[P[0],P[2],0,0];const l=hypot(N[0],N[2])||1;return[(P[0]*N[2]-P[2]*N[0])/l,P[1],0,0];};

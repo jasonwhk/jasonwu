@@ -19,7 +19,7 @@ export const RIDES=[
   ['The Shard',51.50470,-.09153,'310 metres, the tallest building in the country',310],
   ['Tower Bridge',51.50467,-.07593,'The road still opens for tall ships',65]]},
  {c:'New York',cc:'us',from:['Times Square',40.7580,-73.9855],stops:[
-  ['Empire State Building',40.75230,-73.98175,'The tallest building in the world for almost forty years',381,40.74844,-73.98566],
+  ['Empire State Building',40.75003,-73.98340,'The tallest building in the world for almost forty years',381,40.74844,-73.98566],
   ['Flatiron Building',40.74305,-73.98849,'Built in 1902, two metres wide at its tip',87,40.74106,-73.98970],
   ['Brooklyn Bridge',40.70760,-73.99930,'In 1884, 21 elephants crossed it to prove that it holds',84]]},
  {c:'San Francisco',cc:'us',from:['Union Square',37.7880,-122.4075],stops:[
