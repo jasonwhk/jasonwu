@@ -1,6 +1,6 @@
 // Famous landmarks, built from simple shapes. Each stands at its real place and takes the place of the map's plain block.
 // x to the right, z to the back, in metres; `r` turns the whole thing clockwise from north, in degrees.
-import {MORE} from './marks2.js?v=47';
+import {MORE} from './marks2.js?v=48';
 const {PI,sin,cos,hypot,sqrt,min,max,abs}=Math;
 const hex=h=>{const v=parseInt(h.slice(1),16);return[v>>16&255,v>>8&255,v&255].map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});};
 // what things are made of, for marble.js: a kind, and how large its windows, stones or panes are

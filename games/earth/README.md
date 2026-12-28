@@ -63,7 +63,7 @@ Playing with friends (v31): `friends.js`. A room has a code of five letters and 
 
 People (v33): `people.js` with the files in `people/`. Eight people were made once, offline, with `tools/people`: bodies, clothes, hair and skins from [MakeHuman](http://www.makehumancommunity.org/) (assets CC0), posed, the cloth let fall in Blender, then baked to a small shape and one picture. The walk bends hips, knees, shoulders and elbows in the vertex shader; far away a lighter shape stands in. Who is about depends on region and season (`cast()`).
 
-Cars (v33): `cars.js` with `cars/`, made by `tools/cars`: bodies drawn from a few outlines per kind, seams, lamps, windows and handles painted by formula. Traffic, parked cars and five cars of the garage share them; the older bodies stay for the view from the driver's seat. Paint is a mask, so every colour works. A soft dark slab under each car stands in for the shade that a shadow map is too coarse for.
+Cars (v33): `cars.js` with `cars/`, made by `tools/cars`: bodies drawn from a few outlines per kind, seams, lamps, windows and handles painted by formula. Traffic, parked cars and five cars of the garage share them. Paint is a mask, so every colour works. A soft dark slab under each car stands in for the shade that a shadow map is too coarse for.
 
 Street furniture (v33): `props.js` with `props/`: lamps, benches, café tables, hydrants, junction boxes, boards, bins and electricity poles from Poly Haven (CC0: street_lamp_01, modular_street_seating, outdoor_table_chair_set_01, fire_hydrant, utility_box_01, utility_box_02, standing_chalkboard_01, metal_trash_can, modular_electricity_poles), made lighter by `tools/props`; bicycles, racks, bollards and signs are our own. `WAY` says what is usual where.
 
@@ -85,7 +85,7 @@ Jet challenges (v38): `aces.js`, in the Play panel under "With the jet". Canyon 
 
 These three have models of their own, made offline by `tools/cars` (`bike.py`, `rider.py`, `parts.py`, `finepaint.py`; `make.sh` runs everything). The two bodies are painted like the other cars, with pictures for each. Everything else (engine, wire wheels, lamps, chrome, cabin, rider) is a kit: solid parts whose corners carry colour, shade, polish, metal and paint, so they need no pictures. `kit.js` loads and lights them and adds the grain of leather and cloth from close by. Files ending in `-s` are the light versions for phones.
 
-They are fetched when somebody first drives them (`parts()` in `garage.js`), and the pictures of cars that the player does not drive leave the graphics memory (`rest()` in `cars.js`). The Sonata's cabin serves the driver's view as well; the Appassionata still shows its older model from the seat.
+They are fetched when somebody first drives them (`parts()` in `garage.js`), and the pictures of cars that the player does not drive leave the graphics memory (`rest()` in `cars.js`). The Sonata's cabin serves the driver's view as well; the other cars have cabins of their own (v48).
 
 ## v40: night rides
 
@@ -109,7 +109,7 @@ What is out of sight is not drawn. `blocks()` in `worker.js` sorts the walls and
 
 Cars, moving and parked, share a few meshes that `draw()` in `streets.js` fills for every picture: the nearest in full, further ones with 1,200 and 600 instead of 3,300 triangles, shadows with 300. The simpler shapes are lists of corners of the full one, made by `tools/cars/steps.mjs` and kept at the end of `cars.bin`.
 
-`cars/seat.glb` and `cars/seats.glb` hold the older bodies that are still used for the driver's view, made from `../any-city/car.json` and `garage.json` by `tools/cars/seats.mjs`; the rest of those files is no longer loaded. The trees load while the player chooses a place, and three.js is the short version.
+The trees load while the player chooses a place, and three.js is the short version.
 
 ## v43: cards for distant trees
 
@@ -145,3 +145,13 @@ Four jobs under Play, in any city, paid in coins that buy seven more cars.
 - `marble.js` has three new materials for houses with many windows: `bays` (windows between piers that run all the way up), `rows` (one by one), `bands` (around the house). The number behind it widens the bays. Some windows are lit after dark.
 - `hide` leaves out the map's own buildings and trees in that box, `solid` keeps cars out. `foot` (set for all of them) puts them at the middle height of the ground around, on a plinth 15 m deep, because the height map has holes and hills. `far` lets one be seen from further away: the Statue of Liberty stands out in the water.
 - `tools/marks.html?n=Chrysler&h=30&night=1` shows one alone.
+
+## v48: cabins
+
+From the driver's seat every closed car used to show an older model's bonnet, or nothing at all. Now there are six cabins, one per body: `coupe` (Loreley, Rhapsodie), `hatch` (Flitzer, Kugelblitz), `sedan` (Kanzler, Droschke, Streife), `suv` (Drachenfels, Fennek), `van` (Kasten, Eisbär), `super` (Appassionata, Prestissimo). Cars borrowed from the street have them too. The older models (`seat.glb`, `seats.glb`) are gone.
+
+- `tools/cars/cabin.py` makes them from the same outlines as the bodies (`KIND` in `car.py`), so pillars, belt and roof fit. `CF` holds what differs: eye, dashboard, colours, seats. `look` as a last word draws three test pictures. The eye must agree with `eye` in `garage.js` (height, ahead, right).
+- `cars/<body>-in.bin` (`-s` for phones) is a kit like those of v39, with `meta`: where steering wheel, needles and wipers turn. It is fetched when somebody first looks from the seat (or picks the view before it) and leaves the graphics memory with that view.
+- `cabin.js` moves the parts. The body is drawn as always: its walls look outwards and vanish from inside, the bonnet and the mirrors stay.
+- `sunny()` in `kit.js` works out for every point whether the way to the sun leaves through a window or through roof and doors, so patches of sun wander through the cabin in a bend.
+- The camera is fixed to the car body and takes over six tenths of its roll (none if the system asks for less motion). In a closed cabin rain and snow keep 1.25 m away (`uIn` in `snow.js`) and the near plane is at 0.12 m.

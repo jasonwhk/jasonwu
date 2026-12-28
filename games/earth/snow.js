@@ -1,7 +1,7 @@
 // Snow: what falls, how it lies (grain, drifts, glints in the sun, soft rims on the eaves) and the tracks that wheels and shoes press into it.
 // How much of it lies is weather.P.cov in sky.js; the materials take the pieces of shader from here.
 import * as THREE from 'three';
-import {relief} from './scans.js?v=47';
+import {relief} from './scans.js?v=48';
 const {PI,sin,cos,tan,min,max,exp,hypot,floor,random}=Math,clamp=(v,a,b)=>min(b,max(a,v));
 
 // tSn the scanned relief, uOwn how much lies on the player's own car
@@ -45,9 +45,9 @@ export function rim(U){const m=new THREE.MeshStandardMaterial({color:0xffffff,ro
 // close by, out of focus; the many that one sees; and small ones far out that thicken the air
 export function falling(touch,lum){const N=touch?8000:16000,BIG=12,B=new THREE.Vector3(25,17,25),g=new THREE.InstancedBufferGeometry(),a=new Float32Array(N*4);for(let i=0;i<a.length;i++)a[i]=random();
  g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);g.setAttribute('aS',new THREE.InstancedBufferAttribute(a,4));g.instanceCount=0;
- const u={uB:{value:B},uOff:{value:new THREE.Vector3()},uAx:{value:new THREE.Vector3(0,-1,0)},uLen:{value:.4},uSn:{value:0},uT:{value:0},uPx:{value:.001},uCol:{value:new THREE.Color()},uA:{value:.3},uCar:{value:new THREE.Vector4(0,-1e5,0,0)},uDir:{value:new THREE.Vector3(0,0,-1)}};
+ const u={uB:{value:B},uOff:{value:new THREE.Vector3()},uAx:{value:new THREE.Vector3(0,-1,0)},uLen:{value:.4},uSn:{value:0},uIn:{value:-9},uT:{value:0},uPx:{value:.001},uCol:{value:new THREE.Color()},uA:{value:.3},uCar:{value:new THREE.Vector4(0,-1e5,0,0)},uDir:{value:new THREE.Vector3(0,0,-1)}};
  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide,uniforms:u,
-  vertexShader:`attribute vec4 aS;varying vec2 vC;varying vec4 vF;varying float vA;uniform vec3 uB,uOff,uAx,uDir;uniform vec4 uCar;uniform float uLen,uSn,uT,uPx;
+  vertexShader:`attribute vec4 aS;varying vec2 vC;varying vec4 vF;varying float vA;uniform vec3 uB,uOff,uAx,uDir;uniform vec4 uCar;uniform float uLen,uSn,uT,uPx,uIn;
 void main(){vC=position.xy;vF=vec4(0.);float w=aS.w;
  if(uSn>.5){float t=fract(w*37.),k=t<.04?.25:t<.66?1.:3.;vec3 b=uB*k,s=aS.xyz*b+uOff;s.y-=uT*b.y/600.*floor(w*(k>2.?6.:k<.5?90.:22.));
   // every flake sways in its own way, and gusts carry whole swarms along
@@ -57,12 +57,12 @@ void main(){vC=position.xy;vF=vec4(0.);float w=aS.w;
   float bl=.0035*max(0.,1.6/d-1.),R=r+bl,m_=d*uPx*.9,f=R<m_?pow(R/m_,1.3):1.;vF=vec4(clamp(bl/r,0.,1.),fract(w*17.),k>2.?1.:0.,0.);R=max(R,m_);
   float o=uT*(fract(w*53.)-.5)*3.+w*50.,c=cos(o),n=sin(o);vec2 p=mat2(c,n,-n,c)*(position.xy*vec2(1.,.72+.28*sin(uT*2.*fract(w*7.)+w*9.)));vec3 a=mat3(viewMatrix)*uAx;
   vec3 P=v+vec3(p*R,0.)+a*dot(position.xy,vec2(0.,1.))*uLen*.5*(k>2.?.5:1.);
-  float e=b.x*.5;vA=(k<.5?smoothstep(.35,.8,d)*(1.-smoothstep(e*.6,e,L)):k<2.?smoothstep(.8,2.2,d)*(1.-smoothstep(e*.62,e,L)):smoothstep(6.,13.,L)*(1.-smoothstep(e*.6,e,L))*.8)*f*mix(1.,.4,vF.x);
+  float e=b.x*.5;vA=smoothstep(uIn,uIn+.5,L)*(k<.5?smoothstep(.35,.8,d)*(1.-smoothstep(e*.6,e,L)):k<2.?smoothstep(.8,2.2,d)*(1.-smoothstep(e*.62,e,L)):smoothstep(6.,13.,L)*(1.-smoothstep(e*.6,e,L))*.8)*f*mix(1.,.4,vF.x);
   // the headlamps pick out what falls in front of the car
   vec3 h=q+cameraPosition-uCar.xyz;float l=length(h);vF.w=uCar.w*smoothstep(.86,.97,dot(h,uDir)/max(l,.01))*exp(-l*.07)*smoothstep(.5,3.,l);
   gl_Position=projectionMatrix*vec4(P,1.);}
  else{vec3 q=mod(aS.xyz*uB+uOff,uB)-.5*uB,v=mat3(viewMatrix)*q;float d=max(.01,-v.z);vec3 a=mat3(viewMatrix)*uAx,s=cross(a,v);s=s/max(length(s),.001);vec3 p=v+a*position.y*uLen*(.6+.8*w)*.5+s*position.x*max(.0045,d*uPx*.75);
-  vA=smoothstep(.7,2.4,d)*(1.-smoothstep(8.,12.4,length(q)));gl_Position=projectionMatrix*vec4(p,1.);}}`,
+  vA=smoothstep(uIn,uIn+.5,length(q))*smoothstep(.7,2.4,d)*(1.-smoothstep(8.,12.4,length(q)));gl_Position=projectionMatrix*vec4(p,1.);}}`,
   // a flake is a clump of crystals with a ragged rim, not a disc
   fragmentShader:`varying vec2 vC;varying vec4 vF;varying float vA;uniform vec3 uCol;uniform float uA,uSn;
 void main(){float f;vec3 c=uCol;if(uSn>.5){float r=length(vC),t=atan(vC.y,vC.x),s=vF.y*6.283,e=.68+.12*sin(t*2.+s*5.)+.09*sin(t*3.-s*9.)+.05*sin(t*7.+s*3.);e=mix(e,.72,max(vF.x,vF.z));f=1.-smoothstep(e*mix(.3,.05,max(vF.x,vF.z)),e*1.25,r);

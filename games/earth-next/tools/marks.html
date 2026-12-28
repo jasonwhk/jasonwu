@@ -2,7 +2,7 @@
 <!-- A look at the landmarks of marks.js without a city: marks.html?n=Chrysler&h=30&y=.5&d=1.4&night=1 (h: side in degrees, y: height of the eye, d: distance, t: height looked at, all but h in heights of the landmark) -->
 <script type="importmap">{"imports":{"three":"../../any-city/vendor/three.module.min.js"}}</script>
 <script type="module">
-import * as THREE from 'three';import {MARKS,Shape} from '../marks.js?v=47';import {markMaterial} from '../marble.js?v=47';
+import * as THREE from 'three';import {MARKS,Shape} from '../marks.js?v=48';import {markMaterial} from '../marble.js?v=48';
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;document.body.append(R.domElement);const G={value:.12},mat=markMaterial(G);
 window.look=(q)=>{const w=q.w||600,h=q.hh||700;R.setSize(w,h);const S=new THREE.Scene(),night=q.night;S.background=new THREE.Color(night?'#0b1024':'#a9c4dd');G.value=night?1.5:.12;const m=MARKS.find(m=>m.n.toLowerCase().includes(q.n.toLowerCase())),K=Shape(m.made);m.f(K);const g=new THREE.BufferGeometry();for(const[a,b,n]of[['position',K.p,3],['color',K.c,3],['aE',K.e,1],['normal',K.n,3],['aU',K.u,4],['aK',K.k,2]])g.setAttribute(a,new THREE.Float32BufferAttribute(b,n));
  const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;S.add(o);g.computeBoundingBox();const H=g.boundingBox.max.y,W=Math.max(g.boundingBox.max.x,g.boundingBox.max.z);const gr=new THREE.Mesh(new THREE.CircleGeometry(4000,40),new THREE.MeshStandardMaterial({color:'#77786f',roughness:1}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;S.add(gr);
