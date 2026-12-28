@@ -1,28 +1,31 @@
 // The cars of the street: four bodies and a wheel on one set of pictures (made with tools/cars, see README).
 // cars-c: colours, cars-n: dents (red, green) and shade (blue), cars-x: where the paint goes, roughness, lamps.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=45';
+import {snowy} from './sky.js?v=46';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {kitMaterial,loadKit} from './kit.js?v=45';
-import {carLights} from './looks.js?v=45';
+import {kitMaterial,loadKit} from './kit.js?v=46';
+import {carLights} from './looks.js?v=46';
+import {LIVERY} from './extras.js?v=46';
 const PI=Math.PI;
 export const RIM={hatch:.345,sedan:.345,suv:.365,van:.345,coupe:.345},TRACK={coupe:.87,hatch:.83,sedan:.83,suv:.85,van:.88};
 // look: 0 many cars that drive, 1 many that are parked, 2 one car in the paint of the garage
-function material(T,look,paint){const m=new THREE.MeshStandardMaterial({map:T.c,normalMap:T.n,envMapIntensity:1.35});m.name='street';
+// livery: stripes on the paint (extras.js)
+function material(T,look,paint,livery){const stripe=LIVERY[livery];const m=new THREE.MeshStandardMaterial({map:T.c,normalMap:T.n,envMapIntensity:1.35});m.name='street';
  m.onBeforeCompile=s=>{s.uniforms.uX={value:T.x};s.uniforms.uL=look==1?{value:.05}:carLights;if(look==2)s.uniforms.uP={value:paint.color};
   if(look<2)s.vertexShader='attribute vec3 aPaint;varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=aPaint;');
-  s.fragmentShader=(look==2?'uniform vec3 uP;\n#define vP uP\n':'varying vec3 vP;\n')+'uniform sampler2D uX;uniform float uL;\n'+s.fragmentShader
+  if(stripe)s.vertexShader='varying vec3 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=position;');
+  s.fragmentShader=(look==2?'uniform vec3 uP;\n'+(stripe?'varying vec3 vQ;\nvec3 coat(){vec3 pt=uP,q=vQ;'+stripe+'return pt;}\n#define vP coat()\n':'#define vP uP\n'):'varying vec3 vP;\n')+'uniform sampler2D uX;uniform float uL;\n'+s.fragmentShader
    .replace('#include <map_fragment>','vec4 X=texture2D(uX,vMapUv),K=texture2D(map,vMapUv);vec3 Nn=texture2D(normalMap,vNormalMapUv).xyz;vec3 lampC=K.rgb;diffuseColor.rgb=(max(K.rgb-X.r,0.)+min(vP,vec3(.66))*X.r)*mix(.28,1.,Nn.z);')
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=max(.04,X.g*.95);')
    .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace(/vec3 mapN = [^;]+;/,'vec3 mapN=vec3(Nn.xy*2.-1.,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));'))
    .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=lampC*X.b*uL*(lampC.r>lampC.b*3.?5.:2.4);')
    .replace('#include <aomap_fragment>','reflectedLight.indirectSpecular*=mix(.15,1.,Nn.z);');};
- m.customProgramCacheKey=()=>'street'+(look==2?'1':'n')+(m.userData.mirror?'m':'');
+ m.customProgramCacheKey=()=>'street'+(look==2?'1'+(stripe?livery:''):'n')+(m.userData.mirror?'m':'');
  // whoever stands long is snowed in; the wind of driving leaves little; the player's car collects it while it stands (snow.js)
  return snowy(m,null,{k:['.42','1.','uOwn'][look],from:['.62','.3','.5'][look],to:['.95','.72','.9'][look]});}
 async function set(name,small){
  const pic=(k,srgb)=>new Promise((ok,no)=>new THREE.TextureLoader().load(`cars/${name}-${k}${small?'-s':''}.jpg`,t=>{if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=small?2:8;ok(t);},0,no));
- const[b,c,n,x]=await Promise.all([fetch(`cars/${name}.bin?v=45`).then(r=>{if(!r.ok)throw Error('cars');return r.arrayBuffer();}),pic('c',1),pic('n'),pic('x')]);
+ const[b,c,n,x]=await Promise.all([fetch(`cars/${name}.bin?v=46`).then(r=>{if(!r.ok)throw Error('cars');return r.arrayBuffer();}),pic('c',1),pic('n'),pic('x')]);
  const l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k).slice(),G={};
  for(const k in H){const q=H[k],g=G[k]=new THREE.BufferGeometry(),N=A(Int8Array,q.n),M=new Int8Array(N.length/4*3);for(let i=0,j=0;i<N.length;i+=4){M[j++]=N[i];M[j++]=N[i+1];M[j++]=N[i+2];}
   g.setAttribute('position',new THREE.BufferAttribute(A(Float32Array,q.p),3));g.setAttribute('normal',new THREE.BufferAttribute(M,3,true));g.setAttribute('uv',new THREE.BufferAttribute(A(Uint16Array,q.u),2,true));g.setIndex(new THREE.BufferAttribute(A(Uint16Array,q.t),1));}
@@ -38,7 +41,7 @@ export async function loadCars(small){
  const drive=material(T,0),park=material(T,1);
  // for the garage: the same cars as single objects, dressed in the player's paint
  const single=(name,g)=>{const m=new THREE.Mesh(g,park);m.name=name;m.castShadow=true;return m;};
- const singles=[...Object.keys(G).filter(k=>k!='wheel').map(k=>single(k+'_t',G[k])),single('wheelb',G.wheel),single('coupe',own.G.coupe)],dressed=new WeakMap(),solo=(paint,k='street')=>{let d=dressed.get(paint);if(!d)dressed.set(paint,d={});return d[k]??=k=='kit'?kitMaterial(paint):material(sets[k].T,2,paint);};
+ const singles=[...Object.keys(G).filter(k=>k!='wheel').map(k=>single(k+'_t',G[k])),single('wheelb',G.wheel),single('coupe',own.G.coupe)],dressed=new WeakMap(),solo=(paint,k='street')=>{let d=dressed.get(paint);if(!d)dressed.set(paint,d={});const[b,l]=k.split(':');return d[k]??=b=='kit'?kitMaterial(paint):material(sets[b].T,2,paint,l);};
  // the finer cars have pictures of their own, fetched when somebody first drives one
  const sets={street:{T},coupe:own},wait={},fetchCar=k=>wait[k]??=Promise.all([set(k,small),loadKit(k+'-kit',small)]).then(([s,K])=>sets[k]={G:s.G,T:s.T,K}).catch(e=>{delete wait[k];throw e;});
  return{moving,parked,drive,park,singles,solo,fetchCar,sets,
