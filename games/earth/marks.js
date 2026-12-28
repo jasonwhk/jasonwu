@@ -1,13 +1,15 @@
 // Famous landmarks, built from simple shapes. Each stands at its real place and takes the place of the map's plain block.
 // x to the right, z to the back, in metres; `r` turns the whole thing clockwise from north, in degrees.
+import {MORE} from './marks2.js?v=47';
 const {PI,sin,cos,hypot,sqrt,min,max,abs}=Math;
 const hex=h=>{const v=parseInt(h.slice(1),16);return[v>>16&255,v>>8&255,v&255].map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});};
 // what things are made of, for marble.js: a kind, and how large its windows, stones or panes are
-const KIND={stone:1,gothic:2,marble:3,concrete:4,iron:5,glass:6,steel:7,gold:8,lead:9,pane:10,tile:11,paint:12};
+const KIND={stone:1,gothic:2,marble:3,concrete:4,iron:5,glass:6,steel:7,gold:8,lead:9,pane:10,tile:11,paint:12,bays:13,rows:14,bands:15};
 export function Shape(made=['stone',1]){const p=[],c=[],e=[],n_=[],u_=[],k_=[];let col=[1,1,1],glow=0,M=null,kind=[1,1];const base=[KIND[made[0]],made[1]||1],wall=base[0]<4;
  // on a building of stone the other colours tell what they are: gold, lead and copper roofs, dark openings
  const guess=()=>{const[r,g,b]=col,l=r*.3+g*.6+b*.1;if(!wall)return base;if(l<.035)return[10,1];if(r>.55&&g>.3&&b<.08)return[8,1];if(b>r*.98&&l<.4)return[9,1];return base;};
- const put=(P,N,U)=>{const o=O(...P),t=O(P[0]+N[0]*.01,P[1]+N[1]*.01,P[2]+N[2]*.01),d=[t[0]-o[0],t[1]-o[1],t[2]-o[2]],l=hypot(...d)||1;p.push(...o);n_.push(d[0]/l,d[1]/l,d[2]/l);u_.push(...U);c.push(...col);e.push(glow);k_.push(...kind);};
+ const put=(P,N,U)=>{if(!(hypot(...N)>.1))N=[0,1,0]; // a point without a slope would turn black on Apple graphics
+  const o=O(...P),t=O(P[0]+N[0]*.01,P[1]+N[1]*.01,P[2]+N[2]*.01),d=[t[0]-o[0],t[1]-o[1],t[2]-o[2]],l=hypot(...d)||1;p.push(...o);n_.push(d[0]/l,d[1]/l,d[2]/l);u_.push(...U);c.push(...col);e.push(glow);k_.push(...kind);};
  const flat=(a,b,d)=>{const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=d[0]-a[0],v=d[1]-a[1],w=d[2]-a[2],q=[y*w-z*v,z*u-x*w,x*v-y*u],l=hypot(...q)||1;return q.map(k=>k/l);};
  // the place on a wall in metres: along it and up
  const lie=(N,P)=>{if(abs(N[1])>.92)return[P[0],P[2],0,0];const l=hypot(N[0],N[2])||1;return[(P[0]*N[2]-P[2]*N[0])/l,P[1],0,0];};
@@ -15,6 +17,8 @@ const O=(x,y,z)=>M?M(x,y,z):[x,y,z];
  const K={p,c,e,n:n_,u:u_,k:k_,ink(h,g=0){col=hex(h);glow=g;kind=guess();return K;},made(k,z=1){kind=[KIND[k],z];return K;},at(f){M=f;return K;},
  tri(a,b,d,U=null){const N=flat(a,b,d);[a,b,d].forEach((q,i)=>put(q,N,U?U[i]:lie(N,q)));return K;},
  quad(a,b,d,f,U=null){K.tri(a,b,d,U&&[U[0],U[1],U[2]]);return K.tri(a,d,f,U&&[U[0],U[2],U[3]]);},
+ // four corners with a slope of their own at each, for curved skins
+ face(P,N,U){for(const i of[0,1,2,0,2,3])put(P[i],N[i],U[i]);return K;},
  // a box standing on y; tw and td shrink its top
  box(x,y,z,w,h,d,tw=w,td=d){const q=(i,j,t)=>[x+i*(t?tw:w)/2,y+t*h,z+j*(t?td:d)/2],A=[[-1,-1],[1,-1],[1,1],[-1,1]];for(let i=0;i<4;i++){const a=A[i],b=A[(i+1)%4],W=i%2?d:w,X=(W-(i%2?td:tw))/2;K.quad(q(...b,0),q(...a,0),q(...a,1),q(...b,1),[[W,0,W,h],[0,0,W,h],[X,h,W,h],[W-X,h,W,h]]);}K.quad(q(-1,1,1),q(1,1,1),q(1,-1,1),q(-1,-1,1));return K.quad(q(-1,-1,0),q(1,-1,0),q(1,1,0),q(-1,1,0));},
  // rings of radius r at height y, one above the other; n sides, 4 with half=true is a square of half width r
@@ -90,6 +94,6 @@ export const MARKS=[
 {n:'Christ the Redeemer',a:-22.95191,o:-43.21049,r:90,hide:[12,12],solid:[[0,0,9,9]],f(K){const s='#d5d1c6';K.ink('#8d877c').box(0,0,0,9,8,9).ink(s,.35).lathe(0,0,[[3.4,8],[2.9,18],[2.6,28],[3,31],[1.1,33.6]],14).lathe(0,0,[[.9,33.4],[1.5,34.8],[1.4,36.6],[0,38]],12).box(0,29.4,0,20,2.9,2.4).box(-11.5,29.7,0,5,1.9,1.4).box(11.5,29.7,0,5,1.9,1.4).box(-6,26.6,0,6,3,1.4).box(6,26.6,0,6,3,1.4);}},
 {n:'The Loch Ness Monster',a:57.3223,o:-4.4138,r:.6,hide:[2,2],solid:[],swim:1,f(K){K.ink('#2f4a38');for(const[z,r,h]of[[9,2.2,1.7],[15,1.7,1.3],[20,1.1,.8]])K.dome(0,-.4,z,r,h+.4,16);K.dome(0,-.6,1.5,3,2.6,18).path([[0,.6,0],[0,3.2,-1.6],[0,5.6,-1.9],[0,7.4,-2.6]],1.15).box(0,7.1,-3.3,1.3,1,2.4,.9,1.7).ink('#f6e27a',1).box(.55,7.7,-3.6,.25,.3,.3).box(-.55,7.7,-3.6,.25,.3,.3);}},
 {n:'Obelisco',a:-34.60374,o:-58.38157,r:0,hide:[8,8],solid:[[0,0,9,9]],f(K){K.ink('#e9e4d9',.1).lathe(0,0,[[3.4,0],[1.8,63],[0,67.5]],4,true);}},
-].map(m=>({...m,r:m.r*PI/180,made:MADE[m.n]||['stone',1]}));
+...MORE].map(m=>({...m,r:m.r*PI/180,made:m.made||MADE[m.n]||['stone',1]}));
 // the corners of what cannot be driven through, turned to its place
 export const turn=(m,x,z)=>[x*cos(m.r)-z*sin(m.r),x*sin(m.r)+z*cos(m.r)];

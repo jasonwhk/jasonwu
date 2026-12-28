@@ -135,3 +135,13 @@ Four jobs under Play, in any city, paid in coins that buy seven more cars.
 - Pay: `SHARE` in `missions.js`. Self-drive at 1× halves it, 2×, 4× and Max pay nothing. The older challenges pay as well: parcels their coins, the others 20 per star.
 - `purse.js`: coins and bought cars, `city-purse` in localStorage. Progress of the jobs is in `city-jobs`.
 - Cars for sale are the `tuned(...)` lines in `garage.js`: a base car, a price, `wear` (roof fittings, built in `extras.js`) and `livery` (stripes, a piece of GLSL in `LIVERY`). Cars without a `price` are free. To test, `W_.play.jobs.purse.earn(5000)` in the console.
+
+## v47: twenty more landmarks
+
+`marks2.js` holds them and `marks.js` adds them to its list: Empire State, Flatiron, Chrysler, One World Trade Center and the Statue of Liberty in New York, Burj Khalifa, Petronas Towers, Notre-Dame, St Paul's, St Peter's, Florence Cathedral, Parthenon, Reichstag, Willis Tower, the Capitol, Bank of China Tower, Shanghai Tower, Temple of Heaven, Post Tower in Bonn, Pantheon.
+
+- Place, direction, outline and heights come from the building outlines of the map tiles; `put(a, o, x, z)` moves a place by metres. Everything else is drawn from memory of what they look like, in simple shapes.
+- Helpers for further ones: `prism` (walls over any outline), `skin` (a curved surface with soft shade), `limb`, `gable`, `col`, `rose`.
+- `marble.js` has three new materials for houses with many windows: `bays` (windows between piers that run all the way up), `rows` (one by one), `bands` (around the house). The number behind it widens the bays. Some windows are lit after dark.
+- `hide` leaves out the map's own buildings and trees in that box, `solid` keeps cars out. `foot` (set for all of them) puts them at the middle height of the ground around, on a plinth 15 m deep, because the height map has holes and hills. `far` lets one be seen from further away: the Statue of Liberty stands out in the water.
+- `tools/marks.html?n=Chrysler&h=30&night=1` shows one alone.
