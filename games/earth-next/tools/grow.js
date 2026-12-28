@@ -6,7 +6,7 @@ export const rng=s=>{s=(s*2654435761>>>0)||1;const r=()=>{s^=s<<13;s>>>=0;s^=s>>
 export const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],mad=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>hypot(...a),norm=a=>mul(a,1/(len(a)||1));
 const UP=[0,1,0],dir=r=>{const u=r()*2-1,a=r()*TAU,s=sqrt(1-u*u);return[cos(a)*s,u,sin(a)*s];};
 // pictures in the atlas, column + 4·row
-export const CELL={limeA:0,limeB:1,limeC:2,twigs:3,mapleA:4,mapleB:5,mapleC:6,twigs2:7,oakA:8,oakC:9,grass:10,litter:11,firA:12,firC:13,fern:14,shrub:15,bark:16};
+export const CELL={limeA:0,limeB:1,limeC:2,twigs:3,mapleA:4,mapleB:5,mapleC:6,twigs2:7,oakA:8,oakC:9,grass:10,litter:11,firA:12,firC:13,fern:14,shrub:15,bark:16,blade:24,stalk:25,petal:26,umbel:27,dead:28};
 const dome=(p,o)=>t=>t<p?o+(1-o)*sin(t/p*PI/2):sqrt(max(0,1-((t-p)/(1.03-p))**2));
 export const SPECIES=[
  {name:'lime',H:10.6,R:3.5,clear:.25,trunk:.2,pads:40,pr:[1,1.6],flat:.5,env:dome(.38,.6),leaf:'lime',fork:.42,cards:620,size:.92},
@@ -86,7 +86,34 @@ export function under(k,lod){const r=rng(900+k),M=new Mesh(),mid=p=>[p[0],p[1]-1
  if(k==2){ring(lod?26:52,0,.95,(x,z,a,i)=>{const h=(i%7)/7,d=hypot(x,z);q('shrub',x*(1-.3*h),z*(1-.3*h),Math.atan2(z,x)+r.r(-.6,.6),r.r(.3,1.1),r.r(.5,.75),1,.65+.5*h,.15,h*(1.15-.55*d));});ring(8,.7,1.5,(x,z,a)=>q('grass',x,z,a,1.3,r.r(.25,.4),1.2,.8,.05));}
  return M;}
 
+// the undergrowth of v49 (floor.js), about two metres wide each, in two steps of detail: 3 lawn, 4 long grass, 5 ferns, 6 a low bush, 7 and 8 young trees,
+// 9 fallen branches, 10 a fallen trunk, 11 daisies, 12 herbs with white heads, 13 dry leaves that stick up
+export const FLOOR=[3,4,5,6,7,8,9,10,11,12,13];
+export function floor_(k,lod){const r=rng(2000+k*31),M=new Mesh(),up=(p,n)=>norm(add(mul(UP,.75),mul(n,.5))),spot=R=>{const a=r()*TAU,d=R*sqrt(r());return[cos(a)*d,0,sin(a)*d];};
+ // one blade: narrower towards the tip, bent over to the side it leans to
+ const blade=(o,a,h,w,lean,rows,cell)=>{const d=[cos(a),0,sin(a)],q=[-d[2],0,d[0]],id=[];for(let j=0;j<=rows;j++){const t=j/rows,p=add(o,add(mul(d,lean*h*t*t),[0,h*(t-.22*lean*t*t),0])),n=up(p,d),ww=w*(1-t*t*.9);if(j==rows)id.push([M.vert(p,n,.5,1,CELL[cell],1)]);else id.push([-1,1].map(e=>M.vert(mad(p,q,e*ww/2),n,(e+1)/2,t,CELL[cell],.45+.55*t)));}
+  for(let j=0;j<rows;j++){const[a,b]=[id[j],id[j+1]];if(b.length>1)M.i.push(a[0],a[1],b[1],a[0],b[1],b[0]);else M.i.push(a[0],a[1],b[0]);}};
+ const flat=(p,s,cell,tilt=.2)=>{const n=norm([tilt*(r()-.5),1,tilt*(r()-.5)]),a=norm(cross(n,[cos(r()*TAU),0,.3])),b=cross(n,a),id=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>M.vert(mad(mad(p,a,x*s),b,y*s),n,(x+1)/2,(y+1)/2,CELL[cell],1));M.i.push(id[0],id[2],id[1],id[0],id[3],id[2]);};
+ const leafy=(cell,p,t,n,s,dr=.15,rows=1,w=1,mid=q=>[p[0]*.3,p[1]-.8,p[2]*.3],ao=1)=>{t=norm(t);n=norm(mad(n,t,-dot(n,t)));card(M,{p,t,n,s,w,cell:CELL[cell],dr},mid,typeof ao=='function'?ao:()=>ao,rows,.45);};
+ const stick=(p,d,l,w,n=4,kink=.35)=>{const P=[p];for(let i=0;i<n;i++){d=norm(add(d,mul(dir(r),kink*.4)));P.push(mad(P.at(-1),d,l/n));}tube(M,P,P.map((_,i)=>w*(1-.75*i/n)),lod?3:w>.03?7:4,()=>.8);return P;};
+ if(k==3){const n=lod?30:58,b=lod?4:7;for(let i=0;i<n;i++){const o=spot(1.25),h=r.r(.035,.085);for(let j=0;j<b;j++){const a=r()*TAU;blade(add(o,[cos(a)*.12*r(),-.01,sin(a)*.12*r()]),a,h*r.r(.7,1.25),lod?.014:.0075,r.r(.3,1),lod?1:2,'blade');}}}
+ if(k==4){const n=lod?7:13,b=lod?9:17;for(let i=0;i<n;i++){const o=spot(1.2),h=r.r(.22,.52);for(let j=0;j<b;j++){const a=r()*TAU;blade(add(o,[cos(a)*.08*r(),-.02,sin(a)*.08*r()]),a,h*r.r(.6,1.2),lod?.017:.009,r.r(.25,1.05),lod?1:3,r()<.12?'dead':'blade');}}}
+ if(k==5)for(let i=0;i<(lod?2:3);i++){const o=i?spot(1):[0,0,0],n=lod?6:9,s=r.r(.5,.85);for(let j=0;j<n;j++){const a=j/n*TAU+r.r(-.25,.25),e=r.r(.75,1.15),d=[cos(a)*cos(e),sin(e),sin(a)*cos(e)];leafy('fern',mad(o,[cos(a),0,sin(a)],.03),d,[-cos(a)*sin(e),cos(e),-sin(a)*sin(e)],s*r.r(.8,1.15),.62,lod?1:3,.5,undefined,p=>clamp(.4+p[1]*1.3,0,1));}}
+ if(k==6){const n=lod?16:34;for(let i=0;i<n;i++){const a=i*2.4,t=(i+.5)/n,q=.72*sqrt(t)*r.r(.75,1.1),h=.62*(1-t*.75)*r.r(.7,1.05),d=[cos(a),0,sin(a)];leafy('shrub',[cos(a)*q*.7,h*.75,sin(a)*q*.7],add(mul(d,.4+t),[0,.75-.75*t,0]),add(mul(UP,.8),mul(d,.5)),r.r(.36,.52)*(lod?1.35:1),.2,1,1,()=>[0,-.3,0],p=>clamp(.32+hypot(p[0],p[2])*.5+p[1]*.45,0,1));}if(!lod)for(let i=0;i<7;i++){const a=i*.9;stick([0,-.05,0],norm([cos(a)*.7,.9,sin(a)*.7]),r.r(.5,.8),.009);}}
+ if(k==7||k==8){const H=k==7?2.7:2,P=stick([0,-.1,0],UP,H,.021,7,.22),near=k==7?['limeA','limeB']:['mapleA','mapleB'],n=lod?8:19;for(let i=0;i<n;i++){const t=lerp(.3,1,(i+.5)/n),p=P[Math.min(7,Math.round(t*7))],a=i*2.4+r()*.5,l=i==n-1?.02:(1.05-t)*r.r(.45,.75)+.06,d=norm([cos(a),.45,sin(a)]),e=mad(p,d,l);if(!lod&&l>.1)stick(p,d,l,.007,2,.15);
+   leafy(lod?near[0].slice(0,-1)+'C':near[i%2],mad(p,d,l*.75),add(d,[0,-.35,0]),add(UP,mul(d,.35)),r.r(.42,.6)*(lod?1.5:1),.2,1,1,()=>[0,p[1]-.7,0],clamp(.55+l*.7+t*.2,0,1));}}
+ if(k==9)for(let i=0;i<(lod?2:5);i++){const o=spot(.9),a=r()*TAU,P=stick([o[0],.03,o[2]],[cos(a),.03,sin(a)],r.r(.7,1.7),r.r(.012,.03),5,.3);if(!lod)for(const j of[2,3]){const b=a+(j%2?.8:-.8);stick(P[j],[cos(b),.16,sin(b)],r.r(.25,.6),.008,3,.3);}}
+ if(k==10){const L=3.4,w=.19,n=lod?3:8,P=[];for(let i=0;i<=n;i++)P.push([(i/n-.5)*L,w*.72+.03*sin(i*1.7),.09*sin(i*.9)]);tube(M,P,P.map((_,i)=>w*(1-.3*i/n)),lod?6:12,p=>clamp(.35+p[1]*1.6,0,1));for(const e of[0,n]){const c=P[e],q=w*(1-.3*e/n),s=e?1:-1,m=M.vert(c,[s,0,0],.5,.5,CELL.dead,.9),R=[];for(let j=0;j<=8;j++){const a=j/8*TAU;R.push(M.vert(add(c,[0,cos(a)*q,sin(a)*q]),[s,0,0],.5,1,CELL.dead,.7));}for(let j=0;j<8;j++)M.i.push(m,R[j],R[j+1]);}
+  if(!lod)for(let i=0;i<9;i++){const t=r.r(-.45,.45);for(let j=0;j<4;j++)blade([t*L,w*1.4*(j?0:1)*0,w*1.3*(i%2?1:-1)],r()*TAU,r.r(.12,.3),.009,.7,2,'blade');}}
+ if(k==11)for(let i=0;i<(lod?11:22);i++){const o=spot(1.2),h=r.r(.07,.14),a=r()*TAU;if(!lod)blade(o,a,h,.004,.1,1,'stalk');flat(add(o,[cos(a)*h*.08,h,sin(a)*h*.08]),r.r(.013,.02)*(lod?1.3:1),'petal',.7);}
+ if(k==12)for(let i=0;i<(lod?4:7);i++){const o=spot(1),h=r.r(.55,.95),P=stick([o[0],-.02,o[2]],[r.r(-.1,.1),1,r.r(-.1,.1)],h,.006,3,.2);for(let j=0;j<(lod?2:5);j++){const a=j*2.4+r(),l=r.r(.08,.2);flat(add(P[3],[cos(a)*l*(j?1:0),r.r(-.06,.03),sin(a)*l*(j?1:0)]),r.r(.05,.085)*(lod?1.3:1),'umbel',.5);}if(!lod)for(let j=0;j<3;j++){const a=j*2.4+i,p=P[j%2+1];leafy('fern',p,[cos(a),.35,sin(a)],[0,1,0],r.r(.2,.32),.4,1,.6);}}
+ if(k==13)for(let i=0;i<(lod?14:30);i++){const o=spot(1.25);leafy('litter',add(o,[0,.012,0]),[cos(r()*TAU),r.r(-.05,.25),sin(r()*TAU)],[r.r(-.3,.3),1,r.r(-.3,.3)],r.r(.3,.5),.1);}
+ return M;}
+
 // position ×1/16 m as 16 bit, normal, then u v cell shade as bytes; wood keeps metres along the branch in v, 8 m to the full byte range
 export function pack(M){const n=M.v.length,P=new Int16Array(n*4),N=new Int8Array(n*4),K=new Uint8Array(n*4),I=new Uint16Array(M.i);M.v.forEach(([p,m,u,v,c,ao],i)=>{const l=norm(m);for(let e=0;e<3;e++){P[i*4+e]=Math.round(clamp(p[e]/16,-1,1)*32767);N[i*4+e]=Math.round(l[e]*127);}K.set([Math.round(clamp(u)*255),Math.round(clamp(c==16?v/14:v)*255),c,Math.round(clamp(ao)*255)],i*4);});return{P,N,K,I};}
-export function bundle(){const L=[],head=[];let off=0;const put=(name,M)=>{const q=pack(M),h={name,v:q.P.length/4,i:q.I.length,o:off};for(const a of[q.P,q.N,q.K,q.I]){const b=new Uint8Array(a.buffer);L.push(b);off+=b.length;if(off%4){const z=4-off%4;L.push(new Uint8Array(z));off+=z;}}head.push(h);};
- SPECIES.forEach((s,k)=>tree(s,k).forEach((M,l)=>put(s.name+l,M)));for(const k of[0,1,2])for(const l of[0,1])put('under'+k+l,under(k,l));const o=new Uint8Array(off);let p=0;for(const b of L){o.set(b,p);p+=b.length;}return{head,bin:o};}
+export function bundle(sprays={}){const L=[],head=[];let off=0;const out=b=>{L.push(b);off+=b.length;};const put=(name,M)=>{const q=pack(M),h={name,v:q.P.length/4,i:q.I.length,o:off};for(const a of[q.P,q.N,q.K,q.I]){const b=new Uint8Array(a.buffer);L.push(b);off+=b.length;if(off%4){const z=4-off%4;L.push(new Uint8Array(z));off+=z;}}head.push(h);};
+ SPECIES.forEach((s,k)=>tree(s,k).forEach((M,l)=>put(s.name+l,M)));for(const k of[0,1,2])for(const l of[0,1])put('under'+k+l,under(k,l));for(const k of FLOOR)for(const l of[0,1])put('floor'+k+'_'+l,floor_(k,l));
+ // the leaves on the pictures one by one, from trees.html: each 8 numbers
+ for(const[n,L]of Object.entries(sprays)){const a=new Int16Array(L.length*8);L.forEach((q,i)=>q.forEach((v,j)=>{a[i*8+j]=Math.round(clamp(v/8,-1,1)*32767);}));const b=new Uint8Array(a.buffer);L.length&&head.push({name:n,n:L.length,o:off});out(b);}
+ const o=new Uint8Array(off);let p=0;for(const b of L){o.set(b,p);p+=b.length;}return{head,bin:o};}

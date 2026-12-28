@@ -1,6 +1,6 @@
 // Vehicles made of real parts instead of pictures: every corner carries its colour, shade, polish, metal and paint (made with tools/cars/kit.py).
 import * as THREE from 'three';
-import {carLights} from './looks.js?v=48';
+import {carLights} from './looks.js?v=49';
 // where the sun gets into a closed cabin: from the point p towards the sun, does one leave through a window or through roof and doors?
 // uCa: half width, roof, front and back edge of the roof; uCb: height of the belt, foot of the windscreen, end of the last window, door post
 export const cabinU={uCi:{value:new THREE.Matrix4()},uCs:{value:new THREE.Vector3(0,1,0)},uCa:{value:new THREE.Vector4(1,1,0,1)},uCb:{value:new THREE.Vector4()}};

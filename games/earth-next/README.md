@@ -155,3 +155,12 @@ From the driver's seat every closed car used to show an older model's bonnet, or
 - `cabin.js` moves the parts. The body is drawn as always: its walls look outwards and vanish from inside, the bonnet and the mirrors stay.
 - `sunny()` in `kit.js` works out for every point whether the way to the sun leaves through a window or through roof and doors, so patches of sun wander through the cabin in a bend.
 - The camera is fixed to the car body and takes over six tenths of its roll (none if the system asks for less motion). In a closed cabin rain and snow keep 1.25 m away (`uIn` in `snow.js`) and the near plane is at 0.12 m.
+
+## v49: leaf by leaf, and what grows below
+
+- `leaves.js`: a tree nearby is made of some six hundred cards with the picture of a spray of leaves. A card closer than about 9 m (phones 5 m) gives way to the leaves of that picture, one by one, in the same places: folded, veined, each with its own tone, trembling in the wind. Firs get their needles. `tools/trees.html` writes down where each leaf of a picture lies (`leaf-…` and `twig-…` at the end of `trees.bin`), so card and leaves match and the change needs no dissolving. At most 260 sprays at once (phones 90), nearest first; fewer at speed, none in the air or once a slow computer has stepped down (`me` in `world.js`).
+- Phones now draw the nearest four trees in full detail (`CAP`, `R0` in `trees.js`). The nearest crowns are drawn twice: first only their depth (`early`), so that light is worked out for the foremost leaf alone.
+- `floor.js`: grass in blades, ferns, bushes, young trees, fallen branches and trunks, daisies, white herbs, dry leaves, up to 44 m around the eye (phones 21 m), in two steps of detail. The worker says what the ground is (`mask`: 1 water, 2 lawn, 3 wood, 4 open land); what stands where follows from the place alone. Nothing grows on streets, pavements, paths, in deserts or above the tree line. Under snow the grass disappears and the flowers with it. Plants bend down under the car and the feet (`uMe`).
+- The shapes come from `floor_()` in `tools/grow.js`. `bundle()` only appends to `trees.bin`; the pictures stay as they are as long as the dice (`rng`) in `trees.html` are not touched.
+- The floor of a wood is brown with fallen leaves: `litter()` in `world.js`, wherever the worker painted `#50ff00`.
+- Trap: a card that dissolves into leaves point by point turns nearly black in the soft shade (see v43), therefore the change happens at once.

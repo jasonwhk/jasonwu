@@ -5,47 +5,47 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as LK from './looks.js?v=48';
-import {createGarage,CARS} from './garage.js?v=48';
-import {createNav,norm,FAR} from './nav.js?v=48';
-import {createStreets} from './streets.js?v=48';
-import {createSight} from './sight.js?v=48';
-import {createPeople} from './people.js?v=48';
-import {loadCars} from './cars.js?v=48';
-import {createProps} from './props.js?v=48';
-import {createTrip} from './trip.js?v=48';
-import {styleOf} from './style.js?v=48';
-import * as LO from './local.js?v=48';
-import {MARKS,Shape} from './marks.js?v=48';
-import {markMaterial,masonry} from './marble.js?v=48';
-import {CLASSICS,landAt} from './classics.js?v=48';
-import {RIDES,about,createRides} from './rides.js?v=48';
-import {createAtlas} from './atlas.js?v=48';
-import * as SK from './sky.js?v=48';
-import * as SN from './snow.js?v=48';
-import {createSound} from './sound.js?v=48';
-import {createNames} from './names.js?v=48';
-import {createPlane} from './plane.js?v=48';
-import {createSpace} from './space.js?v=48';
-import {createWarm} from './warm.js?v=48';
-import {scanned,relief} from './scans.js?v=48';
-import * as LA from './land.js?v=48';
-import {AirPass} from './clouds.js?v=48';
-import {Mirror} from './light.js?v=48';
-import {createTrees} from './trees.js?v=48';
-import {createFronts} from './fronts.js?v=48';
-import {createPlay,clock} from './play.js?v=48';
-import {flash as beacons} from './extras.js?v=48';
-import {createRoar,BOOM} from './jet.js?v=48';
-import {createFriends} from './friends.js?v=48';
-import {createMoto} from './moto.js?v=48';
-import {createPuffs} from './puffs.js?v=48';
-import {createLights} from './lights.js?v=48';
-import {busy as traffic_} from './rush.js?v=48';
-import {createVoice} from './voice.js?v=48';
-import {createRadio,STATIONS} from './music.js?v=48';
-import * as GL from './glass.js?v=48';
-import {createPalm,palmTime} from './palms.js?v=48';
+import * as LK from './looks.js?v=49';
+import {createGarage,CARS} from './garage.js?v=49';
+import {createNav,norm,FAR} from './nav.js?v=49';
+import {createStreets} from './streets.js?v=49';
+import {createSight} from './sight.js?v=49';
+import {createPeople} from './people.js?v=49';
+import {loadCars} from './cars.js?v=49';
+import {createProps} from './props.js?v=49';
+import {createTrip} from './trip.js?v=49';
+import {styleOf} from './style.js?v=49';
+import * as LO from './local.js?v=49';
+import {MARKS,Shape} from './marks.js?v=49';
+import {markMaterial,masonry} from './marble.js?v=49';
+import {CLASSICS,landAt} from './classics.js?v=49';
+import {RIDES,about,createRides} from './rides.js?v=49';
+import {createAtlas} from './atlas.js?v=49';
+import * as SK from './sky.js?v=49';
+import * as SN from './snow.js?v=49';
+import {createSound} from './sound.js?v=49';
+import {createNames} from './names.js?v=49';
+import {createPlane} from './plane.js?v=49';
+import {createSpace} from './space.js?v=49';
+import {createWarm} from './warm.js?v=49';
+import {scanned,relief} from './scans.js?v=49';
+import * as LA from './land.js?v=49';
+import {AirPass} from './clouds.js?v=49';
+import {Mirror} from './light.js?v=49';
+import {createTrees} from './trees.js?v=49';
+import {createFronts} from './fronts.js?v=49';
+import {createPlay,clock} from './play.js?v=49';
+import {flash as beacons} from './extras.js?v=49';
+import {createRoar,BOOM} from './jet.js?v=49';
+import {createFriends} from './friends.js?v=49';
+import {createMoto} from './moto.js?v=49';
+import {createPuffs} from './puffs.js?v=49';
+import {createLights} from './lights.js?v=49';
+import {busy as traffic_} from './rush.js?v=49';
+import {createVoice} from './voice.js?v=49';
+import {createRadio,STATIONS} from './music.js?v=49';
+import * as GL from './glass.js?v=49';
+import {createPalm,palmTime} from './palms.js?v=49';
 let space=null,planet=null,city3=null,air=null,trip=null,nav=null,streets=null,people=null,fast=1,left=false;const side=()=>left?-1:1;let film=null,glb=null,paused=false,night=false,playing=false,camSnap=true;
 const $=id=>document.getElementById(id), V3=THREE.Vector3, {PI,sin,cos,hypot,atan2,abs,min,max,exp,floor,round}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, wrap=a=>atan2(sin(a),cos(a));
@@ -148,12 +148,19 @@ async function dress(s){STY=s;const keep=new Set([...s.kinds,...(s.mans?['Z']:[]
 const DRY=new THREE.Color(0x6b625c),landU={uDry:{value:new THREE.Vector4()},uRock:{value:new THREE.Vector4()},uSnow:{value:new THREE.Vector3(9e3,0,0)}};
 function soil(la,lo,e0){LA.setLines(la,e0);const l=landAt(la,lo);landU.uDry.value.set(...(l?l.c:[0,0,0]),l?l.a:0);landU.uRock.value.set(...(l?l.rock:[0,0,0]),l?1:0);landU.uSnow.value.set((l?l.snow:9e3)-e0,l?l.band:0,l?.arid?1:0);DRY.set(0x6b625c);if(l?.a)DRY.setRGB(...l.c).multiplyScalar(.8);}
 MAT_WATER();
+// the floor of a wood: fallen leaves lying on each other, each with its own tone, and moss in patches; from further away only their mean
+const LITTER=`vec2 h2_(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
+vec3 litter(vec2 q,float d,float n,float k,vec3 g){vec3 m=vec3(.082,.06,.036)*(.72+.38*n),c=m;float f=1.-smoothstep(7.,16.,d);
+ if(f>.01){vec3 a=m*.5;float t=0.;for(int k=0;k<2;k++){vec2 p=(k==0?q:q.yx*vec2(1.,-1.)+q*.37)*(k==0?6.2:8.3)+float(k)*7.7,i=floor(p);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 j=i+vec2(x,y),r=h2_(j),o=p-j-.15-.7*r;float w=r.x*6.283+r.y*9.,cs=cos(w),sn=sin(w);o=vec2(o.x*cs+o.y*sn,o.y*cs-o.x*sn);float z=.6+.75*fract(r.x*31.7);o/=z;float e=abs(o.y)-.27*(1.-o.x*o.x*3.2)*(.7+.5*fract(r.y*7.3)),h=fract(r.x*17.3+r.y*5.1);
+   if(e<0.&&h>t&&h>.05+.35*(1.-n)){t=h;a=mix(vec3(.05,.034,.022),h>.86?vec3(.17,.105,.04):vec3(.115,.072,.038),r.y)*(.75+.5*h)*(1.-.35*smoothstep(.03,.0,abs(o.y)))*mix(.55,1.,smoothstep(0.,-.07,e));}}}c=mix(m,a*1.1,f);}
+ c*=mix(1.,.45+.75*k,1.-smoothstep(9.,22.,d)); c=mix(c,vec3(.06,.085,.026)*g,.7*smoothstep(12.,42.,d));
+ return mix(c,vec3(.07,.1,.03)*g*(.7+.5*n),smoothstep(.72,1.2,n+.2*sin(q.x*.31+sin(q.y*.23)*2.))*.8);}`;
 const groundMat=t=>{const m=new THREE.MeshStandardMaterial({roughness:1,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2});m.onBeforeCompile=s=>{Object.assign(s.uniforms,landU,LA.landU,SK.U,SN.snowU,{tG:{value:t},tA:{value:grass},tP:{value:paver},tC:{value:cobble},tCN:{value:relief('cobble-n')},tSa:{value:SAND},tSn:{value:SNOW},uTS:{value:W.ts}});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vP;varying vec2 vQ;varying vec2 vL;varying vec3 vGN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGN=normal;vP=position.xz;vQ=(modelMatrix*vec4(position,1.)).xz;vL=vec2(position.y,normal.y);');
- s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP,vQ,vL;varying vec3 vGN;'+LA.ROCK+SN.SNOW+'float snow=0.;uniform vec4 uDry,uRock;uniform vec3 uSnow;uniform sampler2D tC,tCN,tSa;uniform vec3 uGrass;uniform float uCov,uWet;uniform sampler2D tG,tA,tP;uniform float uTS;').replace('#include <map_fragment>',`vec3 w=texture2D(tG,vP/uTS).rgb;if(w.r>.5)discard;vec3 gr=(texture2D(tA,vQ/19.).rgb*.55+texture2D(tA,vQ/5.3).rgb*.45)*mix(vec3(1.5,1.75,1.25),vec3(2.1,1.95,1.7),clamp(texture2D(tA,vQ/170.).g*3.-.1,0.,1.)),pv=texture2D(tP,vQ/4.).rgb*.86,sd=mix(vec3(.55,.45,.3),uDry.rgb*1.1,uDry.a);vec3 dW=vec3(0.),dSand=dW;float eD=length(vViewPosition);gr*=uGrass;vec3 gN=normalize(vGN),gW=vec3(vQ.x,vL.x,vQ.y);Rock rk=rock(gW,gN,.76,.6);float rA=rk.a*(1.-smoothstep(.3,.7,w.b));if(uRock.a<.5){gr=mix(alp(gr*(1.+rk.s*.25),gW,rk.s),rk.c,rA);snow=snowAt(gW,gN,rk.s);}
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vP,vQ,vL;varying vec3 vGN;'+LA.ROCK+SN.SNOW+'float snow=0.;uniform vec4 uDry,uRock;uniform vec3 uSnow;uniform sampler2D tC,tCN,tSa;uniform vec3 uGrass;uniform float uCov,uWet;uniform sampler2D tG,tA,tP;uniform float uTS;'+LITTER).replace('#include <map_fragment>',`vec3 w=texture2D(tG,vP/uTS).rgb;if(w.r>.5)discard;vec3 gr=(texture2D(tA,vQ/19.).rgb*.55+texture2D(tA,vQ/5.3).rgb*.45)*mix(vec3(1.5,1.75,1.25),vec3(2.1,1.95,1.7),clamp(texture2D(tA,vQ/170.).g*3.-.1,0.,1.)),pv=texture2D(tP,vQ/4.).rgb*.86,sd=mix(vec3(.55,.45,.3),uDry.rgb*1.1,uDry.a);vec3 dW=vec3(0.),dSand=dW;float eD=length(vViewPosition);gr*=uGrass;vec3 gN=normalize(vGN),gW=vec3(vQ.x,vL.x,vQ.y);Rock rk=rock(gW,gN,.76,.6);float rA=rk.a*(1.-smoothstep(.3,.7,w.b));if(uRock.a<.5){gr=mix(alp(gr*(1.+rk.s*.25),gW,rk.s),rk.c,rA);snow=snowAt(gW,gN,rk.s);}
   if(uRock.a>0.){float q=(texture2D(tA,vQ/43.).g*1.6+.62)*(1.+rk.s*.6),st=mix(1.,.72+.5*smoothstep(-.35,.35,sin(vL.x*.085+q*2.)+.5*sin(vL.x*.23)),uSnow.y);{vec3 s1=texture2D(tSa,vQ/7.3).rgb,s2=texture2D(tSa,vQ.yx/61.+.4).rgb;float gl=(s1.b*.6+s2.b*.4)*2.;sd=mix(sd,sd*gl*(.75+.4*q),1.);gr=mix(gr,mix(uDry.rgb*q*gl,gr*mix(vec3(1.),uDry.rgb*2.2,.45),uSnow.z),uDry.a);
    // ripples that the wind draws into the sand, across a slowly turning direction
    float wv=dot(vQ,vec2(.93,.37))+3.2*sin(vQ.y*.045+q*3.)+1.1*sin(vQ.x*.13+vQ.y*.21),rp=wv*7.5+s1.r*5.,rf=smoothstep(60.,8.,eD)*smoothstep(.45,.75,s2.b*.7+.3*texture2D(tSa,vQ/140.).b+.12);dSand=vec3(s1.r-.5,0.,.5-s1.g)*1.2*exp(-eD*.02)+vec3(s2.r-.5,0.,.5-s2.g)*.9+vec3(.93,0.,.37)*cos(rp)*.2*rf;sd*=1.+.1*sin(rp)*rf;}gr=mix(gr,uRock.rgb*q*st,smoothstep(.9,.74,vL.y+(q-1.)*.1));sd=mix(uRock.rgb*q*1.3,sd,uDry.a);snow=smoothstep(-160.,160.,vL.x-uSnow.x+(q-1.)*300.)*smoothstep(.5,.66,vL.y);}
-  float pa=smoothstep(.3,.7,w.b)*(1.-step(.5,w.g)*step(w.b,w.g));if(uCov>.01){// tufts of grass and the joints of the paving show where it lies thin
+  float pa=smoothstep(.3,.7,w.b)*(1.-step(.5,w.g)*step(w.b,w.g)),wo=smoothstep(.16,.29,w.r)*smoothstep(.45,.75,w.g)*(1.-smoothstep(.05,.3,w.b));if(wo>.01)gr=mix(gr,litter(vQ,eD,texture2D(tA,vQ/11.).g*3.,texture2D(tA,vQ/1.7).g*3.*texture2D(tA,vQ.yx/.61).g*3.,uGrass),wo*(1.-rA));if(uCov>.01){// tufts of grass and the joints of the paving show where it lies thin
    float g1=texture2D(tA,vQ/2.1).g*3.,g2=texture2D(tA,vQ/27.).g*3.,th=texture2D(tSn,vQ/31.+.6).b;snow=max(snow,smoothstep(.3,.7,vL.y)*smoothstep(.12,.55,uCov*1.45-(g2-.75)*.5*(1.3-uCov)-(th-.45)*.55-(g1-.75)*.55*exp(-eD*.03)*(1.-.6*pa)-.1*pa));}if(w.r>.12&&w.b>.55){vec3 cb=texture2D(tC,vQ/1.8).rgb*(.7+.55*texture2D(tA,vQ/21.).g*3.);pv=cb;vec2 n_=texture2D(tCN,vQ/1.8).xy-.5;dW+=vec3(n_.x,0.,-n_.y)*1.5*exp(-eD*.03);}
   vec3 c=mix(gr,pv,pa)*(1.-.24*uWet);float sA=step(.6,w.g)*step(.6,w.b);c=mix(c,sd,sA);dW+=dSand*max(sA,(1.-pa)*uDry.a*(1.-uSnow.z))*smoothstep(.55,.8,vL.y);
   if(snow>.01){vec3 l=lie(vQ,eD);c=mix(c,vec3(.86,.9,.97)*l.z,snow);dW=mix(dW,vec3(l.x,0.,l.y)*(1.+.5*(1.-pa)),snow);}diffuseColor.rgb*=c;`).replace('#include <normal_fragment_maps>',LA.BEND('rk.n*rA*(1.-.7*snow)*1.1+dW','1.')+'if(snow>.01&&snow<.99)normal=dent(normal,snow*.05*smoothstep(35.,10.,eD));').replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(1.,.8,snow);').replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nif(snow>.4)'+SN.GLINT('snow','vec3(vQ.x,vL.x,vQ.y)'));};m.customProgramCacheKey=()=>'ground';return m;};
@@ -165,7 +172,7 @@ const wrap1=u=>u-floor(u),mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.t
 const LOAD=touch?620:1100,DROP=LOAD+700,near=(X,Y,x=S.x,z=S.z)=>{const a=(X-W.X)*W.ts-W.fx,b=(Y-W.Y)*W.ts-W.fy;return hypot(max(0,a-x,x-a-W.ts),max(0,b-z,z-b-W.ts));};
 const S={x:0,z:0,y:0,vy:0,h:0,vx:0,vz:0,steer:0,yaw:0,pitch:0,roll:0,sunk:0,shake:0,rev:0,slip:0},key_={up:0,down:0,left:0,right:0,hand:0};let ctl=key_;
 const tileAt=(x,z)=>T.get(floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y));
-function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=48',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
+function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=49',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
 const shut=o=>{o?.paint?.close();o?.map?.close();};
 const NR=new Map(),NQ=new Map(),NL=new Map();let nr=0,nl=0;const long=q=>new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[WK.length-1].postMessage({long:i,...q});});
 // the map ends at the date line, the world does not: of a place on the far side, the nearer copy counts
@@ -188,7 +195,7 @@ function accept(t,o){Object.assign(t,{o,low:o.HG.reduce((a,b)=>min(a,b),1e9),m:[
 function add(t,m,ro){m.position.set(t.ox,0,t.oz);m.renderOrder=ro;m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();scene.add(m);t.m.push(m);if(S.deep)m.visible=false;}
 const LEAF=['#7d9c3c','#90ac46','#688c3c','#5f7d30','#6c8a36','#aab545'].map(c=>new THREE.Color(c));
 // the trees come while the player still chooses a place; the first square waits for them
-let wood=null,woodP=null;const growing=()=>{woodP??=createTrees({scene,renderer,sun,touch,T,H,road}).then(w=>wood=w);woodP.catch(()=>{woodP=null;});return woodP;};
+let wood=null,woodP=null;const growing=()=>{woodP??=createTrees({scene,renderer,sun,touch,T,H,road,bare:()=>landU.uDry.value.w>.5,line:()=>LA.landU.uLine.value.x,me:()=>{wood?.C.uMe.value.set(S.x,S.plane?-1e4:S.y,S.z,S.foot?.55:1.7);return S.plane||tier?0:clamp(1.35-abs(S.vf||0)/22,.25,1);}}).then(w=>wood=w);woodP.catch(()=>{woodP=null;});return woodP;};
 function trees(t){t.ts=W.ts;const A=t.o.trees,n=A.length/4,isP=i=>STY.palm&&(sin(A[i*4]*12.9+A[i*4+2]*78.2)*43758.5%1+1)%1<STY.palm,o=new THREE.Object3D();if(STY.palm&&TG.pk!=STY.key){TG.palm=createPalm(STY.key,touch);TG.pk=STY.key;}
  wood.plant(t,{lat:latOf(t.Y+.5),style:STY,high:W.e0||0,palm:isP,add:q=>add(t,q,0)});if(!STY.palm)return;
  const C=4,cs=W.ts/C,by=[...Array(C*C)].map(()=>[]);for(let i=0;i<n;i++)if(isP(i))by[min(C-1,floor(A[i*4+2]/cs))*C+min(C-1,floor(A[i*4]/cs))].push(i);
@@ -497,7 +504,7 @@ let fleet=null,props=null;async function boot(){const fleetP=loadCars(touch);fle
  const moving=[];nav=createNav({onArrive:to=>rides?.arrive()||play?.arrive(to),onQuit:()=>rides?.quit()||play?.on&&(play.quit(),true),air:()=>air?.on,onFly:it=>air.flyTo(it),onSelf:()=>air.self(),onForget:()=>air.forget(),flight:()=>air?.saved(),W,S,scene,H,surf,wallDist,net,note,chime,side,find,lights:()=>lights,onRoute:(n,l,off)=>l?voice.begin(n,l):voice.arrive(n,off),onGuide(R,m,d,then,to){if(!flying()&&!S.foot&&!S.plane)voice.guide(R,m,d,then,to,hypot(S.vx,S.vz)*min(fast,4));},far:(x,z,k)=>floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y)!=k,TR:moving,cars:moving,trip:()=>trip,onMap:openMap,onMystery(){pickCar();trip.mystery();},onClassics:()=>CLASSICS.map(c=>({name:c.t,sub:c.s,run(){pickCar();trip.classic(c);}})),onRides:()=>RIDES.map(r=>({name:rides.title(r),sub:about(r),run(){rides.start(r);}})),onFar(it,drive){if(drive){pickCar();trip.start(it);}else{$('bCity').click();go(it.name,it.lat,it.lon,it.cc);}},onPick:pickCar,onAuto:on=>{if(!on)setFast(1);},onPlace:(x,z,y,h)=>{Object.assign(S,{x,z,y,h,vx:0,vz:0,vy:0,yaw:0,sunk:0});camSnap=true;},onOpen:o=>{paused=o;for(const k in key_)key_[k]=0;if(ac)o?ac.suspend():ac.resume();}});
  trip=createTrip({touch,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},W,S,nav,long,toW,toU,mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,lon:u=>lonOf(u*Z14),lat:v=>latOf(v*Z14),go,land,LEFT,isLeft:()=>left,note,chime,mood,flying,setFast,getFast:()=>fast,place:()=>place,snap(){camSnap=true;},show,isPlaying:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;}});
  lights=createLights({S,scene,nav,H,touch,side,style:()=>STY,wet:wetAt,wallDist});sight=createSight({T,W,cam,sun});streets=createStreets({sight,lights,share:()=>rush.cars,S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,ready:(x,z)=>!!tileAt(x,z)?.solid,touch,side,wet:wetAt});people=createPeople({H,scene,S,nearRoad:nav.walkway,wallDist,TR:streets.TR,count:touch?64:130,small:touch,where:()=>{const[u,v]=toU(S.x,S.z),lat=latOf(v*Z14),lon=lonOf(u*Z14),mo=weather.P.mo??6;return{lat,lon,cold:(weather.P.sn||0)>.15||abs(lat)>30&&(lat>0?mo<2.6||mo>9.8:mo>4.2&&mo<8)};},sound:()=>0});streets.people=people.P;car.add(streets.ownDark,streets.bikeDark);props=createProps({S,scene,nav,H,wallDist,wet:wetAt,road,style:()=>STY,cc:()=>W.cc||'',small:touch});props.side=side;names=createNames({scene,renderer,touch});moving.push(...streets.TR);air=createPlane({season:SK.U,waves:waterN,space:()=>space,W,S,T,scene,touch,key_,stick,nav,streets,H,wetAt,level,walls,surf,long,toW,toU,tileAt,groundY,glow,note,chime,show,thud,splash,go,side,setFast,pickCar,lat:v=>latOf(v*Z14),lon:u=>lonOf(u*Z14),mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,paint:()=>paint,car:()=>car,trip:()=>trip,shiftKey:()=>runK,region,shift,mood,place:()=>place,playing:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;},time:()=>TT,fog:haze,snap(){camSnap=true;},street(n){lastN=n;},boom:()=>roar?.boom(),racing:()=>play?.J?.kind=='jet',soil:()=>landU.uDry.value.w?{c:landU.uDry.value.toArray().slice(0,3),a:landU.uDry.value.w}:null,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},onStreet(x,z,y,h,v){Object.assign(S,{x,z,y,g:y,h,vx:-sin(h)*v,vz:-cos(h)*v,vf:v,vy:0,wet:false});S.nr=road(x,z,y);safe={x,z,y,h};camH=h;acc=0;S.ease=2;lastN='';}});
- const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)});comp=new EffectComposer(renderer,rt);space=createSpace({cov:SK.U.uCov,touch,scene,cam,S,v:'?v=48',view:$('view'),set:()=>cityOK,pixels:()=>innerHeight*dpr,work(q){workers();return new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[i%WK.length].postMessage({long:i,...q});});},async url(){for(let i=0;i<4;i++){if(await ready())return W.url;await new Promise(r=>setTimeout(r,1500));}return null;},
+ const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)});comp=new EffectComposer(renderer,rt);space=createSpace({cov:SK.U.uCov,touch,scene,cam,S,v:'?v=49',view:$('view'),set:()=>cityOK,pixels:()=>innerHeight*dpr,work(q){workers();return new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[i%WK.length].postMessage({long:i,...q});});},async url(){for(let i=0;i<4;i++){if(await ready())return W.url;await new Promise(r=>setTimeout(r,1500));}return null;},
   focus:o=>o.set(S.x,S.y+1.2,S.z),here(){const[u,v]=toU(S.x,S.z);return{la:latOf(v*Z14)*PI/180,lo:lonOf(u*Z14)*PI/180,gh:(W.e0||0)+S.y+1.2,e0:W.e0||0};},sun:()=>SUN,leave:leaveCity,landed,
   // how far out the city is finished, and the light it stands in
   reach(){let m=1e9;const cx=floor((S.x+W.fx)/W.ts)+W.X,cy=floor((S.z+W.fy)/W.ts)+W.Y;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(!T.get(cx+a+','+(cy+b))?.done)m=min(m,near(cx+a,cy+b));return max(120,m);},

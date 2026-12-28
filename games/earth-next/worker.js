@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=48';
-import {choose} from './style.js?v=48';
-import {MARKS,turn} from './marks.js?v=48';
+import {plan,pick,nameOf} from './plan.js?v=49';
+import {choose} from './style.js?v=49';
+import {MARKS,turn} from './marks.js?v=49';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -176,8 +176,8 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
    // whoever drives towards the crossing stops on their own half of the street
    if(!s[7])bar(d+2.4,d+2.8,side>0?-h+.25:.12,side>0?-.12:h-.25);else if(e==2)bar(d+2.4,d+2.8,-h+.25,h-.25);}}
  // ---------- paint: grass, paving, footpaths
- pg.globalCompositeOperation='source-over';const BF=F('building'),green='#0f0',pave='#00f',urban=dense(BF);const old='#3a00ff';pg.fillStyle=urban?pave:CFG.arid?'#0ff':green;pg.fillRect(0,0,R,R);
- for(const f of F('landuse'))if(f.t==3&&/pitch|cemetery|playground|stadium/.test(f.p.class)){pg.fillStyle=green;for(const P of polys(f)){path(pg,P,R);pg.fill('evenodd');}}for(const k of['park','landcover'])for(const f of F(k))if(f.t==3){pg.fillStyle=f.p.class=='sand'||f.p.class=='rock'||f.p.class=='ice'?'#0ff':green;for(const P of polys(f)){path(pg,P,R);pg.fill('evenodd');}}
+ pg.globalCompositeOperation='source-over';const BF=F('building'),green='#0f0',wild='#18ff00',pave='#00f',urban=dense(BF);const old='#3a00ff';pg.fillStyle=urban?pave:CFG.arid?'#0ff':wild;pg.fillRect(0,0,R,R);
+ for(const f of F('landuse'))if(f.t==3&&/pitch|cemetery|playground|stadium/.test(f.p.class)){pg.fillStyle=green;for(const P of polys(f)){path(pg,P,R);pg.fill('evenodd');}}for(const k of['park','landcover'])for(const f of F(k))if(f.t==3){pg.fillStyle=f.p.class=='sand'||f.p.class=='rock'||f.p.class=='ice'?'#0ff':k=='landcover'&&/wood|forest/.test(f.p.class+f.p.subclass)?'#50ff00':green;for(const P of polys(f)){path(pg,P,R);pg.fill('evenodd');}}
  for(const f of F('transportation'))if(f.t==3&&f.p.brunnel!='tunnel'&&f.p.class!='bridge'){pg.fillStyle=cob&&/path|pedestrian/.test(f.p.class+f.p.subclass)?old:pave;for(const P of polys(f)){path(pg,P,R);pg.fill('evenodd');}}pg.strokeStyle=pave;pg.lineJoin='round';for(const[g,w,br]of walk.sort((a,b)=>a[1]-b[1])){pg.strokeStyle=cob&&w>5?old:pave;pg.lineWidth=max(1.3,w/TS*R);pg.beginPath();for(const l of g)l.forEach((p,i)=>pg[i?'lineTo':'moveTo'](p[0]*R,p[1]*R));pg.stroke();}
  pg.fillStyle='#f00';for(const P of WP){path(pg,P,R);pg.fill('evenodd');}
  // ---------- segment grid for driving
@@ -310,6 +310,8 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  for(const[f,d]of LC)if(f.t==3)for(const P of polys(f)){const a=abs(area(P[0]))*TS*TS,n=min(1400,floor(a/d+hash(seed++,5)));if(!n)continue;let x0=1,x1=0,z0=1,z1=0;for(const p of P[0]){x0=min(x0,p[0]);x1=max(x1,p[0]);z0=min(z0,p[1]);z1=max(z1,p[1]);}for(let k=0,c=0;k<n*5&&c<n&&tr.length<4*(CFG.touch?5200:9000);k++){const u=lerp(x0,x1,hash(seed,k)),v=lerp(z0,z1,hash(seed+.5,k));let ins=false;for(const r of P)for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>v)!=(r[j][1]>v)&&u<(r[j][0]-r[i][0])*(v-r[i][1])/(r[j][1]-r[i][1])+r[i][0])ins=!ins;if(ins){c++;plant(u*TS,v*TS,.7+hash(k,seed)*.6);}}}
  const parkTrees=tr.length/4;
  for(const s of SEG){if(s[5]<2||s[5]>5||s[8]==1||hash(s[6]*3.1+(names[s[6]]||'').length,7)>.36)continue;const l=hypot(s[2]-s[0],s[3]-s[1]),ux=(s[2]-s[0])/l,uz=(s[3]-s[1])/l;for(let t=7;t<l-5;t+=13)for(const o of[-1,1]){const x=s[0]+ux*t-uz*o*(s[4]/2+1.5),z=s[1]+uz*t+ux*o*(s[4]/2+1.5);if(!atJ(x,z,5))plant(x,z,.72+hash(x,z)*.3);}}
+ // what grows on the ground, for floor.js: 2 lawn, 3 wood, 4 open land (1 is water)
+ {const d=pg.getImageData(0,0,R,R).data;for(let i=0,k=0;i<R*R;i++,k+=4)if(!mask[i]&&d[k+1]>200&&d[k+2]<60&&bd_[k+3]<20)mask[i]=d[k]>60?3:d[k]>12?4:2;}
  // ---------- minimap
  const MR=512,mc=new OffscreenCanvas(MR,MR),m=mc.getContext('2d');m.fillStyle='#4a2f55';m.fillRect(0,0,MR,MR);m.fillStyle='#5f8a5a';for(const k of['park','landcover'])for(const f of F(k))if(f.t==3)for(const P of polys(f)){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#3f7fb4';for(const P of WP){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#6d4a78';for(const b of B){path(m,b.P,MR);m.fill('evenodd');}m.lineCap=m.lineJoin='round';for(const[c,e]of[['#2a1532',1.6],['',0]])for(const r of roads){if(e&&!r.r)continue;m.strokeStyle=c||(r.r?'#fff1e4':'#a58aa6');m.lineWidth=max(r.r?1.6:.8,r.w*(r.r?.9:.6)/TS*MR)+e;m.beginPath();r.g.forEach((p,i)=>m[i?'lineTo':'moveTo'](p[0]*MR,p[1]*MR));m.stroke();}
  // ---------- ground
