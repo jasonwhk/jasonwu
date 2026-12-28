@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 const {PI,sin,cos,tan,asin,atan2,atan,sinh,sqrt,hypot,min,max,abs,exp,log,floor,round}=Math,RAD=PI/180,R=6378137,CIRC=2*PI*R;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);},ls=(a,b,d)=>ss(log(a),log(b),log(d));
-const V3=THREE.Vector3,N=32,PUFF=[2600,7600],HOLD=9500,NEARW=11000,SHOW=4800;
+const V3=THREE.Vector3,N=32,PUFF=[2600,7600],HOLD=9500,WAIT=5300,NEARW=11000,SHOW=4800;
 // axes at a point: east, up, south (the same as x, y, z in the city)
 const upOf=(la,lo,o=new V3())=>o.set(cos(la)*cos(lo),sin(la),-cos(la)*sin(lo));
 const latY=v=>atan(sinh(PI*(1-2*v)));
@@ -68,9 +68,12 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
  const puffs=[];{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const a=r()*2*PI,e=sqrt(r())*70,x=128+cos(a)*e*1.25,y=128+sin(a)*e*.75,w=22+r()*34,k=g.createRadialGradient(x,y,0,x,y,w);k.addColorStop(0,'rgba(255,255,255,.17)');k.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=k;g.fillRect(0,0,256,256);}
   const t=new THREE.CanvasTexture(c);for(let i=0;i<(touch?16:26);i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,opacity:0,rotation:r()*6}));const a=i*2.4,h=lerp(PUFF[0],PUFF[1],r()),e=(.1+.32*r())*h;m.userData={x:cos(a)*e,z:sin(a)*e,h};m.scale.setScalar(h*(.35+r()*.45));m.renderOrder=7;m.visible=false;ps.add(m);puffs.push(m);}}
  // evening mist over the edge of what is built
- const mist=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-PI/2),new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,fog:false,uniforms:{uC:U.uHaze,uR:{value:.1},uA:{value:0},tN:{value:puffs[0].material.map}},vertexShader:'varying vec2 v;void main(){v=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec2 v;uniform vec3 uC;uniform float uR,uA;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  void main(){float d=length(v),q=n(v*26.+3.)*.6+n(v*61.)*.4;float r=d+(q-.5)*uR*.55;float a=smoothstep(uR*.72,uR*1.12+.002,r)*(1.-smoothstep(.26,.62,d+(q-.5)*.2));gl_FragColor=vec4(mix(uC,vec3(.78,.52,.55)*max(uC.r,.1)*1.9,.55)*(.85+.3*q),a*uA*(.8+.2*q));}`}));mist.renderOrder=30;mist.frustumCulled=false;mist.visible=false;scene.add(mist);let mr=300;
+ const mist=new THREE.Mesh(new THREE.PlaneGeometry(2,2).rotateX(-PI/2),new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,fog:false,uniforms:{uC:U.uHaze,uR:{value:.1},uO:{value:.2},uA:{value:0},tN:{value:puffs[0].material.map}},vertexShader:'varying vec2 v;void main(){v=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 v;uniform vec3 uC;uniform float uR,uO,uA;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  // thick around what is built and torn further out, so that the land is seen coming closer through the gaps
+  void main(){float d=length(v),q=n(v*26.+3.)*.6+n(v*61.)*.4,big=n(v*11.+7.)*.55+n(v*23.+1.)*.3+n(v*53.)*.15;float r=d+(q-.5)*uR*.55,out_=smoothstep(uO*.35,uO,d+(big-.5)*uO*.5);
+   float a=smoothstep(uR*.72,uR*1.12+.002,r)*(1.-smoothstep(.26,.62,d+(q-.5)*.2))*mix(.97,smoothstep(.38,.66,big)*.85,out_);
+   vec3 c=mix(uC,vec3(.78,.52,.55)*max(uC.r,.1)*1.9,.55)*(.62+.62*smoothstep(.25,.75,big*.7+q*.3));gl_FragColor=vec4(c,a*uA);}`}));mist.renderOrder=30;mist.frustumCulled=false;mist.visible=false;scene.add(mist);let mr=300;
  async function base(){if(texs)return texs;return texs=Promise.all(['earth-land.jpg','earth-aux.jpg'].map(async(f,i)=>{const b=await(await fetch(f+X.v)).blob(),o={imageOrientation:'flipY',colorSpaceConversion:'none'};if(touch&&!i)Object.assign(o,{resizeWidth:2048,resizeHeight:1024,resizeQuality:'high'});const m=await createImageBitmap(b,o),t=new THREE.Texture(m);t.flipY=false;t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;t.onUpdate=()=>{m.close();t.onUpdate=null;};t.needsUpdate=true;return t;})).then(([a,b])=>{U.tLand.value=a;U.tAux.value=b;ready=true;return[a,b];}).catch(e=>{texs=null;throw e;});}
  // ---------- squares of the globe
  const node=(z,x,y)=>{const k=z+'/'+x+'/'+y;let n=K.get(k);if(!n){const u=(x+.5)/2**z,w=(y+.5)/2**z,a=latY(w),o=(u*2-1)*PI;n={k,z,x,y,c:upOf(a,o).multiplyScalar(R),w:CIRC*cos(z<3?0:a)/2**z,st:'',f:0,n:0,t:0};n.r=n.w*.74+(z<4?R*.12:6000);K.set(k,n);}n.s=frameN;return n;};
@@ -126,8 +129,9 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
   if(mode=='free'){lo=wrap(lo+(spin+vx)*dt*(spin&&!vx?1:1));la=clamp(la+vy*dt,-1.35,1.35);const k=exp(-3.2*dt);vx*=k;vy*=k;if(from!=null){ld+=((from=='far'?log(orbitD()):from)-ld)*(1-exp(-6*dt));}v=0;hd*=exp(-2*dt);}
   else{// where to: the way over the globe, and how high one has to be for it
    if(goal){if(built){const g=X.here();goal.la=g.la;goal.lo=g.lo;goal.gh=g.gh;}
-    const A=upOf(la,lo,q),B=upOf(goal.la,goal.lo,q2),an=Math.acos(clamp(A.dot(B),-1,1)),need=an*R*(an>.02?1.05:2.2),low=built?end.d:HOLD,to=max(low,need>40?min(1.6e7,need):0),wantV=clamp(log(to/d)*1.5,-goal.fast,goal.fast);
-    v+=clamp(wantV-v,-3.4*dt,3.4*dt);if(mode=='dive'&&d<2.5e4&&!built)v=max(v,-max(0,log(d/HOLD))*1.3);
+    const A=upOf(la,lo,q),B=upOf(goal.la,goal.lo,q2),an=Math.acos(clamp(A.dot(B),-1,1)),need=an*R*(an>.02?1.05:2.2),open_=built&&X.set(),low=open_?end.d:WAIT,to=max(low,need>40?min(1.6e7,need):0),wantV=clamp(log(to/d)*1.5,-goal.fast,goal.fast);
+    v+=clamp(wantV-v,-3.4*dt,3.4*dt);// until the city is there the fall slows down, but it does not stop: slowly on through the clouds
+    if(mode=='dive'&&!open_&&d<9e4)v=max(v,-min(max(.22,log(d/HOLD)*1.15),max(0,log(d/WAIT))*1.1));
     if(an>1e-9){const st=min(an,max(an*(1-exp(-1.7*dt)),0)*1,max(d/R*1.15*dt,1e-9)),f=st/an,sn=sin(an);if(sn>1e-5)cur.copy(A).multiplyScalar(sin((1-f)*an)/sn).addScaledVector(B,sin(f*an)/sn).normalize();else cur.copy(A).lerp(B,f).normalize();la=asin(clamp(cur.y,-1,1));lo=atan2(-cur.z,cur.x);if(an<2e-7){la=goal.la;lo=goal.lo;}}
     gh=lerp(gh,goal.gh??gh,1-exp(-2.5*dt));if(built&&d<4000){la=goal.la;lo=goal.lo;gh=goal.gh;}hd+=wrap((built?end.h:goal.h||0)-hd)*(1-exp(-(d<3e4?1.8:0)*dt))+(built?0:wrap(0-hd)*(1-exp(-1.2*dt)));}
    else{v+=clamp(clamp(log(orbitD()/d)*1.3,0,2.3)-v,-3*dt,3*dt);if(d>3e4)hd+=wrap(0-hd)*(1-exp(-1.4*dt));if(d>orbitD()*.97){mode='free';from='far';spin=.012;X.state('free');}}
@@ -153,7 +157,7 @@ export function createSpace(X){const{touch,scene,cam,S}=X,$=id=>document.getElem
  function pose(){const d=exp(ld);if(!built||d>NEARW)return false;X.focus(cur);cam.position.copy(cur).add(off);cam.quaternion.copy(qa);if(end){const k=ls(end.d*3,end.d*1.02,d);cam.position.lerp(end.p,k);}return true;}
  // ---------- every frame while up here; returns how much of the city's own sky is there
  function frame(dt){if(built){end=measure();end.p=(place.p||=new V3()).copy(cam.position);end.q=(place.q||=new THREE.Quaternion()).copy(cam.quaternion);}else{end=null;cam.fov=lerp(cam.fov,innerWidth<innerHeight?72:58,1-exp(-4*dt));cam.updateProjectionMatrix();}
-  step(dt);place();const d=exp(ld),sk=built?ls(2600,260,d):0;let city=pose();{const L=X.look();U.uTint.value.copy(L.tint);U.uHaze.value.copy(L.haze);U.uLow.value=goal||built?1-ls(8000,45000,d):0;const m=mist.material.uniforms,B=9000,seen=city&&d<SHOW;mist.visible=built&&d<NEARW;if(mist.visible){const e=X.reach();mr=lerp(mr,e*1.12,1-exp(-3*dt));mist.scale.set(B,1,B);m.uR.value=mr/B*(1-ls(SHOW*.5,SHOW,d));m.uA.value=ls(180,900,d)*(1-ls(SHOW*1.15,NEARW,d));
+  step(dt);place();const d=exp(ld),sk=built?ls(2600,260,d):0;let city=pose();{const L=X.look();U.uTint.value.copy(L.tint);U.uHaze.value.copy(L.haze);U.uLow.value=goal||built?1-ls(8000,45000,d):0;const m=mist.material.uniforms,B=9000,seen=city&&d<SHOW;mist.visible=built&&d<NEARW;if(mist.visible){const e=X.reach();mr=lerp(mr,e*1.12,1-exp(-3*dt));mist.scale.set(B,1,B);m.uO.value=mr/B*3+.05;m.uR.value=mr/B*(1-ls(SHOW*.5,SHOW,d));m.uA.value=ls(180,900,d)*(1-ls(SHOW*1.15,NEARW,d));
     if(seen){if(mist.parent!=scene)scene.add(mist);mist.position.set(S.x,S.y+20,S.z);mist.quaternion.identity();}else{if(mist.parent!=ps)ps.add(mist);mist.position.set(0,20,0).sub(off).applyQuaternion(QM);mist.quaternion.copy(QM);}}city=seen;}air.uSky.value=1;ps.visible=sk<1;if(sk<1)globe(dt);if((nameT-=dt)<0||mode!='free'){nameT=.05;names();}
   if(mode=='rise'&&built&&d>NEARW){built=false;end=null;X.leave();}
   if(mode=='dive'&&built&&d<end.d*1.03){done();return{city:true,sky:1,d};}
