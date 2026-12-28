@@ -1,7 +1,7 @@
 // What the landmarks are made of. The shapes in marks.js are plain; here their walls get courses of stone, pointed windows with
 // tracery, panes and mullions, seams, streaks and soot, all worked out from the place on the wall, without a single picture.
 import * as THREE from 'three';
-import {AGE} from './scans.js?v=46';
+import {AGE} from './scans.js?v=47';
 const LIB=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.55);}
 // a line of width w at distance d, never thinner than the picture can show, only fainter
 float ln(float d,float w,float f){return smoothstep(w+f,w*.4,d)*min(1.,w*1.6/f);}
@@ -46,12 +46,25 @@ vec3 dress(vec3 c){float k=floor(vK.x+.5),z=vK.y;vec2 p=vU.xy;float f=max(1e-3,m
  else if(k<9.5){float g=(.5-abs(fract(p.x/.7)-.5))*.7,j=ln(g,.03,f),y=ln((.5-abs(fract(p.y/2.1)-.5))*2.1,.015,f);c*=(1.+(n1-.5)*.35+(n2-.5)*.16);c=mix(c,vec3(.30,.36,.33),.18*n1+run*.25);c*=1.-.3*y;mH=j*.03;mR=.48+.2*n2;mM=.35;}
  else if(k<10.5){vec2 q=vec2(.62,.95),g=(.5-abs(fract(p/q)-.5))*q;float j=ln(min(g.x,g.y),.03,f);float r=hs(floor(p/q));c=mix(vec3(.014,.018,.026)*(1.+2.*r),vec3(.05),j);mR=mix(.07+.08*r,.6,j);mM=.0;mL=(1.-j)*(.1+.3*r);}
  else if(k<11.5){vec2 q=vec2(p.x+p.y,p.y-p.x)*.7071/(.5*z),g=(.5-abs(fract(q)-.5))*.5*z;float r=hs(floor(q)),j=ln(min(g.x,g.y),.012,f);c*=.80*(1.+(r-.5)*.12*exp(-f*5.)+(n1-.5)*.10);c=mix(c,c*vec3(.80,.74,.62),step(.93,r)*.4*exp(-f*5.));c*=1.-.35*j;mR=.22+.25*r;mH=-j*.004;}
+ else if(k>12.5){ // rows of windows in a wall: 13 between piers that run all the way up, 14 one by one, 15 in bands around the house
+  bool pier=k<13.5,band=k>14.5;float fl=band?4.:3.8,w=(pier?4.7:band?1.6:2.75)*z,N=vU.z>0.?max(1.,floor(vU.z/w+.5)):1.;if(vU.z>0.)w=vU.z/N;vec2 i=floor(vec2(p.x/w,p.y/fl)),q=vec2(p.x-(i.x+.5)*w,p.y-i.y*fl);
+  float a=pier?w*.33:band?w:w*.27,y0=pier?1.05:.95,y1=pier?3.35:3.2,far=smoothstep(.5,2.2,f);bool flat_=up>.5;
+  float in_x=band?1.:smoothstep(-f*.6-.01,f*.6+.01,a-abs(q.x)),in_y=smoothstep(-f*.6-.01,f*.6+.01,min(q.y-y0,y1-q.y)),ok=flat_||vU.w>0.&&e.y<.9?0.:1.;
+  in_y=mix(in_y,(y1-y0)/fl,far);if(!band&&vU.z>0.)in_x*=1.;float strip=in_x*ok,win=strip*in_y;
+  vec3 b=course(p,vec2(1.3,.62),f);float fd=exp(-f*3.);vec3 wall=c*.86*(1.+(b.y-.5)*.10*fd+(n1-.5)*.16+(n2-.5)*.10+(n3-.5)*.08);wall=mix(wall,wall*.72,b.x*(band?0.:.8));wall=mix(wall,wall*vec3(.55,.54,.52),clamp(run*.45+under*.25*n1,0.,.7)*(band?.3:1.));
+  if(band)wall=c*.8*(1.+(hs(i)-.5)*.06)*(1.-.35*ln((.5-abs(p.x/w-floor(p.x/w)-.5))*w,.02,f));
+  // panels below the windows, darker than the piers
+  if(pier)wall=mix(wall,mix(c*vec3(.40,.39,.38),vec3(.12,.125,.13),.35)*(1.+(n2-.5)*.2),strip);else if(!band)wall*=1.+.10*ln(abs(q.y-y0+.12),.14,f)-.25*ln(abs(q.y-y0+.24),.06,f);
+  float r=hs(i+3.),mid=pier?ln(abs(abs(q.x)-w*.0),.16,f):band?ln((.5-abs(p.x/w-floor(p.x/w)-.5))*w,.05,f):ln(abs(q.x),.05,f),rail=ln(abs(q.y-(y0+y1)*.5),.05,f);
+  vec3 gl=mix(vec3(.05,.06,.075),vec3(.13,.15,.17),mix(r,.5,far));gl*=1.-.55*smoothstep(y1-.5,y1-.05,q.y)*(1.-far);float fr=max(mid,rail*(band?0.:.8))*(1.-far*.6);gl=mix(gl,band?c*.5:vec3(.30,.29,.27),fr);
+  c=mix(wall,gl,win);if(flat_)c*=.62;mR=mix(band?.32:.86,mix(.10,.5,fr),win);mM=mix(band?.75:0.,.45*(1.-fr),win);mH=(1.-win)*.10*(1.-far)-(pier?strip*.05:0.)+n3*.003;
+  mL=win*(1.-fr)*mix(step(.58,hs(i+9.)*.6+hs(vec2(floor(i.x*.34),i.y))*.4)*(.16+.55*r),.13,far);if(mL<.004)mL=0.;}
  else{c*=.86*(1.+(n1-.5)*.14+(n2-.5)*.06);c=mix(c,c*vec3(.62,.60,.56),run*.45);mR=.42;mH=n3*.002;}
  return c;}`)
   .replace('#include <color_fragment>','diffuseColor.rgb*=dress(vColor);')
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=mM;')
   .replace('#include <normal_fragment_maps>',`{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gr=sign(dt)*(dFdx(mH)*r1+dFdy(mH)*r2);if(abs(dt)>1e-9)normal=normalize(abs(dt)*normal-gr*clamp(1.6-length(vViewPosition)*.006,.35,1.));}`)
-  .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=(mL>0.?vec3(0.):vColor*vE*uG*(vK.x>5.5&&vK.x<6.5?.3:1.))+vec3(1.,.62,.27)*mL*smoothstep(.2,.8,uG)*.85;\n // floodlights from the ground after dark, weaker higher up; glass has its own lights\n totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.54)*smoothstep(.35,1.4,uG)*(vK.x>5.5&&vK.x<6.5||vK.x>9.5&&vK.x<10.5?.12:.5)*mix(1.,.55,clamp(vO.y/160.,0.,1.))*(1.-.55*abs(normalize(vLN).y));');};return m;}
+  .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=(mL>0.?vec3(0.):vColor*vE*uG*(vK.x>5.5&&vK.x<6.5?.3:1.))+vec3(1.,.62,.27)*mL*smoothstep(.2,.8,uG)*.85;\n // floodlights from the ground after dark, weaker higher up; glass has its own lights\n totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.54)*smoothstep(.35,1.4,uG)*(vK.x>5.5&&vK.x<6.5||vK.x>9.5&&vK.x<10.5?.12:vK.x>12.5?.2:.5)*mix(1.,.55,clamp(vO.y/160.,0.,1.))*(1.-.55*abs(normalize(vLN).y));');};return m;}
 
 // ordinary walls of stone: quays, parapets, chimneys and churches, whose larger walls ask for windows by picture places from 40 up
 export function masonry(m){const o=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);
