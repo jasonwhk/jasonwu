@@ -120,3 +120,8 @@ Trees further away than 95 m (phones) or 170 m (computers) are drawn as cards of
 Two things used to stop the picture in the clouds. The fall waited at 9.5 km until the first square of the city was there, and the first picture of the city (at 4.8 km) had to translate some thirty shaders and hand over all shapes at once.
 
 `warm.js` now gets the city ready in steps of 5 to 7 ms per picture: shaders are translated in the background, then five objects at a time are drawn once into a picture of 16 by 16 points that nobody sees. What is not ready is kept out of the real picture. In orbit it does the same for everything that is there from the start. `space.js` asks `X.set()` whether the city is ready; until then the fall slows down but goes on, down to `WAIT` at the lowest. The mist that hides the edge of the city is made of torn clouds instead of an even layer, so that one sees the land coming closer. `tools/pace.cjs` measures how evenly a dive goes (heights over time, time spent nearly still, longest step).
+
+
+## v45: a shade of its own for the motorcycle
+
+The motorcycle used the dark slab made for cars (`ownDark` in `streets.js`), which is twice as wide as the bike and showed as a black rectangle on snow. It now has `bikeDark`: slim, faint, and darkest where the wheels touch the ground. The round shade of `world.js` (`shadeP`) is off for it as well.

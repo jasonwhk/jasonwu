@@ -1,7 +1,7 @@
 // Life on the streets: moving cars, parked cars and the pavements people walk on, for any network of streets.
 import * as THREE from 'three';
-import {pace} from './nav.js?v=44';
-import {RIM,TRACK} from './cars.js?v=44';
+import {pace} from './nav.js?v=45';
+import {RIM,TRACK} from './cars.js?v=45';
 const {hypot,atan2,min,max,abs,floor,ceil,sqrt,exp,sin,cos,PI,random}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const PAINTS=['#e8e4de','#15161b','#7d828c','#23426f','#b9bcc2','#f0f0f0','#7a1f2c','#2a5548','#c9c2b4','#33363d','#9aa0a8','#a8352c','#1d2f4a'],LEN={hatch:4.05,sedan:4.7,suv:4.55,van:5.3},BRAKE=60,AX={hatch:[-1.225,1.285],sedan:[-1.55,1.61],suv:[-1.475,1.535],van:[-1.72,1.6]};
 export function createStreets({sight,S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,ready,touch,side,wet,lights,share}){
@@ -19,6 +19,10 @@ export function createStreets({sight,S,scene,LK,fleet,H,surf,nav,wallDist,road,h
  const dark=(()=>{const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d'),I=g.createImageData(64,128);
   for(let y=0;y<128;y++)for(let x=0;x<64;x++){const u=max(0,abs(x-31.5)/32*1.45-.72),v=max(0,abs(y-63.5)/64*2.9-2.2),d=1-min(1,hypot(u,v)/.7);I.data[(y*64+x)*4+3]=255*d*d*(3-2*d);}g.putImageData(I,0,0);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),color:0,transparent:true,opacity:.88,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});})(),slab=new THREE.PlaneGeometry(2.9,1.26).rotateX(-PI/2).translate(0,.06,0);
  const under=n=>{const m=new THREE.InstancedMesh(slab,dark,n);m.frustumCulled=false;m.renderOrder=1;return m;},um=under(COUNT+(touch?70:220)),ownDark=new THREE.Mesh(slab,dark);ownDark.renderOrder=1;scene.add(um);
+ // under the player's motorcycle: a slim, faint shade that is darkest where the two wheels touch the ground (at z -.8 and .66)
+ const bikeDark=(()=>{const c=document.createElement('canvas');c.width=64;c.height=160;const g=c.getContext('2d'),I=g.createImageData(64,160),W=1.1,L=2.75,bump=(x,z,a,b)=>{const d=max(0,1-(x/a)**2-(z/b)**2);return d*d;};
+  for(let y=0;y<160;y++)for(let x=0;x<64;x++){const u=((x+.5)/64-.5)*W,v=((y+.5)/160-.5)*L;I.data[(y*64+x)*4+3]=255*min(1,.5*bump(u,v,.5,1.3)+.5*(bump(u,v+.73,.13,.34)+bump(u,v-.73,.13,.34)));}g.putImageData(I,0,0);
+  const m=dark.clone();m.map=new THREE.CanvasTexture(c);const q=new THREE.Mesh(new THREE.PlaneGeometry(W,L).rotateX(-PI/2).translate(0,.06,-.07),m);q.renderOrder=1;q.visible=false;return q;})();
  // ---------- which way next: mostly the bigger street, never back the same way unless it is the only one
  const wt=e=>e.r.k==0?.03:e.r.k==2?.5:e.r.l?.6:1;
  function next(e){const O=N[e.b].out.filter(q=>q.b!=e.a&&!q.r.t);if(!O.length)return N[e.b].out.find(q=>!q.r.t)||null;const A=N[e.a],M=N[e.b],wq=q=>{const C=N[q.b];return wt(q)*(((C.x-M.x)*(M.x-A.x)+(C.z-M.z)*(M.z-A.z))/(e.l*q.l)<-.5?.02:1);};let s=0;for(const q of O)s+=wq(q);s*=random();for(const q of O)if((s-=wq(q))<=0)return q;return O[0];}
@@ -70,4 +74,4 @@ export function createStreets({sight,S,scene,LK,fleet,H,surf,nav,wallDist,road,h
  const put=c=>{c.s=sin(c.h);c.c=cos(c.h);c.l=(c.len||4.6)/2;const K=c.bk=bk(c.x,c.z);(BX.get(K)??BX.set(K,[]).get(K)).push(c);};
  const boxes=(x,z,r)=>{const o=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const c of BX.get(bk(x+a*16,z+b*16))||[])if(abs(c.x-x)<r+3&&abs(c.z-z)<r+3){c.len=c.l*2;o.push(c);}return o;};
  const lose=t=>{free(t);t.e=null;t.x=1e5;},colour=t=>'#'+C3.setRGB(...t.P).getHexString();
- return{ownDark,put,lift,boxes,lose,colour,LEN,TR,traffic,draw,park,unpark,bump,set people(p){people=p;},reset(){lights.reset();BX.clear();near=[];nT=0;for(const t of TR){free(t);t.e=null;t.on=false;t.x=1e5;}},get parked(){let n=0;for(const L of BX.values())n+=L.length;return n;}};}
+ return{ownDark,bikeDark,put,lift,boxes,lose,colour,LEN,TR,traffic,draw,park,unpark,bump,set people(p){people=p;},reset(){lights.reset();BX.clear();near=[];nT=0;for(const t of TR){free(t);t.e=null;t.on=false;t.x=1e5;}},get parked(){let n=0;for(const L of BX.values())n+=L.length;return n;}};}
