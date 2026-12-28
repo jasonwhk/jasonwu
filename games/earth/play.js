@@ -1,7 +1,9 @@
 // Things to do: deliveries against the clock, races round the block and landings by hand. world.js calls sim() with every
 // step of the driving (so that 2× and 4× count as game time) and update() once per picture.
 import * as THREE from 'three';
-import {createAces} from './aces.js?v=45';
+import {createAces} from './aces.js?v=46';
+import {createJobs} from './missions.js?v=46';
+import * as PU from './purse.js?v=46';
 const $=id=>document.getElementById(id),{PI,sin,cos,abs,min,max,hypot,atan2,floor,round,random,ceil}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e;};
@@ -27,11 +29,13 @@ export function createPlay(X){const{W,S,T,scene,nav,H,wallDist,wetAt,level,tileA
 
  // ---------- races for the jet have a file of their own
  const aces=createAces({...X,clock},{ready:()=>ready(true),next:()=>++job,mine:my=>my==job,begin:q=>begin(q),quit:q=>quit(q),over:(...a)=>over(...a),text:(a,b)=>text(a,b),get J(){return J;}});
+ // ---------- the jobs of the city: taxi, courier, thieves and getaways
+ const jobs=createJobs({...X,clock,mmss,best,addresses:(...a)=>addresses(...a),endOf:r=>endOf(r)},{ready:()=>ready(),next:()=>++job,mine:my=>my==job,begin:q=>begin(q),quit:q=>quit(q),over:(...a)=>over(...a),text:(a,b)=>text(a,b),get J(){return J;}});
  // ---------- beginning and ending
  function ready(plane){if(!X.playing())return false;const t=X.trip();if(t.live)t.leave(true);if(!plane){if(X.air.on)X.air.drop();else X.pickCar();}nav.setAuto(false);nav.stop();X.setFast(1);return true;}
- function clear(){job++;if(J?.kind=='jet')aces.clear();J=null;for(const g of gates)g.visible=false;ring.visible=false;if(ghost){scene.remove(ghost);ghost=null;}show('job',false);document.body.classList.remove('playon');lastText='';}
+ function clear(){job++;if(J?.kind=='jet')aces.clear();if(J?.job)jobs.clear();J=null;for(const g of gates)g.visible=false;ring.visible=false;if(ghost){scene.remove(ghost);ghost=null;}show('job',false);document.body.classList.remove('playon');lastText='';}
  function quit(quiet){if(!J)return;const was=J;clear();if(was.kind=='land'){if(X.air.on)X.air.forget();}else if(was.kind!='jet'){nav.setAuto(false);nav.stop();}friends?.quit();if(!quiet)note('Stopped','Play has more whenever you like',2.5);}
- function over(t,s,stars,lines,again){const k=J?.kind;clear();if(k!='land'&&k!='jet'){nav.setAuto(false);nav.stop();}$('wonOk').textContent=X.air.on?'Fly on':'Drive on';chime();const B=$('wonL');$('wonT').textContent=t;$('wonS').textContent=s;$('wonR').textContent=stars==null?'':'★'.repeat(stars)+'☆'.repeat(3-stars);$('wonR').setAttribute('aria-label',stars==null?'':stars+' of 3 stars');B.textContent='';for(const[a,b]of lines){const r=el('div');r.append(el('span',a),el('b',b));B.append(r);}$('wonF').textContent='';$('wonGo').onclick=()=>{shut();again();};X.pause(true);show('won',true);}
+ function over(t,s,stars,lines,again){const k=J?.kind,q=J,got=!q||q.job||q.helped?0:PU.earn(k=='parcel'?q.coins:(stars||0)*20);if(q?.job||got)lines=[...lines,...(got&&k!='parcel'?[['Earned',PU.say(got)]]:[]),['In your purse',PU.say(PU.coins())]];clear();if(k!='land'&&k!='jet'){nav.setAuto(false);nav.stop();}$('wonOk').textContent=X.air.on?'Fly on':'Drive on';chime();const B=$('wonL');$('wonT').textContent=t;$('wonS').textContent=s;$('wonR').textContent=stars==null?'':'★'.repeat(stars)+'☆'.repeat(3-stars);$('wonR').setAttribute('aria-label',stars==null?'':stars+' of 3 stars');B.textContent='';for(const[a,b]of lines){const r=el('div');r.append(el('span',a),el('b',b));B.append(r);}$('wonF').textContent='';$('wonGo').onclick=()=>{shut();again();};X.pause(true);show('won',true);}
  const shut=()=>{show('won',false);X.pause(false);};$('wonX').onclick=$('wonOk').onclick=shut;
  const text=(a,b)=>{const k=a+'|'+b;if(k==lastText)return;lastText=k;$('jobA').textContent=a;$('jobB').textContent=b;};
  const begin=q=>{J=q;show('job',true);document.body.classList.add('playon');return q;};
@@ -79,26 +83,26 @@ export function createPlay(X){const{W,S,T,scene,nav,H,wallDist,wetAt,level,tileA
 
  // ---------- running
  // nav has reached the end of its line
- function arrive(){if(!J)return false;if(J.kind=='parcel'&&J.phase=='go'){deliver();return true;}if(J.kind=='race'){if(++J.i<J.legs.length){leg();chime();return true;}finish();return true;}return false;}
- function sim(dt){if(!J)return;if(J.kind=='jet'){aces.sim(dt,J);return;}if(J.kind=='land'){const A=X.air;if(!A.on){const n=J.n;if(n)J.n=LANDINGS;quit(!0);note('Challenge over','Land by hand on the target, then take off again',4);return;}if(A.ground&&!J.was)judge();else{J.was=A.ground;if(!A.ground){J.vy=S.vy||0;J.bank=A.bank;}}return;}
+ function arrive(to){if(!J)return false;if(J.job)return jobs.arrive(J,to);if(J.kind=='parcel'&&J.phase=='go'){deliver();return true;}if(J.kind=='race'){if(++J.i<J.legs.length){leg();chime();return true;}finish();return true;}return false;}
+ function sim(dt){if(!J)return;if(J.kind=='jet'){aces.sim(dt,J);return;}if(J.job){jobs.sim(dt,J);return;}if(J.kind=='land'){const A=X.air;if(!A.on){const n=J.n;if(n)J.n=LANDINGS;quit(!0);note('Challenge over','Land by hand on the target, then take off again',4);return;}if(A.ground&&!J.was)judge();else{J.was=A.ground;if(!A.ground){J.vy=S.vy||0;J.bank=A.bank;}}return;}
   if(nav.auto||X.getFast()!=1)J.helped=true;if(J.kind=='parcel'){if(J.phase=='go')J.left-=dt;if(J.left<=0&&J.phase=='go')return done(true);}else if(J.phase=='race'){J.t+=dt;if(J.rec.length/3<=J.t*4&&J.rec.length<7200)J.rec.push(round((S.x-J.o.x)*10),round((S.z-J.o.z)*10),round(wrap(S.h)*100));}
   // the line was lost, or closed with its ×
   if(J.phase=='go'||J.phase=='race'){if(!nav.active){J.lost=(J.lost||0)+dt;if(J.lost>2.5){J.lost=-3;const q=J.kind=='race'?J.legs[J.i]:J.to;nav.go({name:J.kind=='race'?'Gate '+(J.i+1):q.name,x:q.x,z:q.z},true);}}else J.lost=0;}}
- function update(dt){if(!J){return;}if(J.kind=='jet'){aces.update(dt,J);return;}
+ function update(dt){if(!J){return;}if(J.kind=='jet'){aces.update(dt,J);return;}if(J.job){jobs.update(dt,J);return;}
   if(J.kind=='race'&&J.phase=='set'){const w=J.at?(J.at-X.now())/1000:(J.wait-=dt),n=ceil(w);if(n<=3&&n<J.beep&&n>0){J.beep=n;X.beep(520);note(String(n),'',1.2);}if(w<=0){J.phase='race';X.beep(1040);note('Go','',1.1);}}
   if(J.kind=='race'){text(J.phase=='set'&&J.at?mmss((J.at-X.now())/1000):clock(J.t),`${friends?.place()||''}Gate ${min(J.i+1,J.legs.length)} of ${J.legs.length}${J.course.best?', best '+clock(J.course.best):''}`);haunt(J.t);}
   else if(J.kind=='parcel'){text(mmss(J.left),`Parcel ${min(J.n+1,PARCELS)} of ${PARCELS}, ${J.coins} coins`);$('job').classList.toggle('hurry',J.left<12);}
   else{const d=hypot(S.x-J.f.x,S.z-J.f.z);text(`Landing ${min(J.n+1,LANDINGS)} of ${LANDINGS}`,d<950?round(d/10)*10+' m to the target':(d/1000).toFixed(1)+' km to the target');}}
 
  // ---------- the panel
- function panel(on=!open){open=on;aces.home();show('play',on);$('bPlay').setAttribute('aria-expanded',on);if(on){X.closeOthers?.();list();}}
- function list(){const B=$('playL');B.textContent='';const row=(t,s,f,k,stay)=>{const b=el('button');b.type='button';b.append(el('b',t),el('span',s));if(k)b.append(el('i',k));b.onclick=()=>{if(!stay)panel(false);f();};B.append(b);return b;},head=t=>B.append(el('h3',t));$('play').scrollTop=0;if(aces.list(B,row,head,true))return;
+ function panel(on=!open){open=on;aces.home();jobs.home();show('play',on);$('bPlay').setAttribute('aria-expanded',on);if(on){X.closeOthers?.();list();}}
+ function list(){const B=$('playL');B.textContent='';const row=(t,s,f,k,stay)=>{const b=el('button');b.type='button';b.append(el('b',t),el('span',s));if(k)b.append(el('i',k));b.onclick=()=>{if(!stay)panel(false);f();};B.append(b);return b;},head=t=>B.append(el('h3',t));$('play').scrollTop=0;if(aces.list(B,row,head,true)||jobs.list(B,row,head,true))return;
   if(J)row('Stop this one','Back to driving about',()=>quit()).classList.add('stop');
-  if(X.air.on){aces.list(B,row,head);head('On the ground');}
+  if(X.air.on)aces.list(B,row,head);jobs.list(B,row,head);head('Challenges');
   const p=best('parcel'),l=best('land');row('Parcel run','Five deliveries against the clock. Knocks cost coins.',delivery,p?'Best '+p:'');row('Time attack','A round through the streets here, gate by gate.',()=>race());
   row('Land it','Three landings by hand on a target. Closer, softer, straighter.',landing,l?'Best '+l:'');
   if(!X.air.on)aces.list(B,row,head);
   const C=get('city-courses',[]).filter(c=>c.city==cityKey()&&c.best).slice(0,3);if(C.length){B.append(el('h3','Beat your own time'));for(const c of C)row(c.name,(c.L/1000).toFixed(1)+' km, against your ghost',()=>race(c),clock(c.best));}
   friends?.list(B,row);}
  $('bPlay').onclick=e=>{e.currentTarget.blur();panel();};$('playX').onclick=()=>panel(false);$('jobX').onclick=e=>{e.currentTarget.blur();quit();};
- return{sim,update,arrive,quit,panel,race,delivery,landing,near,aces,jet:(c,at)=>aces.fly(c,at),mark:(g,z)=>{if(J?.kind=='jet')aces.mark(g,z);},progress:()=>J?.kind=='jet'?aces.progress(J):J?J.i*1e4-min(9e3,nav.R?nav.R.L-nav.prog:0):0,get hold(){return(J?.kind=='race'||J?.kind=='jet')&&J.phase=='set';},idle,get on(){return!!J;},get J(){return J;},get open(){return open;},set friends(f){friends=f;aces.friends=f;},list};}
+ return{sim,update,arrive,quit,panel,race,delivery,landing,near,aces,jet:(c,at)=>aces.fly(c,at),mark:(g,z)=>{if(J?.kind=='jet')aces.mark(g,z);else if(J?.job)jobs.mark(g,z,J);},progress:()=>J?.kind=='jet'?aces.progress(J):J?J.i*1e4-min(9e3,nav.R?nav.R.L-nav.prog:0):0,get hold(){return(J?.kind=='race'||J?.kind=='jet')&&J.phase=='set';},idle,get on(){return!!J;},jobs,get siren(){return!!J?.siren;},get J(){return J;},get open(){return open;},set friends(f){friends=f;aces.friends=f;},list};}

@@ -125,3 +125,13 @@ Two things used to stop the picture in the clouds. The fall waited at 9.5 km unt
 ## v45: a shade of its own for the motorcycle
 
 The motorcycle used the dark slab made for cars (`ownDark` in `streets.js`), which is twice as wide as the bike and showed as a black rectangle on snow. It now has `bikeDark`: slim, faint, and darkest where the wheels touch the ground. The round shade of `world.js` (`shadeP`) is off for it as well.
+
+## v46: city jobs
+
+Four jobs under Play, in any city, paid in coins that buy seven more cars.
+
+- `missions.js`: `createJobs(X, host)` holds all four. **Taxi shift**: people wave at the kerb (`guest()` in `people.js`), every fare adds time, tips depend on time, knocks and drifting; when the clock runs out the last passenger still has to get home. **Courier**: a board with three orders, a pickup, a deadline (half pay when late), knocks cost a share that depends on the goods. **Catch the thief**: stay within 15 m or bump the car until the bar is full; twelve thieves, each a little quicker. **Getaway**: two to four police cars follow; reach the hideout without being boxed in.
+- The other cars in a chase (`drive`, `flee`, `hunt`) follow the same street graph as the self-drive and are kept in `pool`. They are hidden while the camera is inside them.
+- Pay: `SHARE` in `missions.js`. Self-drive at 1× halves it, 2×, 4× and Max pay nothing. The older challenges pay as well: parcels their coins, the others 20 per star.
+- `purse.js`: coins and bought cars, `city-purse` in localStorage. Progress of the jobs is in `city-jobs`.
+- Cars for sale are the `tuned(...)` lines in `garage.js`: a base car, a price, `wear` (roof fittings, built in `extras.js`) and `livery` (stripes, a piece of GLSL in `LIVERY`). Cars without a `price` are free. To test, `W_.play.jobs.purse.earn(5000)` in the console.
