@@ -1,0 +1,40 @@
+// Ebb & Iron: the battles. rock, pool and salt are blobs [x, y, radius x, radius y]; turn: true repeats them turned half way round.
+// bs: buildings [side, kind, x, y], us: units [side, kind, x, y, how many]. Side 0 is the player. only: what may be built.
+const MAPS = (() => {
+const M = [
+{ id: 'm1', name: 'First ebb', w: 36, h: 36, mission: 1, goal: 'raze', quiet: true, cash: [3200, 0], lvl: true,
+  brief: 'The sea went out last spring and never came back. Now the Wreckers have camped on our salt. Build a base, raise a crew and clear them off.', want: 'Destroy every Wrecker building',
+  rock: [[8, 17, 5, 2.4], [22, 15, 5, 2.2], [31, 24, 3, 4], [2, 3, 4, 3]], pool: [[15.5, 9, 3.4, 2.4], [3.5, 24, 2.6, 2.2]], salt: [[17.5, 28, 3.2, 2.6], [27, 19, 2, 1.6], [6, 11, 2.4, 2]], wreck: [[21, 21.5, .5]],
+  only: ['mill', 'salt', 'crew', 'slip', 'pier', 'hands', 'harpoon', 'skiff', 'cutter', 'dredger'],
+  bs: [[0, 'hq', 9, 27], [1, 'crew', 25, 6], [1, 'mill', 29, 5], [1, 'pier', 24, 10], [1, 'salt', 28, 9]], us: [[0, 'hands', 12, 25, 3], [1, 'hands', 22, 9, 3], [1, 'hands', 28, 12, 2], [1, 'hands', 14, 13, 2], [1, 'skiff', 26, 12, 1]],
+  waves: [{ at: 170, from: [23, 12], to: [11, 27], us: { hands: 2 } }, { at: 300, from: [23, 12], to: [11, 27], us: { hands: 3, skiff: 1 } }, { at: 440, from: [23, 12], to: [11, 27], us: { hands: 4, skiff: 2 } }] },
+{ id: 'm2', name: 'Hold the light', w: 36, h: 36, mission: 2, goal: 'hold', secs: 420, keep: 'hq', quiet: true, cash: [3000, 0],
+  brief: 'A storm of Wreckers is rolling in from the north and the east. Relief is seven minutes away. Gun piers need power, so mind your windmills.', want: 'Keep the Harbour Office standing for 7 minutes',
+  rock: [[9, 15, 4.6, 2], [25, 14, 3.6, 2], [27, 27, 2.4, 3.4], [6, 32, 4, 2]], pool: [[17.5, 6, 3, 2], [31, 19.5, 2.4, 1.6]], salt: [[10, 25, 2.6, 2.6], [23, 32, 2.6, 1.6], [30, 9, 2, 2]], wreck: [[31, 30.5, 2.2]],
+  only: ['mill', 'salt', 'crew', 'slip', 'pier', 'hands', 'harpoon', 'skiff', 'cutter', 'dredger'],
+  bs: [[0, 'hq', 17, 23], [0, 'mill', 21, 27], [0, 'mill', 18, 28], [0, 'salt', 12, 28], [0, 'crew', 21, 23], [0, 'pier', 17, 18]], us: [[0, 'dredger', 11, 25], [0, 'hands', 16, 20, 4], [0, 'cutter', 20, 20, 1]],
+  waves: [[40, 'n', { hands: 4 }], [85, 'e', { hands: 3, skiff: 1 }], [130, 'n', { hands: 5, harpoon: 2 }], [175, 'e', { skiff: 3, hands: 3 }], [220, 'n', { cutter: 2, hands: 4 }], [265, 'e', { cutter: 2, harpoon: 3, hands: 3 }], [310, 'n', { cutter: 3, skiff: 2, hands: 4 }], [350, 'e', { cutter: 3, bombard: 1, hands: 4 }], [385, 'n', { cutter: 4, bombard: 1, harpoon: 3 }]].map(([at, d, us]) => ({ at, us, from: d === 'n' ? [16, 2] : [32, 23], to: [18, 24] })) },
+{ id: 'm3', name: 'Three beacons', w: 40, h: 40, mission: 3, goal: 'light', quiet: true, cash: [0, 0],
+  brief: 'No base this time, only a raiding party. Slip through Wrecker ground and light the three old beacons. Friends are waiting at each one.', want: 'Bring a unit to each of the 3 beacons',
+  rock: [[8, 28, 6.4, 2], [20, 33, 2, 5], [16, 20, 2.6, 4.6], [27, 26, 5, 2], [30, 15, 2.2, 5], [9, 11, 5, 2], [21, 7, 2, 4.4]], pool: [[33, 34, 3.4, 2.6], [5, 19, 2.4, 3], [24, 18.5, 2.6, 2]], salt: [[12, 24, 1.6, 1.4], [35, 22, 1.8, 2]], wreck: [[26, 31.5, 1], [13, 5, 2.6]],
+  lights: [[26.5, 35.5, [['cutter', 1], ['harpoon', 1]]], [10.5, 16.5, [['cutter', 1], ['hands', 2]]], [35.5, 5.5, []]],
+  bs: [[1, 'pier', 21, 26], [1, 'mill', 34, 28], [1, 'pier', 32, 21], [1, 'pier', 25, 10], [1, 'crew', 14, 8], [1, 'mill', 24, 3]],
+  us: [[0, 'hands', 4, 34, 3], [0, 'harpoon', 4, 36, 2], [0, 'cutter', 7, 35, 2], [0, 'skiff', 8, 33, 1], [1, 'hands', 14, 31, 2], [1, 'hands', 24, 34, 3], [1, 'skiff', 12, 22, 1], [1, 'hands', 9, 17, 3], [1, 'harpoon', 20, 24, 2], [1, 'cutter', 28, 21, 1], [1, 'hands', 33, 17, 3], [1, 'cutter', 34, 8, 2], [1, 'harpoon', 32, 6, 2], [1, 'skiff', 28, 5, 1]] },
+{ id: 'm4', name: 'Slack water', w: 44, h: 44, mission: 4, goal: 'raze', cash: [4500, 3000],
+  brief: 'A proper Wrecker harbour, with its own dredgers and its own landships. Your chart room opens here: Bombards outrange their gun piers.', want: 'Destroy every Wrecker building', turn: true,
+  rock: [[14, 21, 4.6, 1.8], [5, 14, 3.4, 2.2], [30, 34, 2, 4]], pool: [[21, 14, 2.8, 2.6]], salt: [[13, 30, 2.8, 2.4], [20, 38, 2.8, 2], [5, 22, 2, 2.2]], wreck: [[35, 25, 2.4]],
+  only: ['mill', 'salt', 'crew', 'slip', 'pier', 'chart', 'hands', 'harpoon', 'skiff', 'cutter', 'bombard', 'grudge', 'dredger'],
+  bs: [[0, 'hq', 7, 35], [1, 'hq', 34, 6], [1, 'mill', 38, 8], [1, 'pier', 32, 11]], us: [[0, 'hands', 11, 33, 3], [1, 'hands', 31, 9, 3]] },
+{ id: 'm5', name: 'The Tide Bell', w: 48, h: 48, mission: 5, goal: 'raze', cash: [6000, 3000],
+  brief: 'The Wreckers have hung a Tide Bell. Every time it rings, the sea comes back for a moment, straight through your base. Build one of your own, or silence theirs.', want: 'Destroy every Wrecker building', turn: true,
+  rock: [[17, 27, 2, 5], [8, 24, 4, 1.8], [31, 38, 4.4, 1.8], [24, 24, 1.8, 1.8]], pool: [[27, 31, 2.4, 2], [3.5, 31, 2, 2.4]], salt: [[14, 34, 2.4, 2.8], [21, 42, 3, 2], [9, 18, 2.6, 2]], wreck: [[12, 28.5, .4]],
+  bs: [[0, 'hq', 7, 39], [0, 'mill', 4, 36], [0, 'mill', 4, 43], [0, 'salt', 9, 34], [0, 'pier', 13, 38], [1, 'hq', 38, 6], [1, 'mill', 42, 9], [1, 'mill', 42, 5], [1, 'mill', 39, 3], [1, 'salt', 30, 6], [1, 'crew', 35, 4], [1, 'chart', 43, 12], [1, 'bell', 39, 11], [1, 'pier', 36, 13], [1, 'pier', 40, 17]], us: [[0, 'hands', 11, 37, 3], [0, 'cutter', 11, 40, 2], [0, 'dredger', 11, 37], [1, 'dredger', 33, 13], [1, 'hands', 34, 15, 4], [1, 'cutter', 37, 14, 2]] },
+{ id: 'f1', name: 'Kelp Narrows', w: 44, h: 44, goal: 'raze', turn: true, brief: 'Two bases and a tight middle.', want: 'Destroy every enemy building',
+  rock: [[13, 19, 5, 1.7], [4, 27, 3, 1.6], [22, 30, 1.8, 3.4]], pool: [[21, 20, 2.4, 1.8]], salt: [[13, 30, 2.6, 2.4], [18, 39, 2.6, 2], [5, 20, 2, 2]], wreck: [[28, 34, .8]], bs: [[0, 'hq', 6, 35], [1, 'hq', 35, 6]], us: [[0, 'hands', 10, 33, 3], [1, 'hands', 33, 10, 3]] },
+{ id: 'f2', name: 'The Long Shelf', w: 32, h: 56, goal: 'raze', turn: true, brief: 'Tall and narrow. There is nowhere to hide.', want: 'Destroy every enemy building',
+  rock: [[6, 36, 4, 1.8], [25, 32, 3.4, 2]], pool: [[16, 28, 2.6, 2.2]], salt: [[23, 45, 2.6, 2.4], [5, 42, 2, 2.4], [28, 37, 2, 2]], wreck: [[9, 31.5, 2.8]], bs: [[0, 'hq', 13, 48], [1, 'hq', 16, 5]], us: [[0, 'hands', 14, 45, 3], [1, 'hands', 15, 10, 3]] },
+{ id: 'f3', name: 'Broken Reef', w: 52, h: 52, goal: 'raze', turn: true, brief: 'Wide open, with salt worth fighting over in the middle.', want: 'Destroy every enemy building',
+  rock: [[18, 33, 2.4, 2], [10, 28, 2, 3], [30, 42, 3, 1.8], [24, 20, 3, 1.6], [40, 32, 2, 2.6]], pool: [[20, 25, 2, 1.8], [4, 34, 1.8, 2]], salt: [[15, 39, 2.8, 2.4], [23, 46, 2.6, 2], [26, 26, 2.8, 2.8], [5, 26, 2, 2.4]], wreck: [[34, 36, 1.8], [14, 22, 2.7]], bs: [[0, 'hq', 7, 42], [1, 'hq', 42, 7]], us: [[0, 'hands', 11, 40, 3], [1, 'hands', 39, 11, 3]] },
+{ id: 'show', name: 'Title', w: 30, h: 30, goal: 'none', quiet: true, cash: [0, 0], rock: [[5, 9, 4, 2], [25, 20, 4, 2.4]], pool: [[23, 7, 3.6, 2.4], [6, 23, 3, 2.4]], salt: [[12, 21, 2, 1.6]], wreck: [[17, 22, .5]], bs: [[0, 'hq', 13, 24], [0, 'pier', 17, 18], [1, 'hq', 14, 1]], us: [] }];
+return M; })();
+if (typeof module !== 'undefined') module.exports = MAPS;
