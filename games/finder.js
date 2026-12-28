@@ -33,6 +33,7 @@
       "gravity-duel",
       "bad-day-for-hats",
       "pop-goes-the-weasel",
+      "cut-to-the-quick",
     ].includes(slug)
       ? 2
       : slug === "dice"

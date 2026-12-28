@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cut to the Quick</title>
+<meta name="claude:search" content="Cut to the Quick is a samurai quick-draw reaction game for phones, drawn like a Japanese woodblock print. Two animals face each other in silence; when the red sun appears you tap first, and a tap on a fake signal is a foul. It has eight opponents, a two-player duel on one phone and a training mode that measures your reaction time in milliseconds. Similar to classic console quick-draw and showdown mini games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="A samurai quick-draw duel. Wait for the red sun, then tap first. Eight opponents full of tricks, or a friend on the same phone.">
+<meta name="theme-color" content="#2f7f9e">
+<link rel="preload" href="potta-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Potta;src:url(potta-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:500;src:url(zen-kaku-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:900;src:url(zen-kaku-900.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#1c1826;--paper:#f6ecd6;--sun:#c9301f;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2f7f9e;color:var(--ink);font:500 17px/1.4 Zen,"Hiragino Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-family:Potta,"Hiragino Mincho ProN",serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:32px}
+button{font:900 18px/1.15 Zen,"Hiragino Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:4px;min-height:50px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #2f5d9b;outline-offset:3px}
+button:active{transform:translateY(2px)}
+button.go{background:var(--sun);color:#fff}
+/* title */
+#home{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;padding:calc(var(--t) + 26px) calc(var(--r) + 20px) calc(var(--b) + 22px) calc(var(--l) + 20px);pointer-events:none}
+#home>*{pointer-events:auto}
+h1{position:relative;color:#fff;font-size:clamp(44px,min(15.5vw,15vh),84px);text-align:center;line-height:1;text-shadow:0 0 2px var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 5px 0 var(--ink)}
+h1 span{display:block}
+h1 .a{clip-path:polygon(-5% -20%,105% -20%,105% 34%,-5% 66%)}
+h1 .b{position:absolute;inset:0;clip-path:polygon(-5% 66%,105% 34%,105% 120%,-5% 120%);transform:translate(9px,7px)}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px)}
+#menu .go{grid-column:1/-1;font-size:21px;min-height:58px}
+#menu .set{min-height:44px;padding:6px 14px;font-size:16px}
+a.home{display:grid;place-items:center;text-align:center;font-weight:900;font-size:16px;line-height:1.15;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:4px;min-height:44px;padding:6px 14px}
+a.home:focus-visible{outline:3px solid #2f5d9b;outline-offset:3px}
+/* during a duel */
+#hud{position:fixed;inset:0;pointer-events:none}
+#bar{position:absolute;left:calc(var(--l) + 14px);right:calc(var(--r) + 14px);top:calc(var(--t) + 12px);display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;gap:10px}
+.who{display:flex;align-items:center;gap:8px;font:400 20px/1 Potta,serif;color:#fff;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 5px var(--ink)}
+.who:last-child{flex-direction:row-reverse}
+.pips{display:flex;gap:5px}
+.pips i{width:17px;height:17px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper)}.pips i.on{background:var(--sun)}
+#pause{pointer-events:auto;width:48px;height:48px;padding:0;display:grid;place-items:center}
+#pause::before{content:"";width:13px;height:16px;border:solid var(--ink);border-width:0 5px}
+#say{position:absolute;left:16px;right:16px;top:calc(var(--t) + 82px);text-align:center;font:400 38px/1.05 Potta,serif;color:#fff;text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink)}
+#low{position:absolute;left:0;right:0;bottom:0;padding:0 calc(var(--r) + 20px) calc(var(--b) + 18px) calc(var(--l) + 20px);display:grid;justify-items:center;text-align:center}
+#low>div{background:var(--paper);border:3px solid var(--ink);border-radius:4px;padding:11px 18px 13px;width:min(100%,390px)}
+.times{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-weight:900;font-size:19px;text-align:left}
+.times b{text-align:right;font-variant-numeric:tabular-nums}
+.times .best{color:var(--sun)}
+#low small{display:block;font-size:15px;margin-top:4px}
+#sides{position:absolute;inset:auto 0 calc(var(--b) + 26px);display:grid;grid-template-columns:1fr 1fr;text-align:center;font:400 20px/1.2 Potta,serif;color:#fff;text-shadow:0 0 4px var(--ink),0 0 4px var(--ink)}
+/* sheets */
+#panel{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);padding:calc(var(--t) + 18px) calc(var(--r) + 18px) calc(var(--b) + 24px) calc(var(--l) + 18px)}
+#panel>div{max-width:880px;margin:auto}
+#panel.low{inset:auto 0 0;max-height:100%;border-top:3px solid var(--ink)}#panel.low>div{max-width:440px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+header button{min-height:46px;padding:8px 14px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{padding:0;overflow:hidden;text-align:left;display:grid;grid-template-rows:auto 1fr;font-weight:500;font-size:15px;line-height:1.3}
+.card canvas{width:100%;display:block;border-bottom:3px solid var(--ink)}
+.card span{padding:9px 11px 11px;display:block}.card h3{font-size:21px;margin-bottom:3px}
+.card b{display:block;margin-top:5px;font-weight:900;font-variant-numeric:tabular-nums}
+.card:disabled{cursor:default;color:var(--ink);background:#e6d9bd}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.row button{flex:1 1 130px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:7px 0 20px}.seg button{border-radius:0;margin-left:-3px;padding-inline:6px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.bars{display:grid;gap:7px;margin:14px 0 4px}.bars div{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:10px;font-weight:900;font-variant-numeric:tabular-nums}.bars i{display:block;height:20px;background:#2f5d9b;border:2.5px solid var(--ink)}.bars .top i{background:var(--sun)}
+.big{font:400 54px/1 Potta,serif;margin:6px 0 4px}
+p+p{margin-top:8px}
+@media(max-height:480px){#say{font-size:28px;top:calc(var(--t) + 62px)}#home{padding-block:14px;}#menu{grid-template-columns:repeat(5,auto);width:auto}#menu .go,#menu .set{grid-column:auto;font-size:18px;min-height:50px}#low>div{padding-block:6px 8px}}
+</style></head><body>
+<canvas id="view" aria-label="The duel"></canvas>
+<main id="home"><h1 aria-label="Cut to the Quick"><span class="a" aria-hidden="true">Cut to<br>the Quick</span><span class="b" aria-hidden="true">Cut to<br>the Quick</span></h1>
+<div id="menu"><button class="go" id="road">Walk the road</button><button id="two">Two players</button><button id="train">Training</button><button class="set" id="set">Settings</button><a class="home" href="/games/">Games</a></div></main>
+<div id="hud" hidden><div id="bar"><div class="who"><span id="n0"></span><span class="pips" id="p0"></span></div><button id="pause" aria-label="Pause"></button><div class="who"><span id="n1"></span><span class="pips" id="p1"></span></div></div><div id="say" role="status"></div><div id="sides" hidden><span>Tap this side</span><span>Tap this side</span></div><div id="low"></div></div>
+<section id="panel" hidden></section>
+<script src="art.js"></script><script src="scenes.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
