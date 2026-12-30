@@ -33,9 +33,12 @@ export function raceSound(context) {
       cut(600, 0);
       return;
     }
-    const speed = p.speed / 30,
+    const speed = p.speed / 38,
       pressure = Math.abs(p.lean) + Math.abs(p.slip) + p.brake;
-    wind(120 + 460 * speed * speed, 0.24 * speed * speed);
+    wind(
+      120 + 660 * speed * speed + 175 * p.tuck,
+      0.25 * speed * speed + 0.038 * p.tuck,
+    );
     cut(
       670 + 660 * pressure + 390 * Math.sin(p.s * 0.85),
       p.y > 0.03 ? 0 : 0.026 * speed + 0.045 * pressure + 0.14 * p.impact,

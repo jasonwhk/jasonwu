@@ -1,17 +1,21 @@
-import { helmetView } from "./helmet.js";
+import { helmetView } from "./helmet.js?v=4";
 import * as T from "three";
 import { GLTFLoader } from "../any-city/vendor/loaders/GLTFLoader.js";
 import {
   clamp,
   centre,
   heading,
+  elevation,
+  banking,
+  bigJump,
+  gap,
   height,
   ground,
   snowSurface,
   night,
-} from "./piste.js?v=3";
-import { buildVillage } from "./village.js?v=3";
-import { makeLens } from "./lens.js";
+} from "./piste.js?v=4";
+import { buildVillage } from "./village.js?v=4";
+import { makeLens } from "./lens.js?v=4";
 const { sin, cos } = Math;
 const amber = 0xffd098;
 function backdrop(ridge, fog, cloud) {
@@ -372,7 +376,8 @@ export async function makeWorld(canvas) {
         0.085 * Math.abs(lean) +
         0.018 * sin(time * 6) +
         0.14 * p.impact +
-        0.033 * p.y;
+        0.022 * p.y +
+        (p.tuck || 0) * 0.086;
     const course = heading(s);
     const bearing =
       (p.slip || 0) * 0.32 +
@@ -388,7 +393,8 @@ export async function makeWorld(canvas) {
     root.position.copy(at);
     root.position.y += y + 0.011 + 0.014 * Math.abs(tilt);
     riderEuler.set(
-      Math.atan(grade) * (1 - clamp(y, 0, 1)) - 0.06 * clamp(y, 0, 1),
+      Math.atan(grade) * (1 - clamp(y, 0, 1)) +
+        (p.airPitch ?? -0.32) * clamp(y, 0, 1),
       -bearing,
       Math.atan(bank) * (1 - clamp(y, 0, 1)),
     );
@@ -460,24 +466,23 @@ export async function makeWorld(canvas) {
     spray(p, menu ? 0 : dt);
     sun.target.position.set(at.x, at.y - 2, at.z - 9);
     sun.position.copy(sun.target.position).add(new T.Vector3(-18, 10, -55));
-    const speed = clamp((p.speed - 8) / 17, 0, 1);
-    const back = menu ? 7.42 : 7.04 + 0.81 * speed;
+    const speed = clamp((p.speed - 12) / 28, 0, 1);
+    const back = menu ? 6.58 : 6.25 + 0.75 * speed;
     const aim = ground(s + 21, x * 0.42);
     const behind = centre(s - back) + x * 0.87;
-    const rolling = height(s, 5.95);
-    const base = height(s - back, 5.95) - rolling;
-    const ramp = height(s, 0) - rolling + 0.067 * sin(s * 0.042) * 5.95 + 0.102;
-    const cy = at.y + base + 2.14 + 0.66 * y - 0.38 * ramp;
+    const base = elevation(s - back) - elevation(s);
+    const ramp = height(s) - elevation(s);
+    const cy = at.y + base + (menu ? 2.45 : 2.86) + 0.68 * y - 0.56 * ramp;
     const desiredYaw = Math.atan2(behind - aim.x, 21 + back);
     const focus =
-      Math.atan2(at.y + y + 0.64 - cy, back / Math.cos(desiredYaw)) + 0.123;
+      Math.atan2(at.y + y + 0.64 - cy, back / Math.cos(desiredYaw)) + 0.157;
     const desiredPitch =
-      focus * 0.68 +
-      0.32 * Math.atan2(aim.y - cy, (21 + back) / Math.cos(desiredYaw));
+      focus * 0.72 +
+      0.28 * Math.atan2(aim.y - cy, (21 + back) / Math.cos(desiredYaw));
     const follow = menu || time < 0.02 ? 1 : 1 - Math.exp(-dt * 7);
     yaw += (desiredYaw - yaw) * follow;
     pitch += (desiredPitch - pitch) * follow;
-    roll += ((p.motion ? lean * 0.072 : 0) - roll) * follow;
+    roll += ((p.motion ? lean * 0.095 + banking(s) * 0.42 : 0) - roll) * follow;
     const vibration =
       menu || !p.motion
         ? 0
@@ -499,7 +504,9 @@ export async function makeWorld(canvas) {
     camera.position.set(cx, cy + vibration, back - s);
     camera.rotation.order = "YXZ";
     camera.rotation.set(pitch, viewYaw, roll);
-    camera.fov = (aspect > 1 ? 45 : 50) + speed * 5.2;
+    camera.fov =
+      (aspect > 1 ? 48 : 54) +
+      (p.motion ? speed * 8.5 + 2.8 * (p.tuck || 0) : 4);
     helmet(firstPerson, p, dt, time, speed);
     camera.updateProjectionMatrix();
     const width = Math.min(0.94, aspect * (firstPerson ? 0.86 : 0.585));
@@ -509,8 +516,8 @@ export async function makeWorld(canvas) {
       width,
       clamp((1 - width) * 0.5 - camera.rotation.y * 0.265, 0, 1 - width),
       clamp(
-        (camera.rotation.x + 0.27) * (firstPerson ? 0.76 : 1.28),
-        -0.16,
+        (camera.rotation.x + 0.27) * (firstPerson ? 0.82 : 1.02),
+        -0.57,
         0.19,
       ),
     );
@@ -518,7 +525,11 @@ export async function makeWorld(canvas) {
       scene,
       camera,
       quality,
-      menu || !p.motion ? 0 : 0.002 + speed * (firstPerson ? 0.017 : 0.011),
+      menu || !p.motion
+        ? 0
+        : 0.002 +
+            speed * speed * (firstPerson ? 0.021 : 0.016) +
+            0.006 * (p.tuck || 0),
     );
   }
   function reset() {
@@ -530,17 +541,32 @@ export async function makeWorld(canvas) {
     roll = 0;
     time = 0;
   }
-  function project(gate) {
-    const v = ground(gate.s, gate.x);
-    v.y += 1.34;
-    return v.project(camera);
+  // Check the line of sight from either camera to the next pair of flags.
+  // A crest can mask a turn even when the gate is centred in the view.
+  function turnCue(gate, p) {
+    const target = ground(gate.s, gate.x);
+    target.y += 1.84 + gate.extension;
+    const eye = camera.position;
+    const offset = gate.x - p.x;
+    if (p.guide && Math.abs(offset) > 1.55 && gate.s - p.s > 7) {
+      for (let d = 2; d < gate.s + eye.z; d += 2) {
+        const s = d - eye.z;
+        if (s > bigJump && s < bigJump + gap) continue;
+        const t = d / (gate.s + eye.z);
+        const x = eye.x + (target.x - eye.x) * t - centre(s);
+        if (height(s, x) > eye.y + (target.y - eye.y) * t)
+          return Math.sign(offset);
+      }
+    }
+    const { x, z } = target.project(camera);
+    return z < 1 && Math.abs(x) > 0.89 ? Math.sign(x) : 0;
   }
   return {
     hazards: village.hazards,
     detail,
     reset,
     render,
-    project,
+    turnCue,
     get quality() {
       return quality;
     },

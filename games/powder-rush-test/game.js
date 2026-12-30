@@ -1,28 +1,36 @@
-import { makeWorld } from "./world.js?v=3";
+import { makeWorld } from "./world.js?v=4";
 import {
   clamp,
   gates,
   lips,
   finish,
   slope,
+  drop,
+  bigJump,
+  elevation,
+  gap,
   night,
   height,
   heading,
-} from "./piste.js?v=3";
-import { raceSound } from "./wind.js";
+} from "./piste.js?v=4";
+import { raceSound } from "./wind.js?v=4";
 const $ = (id) => document.getElementById(id);
 const canvas = $("slope"),
   panel = $("panel");
 const key = night
-  ? "powder-rush.col-bleu.sprint"
-  : "powder-rush.val-daube.sprint";
+  ? "powder-rush.col-bleu.plunge"
+  : "powder-rush.val-daube.plunge";
 const settingsKey = "powder-rush.controls";
 const title = night ? "Col Bleu" : "Val d’Aube";
 $("course").textContent = title;
 $("name").textContent = title;
-$("stats").textContent = night
-  ? "840 m   ·   22 gates   ·   5 jumps"
-  : "720 m   ·   18 gates   ·   4 jumps";
+$("stats").textContent =
+  drop +
+  " m drop   ·   " +
+  gates.length +
+  " gates   ·   " +
+  lips.length +
+  " jumps";
 $("route").textContent = night
   ? "Powder Rush  /  Night slalom"
   : "Powder Rush  /  Village descent";
@@ -34,14 +42,14 @@ let best;
 const controls = new Map();
 const medals = night
   ? [
-      ["Gold", 37],
-      ["Silver", 41],
-      ["Bronze", 47],
+      ["Gold", 30],
+      ["Silver", 35],
+      ["Bronze", 43],
     ]
   : [
-      ["Gold", 31],
-      ["Silver", 34],
-      ["Bronze", 39],
+      ["Gold", 25],
+      ["Silver", 29],
+      ["Bronze", 36],
     ];
 let helmet = true,
   drift = 0;
@@ -149,7 +157,13 @@ function reset(menu) {
     x: 0,
     y: 0,
     guided: false,
-    speed: 10,
+    speed: 11,
+    streak: 0,
+    tuck: 0,
+    tuckUntil: 0,
+    longest: 0,
+    airborne: 0,
+    runout: 0,
     brake: 0,
     slip: 0,
     splits: [],
@@ -237,6 +251,10 @@ function end() {
       " gates   ·   " +
       Math.round(player.peak * 3.6) +
       " km/h peak\n" +
+      Math.round(player.longest) +
+      " m longest jump   ·   " +
+      drop +
+      " m drop\n" +
       player.clean +
       " centre passes   ·   " +
       (penalty ? "Includes " + penalty + " s in penalties" : "Clean run") +
@@ -282,6 +300,29 @@ function steer() {
     braking: !skid && ((left && right) || down || (drag && controls.size > 1)),
   };
 }
+function breakStreak(p) {
+  p.streak = 0;
+  p.tuckUntil = 0;
+}
+function takeOff(p, lip) {
+  // Keep momentum along the piste while the skis clear the snow. The
+  // kicker redirects the vertical velocity relative to its landing face.
+  const grade = (elevation(lip + 28) - elevation(lip)) / 28;
+  const pace = Math.max(
+    lip === bigJump ? 17 : 0,
+    p.speed / Math.hypot(1, grade, Math.tan(heading(lip))),
+  );
+  p.airborne = 0;
+  p.launch = lip;
+  p.airPace = pace;
+  p.alt = height(lip, p.x);
+  p.vy =
+    pace * grade +
+    (lip === bigJump
+      ? Math.max(5.65, Math.min(6.75, 0.285 * pace))
+      : Math.min(5.25, 0.285 * pace));
+  p.airPitch = Math.atan2(p.vy, pace);
+}
 function advance(dt) {
   const p = player;
   const input = steer();
@@ -310,6 +351,7 @@ function advance(dt) {
     p.x = side * 6.55;
     if (p.v * side > 2 && p.y < 0.2) {
       p.impact = 0.85;
+      breakStreak(p);
       p.speed *= 0.74;
       p.v = -side * 2.7;
       call("Snowbank", 107);
@@ -319,31 +361,51 @@ function advance(dt) {
   p.lean += (lean - p.lean) * dt * 9;
   p.impact *= Math.exp(-dt * 6);
   // A push from the start wand, gravity, aerodynamic drag and edge friction.
-  const push = p.s < 52 ? 14 * Math.max(0, 1 - p.speed / 28) : 0;
-  const dragForce = 0.0049 * p.speed * p.speed;
+  if (braking || skid) p.tuckUntil = 0;
+  p.tuck += (Number(p.elapsed < p.tuckUntil) - p.tuck) * dt * 6;
+  const push = p.s < 52 ? 15 * Math.max(0, 1 - p.speed / 31) : 0;
+  const dragForce = (0.0051 - 0.0022 * p.tuck) * p.speed * p.speed;
   const gravity = (9.81 * -grade) / path;
   const friction =
     1.35 * Math.abs(p.lean) +
     5.9 * Math.abs(p.slip) +
     16 * p.brake +
     (Math.abs(p.x) > 6.32 ? 8.4 : 0);
-  const accel = p.y > 0 ? -0.44 : push + 1.66 + gravity - dragForce - friction;
-  p.speed = clamp(p.speed + dt * accel, 7, 31.5);
+  const airborne = p.alt != null;
+  const accel = airborne
+    ? -9.81 * Math.sin(p.airPitch) - dragForce * 0.73
+    : push + 0.54 + gravity - dragForce - friction;
+  p.speed = clamp(p.speed + dt * accel, 7, 41.5);
   p.peak = Math.max(p.speed, p.peak);
-  p.s += (p.speed * dt) / Math.hypot(path, p.v / p.speed);
-  for (const lip of lips)
-    if (before < lip && p.s >= lip && Math.abs(p.x) < 3.35) {
-      p.alt = height(lip, p.x);
-      const ds = p.speed / path;
-      p.vy = ds * slope(lip - 7.6, p.x) + Math.min(4.2, ds * 0.245);
-    }
+  p.s +=
+    dt * (airborne ? p.airPace : p.speed / Math.hypot(path, p.v / p.speed));
+  if (!airborne) {
+    for (const lip of lips)
+      if (
+        before < lip &&
+        p.s >= lip &&
+        (lip === bigJump || Math.abs(p.x) < 3.35)
+      )
+        takeOff(p, lip);
+  }
   if (p.alt != null) {
-    p.alt += p.vy * dt;
-    p.vy -= 9.81 * dt;
+    const flight = airborne ? dt : (p.s - p.launch) / p.airPace;
+    p.airborne += flight;
+    p.alt += p.vy * flight - 0.5 * 9.81 * flight * flight;
+    p.vy -= 9.81 * flight;
+    p.airPitch = Math.atan2(p.vy, p.airPace);
     p.y = p.alt - height(p.s, p.x);
-    if (p.y <= 0 && lips.every((l) => Math.abs(p.s - l) > 0.3)) {
+    if (
+      p.y <= 0 &&
+      p.airborne > 0.08 &&
+      (p.launch !== bigJump || p.s >= bigJump + gap)
+    ) {
+      const distance = p.s - p.launch;
+      p.longest = Math.max(p.longest, distance);
       p.alt = null;
-      p.impact = 1;
+      p.impact = Math.min(1, 0.53 + p.airborne * 0.29);
+      p.runout = p.elapsed + 0.78;
+      p.jump = distance;
       sound(92);
     }
     p.y = Math.max(0, p.y);
@@ -355,6 +417,7 @@ function advance(dt) {
       Math.abs(p.x - h.x) < (h.tree ? 0.86 : 1.04) &&
       (h.tree || p.y < 1.1)
     ) {
+      breakStreak(p);
       p.speed *= 0.57;
       p.impact = 1;
       call(h.tree ? "Clipped a fir" : "Hit a rock", 109);
@@ -364,13 +427,21 @@ function advance(dt) {
     p.gate++;
     if (Math.abs(gate.x - p.x) <= gate.width) {
       p.hits++;
-      if (Math.abs(p.x - gate.x) < 1.25) {
-        p.speed = Math.min(31.5, p.speed + 0.82);
+      if (Math.abs(p.x - gate.x) < 1.55) {
+        p.streak++;
+        if (p.streak === 3) {
+          p.tuckUntil = p.elapsed + 2.35;
+          p.streak = 0;
+          p.speed = Math.min(41.5, p.speed + 2);
+          call("Speed tuck", 986);
+        }
+        p.speed = Math.min(41.5, p.speed + 0.74);
         p.clean++;
         p.centreUntil = p.elapsed + 0.54;
-      }
+      } else p.streak = 0;
       sound(612 + p.hits * 15);
     } else {
+      breakStreak(p);
       p.penalty += 2;
       call("Missed gate  +2 s", 184);
     }
@@ -395,6 +466,13 @@ function hud() {
   const p = player;
   $("clock").textContent = format(p.elapsed + p.penalty);
   $("speed").textContent = Math.round(p.speed * 3.6);
+  $("rush").classList.toggle("boost", p.tuck > 0.24);
+  $("charge").style.transform =
+    "scaleX(" +
+    (p.elapsed < p.tuckUntil
+      ? (p.tuckUntil - p.elapsed) / 2.35
+      : p.streak / 3) +
+    ")";
   $("score").textContent = p.hits + " / " + gates.length + " gates";
   $("left").textContent = Math.ceil(Math.max(0, finish - p.s)) + " m left";
   $("bar").style.transform = "scaleX(" + p.s / finish + ")";
@@ -408,10 +486,12 @@ function hud() {
     : input.skid
       ? "Skid"
       : p.y > 0.25
-        ? "Air"
-        : p.elapsed < p.centreUntil
-          ? "Centre"
-          : "";
+        ? Math.round(p.s - p.launch) + " m air"
+        : p.elapsed < p.runout
+          ? Math.round(p.jump) + " m jump"
+          : p.elapsed < p.centreUntil
+            ? "Centre"
+            : "";
   $("tip").textContent =
     p.s < 38 && !p.guided
       ? matchMedia("(pointer: coarse)").matches
@@ -422,11 +502,17 @@ function hud() {
       : "";
   $("split").textContent = p.elapsed < p.splitUntil ? p.split : "";
   $("split").style.color = p.ahead ? "#90ffca" : "#ffba99";
-  $("call").textContent = p.elapsed < p.until ? p.call : "";
+  const approach = bigJump - p.s;
+  $("call").textContent =
+    approach > 3 && approach < 46
+      ? "Ravine  ↓  " + Math.ceil(approach) + " m"
+      : p.elapsed < p.until
+        ? p.call
+        : "";
   const gate = gates[p.gate],
     cue = $("cue");
-  const x = gate ? world.project(gate).x : 0;
-  cue.textContent = Math.abs(x) > 0.89 ? (x > 0 ? "→" : "←") : "";
+  const x = gate ? world.turnCue(gate, p) : 0;
+  cue.textContent = x ? (x > 0 ? "→" : "←") : "";
   cue.style.left = x > 0 ? "88%" : "3%";
 }
 function frame(now) {
@@ -478,7 +564,7 @@ $("audio").onchange = () => {
 $("help").onclick = () =>
   popup(
     "How to ski",
-    "Hold the left or right side to turn. Lift to glide. Hold both sides together to brake. To skid, lean into a turn, tap the other side and release your first thumb to straighten.\n\nFollow the blue line. A centre pass builds speed. Miss a gate and lose two seconds.\n\nUse ← → to turn, Shift to skid, Space to brake and C to switch views. Drag steering is in Settings.",
+    "Hold the left or right side to turn. Lift to glide. Hold both sides together to brake. To skid, lean into a turn, tap the other side and release your first thumb to straighten.\n\nFollow the blue line. Centre three gates in a row to tuck and gain speed. Aim between the orange markers to jump. Miss a gate and lose two seconds.\n\nUse ← → to turn, Shift to skid, Space to brake and C to switch views. Drag steering is in Settings.",
     "Got it",
   );
 window.addEventListener("keydown", (e) => {

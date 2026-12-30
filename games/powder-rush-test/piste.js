@@ -36,18 +36,129 @@ export function centre(s) {
 export function heading(s) {
   return Math.atan((centre(s + 1) - centre(s - 1)) * 0.5);
 }
+// Signed vertical fall per metre of downhill progress. Each jump has a
+// long landing face before the next compression and change of direction.
+const pitches = night
+  ? [
+      [-42, 0.43],
+      [0, 0.54],
+      [24, 0.86],
+      [51, 0.39],
+      [79, 0.64],
+      [112, 0.69],
+      [147, 0.28],
+      [180, 0.77],
+      [202, 0.87],
+      [228, 0.25],
+      [258, 0.61],
+      [301, 0.66],
+      [324, 0.23],
+      [354, 0.78],
+      [372, 0.82],
+      [390, 0.46],
+      [406, 0.76],
+      [448, 0.82],
+      [472, 0.28],
+      [507, 0.91],
+      [550, 0.35],
+      [582, 0.63],
+      [626, 0.66],
+      [652, 0.24],
+      [690, 0.74],
+      [739, 0.76],
+      [761, 0.31],
+      [807, 0.88],
+      [833, 0.25],
+      [845, 0.12],
+      [1050, 0.12],
+    ]
+  : [
+      [-42, 0.38],
+      [0, 0.57],
+      [23, 0.81],
+      [47, 0.59],
+      [74, 0.24],
+      [91, 0.32],
+      [121, 0.62],
+      [157, 0.66],
+      [182, 0.25],
+      [215, 0.84],
+      [247, 0.32],
+      [273, 0.69],
+      [314, 0.74],
+      [335, 0.28],
+      [370, 0.92],
+      [406, 0.39],
+      [427, 0.78],
+      [472, 0.82],
+      [501, 0.23],
+      [527, 0.55],
+      [545, 0.32],
+      [579, 0.65],
+      [621, 0.7],
+      [646, 0.25],
+      [685, 0.82],
+      [715, 0.32],
+      [730, 0.14],
+      [930, 0.14],
+    ];
+// Integrate once so the skis, scenery, physics and both cameras sample
+// the same continuous terrain. Store the banking at each metre as well.
+const descent = new Float64Array(finish + 256),
+  banks = new Float64Array(descent.length);
+let segment = 0;
+for (let i = 1; i < descent.length; i++) {
+  const s = i - 48;
+  while (segment < pitches.length - 2 && s > pitches[segment + 1][0]) segment++;
+  const [a, start] = pitches[segment],
+    [b, end] = pitches[segment + 1];
+  const t = clamp((s - a - 0.5) / (b - a), 0, 1);
+  descent[i] = descent[i - 1] + start + (end - start) * t * t * (3 - 2 * t);
+  // Raise the outside of a bend. Keep banks shallow near the takeoffs.
+  const bend = heading(s + 9) - heading(s - 9);
+  const distance = Math.min(...lips.map((l) => Math.abs(s - l - 14)));
+  banks[i] =
+    -0.18 *
+    Math.tanh(bend * 3) *
+    (0.35 + 0.65 * clamp((distance - 21) / 12, 0, 1));
+}
+function sample(profile, s) {
+  const row = clamp(s + 48, 0, profile.length - 1.00001);
+  const i = Math.floor(row);
+  return profile[i] + (profile[i + 1] - profile[i]) * (row - i);
+}
+export function elevation(s) {
+  return descent[48] - sample(descent, s);
+}
+export const drop = Math.round(-elevation(finish));
+export const bigJump = lips[2];
+export const gap = 17;
+// Keep both flags within the fences and visible from a jump.
+for (const gate of gates) {
+  gate.width = Math.min(gate.width, 6.7 - Math.abs(gate.x));
+  const lip = lips.find((l) => gate.s > l && gate.s - l < 23);
+  gate.extension = lip === bigJump ? 3.5 : lip ? 1.88 : 0;
+}
+export function banking(s) {
+  // Blend the bank through the takeoff and landing transitions.
+  return (
+    (sample(banks, s - 5) + 2 * sample(banks, s) + sample(banks, s + 5)) * 0.25
+  );
+}
 export function height(s, x = 0) {
-  const grade = night
-    ? -0.235 * s + 1.32 * sin(s * 0.07) - 0.61 * sin(s * 0.116)
-    : -0.219 * s + 1.62 * sin(s * 0.046) + 0.43 * sin(s * 0.097);
-  const bank = 0.067 * sin(s * 0.042) * x;
+  const grade = elevation(s);
+  const bank = banking(s) * x;
   const berm = clamp((Math.abs(x) - 6.65) / 1.9, 0, 1);
   let rise = 0;
   for (const lip of lips) {
     const t = s - lip;
-    if (t >= -7 && t < 5) {
-      const a = t < 0 ? (t + 7) / 7 : 1 - t / 5;
-      rise = 0.98 * a * a * (1 - clamp((Math.abs(x) - 3.4) / 2.3, 0, 1));
+    if (t >= -10 && t < 7) {
+      const a = t < 0 ? (t + 10) / 10 : 1 - t / 7;
+      rise =
+        (lip === bigJump ? 1.88 : 1.39) *
+        a *
+        a *
+        (lip === bigJump ? 1 : 1 - clamp((Math.abs(x) - 3.4) / 2.3, 0, 1));
     }
   }
   return (
@@ -87,6 +198,19 @@ export function section(first, length, material, coarse = false) {
       geometry.attributes.uv.setXY(index, x, s);
       line[index] = raceLine(s);
     }
+  // Remove complete rows of the piste at the ice cut. Preserve the same
+  // takeoff and landing edges in the coarse and detailed meshes.
+  if (first <= bigJump + gap && first + length >= bigJump) {
+    const keep = [],
+      indices = geometry.index.array;
+    for (let row = 0; row < along; row++) {
+      const s = first + length - ((row + 0.5) * length) / along;
+      if (s > bigJump && s < bigJump + gap) continue;
+      const start = row * across * 6;
+      keep.push(...indices.subarray(start, start + across * 6));
+    }
+    geometry.setIndex(keep);
+  }
   geometry.computeVertexNormals();
   const mesh = new T.Mesh(geometry, material);
   mesh.receiveShadow = true;

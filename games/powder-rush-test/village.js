@@ -8,9 +8,11 @@ import {
   finish,
   gates,
   lips,
+  bigJump,
+  gap,
   section,
   clamp,
-} from "./piste.js?v=3";
+} from "./piste.js?v=4";
 const { sin, cos, PI } = Math;
 let seed = 71;
 const rand = () =>
@@ -124,6 +126,84 @@ function raceFabric() {
   };
   return material;
 }
+// A fractured ice face at the far lip, with blue strata and a snow cap.
+// Each column meets the actual cross-section of the piste at the top.
+function ravine(scene) {
+  const group = new T.Group();
+  scene.add(group);
+  const landing = bigJump + gap;
+  const geometry = new T.PlaneGeometry(1, 1, 144, 36);
+  const pos = geometry.attributes.position;
+  const colors = [];
+  for (let j = 0; j <= 36; j++) {
+    for (let i = 0; i <= 144; i++) {
+      const x = i === 0 ? -38 : i === 144 ? 38 : (i - 72) * 0.138;
+      const top = ground(landing, clamp(x, -9.6, 9.6));
+      const fissure =
+        0.45 * sin(x * 3.1) +
+        0.26 * sin(x * 9.76) +
+        0.19 * sin(i * 25 + j * 0.82);
+      const depth = j ? 0.26 + (j - 1) * 1.62 : 0;
+      const ridge = sin(x * 1.6 + j * 0.05) * 0.81 + fissure;
+      pos.setXYZ(
+        j * 145 + i,
+        centre(landing) + x,
+        top.y - depth,
+        top.z + (j ? 0.3 + ridge - 0.014 * depth : 0),
+      );
+      const c = new T.Color(
+        j === 0 ? 0xf9fcff : j < 2 ? 0xa9d3ef : j < 5 ? 0x429abd : 0x15426a,
+      );
+      c.multiplyScalar(
+        (0.88 + 0.23 * fissure + 0.14 * sin(x + j * 1.9)) *
+          Math.exp(-depth * 0.053),
+      );
+      colors.push(c.r, c.g, c.b);
+    }
+  }
+  geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  const ice = new T.Mesh(
+    geometry,
+    new T.MeshStandardMaterial({
+      vertexColors: true,
+      side: T.DoubleSide,
+      roughness: 0.36,
+    }),
+  );
+  ice.receiveShadow = true;
+  group.add(ice);
+  const floor = new T.Mesh(
+    new T.BoxGeometry(86, 1, 24),
+    new T.MeshBasicMaterial({ color: 0x081d39 }),
+  );
+  floor.position.set(centre(bigJump + 8), height(landing) - 46, -bigJump - 8);
+  group.add(floor);
+  const { add, finish: commit } = batches(group);
+  const shard = new T.ConeGeometry(1, 1, 6),
+    blue = new T.MeshStandardMaterial({ roughness: 0.25, metalness: 0.16 });
+  for (let i = 0; i < 78; i++) {
+    const x = sin(i * 7.91) * 15;
+    const h = 1.1 + 3.7 * (1 + sin(i * 45.4)) * 0.5;
+    add(
+      shard,
+      blue,
+      0xa0e4ff,
+      centre(landing) + x,
+      height(landing, clamp(x, -9, 9)) - h * 0.5 - 0.16,
+      -landing + 0.48,
+      0.24,
+      h,
+      0.28,
+      Math.PI,
+      sin(i),
+      0.04 * sin(i * 32),
+    );
+  }
+  commit();
+  return group;
+}
+
 function batches(parent) {
   const sets = new Map(),
     obj = new T.Object3D();
@@ -257,6 +337,7 @@ export function buildVillage(
       }),
   );
   const chunks = [];
+  const iceCut = ravine(scene);
   const ice = 0xfcfdff,
     iron = 0x252737;
   const hazards = [];
@@ -291,6 +372,7 @@ export function buildVillage(
       return node;
     }
     function tree(x, s, h) {
+      if (s > bigJump - 3 && s < bigJump + gap + 4) return;
       const foot = ground(s, clamp(x, -8.6, 8.6));
       foot.x = centre(s) + x;
       foot.y -= 0.49;
@@ -317,6 +399,8 @@ export function buildVillage(
       }
       const wood = 0x66442d;
       for (let j = 0; j <= 12; j++) {
+        if (first + j * 3 > bigJump && first + j * 3 < bigJump + gap + 3)
+          continue;
         const s = first + j * 3,
           p = foot(s);
         if (!wall) {
@@ -352,6 +436,7 @@ export function buildVillage(
       }
     }
     function lampPost(side, s) {
+      if (s > bigJump && s < bigJump + gap) return;
       const p = ground(s, side * 7.65),
         x = p.x,
         y = p.y - 0.4,
@@ -408,9 +493,19 @@ export function buildVillage(
           : [3, 4, 5, 9, 10, 11, 14, 17, 18, 19, 20, 22].includes(block);
       for (let j = 0; j < 3; j++) {
         const s = first + 6 + 12 * j,
-          x = centre(s) + side * (12.9 + rand() * 1.25);
+          // Leave sight lines to flags on the outside of tight bends.
+          byGate = gates.some((g) => Math.abs(g.s - s) < 11 && side * g.x > 2),
+          yaw = Math.atan((centre(s - 3) - centre(s + 3)) / 6),
+          x =
+            centre(s) +
+            side *
+              (13.35 +
+                (byGate ? 1.4 : 0) +
+                6 * (1 / cos(yaw) - 1) +
+                rand() * 1.25);
+        if (s > bigJump - 10 && s < bigJump + gap + 13) continue;
         if (block % 7 === 2 && j === 2 && side === 1) {
-          church(centre(s) + 11, s);
+          church(centre(s) + 13.4, s);
           continue;
         }
         if (!town) continue;
@@ -430,11 +525,10 @@ export function buildVillage(
           h,
           0.94,
           0,
-          Math.atan((centre(s - 3) - centre(s + 3)) / 6),
+          yaw,
         );
         if (rand() > 0.36)
           for (let k = 0; k < 6; k++) {
-            const yaw = Math.atan((centre(s - 3) - centre(s + 3)) / 6);
             const a =
               x + 1.91 * wide * cos(yaw) - 0.51 * sin(yaw) + 0.082 * k * k;
             puffs.push([
@@ -499,12 +593,53 @@ export function buildVillage(
           );
         }
       }
+    if (within(bigJump)) {
+      for (const s of [bigJump, bigJump + gap]) {
+        for (const d of [-1, 1]) {
+          const p = ground(s, 7.26 * d);
+          box(iron, p.x, p.y + 2.6, p.z, 0.23, 5.66, 0.25);
+          for (let j = 0; j < 7; j++)
+            box(
+              j % 2 ? 0xff6512 : ice,
+              p.x,
+              p.y + 1.15 + j * 0.56,
+              p.z,
+              0.26,
+              0.56,
+              0.27,
+            );
+          add(bulbs, lamp, 0xffbc62, p.x, p.y + 5.52, p.z, 0.34, 0.33, 0.36);
+          halos.push(sprite(halo, p.x, p.y + 5.57, p.z + 0.22, 3.8));
+        }
+      }
+      for (let j = -13; j <= 13; j++) {
+        const p = ground(bigJump, 0.49 * j);
+        box(
+          j % 2 ? 0xff6611 : iron,
+          p.x,
+          p.y - 0.06,
+          p.z + 0.025,
+          0.493,
+          0.16,
+          0.134,
+        );
+      }
+    }
     for (const [i, g] of gates.entries())
       if (within(g.s)) {
         const color = i % 2 ? 0x104ea1 : 0xdd231c;
         for (const d of [-1, 1]) {
           const p = ground(g.s, g.x + d * g.width);
-          box(iron, p.x, p.y + 1.15, p.z, 0.065, 2.53, 0.065);
+          const extension = g.extension;
+          box(
+            iron,
+            p.x,
+            p.y + 1.15 + extension / 2,
+            p.z,
+            0.069,
+            2.53 + extension,
+            0.069,
+          );
           for (let j = 0; j < 4; j++)
             box(
               j % 2 ? ice : color,
@@ -520,7 +655,7 @@ export function buildVillage(
             fabric,
             color,
             p.x,
-            p.y + 1.84,
+            p.y + 1.84 + extension,
             p.z,
             1,
             1,
@@ -583,6 +718,7 @@ export function buildVillage(
   return {
     hazards,
     update(s, time, quality) {
+      iceCut.visible = s > bigJump - 140 && s < bigJump + gap + 14;
       tail.constant = 2.1 - s;
       windFlag(flag, time);
       for (const {

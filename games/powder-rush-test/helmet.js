@@ -1,6 +1,15 @@
 import * as T from "three";
 
-import { ground, height, heading, centre, clamp } from "./piste.js?v=3";
+import {
+  ground,
+  height,
+  heading,
+  centre,
+  clamp,
+  banking,
+  elevation,
+  night,
+} from "./piste.js?v=4";
 
 // Build a higher-detail pair of skis for close focus. Each cross-section
 // has a shaped sidecut, a steel edge, camber and a curled shovel.
@@ -29,7 +38,7 @@ function board() {
   c.translate(82, 1100);
   c.rotate(-Math.PI / 2);
   c.font = "bold 48px sans-serif";
-  c.fillText("VAL D’AUBE", 0, 0);
+  c.fillText(night ? "COL BLEU" : "VAL D’AUBE", 0, 0);
   c.restore();
   c.fillStyle = "#ffe7ad";
   c.fillRect(60, 144, 8, 262);
@@ -95,13 +104,74 @@ function board() {
   );
   binding.position.set(0, 0.082, 0.01);
   ski.add(binding);
-  const toe = new T.Mesh(
-    new T.SphereGeometry(1, 20, 16),
-    new T.MeshStandardMaterial({ color: 0xe9e8dd, roughness: 0.39 }),
+  // Rings describe the boot shell, ratchet bands, cuff and suit in ski space.
+  const shell = new T.BufferGeometry(),
+    vertices = [],
+    colors = [],
+    triangles = [];
+  const sides = 16;
+  function panel(tint, rings) {
+    const color = new T.Color(tint);
+    for (const [row, [h, z, w, d]] of rings.entries()) {
+      const start = vertices.length / 3;
+      for (let j = 0; j < sides; j++) {
+        const a = (j * 2 * Math.PI) / sides;
+        vertices.push(w * Math.cos(a), h, z + d * Math.sin(a));
+        colors.push(color.r, color.g, color.b);
+        const i = start + j,
+          k = start + ((j + 1) % sides);
+        if (row) triangles.push(i - sides, i, k, k, k - sides, i - sides);
+      }
+    }
+  }
+  panel(0x161b29, [
+    [0.096, -0.029, 0.073, 0.18],
+    [0.128, -0.029, 0.075, 0.18],
+  ]);
+  panel(0xf6f6f0, [
+    [0.124, -0.031, 0.076, 0.175],
+    [0.165, -0.025, 0.078, 0.164],
+    [0.195, -0.01, 0.076, 0.136],
+    [0.237, 0.015, 0.072, 0.098],
+    [0.36, 0.002, 0.083, 0.096],
+    [0.397, -0.006, 0.087, 0.095],
+  ]);
+  panel(0xd22416, [
+    [0.181, -0.017, 0.079, 0.157],
+    [0.197, -0.009, 0.078, 0.14],
+  ]);
+  panel(0x232839, [
+    [0.215, 0.003, 0.078, 0.12],
+    [0.233, 0.012, 0.077, 0.11],
+  ]);
+  panel(0xc7291c, [
+    [0.29, 0.009, 0.085, 0.103],
+    [0.32, 0.006, 0.087, 0.104],
+  ]);
+  panel(0x161721, [
+    [0.357, 0.002, 0.09, 0.102],
+    [0.393, -0.005, 0.091, 0.102],
+    [0.414, -0.005, 0.086, 0.099],
+  ]);
+  panel(0x252a44, [
+    [0.405, -0.006, 0.085, 0.096],
+    [0.52, 0.109, 0.092, 0.102],
+    [0.58, 0.26, 0.105, 0.114],
+  ]);
+  shell.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  shell.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+  shell.setIndex(triangles);
+  shell.computeVertexNormals();
+  ski.add(
+    new T.Mesh(
+      shell,
+      new T.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.36,
+        side: T.DoubleSide,
+      }),
+    ),
   );
-  toe.scale.set(0.07, 0.091, 0.157);
-  toe.position.set(0, 0.153, -0.014);
-  ski.add(toe);
   return ski;
 }
 
@@ -146,32 +216,37 @@ export function helmetView(scene, camera, hand, env) {
     const inertia = wasActive ? 1 - Math.exp(-dt * 12) : 1;
     wasActive = true;
     const local = heading(s);
-    const toward = ground(s + 13, x * 0.74);
-    const bearing = Math.atan2(toward.x - at.x, 13);
+    const toward = ground(s + 16, x * 0.74);
+    const bearing = Math.atan2(toward.x - at.x, 16);
     const steering = Math.atan2(p.v, Math.max(14, p.speed));
     const intent = 0.49 * local + 0.51 * bearing + 0.36 * steering;
     yaw += (intent - yaw) * inertia;
     const downhill = Math.atan2(
-      height(s + 6, x) - height(s - 3, x),
+      elevation(s + 8) - elevation(s - 1),
       9 / Math.cos(local),
     );
-    const aim = Math.atan2(toward.y - at.y, 13 / Math.cos(bearing));
-    const target = 0.46 * downhill + 0.54 * aim - (wide ? 0.205 : 0.145);
+    const aim = Math.atan2(toward.y - at.y - y * 0.84, 16 / Math.cos(bearing));
+    const target = 0.39 * downhill + 0.61 * aim - (wide ? 0.183 : 0.119);
     pitch += (target - pitch) * inertia;
-    const bank = p.motion ? lean * 0.157 + slip * 0.075 : 0;
+    const bank = p.motion ? lean * 0.189 + slip * 0.078 + banking(s) * 0.44 : 0;
     roll += (bank - roll) * inertia;
     const lift = p.motion
       ? 0.008 * Math.sin(s * 1.74) * speed - 0.083 * impact
       : 0;
     const stance =
-      (wide ? 1.01 : 1.16) - 0.074 * speed - 0.061 * Math.abs(lean);
+      (wide ? 1.14 : 1.29) -
+      0.072 * speed -
+      0.061 * Math.abs(lean) -
+      0.102 * (p.tuck || 0);
+    const setback = 0.18 + 0.94 * downhill;
     camera.position.set(
-      at.x - 0.21 * Math.sin(yaw) + 0.087 * lean,
+      at.x - setback * Math.sin(yaw) + 0.087 * lean,
       at.y + y + stance + lift,
-      at.z + 0.21 * Math.cos(yaw),
+      at.z + setback * Math.cos(yaw),
     );
     camera.rotation.set(pitch, -yaw, roll, "YXZ");
-    camera.fov = (wide ? 68 : 86) + (p.motion ? speed * 6 : 3);
+    camera.fov =
+      (wide ? 66 : 82) + (p.motion ? speed * 10 + (p.tuck || 0) * 2.5 : 6);
     const span = Math.tan((camera.fov * Math.PI) / 360);
     for (const { side, foot, grip } of pair) {
       const inside = Math.max(0, lean * side);
@@ -188,7 +263,8 @@ export function helmetView(scene, camera, hand, env) {
       const air = clamp(y * 1.3, 0, 1);
       foot.position.set(bx, floor + y + 0.019 + 0.021 * Math.abs(lean), -bs);
       foot.rotation.set(
-        (1 - air) * Math.atan(tipHeight - floor) + air * (-0.12 + 0.043 * side),
+        (1 - air) * Math.atan(tipHeight - floor) +
+          air * ((p.airPitch ?? -0.32) + 0.048 * side),
         -turn + side * p.brake * 0.22,
         -lean * 0.43,
         "YXZ",
