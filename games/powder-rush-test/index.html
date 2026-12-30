@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#172232" />
+    <title>Val d’Aube · Powder Rush</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "../first-drop/vendor/three.module.js" } }
+    </script>
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="slope"
+      aria-label="Downhill ski race through Val d’Aube"
+    ></canvas>
+    <header>
+      <a href="../powder-rush/" id="home">‹ Powder Rush</a>
+      <button id="pause" hidden aria-label="Pause">Ⅱ</button>
+      <button id="settings" aria-label="Settings">⚙</button>
+    </header>
+    <section id="menu">
+      <div class="intro">
+        <small>Powder Rush &nbsp; / &nbsp; Village descent</small>
+        <h1>Val d’Aube</h1>
+        <p>720 m &nbsp; · &nbsp; 18 gates &nbsp; · &nbsp; 4 jumps</p>
+      </div>
+      <div class="foot">
+        <button class="go" id="start">Start descent &nbsp; ↗</button>
+        <div>
+          <button id="help">How to ski</button><span id="record"></span>
+        </div>
+      </div>
+    </section>
+    <section id="race" hidden>
+      <div class="status">
+        <strong id="clock"></strong><small id="score"></small>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div id="call"></div>
+      <div id="cue"></div>
+      <div class="speed"><b id="speed"></b> km/h</div>
+      <div class="left" id="left"></div>
+      <div id="tip"></div>
+    </section>
+    <dialog id="panel" aria-labelledby="title">
+      <small>Val d’Aube</small>
+      <h2 id="title"></h2>
+      <p id="message"></p>
+      <div id="options">
+        <label
+          >Graphics<select id="quality">
+            <option value="auto">Auto</option>
+            <option value="0">Battery saver</option>
+            <option value="1">Balanced</option>
+            <option value="2">High</option>
+          </select></label
+        >
+        <label>Sound effects<input id="audio" type="checkbox" /></label>
+        <label
+          >Best-run ghost<input id="ghost" type="checkbox" checked
+        /></label>
+        <label
+          >Camera motion<input id="motion" type="checkbox" checked
+        /></label>
+      </div>
+      <button class="go" id="primary"></button>
+      <button id="restart">Restart</button>
+      <button id="exit">Back to start</button>
+    </dialog>
+    <div id="loading" role="status">Preparing the descent…</div>
+  </body>
+</html>

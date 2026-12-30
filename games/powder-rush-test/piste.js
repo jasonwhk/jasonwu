@@ -1,0 +1,189 @@
+import * as T from "three";
+export const clamp = (v, l, h) => Math.max(l, Math.min(v, h));
+const { sin } = Math;
+export const finish = 720;
+export const gates = Array.from({ length: 18 }, (_, i) => ({
+  s: 32 + 38 * i,
+  x: i === 0 ? 0 : (i % 2 ? 1 : -1) * (2.95 + 1.23 * sin(i * 1.77)),
+  width: i < 6 ? 3.5 : 3,
+}));
+export const lips = [128, 280, 432, 584];
+// s increases downhill, x is the skier's displacement from the local centre line.
+export function centre(s) {
+  return 9 * sin(s * 0.022) - 5 * sin(s * 0.039) + 2.4 * sin(s * 0.061);
+}
+export function heading(s) {
+  return Math.atan((centre(s + 1) - centre(s - 1)) * 0.5);
+}
+export function height(s, x = 0) {
+  const grade = -0.219 * s + 1.62 * sin(s * 0.046) + 0.43 * sin(s * 0.097);
+  const bank = 0.067 * sin(s * 0.042) * x;
+  const berm = clamp((Math.abs(x) - 6.65) / 1.9, 0, 1);
+  let rise = 0;
+  for (const lip of lips) {
+    const t = s - lip;
+    if (t >= -7 && t < 5) {
+      const a = t < 0 ? (t + 7) / 7 : 1 - t / 5;
+      rise = 0.98 * a * a * (1 - clamp((Math.abs(x) - 3.4) / 2.3, 0, 1));
+    }
+  }
+  return (
+    grade +
+    bank +
+    0.018 * x * x * 0.16 +
+    rise +
+    berm * berm * (1.17 + 0.28 * sin(s * 1.4) + 0.19 * sin(s * 2.7 + x * 0.7)) +
+    0.024 * sin(s * 0.95 + x * 0.4) * sin(x * 1.77)
+  );
+}
+export function slope(s, x = 0) {
+  return (height(s + 0.42, x) - height(s - 0.42, x)) / 0.84;
+}
+export function ground(s, x = 0) {
+  return new T.Vector3(centre(s) + x, height(s, x), -s);
+}
+export function section(first, length, material, coarse = false) {
+  const across = 144,
+    along = length * (coarse ? 1 : 4);
+  const geometry = new T.PlaneGeometry(1, 1, across, along);
+  const attr = geometry.attributes.position;
+  for (let j = 0; j <= along; j++)
+    for (let i = 0; i <= across; i++) {
+      const index = j * (across + 1) + i,
+        s = first + length - (j * length) / along;
+      const x = i === 0 ? -38 : i === across ? 38 : (i - across / 2) * 0.138;
+      attr.setXYZ(index, centre(s) + x, height(s, clamp(x, -9.6, 9.6)), -s);
+      geometry.attributes.uv.setXY(index, x, s);
+    }
+  geometry.computeVertexNormals();
+  const mesh = new T.Mesh(geometry, material);
+  mesh.receiveShadow = true;
+  return mesh;
+}
+// A short rolling height field stores the actual ski grooves. Red is the
+// pressure under each ski. The texture covers 32 m before wrapping.
+export function snowSurface() {
+  const pixels = new Uint8Array(256 * 512);
+  const grooves = new T.DataTexture(pixels, 256, 512, T.RedFormat);
+  grooves.minFilter = grooves.magFilter = T.LinearFilter;
+  grooves.wrapT = T.RepeatWrapping;
+  grooves.needsUpdate = true;
+  let previous = null;
+  function clear() {
+    pixels.fill(0);
+    previous = null;
+    grooves.needsUpdate = true;
+  }
+  function carve(s, x, air, lean) {
+    const row = Math.floor(16 * s);
+    if (previous === null || row < previous.row) previous = { x, row: row - 1 };
+    if (row === previous.row) return;
+    for (let i = previous.row + 1; i <= row; i++) {
+      const line = (i & 511) * 256;
+      pixels.fill(0, line, line + 256);
+      if (air > 0.04) continue;
+      const middle =
+        128 +
+        16 *
+          (previous.x +
+            ((x - previous.x) * (i - previous.row)) / (row - previous.row));
+      for (const side of [-1, 1]) {
+        const c = middle + side * 2.55;
+        for (let k = Math.floor(c) - 1; k <= Math.ceil(c) + 1; k++)
+          pixels[line + k] = Math.round(
+            255 * Math.exp(-1.25 * (k - c) ** 2) * (0.72 + side * lean * 0.26),
+          );
+      }
+    }
+    previous = { x, row };
+    grooves.needsUpdate = true;
+  }
+  const flecks = new T.DataTexture(
+    Uint8Array.from({ length: 512 * 512 }, () => Math.random() * 256),
+    512,
+    512,
+    T.RedFormat,
+  );
+  flecks.wrapS = flecks.wrapT = T.RepeatWrapping;
+  flecks.magFilter = T.LinearFilter;
+  flecks.minFilter = T.LinearMipmapLinearFilter;
+  flecks.generateMipmaps = true;
+  flecks.needsUpdate = true;
+  const progress = { value: 0 },
+    contact = { value: new T.Vector3() };
+  const material = new T.MeshStandardMaterial({
+    color: 0xf2f6ff,
+    roughness: 0.72,
+  });
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, {
+      grains: { value: flecks },
+      tracks: { value: grooves },
+      progress,
+      contact,
+    });
+    const shared = `
+ uniform sampler2D tracks;
+ uniform float progress;
+ varying vec2 snowUV;
+ float cut(vec2 u){
+ float dist=progress-u.y;
+ return texture2D(tracks,u/vec2(16.,32.)+vec2(.5,0.)).r*step(0.,dist)*(1.-smoothstep(18.,26.,dist));
+ }
+ `;
+    shader.vertexShader =
+      shared +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+ snowUV=uv;
+ transformed.y-=cut(uv)*.034;`,
+      );
+    shader.fragmentShader =
+      shared +
+      "uniform sampler2D grains; uniform vec3 contact;\n" +
+      shader.fragmentShader
+        .replace(
+          "#include <normal_fragment_maps>",
+          `
+ #include <normal_fragment_maps>
+ vec2 p=snowUV;
+ float edge=smoothstep(5.8,8.5,abs(p.x));
+ vec2 q=mat2(.882,.471,-.471,.882)*p;
+ float drift=texture2D(grains,q*.0016).r-.5;
+ float broad=texture2D(grains,q*.0073).r-.5;
+ float dust=texture2D(grains,q*.073).r-.5;
+ float crystal=texture2D(grains,p*.29).r;
+ float groove=cut(p);
+ float rib=p.x*99.+.68*sin(p.y*.51)+broad*.54;
+ float ridge=sin(rib)*(1.-smoothstep(.75,3.8,fwidth(rib)))*(1.-edge);
+ float side=cut(p+vec2(.04,0.))-cut(p-vec2(.04,0.));
+ vec3 perturb=vec3(.094*ridge-side*.31+dust*.125+drift*.096,0.,broad*.053+dust*.11);
+ normal=normalize(normal+mat3(viewMatrix)*perturb);
+ roughnessFactor=clamp(.65+broad*.14+.14*edge-.26*groove,.3,.92);
+ diffuseColor.rgb*=.82+dust*.25+broad*.14+.082*ridge-groove*.39-edge*.18+drift*.082;`,
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `
+ vec3 ray=normalize(vViewPosition);
+ vec3 sun=normalize(mat3(viewMatrix)*vec3(-.32,.19,-1.));
+ float shine=pow(max(0.,dot(ray,reflect(-sun,normal))),14.);
+ float direct=smoothstep(.02,.43,reflectedLight.directDiffuse.r);
+ // A warm grazing lobe approximates light returning through the top snow layer.
+ float transmission=pow(max(0.,dot(-ray,sun)),6.);
+ outgoingLight+=direct*vec3(1.,.75,.52)*(.085*transmission+.12*shine);
+ // Preserve highlight texture on steep slopes and anchor the skis in shade.
+ outgoingLight=outgoingLight/(1.+max(outgoingLight-.57,0.)*.6);
+ float dx=p.x-contact.x+(progress-p.y)*contact.z;
+ float z=progress-p.y;
+ float occlusion=exp(-dx*dx*6.-z*z*1.35);
+ float ski=abs(dx)-.16;
+ occlusion+=exp(-ski*ski*195.-z*z*z*z*1.42);
+ outgoingLight*=1.-.33*occlusion*exp(-contact.y*3.);
+ outgoingLight+=vec3(1.,.94,.76)*smoothstep(.735,.96,crystal)*(.19+direct*(.92+shine*2.5));
+ #include <opaque_fragment>`,
+        );
+  };
+  return { material, progress, carve, clear, contact };
+}
