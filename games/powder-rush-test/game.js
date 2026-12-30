@@ -1,5 +1,13 @@
-import { makeWorld } from "./world.js";
-import { clamp, gates, lips, finish, slope, height, heading } from "./piste.js";
+import { makeWorld } from "./world.js?v=2";
+import {
+  clamp,
+  gates,
+  lips,
+  finish,
+  slope,
+  height,
+  heading,
+} from "./piste.js?v=2";
 const $ = (id) => document.getElementById(id);
 const canvas = $("slope"),
   panel = $("panel");

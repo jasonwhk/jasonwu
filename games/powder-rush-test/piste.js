@@ -32,7 +32,13 @@ export function height(s, x = 0) {
     bank +
     0.018 * x * x * 0.16 +
     rise +
-    berm * berm * (1.17 + 0.28 * sin(s * 1.4) + 0.19 * sin(s * 2.7 + x * 0.7)) +
+    berm *
+      berm *
+      (1.17 +
+        0.28 * sin(s * 0.92 + x) +
+        0.21 * sin(s * 2.7 + x * 1.7) +
+        0.095 * sin(6 * x + 4.3 * s) +
+        0.06 * sin(16 * x - 9.22 * s)) +
     0.024 * sin(s * 0.95 + x * 0.4) * sin(x * 1.77)
   );
 }
@@ -62,7 +68,9 @@ export function section(first, length, material, coarse = false) {
 }
 // A short rolling height field stores the actual ski grooves. Red is the
 // pressure under each ski. The texture covers 32 m before wrapping.
-export function snowSurface() {
+export function snowSurface(cord) {
+  cord.wrapS = cord.wrapT = T.RepeatWrapping;
+  cord.anisotropy = 4;
   const pixels = new Uint8Array(256 * 512);
   const grooves = new T.DataTexture(pixels, 256, 512, T.RedFormat);
   grooves.minFilter = grooves.magFilter = T.LinearFilter;
@@ -118,6 +126,7 @@ export function snowSurface() {
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, {
       grains: { value: flecks },
+      pisteMap: { value: cord },
       tracks: { value: grooves },
       progress,
       contact,
@@ -141,7 +150,7 @@ export function snowSurface() {
       );
     shader.fragmentShader =
       shared +
-      "uniform sampler2D grains; uniform vec3 contact;\n" +
+      "uniform sampler2D grains; uniform sampler2D pisteMap; uniform vec3 contact;\n" +
       shader.fragmentShader
         .replace(
           "#include <normal_fragment_maps>",
@@ -152,36 +161,55 @@ export function snowSurface() {
  vec2 q=mat2(.882,.471,-.471,.882)*p;
  float drift=texture2D(grains,q*.0016).r-.5;
  float broad=texture2D(grains,q*.0073).r-.5;
- float dust=texture2D(grains,q*.073).r-.5;
- float crystal=texture2D(grains,p*.29).r;
+ // The packed field stores elevation, polishing and churn. Rotate a second
+ // sample across the piste for a less uniform snowbank.
+ vec2 iceUV=vec2(p.x/6.4 + .011*sin(p.y*.35)+.003*drift,p.y/13.7);
+ vec3 packedIce=texture2D(pisteMap,iceUV).rgb;
+ float ridge=packedIce.r-.54;
+ float polished=packedIce.g;
+ float dust=packedIce.b-.5;
+ float powder=texture2D(pisteMap,q*.284).b-.5;
+ float crystal=texture2D(grains,q*.218).r;
  float groove=cut(p);
- float rib=p.x*99.+.68*sin(p.y*.51)+broad*.54;
- float ridge=sin(rib)*(1.-smoothstep(.75,3.8,fwidth(rib)))*(1.-edge);
- float side=cut(p+vec2(.04,0.))-cut(p-vec2(.04,0.));
- vec3 perturb=vec3(.094*ridge-side*.31+dust*.125+drift*.096,0.,broad*.053+dust*.11);
+ float side=cut(p+vec2(.045,0.))-cut(p-vec2(.045,0.));
+ vec2 stepUV=vec2(.0013,0.);
+ float nx=texture2D(pisteMap,iceUV-stepUV).r-texture2D(pisteMap,iceUV+stepUV).r;
+ float nz=texture2D(pisteMap,iceUV+stepUV.yx).r-texture2D(pisteMap,iceUV-stepUV.yx).r;
+ float nearField=1.-smoothstep(8.,32.,length(vViewPosition));
+ float relief=(.58+.96*edge)*nearField;
+ vec3 perturb=vec3(nx*relief-side*.39+drift*.076+powder*(.07+.24*edge),0.,nz*relief*.56+broad*.069+dust*.082);
  normal=normalize(normal+mat3(viewMatrix)*perturb);
- roughnessFactor=clamp(.65+broad*.14+.14*edge-.26*groove,.3,.92);
- diffuseColor.rgb*=.82+dust*.25+broad*.14+.082*ridge-groove*.39-edge*.18+drift*.082;`,
+ float gloss=clamp(.19+polished*.89+groove*.5-edge*.72,0.,1.);
+ roughnessFactor=.69-.38*gloss;
+ diffuseColor.rgb*=.79+dust*.13+powder*(.11+.39*edge)+broad*.106+ridge*.53-groove*.36-edge*.18+drift*.092;
+ diffuseColor.rgb*=1.-gloss*.155;`,
         )
         .replace(
           "#include <opaque_fragment>",
           `
  vec3 ray=normalize(vViewPosition);
  vec3 sun=normalize(mat3(viewMatrix)*vec3(-.32,.19,-1.));
- float shine=pow(max(0.,dot(ray,reflect(-sun,normal))),14.);
- float direct=smoothstep(.02,.43,reflectedLight.directDiffuse.r);
- // A warm grazing lobe approximates light returning through the top snow layer.
+ float shine=pow(max(0.,dot(ray,reflect(-sun,normal))),mix(10.,48.,gloss));
+ float direct=smoothstep(.03,.38,reflectedLight.directDiffuse.r);
  float transmission=pow(max(0.,dot(-ray,sun)),6.);
- outgoingLight+=direct*vec3(1.,.75,.52)*(.085*transmission+.12*shine);
- // Preserve highlight texture on steep slopes and anchor the skis in shade.
- outgoingLight=outgoingLight/(1.+max(outgoingLight-.57,0.)*.6);
+ float gleam=(.145*transmission+.54*shine)*(.26+gloss);
+ outgoingLight+=direct*vec3(1.,.72,.5)*gleam;
+ // Cold skylight reflected from the compacted line and amber spill
+ // from each row of lanterns. Their offset matches the village layout.
+ float along=mod(p.y-(p.x>0.?5.:12.)+9.,18.)-9.;
+ vec2 delta=vec2(abs(p.x)-6.83,along);
+ outgoingLight+=vec3(.39,.17,.052)*exp(-dot(delta,delta)*.18);
+ outgoingLight+=vec3(.126,.19,.3)*gloss*(1.-direct)*(.68+shine*.62);
+ outgoingLight*=1.-.28*smoothstep(5.6,7.15,abs(p.x))*(1.-smoothstep(7.2,8.5,abs(p.x)));
+ // Roll off sunlit whites while retaining small specular reflections.
+ outgoingLight=outgoingLight/(1.+max(outgoingLight-.61,0.)*.63);
  float dx=p.x-contact.x+(progress-p.y)*contact.z;
  float z=progress-p.y;
  float occlusion=exp(-dx*dx*6.-z*z*1.35);
  float ski=abs(dx)-.16;
  occlusion+=exp(-ski*ski*195.-z*z*z*z*1.42);
  outgoingLight*=1.-.33*occlusion*exp(-contact.y*3.);
- outgoingLight+=vec3(1.,.94,.76)*smoothstep(.735,.96,crystal)*(.19+direct*(.92+shine*2.5));
+ outgoingLight+=vec3(1.,.94,.76)*smoothstep(.774,.975,crystal)*(.13+direct*(.87+shine*2.5));
  #include <opaque_fragment>`,
         );
   };

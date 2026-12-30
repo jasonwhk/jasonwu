@@ -9,7 +9,7 @@ import {
   lips,
   section,
   clamp,
-} from "./piste.js";
+} from "./piste.js?v=2";
 const { sin, cos, PI } = Math;
 let seed = 71;
 const rand = () =>
@@ -31,94 +31,97 @@ function glowTexture() {
   c.fillRect(0, 0, 128, 128);
   return new T.CanvasTexture(canvas);
 }
+// A Cycles-rendered twig fans out around a central leader. Brighten the
+// exposed tips and vary the droop and colour independently at each level.
 function firGeometry() {
-  const parts = [],
-    dummy = new T.Object3D();
-  function append(g, color, x, y, z, w, h, d, yaw = 0, tilt = 0) {
-    dummy.rotation.set(tilt, yaw, 0, "YXZ");
-    dummy.scale.set(w, h, d);
-    dummy.position.set(x, y, z);
-    dummy.updateMatrix();
-    const c = new T.Color(color);
-    const a = new Float32Array(g.attributes.position.count * 3);
-    for (let i = 0; i < a.length; i += 3) c.toArray(a, i);
-    g.setAttribute("color", new T.BufferAttribute(a, 3));
-    parts.push(g.applyMatrix4(dummy.matrix));
-  }
-  append(
-    new T.CylinderGeometry(0.003, 0.019, 0.96, 6).toNonIndexed(),
-    0x48322a,
-    0,
-    0.48,
-    0,
-    1,
-    1,
-    1,
-  );
-  for (let layer = 0; layer < 12; layer++) {
-    const y = 0.17 + layer * 0.071,
-      r = (1.06 - y) * 0.245;
-    for (let j = 0; j < 7; j++) {
-      const az = layer * 1.01 + (j * PI * 2) / 7;
-      const len = r * (0.7 + rand() * 0.46);
-      const x = sin(az) * len * 0.53,
-        z = cos(az) * len * 0.53;
-      append(
-        new T.OctahedronGeometry(),
-        0x172b27,
-        x,
-        y,
-        z,
-        len * 0.289,
-        0.03,
-        len * 0.68,
-        az,
-        0.41,
-      );
-      append(
-        new T.OctahedronGeometry(),
-        0xe2ebf5,
-        x,
-        y + 0.027,
-        z,
-        len * 0.255,
-        0.024,
-        len * 0.63,
-        az,
-        0.4,
-      );
-      for (const dir of [-1, 1]) {
-        const phi = az + dir * 0.54;
-        append(
-          new T.OctahedronGeometry(),
-          0x233d37,
-          x + sin(phi) * len * 0.29,
-          y - 0.012,
-          z + cos(phi) * len * 0.29,
-          len * 0.16,
-          0.028,
-          len * 0.46,
-          phi,
-          0.61,
-        );
-        append(
-          new T.OctahedronGeometry(),
-          0xf8fdff,
-          x + sin(phi) * len * 0.29,
-          y + 0.011,
-          z + cos(phi) * len * 0.29,
-          len * 0.139,
-          0.016,
-          len * 0.45,
-          phi,
-          0.55,
-        );
+  const parts = [];
+  for (let ring = 0; ring < 19; ring++) {
+    for (let i = 0; i < 6; i++) {
+      const h = 0.14 + ring * 0.046 + rand() * 0.023;
+      const yaw = ring * 2.39 + ((i + rand() * 0.53) * PI) / 3;
+      const size = (1.03 - h) * (0.214 + rand() * 0.182);
+      const part = new T.PlaneGeometry(size, size * 0.5, 2, 1);
+      const light = 0.67 + rand() * 0.23 + 0.13 * sin(yaw) + 0.22 * h;
+      const colors = [];
+      for (let j = 0; j < 6; j++) {
+        const c = light * (0.42 + 0.32 * (j % 3));
+        colors.push(c * 1.04, c, c * 0.98);
       }
+      part.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+      part.translate(size * 0.405, -size * 0.121, 0);
+      part.rotateZ(rand() * 0.29 - 0.146);
+      part.rotateX((rand() - 0.5) * 0.8);
+      part.rotateY(yaw);
+      part.translate(0, h, 0);
+      parts.push(part);
     }
   }
   const result = mergeGeometries(parts);
   parts.forEach((p) => p.dispose());
   return result;
+}
+// A pinned cloth strip uses the same deformation for the sun and the camera.
+function pennant() {
+  const cloth = new T.PlaneGeometry(0.91, 1.08, 14, 7);
+
+  windFlag(cloth, 0);
+  return cloth;
+}
+function windFlag(geometry, time) {
+  const pos = geometry.attributes.position;
+  const uv = geometry.attributes.uv;
+  for (let i = 0; i < pos.count; i++) {
+    const u = uv.getX(i),
+      v = uv.getY(i);
+    const wave = u * 9 - time * 3.1 + v * 1.7;
+    pos.setXYZ(
+      i,
+      0.89 * u,
+      (v - 0.5) * 1.02 + u * (0.038 * sin(wave) - 0.13 * u),
+      u * (0.131 * sin(wave) + 0.038 * sin(2.4 * wave)) - 0.24 * u,
+    );
+  }
+  pos.needsUpdate = true;
+  geometry.computeVertexNormals();
+}
+function raceFabric() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const c = canvas.getContext("2d");
+  c.fillStyle = "white";
+  c.fillRect(0, 0, 256, 256);
+  c.fillStyle = "#101316";
+  c.fillRect(9, 0, 3, 256);
+  c.fillRect(0, 12, 256, 4);
+  c.fillRect(0, 240, 256, 4);
+  c.lineWidth = 28;
+  c.strokeStyle = "#000";
+  c.beginPath();
+  c.moveTo(163, 61);
+  c.lineTo(76, 128);
+  c.lineTo(163, 195);
+  c.stroke();
+  const material = new T.MeshStandardMaterial({
+    side: T.DoubleSide,
+    roughness: 0.88,
+    map: new T.CanvasTexture(canvas),
+  });
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <color_fragment>",
+        `
+ diffuseColor.rgb=mix(vec3(.94,.92,.89),vColor.rgb,diffuseColor.r);
+ `,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `
+ outgoingLight+=diffuseColor.rgb*.28;
+ #include <opaque_fragment>`,
+      );
+  };
+  return material;
 }
 function batches(parent) {
   const sets = new Map(),
@@ -142,13 +145,11 @@ function batches(parent) {
     obj.scale.set(w, h, d);
     obj.rotation.set(rx, ry, rz, "YXZ");
     obj.updateMatrix();
-    sets
-      .get(geometry)
-      .push({
-        matrix: obj.matrix.clone(),
-        material,
-        color: new T.Color(color),
-      });
+    sets.get(geometry).push({
+      matrix: obj.matrix.clone(),
+      material,
+      color: new T.Color(color),
+    });
   }
   function finish() {
     for (const [geo, list] of sets) {
@@ -163,19 +164,41 @@ function batches(parent) {
   }
   return { add, finish };
 }
-export function buildVillage(scene, snow, lodge, atlas, treeMap) {
+export function buildVillage(
+  scene,
+  snow,
+  { lodge, inn, chapel, bough },
+  treeMap,
+) {
   const cubes = new T.BoxGeometry(),
     bulbs = cubes.clone(),
     roof = new T.ConeGeometry(1, 1, 4),
-    arch = new T.CylinderGeometry(1, 1, 1, 12),
-    granite = new T.SphereGeometry(1, 13, 9);
+    trunk = new T.CylinderGeometry(0.13, 1, 1, 7),
+    granite = new T.IcosahedronGeometry(1, 3);
+  const verts = granite.attributes.position;
+  for (let i = 0; i < verts.count; i++) {
+    const v = new T.Vector3().fromBufferAttribute(verts, i);
+    const { x, y, z } = v;
+    const ridge =
+      0.1 * sin(6 * x + 4 * y - z) * cos(8 * z + 2 * x) +
+      0.054 * sin(y * 17 + z * 13) * cos(16 * x);
+    verts.setXYZ(
+      i,
+      x * (1 + ridge) + 0.16 * y,
+      y * (1 + ridge * 0.75),
+      z * (1 + ridge),
+    );
+  }
+  granite.computeVertexNormals();
   const standard = new T.MeshStandardMaterial({ roughness: 0.71 }),
     lamp = new T.MeshBasicMaterial({ color: 0xfff0ac });
   const fir = firGeometry(),
     plane = new T.PlaneGeometry(1, 1),
-    needles = new T.MeshStandardMaterial({
+    needles = new T.MeshBasicMaterial({
+      map: bough,
+      alphaTest: 0.39,
+      side: T.DoubleSide,
       vertexColors: true,
-      roughness: 0.88,
     });
   const cards = new T.MeshBasicMaterial({
     map: treeMap,
@@ -185,37 +208,50 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
   });
   // Cut foreground obstacles out of the chase view once the racer passes.
   // Leave the shadow pass intact and keep the piste visible down to the skis.
+  const flag = pennant(),
+    fabric = raceFabric();
   const tail = new T.Plane(new T.Vector3(0, 0, -1), 0);
-  for (const m of [standard, cards, lamp, needles]) m.clippingPlanes = [tail];
+  for (const m of [standard, cards, lamp, needles, fabric])
+    m.clippingPlanes = [tail];
   const glow = glowTexture(),
     halo = new T.SpriteMaterial({
       map: glow,
       transparent: true,
-      color: 0xffb152,
-      opacity: 0.94,
+      color: 0xffb85b,
+      opacity: 0.72,
       depthWrite: false,
       blending: T.AdditiveBlending,
       fog: false,
     });
+  const billow = glowTexture();
+  const hazeCanvas = billow.image,
+    ctx = hazeCanvas.getContext("2d");
+  const fog = ctx.getImageData(0, 0, 128, 128);
+  for (let y = 0; y < 128; y++)
+    for (let x = 0; x < 128; x++) {
+      const d = Math.hypot(x - 64, y - 64);
+      const turbulence =
+        0.76 +
+        0.16 * sin(x * 0.31 + cos(y * 0.21) * 2.1) +
+        0.09 * sin(y * 0.41 - x * 0.22 + cos(y * 0.3));
+      fog.data[(y * 128 + x) * 4 + 3] =
+        255 * Math.exp((-d * d) / 690) * turbulence;
+    }
+  ctx.putImageData(fog, 0, 0);
   const smoke = Array.from(
     { length: 6 },
     (_, i) =>
       new T.SpriteMaterial({
-        map: glow,
+        map: billow,
         color: 0xfff2e7,
         transparent: true,
-        opacity: 0.48 - i * 0.058,
+        opacity: 0.43 - i * 0.056,
         depthWrite: false,
       }),
   );
-  atlas.flipY = false;
-  atlas.anisotropy = 4;
-  // The Cycles combined pass contains static indirect light, shadows and the window emission.
-  const timber = new T.MeshBasicMaterial({ map: atlas });
   const chunks = [];
   const ice = 0xfcfdff,
-    iron = 0x252737,
-    stone = 0xbeb0a4;
+    iron = 0x252737;
   const hazards = [];
   for (let i = 2; i < gates.length; i++) {
     const a = gates[i - 1],
@@ -251,7 +287,62 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
       const foot = ground(s, clamp(x, -8.6, 8.6));
       foot.x = centre(s) + x;
       foot.y -= 0.49;
+      add(
+        trunk,
+        standard,
+        0x48322a,
+        foot.x,
+        foot.y + h * 0.49,
+        foot.z,
+        h * 0.016,
+        h * 0.98,
+        h * 0.016,
+      );
       trees.push({ foot, h, yaw: rand() * 6.28 });
+    }
+    function boundary(side, wall) {
+      // Connect the uprights in world space so the cap follows both the
+      // direction and pitch of the course, including at a section boundary.
+      function foot(s) {
+        const p = ground(s, side * 7.33);
+        p.y = height(s, side * 6.7);
+        return p;
+      }
+      const wood = 0x66442d;
+      for (let j = 0; j <= 12; j++) {
+        const s = first + j * 3,
+          p = foot(s);
+        if (!wall) {
+          box(wood, p.x, p.y + 0.54, p.z, 0.155, 1.56, 0.155);
+          box(ice, p.x, p.y + 1.36, p.z, 0.195, 0.093, 0.198);
+        }
+        if (!j) continue;
+        const a = foot(s - 3),
+          v = p.clone().sub(a);
+        const mid = a.lerp(p, 0.5);
+        const rail = (color, elev, w, h) =>
+          box(
+            color,
+            mid.x,
+            mid.y + elev,
+            mid.z,
+            w,
+            h,
+            v.length() + 0.045,
+            Math.asin(v.y / v.length()),
+            Math.atan2(-v.x, -v.z),
+          );
+        if (wall) {
+          rail(0x564f4b, 0.08, 0.28, 1.12);
+          rail(0x7d7772, 0.64, 0.34, 0.12);
+          rail(ice, 0.77 + 0.018 * sin(s), 0.403, 0.2);
+        } else {
+          for (const y of [0.66, 1.14]) {
+            rail(wood, y, 0.115, 0.118);
+            rail(ice, y + 0.09, 0.15, 0.082);
+          }
+        }
+      }
     }
     function lampPost(side, s) {
       const p = ground(s, side * 7.65),
@@ -281,122 +372,23 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
       box(iron, a, y + 3.37, z, 0.48, 0.07, 0.48);
       add(roof, standard, iron, a, y + 4.02, z, 0.463, 0.27, 0.463, 0, PI / 4);
       add(roof, standard, ice, a, y + 4.093, z, 0.4, 0.24, 0.4, 0, PI / 4);
-      halos.push(sprite(halo, a, y + 3.66, z + 0.26, 4.5));
+      halos.push(sprite(halo, a, y + 3.66, z + 0.36, 6.8));
     }
     function church(x, s) {
-      const y = height(s) + 0.45,
-        z = -s;
-      box(stone, x, y + 5.9, z, 5, 16.3, 5);
-      for (let i = 0; i < 4; i++) {
-        const t = (i * PI) / 2;
-        for (let u of [-0.69, 0.69]) {
-          const a = x + sin(t) * 2.51 + cos(t) * u,
-            b = z + cos(t) * 2.51 - sin(t) * u;
-          box(iron, a, y + 11.85, b, 0.94, 2.1, 0.08, 0, t);
-          add(
-            arch,
-            standard,
-            iron,
-            a,
-            y + 12.89,
-            b,
-            0.47,
-            0.105,
-            0.47,
-            PI / 2,
-            t,
-          );
-          for (let k = 0; k < 6; k++)
-            box(
-              0x514641,
-              a + sin(t) * 0.04,
-              y + 11.04 + k * 0.31,
-              b + cos(t) * 0.04,
-              0.93,
-              0.055,
-              0.064,
-              0,
-              t,
-            );
-        }
-      }
-      for (const v of [8.14, 10.38, 14.07]) {
-        box(0x756159, x, y + v - 0.18, z, 5.25, 0.25, 5.25);
-        for (const d of [-1, 1])
-          for (let i = -2; i < 3; i++) {
-            box(
-              0x8c766b,
-              x + i * 0.96,
-              y + v - 0.34,
-              z + d * 2.52,
-              0.16,
-              0.29,
-              0.26,
-            );
-          }
-      }
-      for (const d of [-1, 1]) {
-        box(0xac9281, x + 2.32 * d, y + 4.4, z + 2.51, 0.28, 7, 0.21);
-        box(0x483939, x + 1.14 * d, y + 5.88, z + 2.54, 0.59, 2, 0.15);
-        add(
-          arch,
-          standard,
-          iron,
-          x + 1.14 * d,
-          y + 6.84,
-          z + 2.55,
-          0.3,
-          0.16,
-          0.3,
-          PI / 2,
-        );
-        box(0xffcb71, x + 1.14 * d, y + 5.88, z + 2.64, 0.35, 1.71, 0.04);
-      }
-      for (const v of [8.14, 10.38, 14.07])
-        box(ice, x, y + v, z, 5.34, 0.19, 5.34);
+      const yaw = -Math.atan((centre(s + 3) - centre(s - 3)) / 6);
       add(
-        roof,
-        standard,
-        0x26374d,
+        chapel.geo,
+        chapel.material,
+        0xffffff,
         x,
-        y + 19.31,
-        z,
-        4.08,
-        10.42,
-        4.08,
+        height(s) + 0.32,
+        -s,
+        1,
+        1,
+        1,
         0,
-        PI / 4,
+        yaw,
       );
-      box(iron, x, y + 24.7, z, 0.091, 1.56, 0.091);
-      box(iron, x, y + 24.98, z, 0.82, 0.075, 0.075);
-      add(arch, standard, iron, x, y + 9.21, z + 2.55, 1, 0.1, 1, PI / 2);
-      add(
-        arch,
-        standard,
-        0xffddb2,
-        x,
-        y + 9.21,
-        z + 2.61,
-        0.91,
-        0.095,
-        0.91,
-        PI / 2,
-      );
-      for (let i = 0; i < 12; i++)
-        box(
-          iron,
-          x + 0.77 * sin((i * PI) / 6),
-          y + 9.21 + 0.77 * cos((i * PI) / 6),
-          z + 2.68,
-          0.04,
-          0.14,
-          0.045,
-          0,
-          0,
-          (-i * PI) / 6,
-        );
-      box(iron, x - 0.19, y + 9.45, z + 2.69, 0.08, 0.7, 0.06, 0, 0, 0.67);
-      box(iron, x + 0.14, y + 9.37, z + 2.69, 0.09, 0.46, 0.06, 0, 0, -0.8);
     }
     const block = (first + 36) / 36;
     for (const side of [-1, 1]) {
@@ -412,13 +404,15 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
           continue;
         }
         if (!town) continue;
-        const h = 0.93 + 0.37 * rand(),
+        const model =
+          (block * 5 + j + (side > 0 ? 1 : 0)) % 3 === 2 ? inn : lodge;
+        const h = (model === inn ? 0.73 : 0.82) + 0.32 * rand(),
           wide = 0.88 + rand() * 0.13;
-        const y = height(s, side * 7) + 0.15;
+        const y = height(s, side * 7) - 0.36;
         add(
-          lodge,
-          timber,
-          [0xffffff, 0xecd8ca, 0xdedff2][Math.floor(rand() * 3)],
+          model.geo,
+          model.material,
+          [0xe0d4c7, 0xdab49c, 0xa59da5][Math.floor(rand() * 3)],
           x,
           y,
           -s,
@@ -430,20 +424,27 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
         );
         if (rand() > 0.36)
           for (let k = 0; k < 6; k++) {
-            const a = x + 1.8 + 0.42 * k;
+            const yaw = Math.atan((centre(s - 3) - centre(s + 3)) / 6);
+            const a =
+              x + 1.91 * wide * cos(yaw) - 0.51 * sin(yaw) + 0.082 * k * k;
             puffs.push([
               sprite(
                 smoke[k],
                 a,
-                y + h * 11.74 + 0.68 * k,
-                -s - 0.5,
-                1.86 + k * 0.94,
+                y + h * (model === inn ? 12.33 : 11.74) + 0.58 * k,
+                -s - 0.51 * cos(yaw) - 1.91 * wide * sin(yaw),
+                2.3 + k * 1.14,
               ),
               a,
               k,
             ]);
           }
       }
+      if (
+        (side < 0 && [1, 2, 8, 14, 20].includes(block)) ||
+        (side > 0 && [4, 6, 12, 17].includes(block))
+      )
+        boundary(side, block === 1 || block === 2 || block === 14);
       for (let k = 0; k < 2; k++)
         lampPost(side, first + (side > 0 ? 5 : 12) + 18 * k);
       for (let i = 0; i < (town ? 5 : 13); i++)
@@ -494,20 +495,29 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
         for (const d of [-1, 1]) {
           const p = ground(g.s, g.x + d * g.width);
           box(iron, p.x, p.y + 1.15, p.z, 0.065, 2.53, 0.065);
-          box(color, p.x + d * 0.445, p.y + 1.83, p.z, 0.9, 1.16, 0.056);
-          for (const t of [-1, 1])
+          for (let j = 0; j < 4; j++)
             box(
-              ice,
-              p.x + d * 0.45,
-              p.y + 1.83 + t * 0.14,
-              p.z + 0.038,
-              0.526,
-              0.115,
-              0.042,
-              0,
-              0,
-              t * d * 0.568,
+              j % 2 ? ice : color,
+              p.x,
+              p.y + 0.36 + j * 0.22,
+              p.z,
+              0.076,
+              0.22,
+              0.076,
             );
+          add(
+            flag,
+            fabric,
+            color,
+            p.x,
+            p.y + 1.84,
+            p.z,
+            1,
+            1,
+            1,
+            0,
+            d < 0 ? PI : 0,
+          );
         }
       }
     for (const s of lips)
@@ -535,25 +545,28 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
           );
     }
     commit();
-    // Switch whole groves together, outside the detailed foreground.
+    // The full-tree bake fills the canopy behind the individual near boughs.
     const branches = new T.InstancedMesh(fir, needles, trees.length);
     const distant = new T.InstancedMesh(plane, cards, trees.length * 2);
     const m = new T.Object3D();
     trees.forEach(({ foot, h, yaw }, i) => {
       m.position.copy(foot);
       m.rotation.y = yaw;
-      m.scale.setScalar(h);
+      const crown = 0.78 + 0.39 * (0.5 + 0.5 * sin(yaw * 4.64));
+      m.scale.set(h * crown, h, h * crown);
       m.updateMatrix();
       branches.setMatrixAt(i, m.matrix);
+      const tint = 0.69 + 0.31 * (0.5 + 0.5 * sin(yaw * 2.345));
+      branches.setColorAt(i, new T.Color(tint, tint, tint));
       m.position.y += h * 0.46;
-      m.scale.set(h * 0.83, h * 1.09, 1);
+      m.scale.set(h * 0.676 * crown, h * 1.065, 1);
       for (let k = 0; k < 2; k++) {
         m.rotation.y = yaw + (k * PI) / 2;
         m.updateMatrix();
         distant.setMatrixAt(2 * i + k, m.matrix);
       }
     });
-    branches.castShadow = branches.receiveShadow = true;
+    branches.castShadow = true;
     parent.add(branches, distant);
     chunks.push({ parent, first, branches, distant, puffs, halos, close, far });
   }
@@ -561,6 +574,7 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
     hazards,
     update(s, time, quality) {
       tail.constant = 2.1 - s;
+      windFlag(flag, time);
       for (const {
         parent,
         first,
@@ -579,7 +593,7 @@ export function buildVillage(scene, snow, lodge, atlas, treeMap) {
         branches.visible = first - s < (quality ? 34 : 10);
         distant.visible = true;
         for (const [puff, base, k] of puffs) {
-          puff.visible = first - s < 70;
+          puff.visible = first - s < 70 && -puff.position.z > s - 4;
           if (puff.visible)
             puff.position.x = base + 0.23 * sin(time * 1.2 - 0.84 * k);
         }
