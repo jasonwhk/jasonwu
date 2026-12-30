@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>No Vacancy</title>
+<meta name="claude:search" content="No Vacancy is an AR first-person shooter for phones. It shows your own room through the camera, then cartoon crabs, jellyfish, seagulls and a giant octopus on holiday break through your walls. You turn the phone to aim, tap to shoot or hold to charge, and feel it in your hand. It has nine levels, a boss and an endless one, and also works without a camera by dragging in a pretend room.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Holidaymaking crabs, jellyfish and an octopus break through the walls of your own room. Turn your phone to aim and tap to shoot. An AR shooter that runs in the browser.">
+<meta name="theme-color" content="#17222b">
+<link rel="preload" href="bungee.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bungee;src:url(bungee.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:100 900;src:url(hanken-grotesk.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#17222b;--cream:#fff3dc;--teal:#0f5f63;--red:#e23a25;--sun:#ffcf4a;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#17222b;color:var(--ink);font:500 17px/1.42 Hanken,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+[hidden]{display:none!important}
+#cam,#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+#cam{object-fit:cover}#cam.front{transform:scaleX(-1)}
+#view{touch-action:none}
+h1,h2,h3,p{margin:0}h1,h2,.num{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1}
+h2{font-size:27px;text-wrap:balance}h3{font-size:18px;font-weight:700;margin:22px 0 8px}p+p{margin-top:8px}
+button,.home{font:700 17px/1.15 Hanken,system-ui,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:10px;min-height:50px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.home:focus-visible{outline:3px solid #58b7ff;outline-offset:2px}
+button:active{transform:translateY(2px)}
+button.go{background:var(--red);color:#fff;font:400 21px/1 Bungee,Impact,sans-serif;min-height:60px}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(var(--t) + 26px) 22px calc(var(--b) + 24px);pointer-events:none}
+#home button,#home a{pointer-events:auto}
+h1{position:relative;color:var(--cream);background:var(--teal);padding:20px 22px 18px;border-radius:16px;font-size:min(14.2vw,13vh,84px);text-align:center;border:5px solid var(--cream);outline:5px solid var(--teal);rotate:-2.5deg}
+h1 b{display:inline-block;font-weight:400;color:var(--ink);background:var(--sun);border-radius:10px;padding:.06em .28em .02em;margin-bottom:.1em;font-size:.8em}h1 span{display:block}
+#menu{display:grid;gap:10px;width:min(100%,330px);text-align:center}#menu .go{min-height:66px;font-size:27px}
+.home{display:grid;place-items:center}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2}
+#top{position:absolute;top:calc(var(--t) + 8px);left:calc(var(--l) + 12px);right:calc(var(--r) + 12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px}
+#keys{display:flex;gap:2px;height:48px;align-items:center}#keys svg{width:23px;height:42px;overflow:visible;transition:transform .5s,opacity .5s}#keys .gone{opacity:.22;transform:translateY(5px)}
+#score{color:#fff;font:400 24px/1 Bungee,Impact,sans-serif;text-align:center;padding-top:6px;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}#score small{display:block;font:800 15px/1 Hanken,sans-serif;margin-top:4px;-webkit-text-stroke-width:4px}
+#hud button{pointer-events:auto}
+#pause{justify-self:end;width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center;background:var(--cream)}#pause svg{width:24px;height:24px;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+#aim{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;fill:none;stroke-linecap:round;overflow:visible}
+#aim .d{stroke:var(--ink);stroke-width:7}#aim .u{stroke:#fff;stroke-width:3.4}#aim.lock .u{stroke:var(--sun)}#aim g{transition:transform .1s;transform-origin:48px 48px}#aim.lock .arms{transform:rotate(45deg) scale(.86)}
+#aim .c0{stroke:#17222b99;stroke-width:9;opacity:0}#aim .c1{stroke:var(--sun);stroke-width:5;stroke-dasharray:226;stroke-dashoffset:226;transform:rotate(-90deg);transform-origin:48px 48px}
+#where i{position:absolute;left:50%;top:50%;width:0;height:0}#where svg{position:absolute;width:44px;height:44px;margin:-22px;overflow:visible}
+#swap,#mag{position:absolute;bottom:calc(var(--b) + 20px);min-width:76px;height:72px;padding:6px 10px;background:var(--cream);border-radius:14px}
+#swap{left:calc(var(--l) + 14px)}#swap svg{width:54px;height:36px;display:block;margin:auto}#swap span{font-size:13px;display:block;line-height:1.1}
+#mag{right:calc(var(--r) + 14px);font:400 26px/1 Bungee,Impact,sans-serif}#mag span{display:block;font:700 13px/1.2 Hanken,sans-serif;margin-top:3px}#mag.low{background:var(--sun)}
+#trigger{-webkit-appearance:auto;position:fixed;inset:0;width:100%;height:100%;margin:0;opacity:0;touch-action:none;z-index:1;cursor:crosshair}
+#fire{position:fixed;right:calc(var(--r) + 14px);bottom:calc(var(--b) + 108px);width:112px;height:112px;border-radius:50%;background:var(--red);color:#fff;z-index:1;display:grid;place-items:center;font:400 22px/1 Bungee,Impact,sans-serif;border:5px solid var(--cream);pointer-events:none}
+.drag #trigger{inset:auto calc(var(--r) + 14px) calc(var(--b) + 108px) auto;width:112px;height:112px}
+#lens{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}#lens svg{position:absolute;overflow:visible}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:1;box-shadow:inset 0 0 90px 40px var(--red)}
+#panel{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--sun);padding:calc(var(--t) + 16px) calc(var(--r) + 18px) calc(var(--b) + 24px) calc(var(--l) + 18px);z-index:3}
+#panel>div{max-width:720px;margin:auto}
+#panel.low{inset:auto 12px calc(var(--b) + 12px);max-height:84%;border-radius:18px;padding:22px 20px 20px;max-width:460px;margin:auto;background:var(--cream);border:5px solid var(--teal)}
+#panel.low h2{margin-bottom:10px;color:var(--teal)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.row button{flex:1 1 118px}.row .go{flex:1 1 100%}.low .row button:not(.go){background:#f3dcae}
+.floors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.floors button{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center;text-align:left;background:var(--teal);color:#fff;min-height:82px;padding:10px 12px}
+.floors .num{font-size:32px;grid-row:span 2;min-width:.8em;text-align:center}.floors .over .num{font:800 40px/.8 Hanken,sans-serif}@media(max-width:520px){.floors [data-i="8"]{grid-column:1/-1}}.floors .over{background:var(--red);grid-column:1/-1}.floors button:disabled{background:#e6b22f;color:#4d3a0c;cursor:default}
+.pips{display:inline-flex;gap:3px}.pips i{width:13px;height:13px;border-radius:50%;background:#0003}.pips .on{background:var(--sun)}.low .pips{gap:5px;margin:0 0 10px;display:flex}.low .pips i{width:24px;height:24px;background:#e4d3ae}.low .pips .on{background:var(--red)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding-inline:6px}.seg button[aria-pressed=true]{background:var(--teal);color:#fff}.seg+p{margin-top:8px}
+#say{position:fixed;left:50%;top:calc(var(--t) + 84px);transform:translateX(-50%);width:max-content;max-width:min(86vw,390px);background:var(--ink);color:#fff;padding:11px 17px;border-radius:12px;text-align:center;pointer-events:none;z-index:4}
+@media(max-height:480px){#home{padding-top:calc(var(--t) + 14px);padding-bottom:calc(var(--b) + 12px)}h1{padding:12px 20px 10px}h1 b{margin:0 .2em 0 0}h1 span{display:inline-block}#menu{grid-auto-flow:column;width:auto;align-items:center}#menu .go{min-height:52px;font-size:20px}#panel.low{max-height:94%;margin-right:calc(var(--r) + 12px)}#fire,.drag #trigger{width:92px;height:92px;bottom:calc(var(--b) + 98px)}#say{top:calc(var(--t) + 66px)}}
+#menu .home{min-height:44px;padding:4px;background:none;color:#fff3dc;text-shadow:0 0 5px #17222b,0 1px 3px #17222b;text-underline-offset:4px}
+</style></head><body>
+<video id="cam" playsinline muted autoplay hidden></video><canvas id="view" aria-label="Your room, with visitors"></canvas>
+<div id="lens" aria-hidden="true"></div><div id="flash"></div><div id="fire" aria-hidden="true" hidden>Fire</div><input id="trigger" type="checkbox" switch aria-label="Fire" tabindex="-1" hidden>
+<main id="home"><h1><b>No</b><span>Vacancy</span></h1><div id="menu"><button class="go" id="play">Play</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>
+<div id="hud" hidden><div id="where" aria-hidden="true"></div>
+<svg id="aim" viewBox="0 0 96 96" aria-hidden="true"><circle class="c0" cx="48" cy="48" r="36"/><circle class="c1" cx="48" cy="48" r="36"/><g class="arms"><path class="d" d="M48 22v11M48 63v11M22 48h11M63 48h11"/><path class="u" d="M48 22v11M48 63v11M22 48h11M63 48h11"/></g><circle cx="48" cy="48" r="3.4" fill="#fff" stroke="#17222b" stroke-width="2"/></svg>
+<div id="top"><div id="keys" role="img"></div><div id="score"></div><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<button id="swap" aria-label="Swap weapon"></button><button id="mag" aria-label="Reload"></button></div>
+<section id="panel" hidden></section><div id="say" role="status" hidden></div>
+<script src="three.min.js"></script><script src="sim.js"></script><script src="ar.js"></script><script src="haptic.js"></script><script src="art.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
