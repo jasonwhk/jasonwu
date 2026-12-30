@@ -65,6 +65,14 @@
     "Drive real streets around the world",
     "Geography",
   );
+  const ski = document.querySelector(".ski-feature");
+  add(
+    ski,
+    ski.querySelector("h2").textContent,
+    ski.querySelector("img").src,
+    ski.querySelector("p").textContent + " skiing slalom snow racing",
+    "Arcade and more",
+  );
   for (const card of document.querySelectorAll(".group a.item")) {
     const heading = card.parentElement.previousElementSibling;
     const group = card.closest(".group").querySelector("h2").textContent;

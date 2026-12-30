@@ -85,3 +85,76 @@
 #daily {
   margin-bottom: 12px;
 }
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--deep);
+}
+.featured .hero {
+  min-height: 0;
+}
+.featured .hero img {
+  object-position: center 26%;
+}
+.featured .hero::after {
+  background: linear-gradient(transparent 15%, var(--deep) 72%);
+}
+.featured .hero-in,
+.ski-feature div {
+  padding: 20px clamp(20px, 3vw, 46px) 28px;
+}
+.featured h1,
+.ski-feature h2 {
+  max-width: none;
+  font-size: clamp(36px, 4.3vw, 84px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.featured .hero-in {
+  padding-top: min(19vw, 350px);
+}
+.ski-feature {
+  display: flex;
+  flex-direction: column;
+  background: #102b53;
+}
+.ski-feature img {
+  height: 0;
+  min-height: min(28vw, 490px);
+  flex: 1;
+  object-position: 50% 46%;
+}
+.ski-feature p {
+  margin: 12px 0 16px;
+  max-width: 46ch;
+}
+.ski-feature span {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 14px;
+  color: var(--deep);
+  background: var(--sun);
+  font-weight: 800;
+}
+.ski-feature:hover span {
+  background: white;
+}
+.ski-feature:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 820px) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .featured .hero {
+    padding-top: 0;
+  }
+  .featured .hero-in {
+    padding-top: min(43vw, 260px);
+  }
+  .ski-feature img {
+    min-height: min(62vw, 380px);
+  }
+}
