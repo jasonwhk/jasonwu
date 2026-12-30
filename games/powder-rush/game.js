@@ -400,7 +400,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 try {
-  world = createWorld();
+  world = await createWorld();
   choose(0);
   $("loading").hidden = true;
   requestAnimationFrame(tick);
