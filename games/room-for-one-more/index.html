@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Room for One More</title>
+<meta name="claude:search" content="Room for One More is an AR space rescue game for phones. The walls of your own room, seen through the camera, break off and drift into space, and you turn round to winch drifting passengers of a wrecked space liner in through the gap. It has eight missions with meteors, a singing whale and a black hole, plus an endless night. Your room then rebuilds itself and you see it from outside. It ticks under your thumb and also works without a camera, by dragging in a pretend room.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="The walls of your own room break off into space. Turn round, hook the drifting passengers and winch them in before their air runs out. An AR rescue game that runs in the browser.">
+<meta name="theme-color" content="#07202b">
+<link rel="preload" href="bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";src:url(bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Albert Sans";font-weight:100 900;src:url(albert-sans.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#141b24;--night:#07202b;--cream:#fbf1de;--flare:#ff6a2a;--yolk:#ffd21e;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.42 "Albert Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+[hidden]{display:none!important}
+#stage,#cam,#view{position:fixed;inset:0;width:100%;height:100%;display:block}#cam{object-fit:cover}#view{touch-action:none}
+h1,h2,h3,p{margin:0}h1,h2,.num,.go{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.02}
+h2{font-size:27px;text-wrap:balance}h3{font-size:18px;font-weight:750;margin:22px 0 8px}p+p{margin-top:8px}
+button,.home{font:700 17px/1.15 "Albert Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);border:0;border-radius:14px;min-height:50px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.home:focus-visible{outline:3px solid #7fe0ff;outline-offset:2px}button:active{transform:translateY(2px)}
+button.go{background:var(--flare);color:#fff;font:400 22px/1 "Bowlby One",Impact,sans-serif;min-height:62px}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 24px);pointer-events:none}
+#home button,#home a{pointer-events:auto}
+h1{color:var(--yolk);font-size:min(17.4vw,12.5vh,112px);line-height:.86;text-align:center;-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .055em 0 var(--flare))}
+#menu{display:grid;gap:10px;width:min(100%,320px);text-align:center}#menu .go{min-height:68px;font-size:27px}.home{display:grid;place-items:center}
+#aim{position:fixed;left:50%;top:50%;width:132px;height:132px;margin:-66px;pointer-events:none;z-index:1;overflow:visible}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2}#hud button{pointer-events:auto}
+#top{position:absolute;top:calc(var(--t) + 8px);left:calc(var(--l) + 12px);right:calc(var(--r) + 12px);display:flex;gap:9px;align-items:stretch}
+#card{background:var(--ink);color:var(--cream);border-radius:14px;padding:7px 14px 8px;min-height:52px;display:flex;gap:14px;align-items:center;font-weight:700}#got{font:400 23px/1 "Bowlby One",sans-serif;color:var(--yolk)}#got small{font:700 16px/1 "Albert Sans",sans-serif;color:var(--cream)}
+#lives{display:flex;gap:4px}#lives i{width:14px;height:18px;border-radius:50% 50% 46% 46%;background:var(--flare)}#lives i.no{background:none;box-shadow:inset 0 0 0 2px #7b8894}
+#pause{margin-left:auto;width:52px;min-height:52px;padding:0;display:grid;place-items:center;background:var(--ink);flex:none}#pause svg{width:24px;height:24px;stroke:var(--cream);stroke-width:3.4;stroke-linecap:round}
+#where{position:absolute;left:50%;top:50%}#where svg{position:absolute;width:46px;height:46px;margin:-23px;overflow:visible}
+#trigger{-webkit-appearance:auto;position:fixed;inset:0;width:100%;height:100%;margin:0;opacity:0;touch-action:none;z-index:1;cursor:pointer}
+#fire{position:fixed;right:calc(var(--r) + 16px);bottom:calc(var(--b) + 30px);width:112px;height:112px;border-radius:50%;background:var(--flare);color:#fff;z-index:2;display:grid;place-items:center;font:400 21px/1 "Bowlby One",sans-serif;border:5px solid var(--cream);pointer-events:none}
+.drag #trigger{inset:auto calc(var(--r) + 16px) calc(var(--b) + 30px) auto;width:112px;height:112px;z-index:3}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:1}
+#panel{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--night);color:var(--cream);padding:calc(var(--t) + 16px) calc(var(--r) + 18px) calc(var(--b) + 24px) calc(var(--l) + 18px);z-index:3}#panel>div{max-width:760px;margin:auto}
+#panel.low{inset:auto 12px calc(var(--b) + 12px);max-height:84%;border-radius:22px;padding:20px 20px 18px;max-width:460px;margin:auto;background:var(--cream);color:var(--ink)}#panel.low h2{margin-bottom:8px;font-size:25px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.row button{flex:1 1 118px}.row .go{flex:1 1 100%}.low .row button:not(.go){background:#e9dabc}
+.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.trips button{position:relative;overflow:hidden;text-align:left;color:#fff;min-height:112px;padding:12px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:18px;text-shadow:0 1px 3px #0009}.trips button>*{position:relative}.trips .orb{position:absolute;border-radius:50%}
+.trips .open{grid-column:1/-1;background:var(--flare);min-height:92px;text-shadow:none}.trips button:disabled{filter:grayscale(.6) brightness(.72);cursor:default}
+.buoys{display:inline-flex;gap:4px}.buoys svg{width:21px;height:21px}.low .buoys{gap:7px;margin-bottom:9px;display:flex}.low .buoys svg{width:42px;height:42px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding-inline:6px;background:#12394a;color:var(--cream)}.seg button[aria-pressed=true]{background:var(--flare);color:#fff}.seg+p{margin-top:8px}
+#say{position:fixed;left:50%;top:calc(var(--t) + 74px);transform:translateX(-50%);width:max-content;max-width:min(88vw,390px);background:var(--ink);color:var(--cream);padding:10px 17px;border-radius:14px;text-align:center;pointer-events:none;z-index:4;font-weight:600}
+@media(max-height:480px){#home{padding-top:calc(var(--t) + 12px);padding-bottom:calc(var(--b) + 12px)}h1 br{display:none}h1{font-size:min(9vw,60px)}#menu{grid-auto-flow:column;width:auto;align-items:center}#menu .go{min-height:52px;font-size:21px}#panel.low{max-height:94%;max-width:380px;margin-right:calc(var(--r) + 12px)}}
+#menu .home{min-height:44px;padding:4px;background:none;color:#fbf1de;text-shadow:0 0 5px #07202b,0 1px 3px #07202b;text-underline-offset:4px}
+</style></head><body>
+<div id="stage"><video id="cam" playsinline muted autoplay hidden></video><canvas id="view" aria-label="Your room, with space outside"></canvas></div>
+<svg id="aim" viewBox="-66 -66 132 132" aria-hidden="true" hidden><g fill="none" stroke-linecap="round"><circle r="58" stroke="#141b24" stroke-width="9" opacity=".3" id="back"/><circle id="tense" r="58" stroke="#6ff09a" stroke-width="7" transform="rotate(-90)"/><path id="ticks" d="M0-30v9M0 30v-9M-30 0h9M30 0h-9" stroke="#141b24" stroke-width="7"/><path id="ticks2" d="M0-30v9M0 30v-9M-30 0h9M30 0h-9" stroke="#fff" stroke-width="3.4"/></g><circle r="3.6" fill="#fff" stroke="#141b24" stroke-width="1.8"/></svg><div id="flash"></div>
+<div id="fire" aria-hidden="true" hidden>Hook</div><input id="trigger" type="checkbox" switch aria-label="Press to shoot the hook, hold to reel in" tabindex="-1" hidden>
+<main id="home"><h1>Room<br> for One<br> More</h1><div id="menu"><button class="go" id="play">Launch</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>
+<div id="hud" hidden><div id="where" aria-hidden="true"></div><div id="top"><div id="card"><span id="got"></span><span id="lives" role="img"></span></div><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></div>
+<section id="panel" hidden></section><div id="say" role="status" hidden></div>
+<script src="three.min.js"></script><script src="sim.js"></script><script src="ar.js"></script><script src="haptic.js"></script><script src="space.js"></script><script src="art.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
