@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hand in Glove</title>
+<meta name="claude:search" content="Hand in Glove is a German vocabulary puzzle about compound words. Sew two word patches together, such as Hand and Schuh, to make a glove, then choose der, die or das. A sewing table with coloured fabric patches, 18 quilt squares and 90 words read aloud. Similar to a word merging or word building game for learners from A1 to B1.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sew two German words together and make a new one: hand plus shoe is a glove. 90 words, 18 quilt squares and a very long captain.">
+<meta name="theme-color" content="#f6b93b">
+<link rel="preload" href="grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Grandstander;font-weight:100 900;src:url(grandstander.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2b1a3f;--felt:#f6b93b;--deep:#e59d17;--paper:#fff7e4;--der:#2463c9;--die:#cf2f45;--das:#1d8048;--no:#8a5a2b;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--felt);color:var(--ink);font:500 17px/1.4 Grandstander,"Comic Sans MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0;text-wrap:balance}h1,h2,h3{line-height:1.08;font-weight:800}i{font-style:normal;font-weight:700}
+button{font:700 17px/1.2 Grandstander,system-ui,sans-serif;color:var(--ink);border:0;border-radius:14px;background:var(--paper);min-height:48px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{background:var(--ink);color:#fff}
+.ic{width:24px;height:24px;display:block}
+.sq{width:48px;padding:12px;flex:none}
+.stars svg{width:18px;height:18px;fill:#2b1a3f33}.stars .on{fill:#fff}.stars.big svg{width:52px;height:52px;fill:#e8d7b0}.stars.big .on{fill:#f0a50f}
+.wrap{max-width:760px;margin:auto;padding:calc(var(--t) + 14px) 16px calc(var(--b) + 24px)}
+#top{display:flex;gap:8px;justify-content:flex-end}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;margin:-34px 0 18px}
+#hero h1{font-size:clamp(46px,14vw,92px);line-height:.88;font-weight:900}#hero p{margin-top:12px;max-width:21em}#hero svg{width:100%;max-height:340px}
+h2{font-size:24px;margin:22px 0 10px}
+.quilt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:20px;overflow:hidden;border:6px solid var(--ink)}
+.quilt button{position:relative;border-radius:0;aspect-ratio:1;padding:8px 6px;display:grid;align-content:center;justify-items:center;gap:4px;color:#fff;background:var(--c);font-size:15px;line-height:1.1;overflow-wrap:break-word}
+.quilt button:focus-visible{outline-offset:-8px;outline-color:#fff}
+.quilt button::before{content:"";position:absolute;inset:6px;border:2px dashed #ffffff80;border-radius:8px;pointer-events:none}
+.quilt svg.pic{width:46%;height:auto}.quilt .next{box-shadow:inset 0 0 0 6px #fff}
+@media(min-width:620px){.quilt{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* play */
+#play{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-width:900px;margin:auto}
+#bar{display:flex;align-items:center;gap:8px;padding:calc(var(--t) + 8px) 12px 8px}#bar h2{margin:0;font-size:20px;flex:1}
+#goals{display:grid;gap:6px;padding:0 12px 10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#goals div{background:var(--paper);border-radius:12px;padding:6px 4px;text-align:center;font-size:14px;line-height:1.12;display:grid;justify-items:center;align-content:center;gap:3px;min-height:44px;hyphens:manual;overflow-wrap:break-word}
+#goals .pic{width:38px;height:38px}
+#goals.text{grid-template-columns:repeat(6,minmax(0,1fr))}#goals.text div{grid-column:span 2;font-size:15px}#goals.text div:nth-child(n+4){grid-column:span 3}
+#goals.clue{grid-template-columns:1fr}#goals.clue div{text-align:left;justify-items:start;padding:8px 12px;font-size:15.500px;min-height:0;overflow-wrap:break-word}
+#table.bare{gap:9px}#table.bare .pic{display:none}#table.bare .patch{padding:13px 13px 11px}
+#goals .got{color:#fff;background:var(--c)}#goals .got b{font-weight:800}#goals .got .pic{display:none}#goals.pics div,#goals:not(.clue) .got{font-size:13px}
+#table{overflow-y:auto;padding:8px 12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-content:safe center;justify-content:center;background:var(--deep);box-shadow:inset 0 5px 0 #0001}
+.patch{position:relative;background:var(--c);color:#fff;border-radius:14px;padding:11px 12px 9px;min-width:92px;max-width:100%;display:grid;justify-items:center;align-content:center;gap:2px;font-size:19px;line-height:1.05;touch-action:none;user-select:none;-webkit-user-select:none;transform:rotate(var(--r));transition:transform .16s;box-shadow:0 4px 0 #0003;overflow-wrap:anywhere}
+.patch::after{content:"";position:absolute;inset:4px;border:2px dashed #ffffff8c;border-radius:10px;pointer-events:none}
+.patch small{font-size:13px;font-weight:600;line-height:1.1}.patch .pic{width:34px;height:34px}.patch.long{font-size:15px}
+.patch.up{transform:translateY(-6px) scale(1.05);outline:4px solid var(--ink)}.patch.drag{transition:none;z-index:9;pointer-events:none}.patch.over{outline:4px solid #fff}.patch.show{animation:nod .5s 3}
+@keyframes nod{50%{transform:scale(1.12)}}
+#seam{background:var(--ink);color:#fff;padding:12px 14px calc(var(--b) + 14px);min-height:168px;display:grid;align-content:center;gap:10px;text-align:center}
+#seam .word{font-size:clamp(22px,7vw,34px);font-weight:800;line-height:1.1;overflow-wrap:anywhere;hyphens:manual}#seam .word u{text-decoration:none;color:#ffd25e}
+#seam .word.long{font-size:20px}
+#seam p{font-size:16px;line-height:1.3}
+.dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dd button{color:#fff;background:var(--c);font-size:23px;min-height:56px}.dd .off{opacity:.3}
+.slots{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:19px}.slots span{border:2px dashed #ffffff80;border-radius:12px;padding:11px 6px;min-height:50px;overflow-wrap:anywhere}.slots .in{background:var(--c);border-color:#fff}
+/* panel */
+#panel{position:fixed;inset:0;background:var(--paper);overflow-y:auto;z-index:20}#panel .row{display:flex;gap:10px;margin-top:20px}#panel .row button{flex:1}
+#panel button:not(.go){background:#f3dfb0}
+#panel h2{font-size:32px;margin-top:0}
+.list{display:grid;gap:8px;margin-top:16px}@media(min-width:620px){.list{grid-template-columns:1fr 1fr}}
+.list button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;text-align:left;color:#fff;background:var(--c)!important;font-size:19px;overflow-wrap:anywhere}.list small{display:block;font-size:14.500px;font-weight:500}
+@media(max-height:620px){#seam{min-height:130px}.patch .pic{display:none}}
+@media(max-height:480px) and (min-width:600px){#play{grid-template:auto 1fr/1fr 1fr;max-width:none}#play #bar{grid-column:1/3}#goals{align-content:start;overflow:auto}#table{grid-column:2;grid-row:2/4}#seam{grid-column:1;grid-row:3}#play{grid-template-rows:auto 1fr auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a.home{position:relative;display:grid;place-items:center;min-height:48px;margin:14px auto 0;padding-bottom:var(--b);font-weight:600;color:var(--ink);text-underline-offset:4px}
+</style></head><body>
+<main id="home" class="wrap"><div id="top"><button class="sq" id="book"></button><button class="sq" id="mute"></button></div>
+<div id="hero"><div><h1>Hand<br>in<br>Glove</h1><p>In German a glove is a <b>hand shoe</b>. Sew two words together and make a new one.</p></div><div id="art"></div></div>
+<div id="quilt"></div><a class="home" href="/games/">All of Jason’s games</a></main>
+<section id="play" hidden><div id="bar"><button class="sq" id="back" aria-label="Back to the quilt"></button><h2 id="name"></h2><button class="sq" id="hint" aria-label="Show me one"></button></div><div id="goals"></div><div id="table"></div><div id="seam" role="status"></div></section>
+<section id="panel" hidden><div class="wrap"></div></section>
+<script src="voice.js"></script><script src="kit.js"></script><script src="pics.js"></script><script src="words.js"></script><script src="game.js"></script>
+</body></html>

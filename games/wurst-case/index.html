@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wurst Case Scenario</title>
+<meta name="claude:search" content="Wurst Case Scenario is a German listening game set at a sausage stand. Hungry animals order in spoken German, you fill the tray, then give the right change when they say Stimmt so or Machen Sie neun Euro. Ten days with 70 customers from first words to regional and tricky orders, plus an endless queue. Similar to a cooking or serving time-management game for language learners.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Run a German sausage stand. Hungry animals order out loud, you fill the tray and count the change. Ten days, 70 customers, one town fair.">
+<meta name="theme-color" content="#d3202e">
+<link rel="preload" href="chango.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chango;src:url(chango.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;font-weight:300 900;src:url(rubik.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2b0f0a;--mus:#ffc93c;--red:#d3202e;--dark:#8d1420;--paper:#fff6e3;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--dark);color:var(--ink);font:400 16px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,p{margin:0;text-wrap:balance}h1,h2{font-family:Chango,Impact,sans-serif;font-weight:400;line-height:1}i{font-style:normal;font-weight:700;color:#a3142c}
+button{font:600 16px/1.15 Rubik,system-ui,sans-serif;color:var(--ink);border:0;border-radius:12px;background:var(--paper);min-height:48px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:active{transform:translateY(2px)}
+.go{background:var(--mus);font:400 18px/1.1 Chango,Impact,sans-serif}
+.ic{width:24px;height:24px;display:block}.sq{width:44px;min-height:44px;padding:10px;flex:none}.pic{width:36px;height:36px;display:block;flex:none}
+.stars svg{width:17px;height:17px;fill:#2b0f0a2e}.stars .on{fill:#e08a00}.stars.big svg{width:50px;height:50px}
+/* the stand */
+#app{height:100dvh;display:grid;grid-template-rows:minmax(190px,1fr) auto;max-width:640px;margin:auto;background:var(--dark);position:relative}
+#shop{position:relative;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}#awning{position:absolute;top:0;left:0;width:100%;height:calc(var(--t) + 58px)}
+#bar{position:absolute;z-index:3;top:calc(var(--t) + 6px);left:8px;right:8px;display:flex;gap:8px;align-items:center}#bar span{flex:1;text-align:center}#bar b{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+#guest{position:absolute;left:0;bottom:0;width:46%;max-width:230px;height:calc(100% - var(--t) - 66px);display:flex;align-items:flex-end;transition:transform .35s ease-out,opacity .3s}#guest svg{width:100%;max-height:100%;display:block}#guest.off{transform:translateX(-110%)}
+#bubble{position:absolute;right:10px;left:calc(min(46%,230px) + 2px);bottom:26px;max-height:calc(100% - var(--t) - 92px);background:#fff;border-radius:18px;padding:12px 13px;font-size:18px;line-height:1.24;font-weight:600;overflow:auto}
+#bubble small{display:block;font-size:14px;font-weight:400;line-height:1.3;margin-top:6px}#bubble .row{display:flex;gap:6px;margin-top:9px}#bubble .row button{background:#f3e2c0;min-width:44px;font-size:14px}
+#tail{position:absolute;bottom:56px;left:calc(min(46%,230px) - 9px);border:9px solid #0000;border-right:13px solid #fff;border-left:0}
+#counter{background:var(--dark);padding:9px 10px calc(var(--b) + 10px);display:grid;gap:8px;box-shadow:0 -10px 0 #6b3416}
+#tray{min-height:56px;background:#e0b274;border-radius:10px 10px 18px 18px;border-top:6px solid #f3d3a0;padding:4px 8px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-weight:600}
+#tray button{background:none;padding:2px;min-height:44px;display:flex;align-items:center;gap:1px;font-weight:700}#tray .top .pic{width:27px;height:27px}#tray span{color:#5a2a10;font-size:15px;font-weight:500;padding-left:6px}
+#shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#shelf button{display:grid;justify-items:center;align-content:center;gap:1px;padding:5px 2px;min-height:62px;font-size:13px;line-height:1.05;font-weight:600;overflow-wrap:anywhere;hyphens:manual}#shelf .top{background:#ffe6a0}#shelf .pic{width:33px;height:33px}
+.serve{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.serve .go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;font-size:16px}
+/* the till */
+#till{display:grid;gap:9px;color:#fff}#till .sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}#till .sum div{background:#6e0d18;border-radius:12px;padding:9px 4px;font-size:14px}#till .sum b{display:block;font:400 21px/1.2 Chango,Impact,sans-serif}#till .sum div:first-child{background:var(--ink)}#till .sum .now{background:var(--paper);color:var(--ink)}
+.cash{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center}.cash button{aspect-ratio:1;border-radius:50%;padding:0;font:400 17px/1 Chango,Impact,sans-serif;max-width:76px;width:100%;justify-self:center;border:6px solid #b9bcc4;background:#f0c65a}.cash .c100{border-color:#e6b542;background:#d5d8df}.cash .c50{border-color:#d29a2a;background:#efc04c;font-size:14px}.cash .note{aspect-ratio:auto;height:52px;border-radius:7px;max-width:none;border:3px solid #fff8;background:#9fb0b5}.cash .n10{background:#e59a8b}
+/* menu */
+#home .hero{background:var(--mus);position:relative;height:min(56vh,430px);overflow:hidden}#home .hero #scene{transform:translateY(27%)}#home .hero #hawn svg{position:absolute;top:0;left:0;width:100%;height:calc(var(--t) + 58px)}
+#home h1{position:absolute;z-index:2;left:16px;right:16px;top:calc(var(--t) + 76px);font-size:clamp(42px,13vw,84px);line-height:.92;max-width:760px;margin:auto}
+#home .crowd{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;width:min(112%,760px)}#home .crowd svg{flex:1;width:auto;margin:0 -2%}
+.wrap{max-width:760px;margin:auto;padding:18px 16px calc(var(--b) + 24px)}#home .wrap>p{color:#fff;font-size:18px;margin-bottom:14px}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}.lv button{text-align:left;display:grid;gap:4px;align-content:start;padding:12px}.lv b{font:400 17px/1.05 Chango,Impact,sans-serif}.lv small{font-size:14px;font-weight:400}.lv .next{background:var(--mus)}.lv .go{grid-column:1/-1;text-align:center;background:var(--red);color:#fff;font-size:20px;padding:15px}.lv .go small{font-family:Rubik,sans-serif}
+#sheet{position:fixed;inset:0;z-index:9;display:grid;background:#2b0f0a99;overflow:auto}#sheet>div{background:var(--paper);border-radius:22px 22px 0 0;padding:22px 18px calc(var(--b) + 18px);width:100%;max-width:640px;margin:auto auto 0}#sheet h2{font-size:28px;margin-bottom:10px}#sheet p{margin-top:9px;font-size:17px}
+#sheet .row{display:flex;gap:9px;margin-top:16px}#sheet .row button{flex:1;background:#f0dcb4}#sheet .row .go{background:var(--red);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}.seg button{background:#f0dcb4;display:flex;gap:8px;align-items:center;justify-content:center}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px 12px;margin-top:12px}.words div{display:flex;gap:8px;align-items:center;line-height:1.15}.words small{display:block;font-size:14px}.words .pic{width:32px;height:32px}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.hop{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-12px)}}
+@media(max-height:640px) and (orientation:portrait){#app{grid-template-rows:minmax(150px,1fr) auto}#shelf{grid-template-columns:repeat(5,minmax(0,1fr))}#shelf button{font-size:12px}#counter{gap:6px;padding-top:6px}#bubble{line-height:1.18;bottom:12px;max-height:calc(100% - var(--t) - 66px)}#bubble .row{margin-top:6px}#tail{bottom:34px}.serve .go .pic{display:none}.serve .go{font-size:15px}#bubble small{margin-top:3px}#shelf button{min-height:50px}#shelf .pic{width:25px;height:25px}#tray{min-height:50px}#bubble{font-size:15px;padding:8px 10px}#shelf{gap:5px}.serve .go{min-height:46px}}
+@media(max-width:350px){#shelf button{font-size:11px!important;padding-inline:0}}
+@media(max-height:520px) and (orientation:landscape){#app{max-width:none;grid-template:minmax(0,1fr)/1fr 1fr}#counter{align-content:end;box-shadow:-8px 0 0 #6b3416;padding-top:8px;overflow:auto}#shelf{grid-template-columns:repeat(5,minmax(0,1fr))}#shelf button{min-height:50px}#shelf .pic{width:25px;height:25px}#home .hero{height:90vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a.home{position:relative;display:grid;place-items:center;min-height:48px;margin:14px auto 0;padding-bottom:var(--b);font-weight:600;color:#fff;text-underline-offset:4px}
+</style></head><body>
+<main id="home"><div class="hero"><div id="hsc"></div><div id="hawn"></div><h1>Wurst Case Scenario</h1><div class="crowd"></div></div><div class="wrap"><p>They’re hungry, they’re in a queue, and they only speak German. Listen, fill the tray and count the change.</p><div class="lv"></div><a class="home" href="/games/">All of Jason’s games</a></div></main>
+<section id="app" hidden><div id="shop"><div id="sc"></div><div id="aw"></div><div id="bar"><button class="sq" id="back" aria-label="Close the stand"></button><span><b id="name"></b></span><button class="sq" id="mute"></button></div><div id="guest" class="off"></div><div id="talk" role="status"></div></div><div id="counter"></div></section>
+<section id="sheet" hidden><div></div></section>
+<script src="voice.js"></script><script src="kit.js"></script><script src="pics.js"></script><script src="orders.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>
