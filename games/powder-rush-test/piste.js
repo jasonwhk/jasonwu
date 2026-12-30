@@ -1,22 +1,45 @@
 import * as T from "three";
 export const clamp = (v, l, h) => Math.max(l, Math.min(v, h));
 const { sin } = Math;
-export const finish = 720;
-export const gates = Array.from({ length: 18 }, (_, i) => ({
-  s: 32 + 38 * i,
-  x: i === 0 ? 0 : (i % 2 ? 1 : -1) * (2.95 + 1.23 * sin(i * 1.77)),
-  width: i < 6 ? 3.5 : 3,
+export const night =
+  new URLSearchParams(location.search).get("run") === "night";
+export const finish = night ? 840 : 720;
+const spacing = night ? 36 : 38;
+export const gates = Array.from({ length: night ? 22 : 18 }, (_, i) => ({
+  s: 32 + spacing * i,
+  x: night
+    ? [
+        0, -3.3, 1.9, 4.2, -2.7, -3.5, 2.4, -3.8, 2.7, 3.8, -2.9, 3.6, -2.7,
+        -4.2, 2.7, 4.2, -3.7, 2.7, -3.6, 4.3, 2.6, -2.3,
+      ][i]
+    : i === 0
+      ? 0
+      : (i % 2 ? 1 : -1) * (2.95 + 1.23 * sin(i * 1.77)),
+  width: night ? 2.45 : i < 6 ? 3.5 : 3,
 }));
-export const lips = [128, 280, 432, 584];
+// A smooth training line crosses the centre of each gate and lines up
+// the jumps. Both the snow dye and the timed practice runs use this path.
+export function raceLine(s) {
+  const i = clamp(Math.floor((s - gates[0].s) / spacing), 0, gates.length - 1);
+  const a = gates[i],
+    b = gates[i + 1] || { x: 0, s: finish };
+  const t = clamp((s - a.s) / (b.s - a.s), 0, 1);
+  return a.x + (b.x - a.x) * t * t * (3 - 2 * t);
+}
+export const lips = night ? [86, 266, 410, 590, 698] : [128, 280, 432, 584];
 // s increases downhill, x is the skier's displacement from the local centre line.
 export function centre(s) {
+  if (night)
+    return 10.3 * sin(s * 0.041) - 5.8 * sin(s * 0.058) + 1.4 * sin(s * 0.094);
   return 9 * sin(s * 0.022) - 5 * sin(s * 0.039) + 2.4 * sin(s * 0.061);
 }
 export function heading(s) {
   return Math.atan((centre(s + 1) - centre(s - 1)) * 0.5);
 }
 export function height(s, x = 0) {
-  const grade = -0.219 * s + 1.62 * sin(s * 0.046) + 0.43 * sin(s * 0.097);
+  const grade = night
+    ? -0.235 * s + 1.32 * sin(s * 0.07) - 0.61 * sin(s * 0.116)
+    : -0.219 * s + 1.62 * sin(s * 0.046) + 0.43 * sin(s * 0.097);
   const bank = 0.067 * sin(s * 0.042) * x;
   const berm = clamp((Math.abs(x) - 6.65) / 1.9, 0, 1);
   let rise = 0;
@@ -53,6 +76,8 @@ export function section(first, length, material, coarse = false) {
     along = length * (coarse ? 1 : 4);
   const geometry = new T.PlaneGeometry(1, 1, across, along);
   const attr = geometry.attributes.position;
+  const line = new Float32Array(attr.count);
+  geometry.setAttribute("guideX", new T.BufferAttribute(line, 1));
   for (let j = 0; j <= along; j++)
     for (let i = 0; i <= across; i++) {
       const index = j * (across + 1) + i,
@@ -60,6 +85,7 @@ export function section(first, length, material, coarse = false) {
       const x = i === 0 ? -38 : i === across ? 38 : (i - across / 2) * 0.138;
       attr.setXYZ(index, centre(s) + x, height(s, clamp(x, -9.6, 9.6)), -s);
       geometry.attributes.uv.setXY(index, x, s);
+      line[index] = raceLine(s);
     }
   geometry.computeVertexNormals();
   const mesh = new T.Mesh(geometry, material);
@@ -117,6 +143,7 @@ export function snowSurface(cord) {
   flecks.minFilter = T.LinearMipmapLinearFilter;
   flecks.generateMipmaps = true;
   flecks.needsUpdate = true;
+  const guide = { value: 1 };
   const progress = { value: 0 },
     contact = { value: new T.Vector3() };
   const material = new T.MeshStandardMaterial({
@@ -124,28 +151,31 @@ export function snowSurface(cord) {
     roughness: 0.72,
   });
   material.onBeforeCompile = (shader) => {
+    if (night) shader.defines.NIGHT = 1;
     Object.assign(shader.uniforms, {
       grains: { value: flecks },
       pisteMap: { value: cord },
       tracks: { value: grooves },
       progress,
+      guide,
       contact,
     });
     const shared = `
  uniform sampler2D tracks;
  uniform float progress;
- varying vec2 snowUV;
+ varying vec2 snowUV;varying float offsetFromLine;uniform float guide;
  float cut(vec2 u){
  float dist=progress-u.y;
  return texture2D(tracks,u/vec2(16.,32.)+vec2(.5,0.)).r*step(0.,dist)*(1.-smoothstep(18.,26.,dist));
  }
  `;
     shader.vertexShader =
+      "attribute float guideX;\n" +
       shared +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
- snowUV=uv;
+ snowUV=uv;offsetFromLine=uv.x-guideX;
  transformed.y-=cut(uv)*.034;`,
       );
     shader.fragmentShader =
@@ -198,7 +228,12 @@ export function snowSurface(cord) {
  // from each row of lanterns. Their offset matches the village layout.
  float along=mod(p.y-(p.x>0.?5.:12.)+9.,18.)-9.;
  vec2 delta=vec2(abs(p.x)-6.83,along);
+ #ifdef NIGHT
+ outgoingLight+=vec3(.92,.44,.17)*exp(-dot(delta,delta)*.074);
+ outgoingLight+=vec3(.18,.46,.91)*exp(-dot(delta,delta)*.016)*gloss;
+ #else
  outgoingLight+=vec3(.39,.17,.052)*exp(-dot(delta,delta)*.18);
+ #endif
  outgoingLight+=vec3(.126,.19,.3)*gloss*(1.-direct)*(.68+shine*.62);
  outgoingLight*=1.-.28*smoothstep(5.6,7.15,abs(p.x))*(1.-smoothstep(7.2,8.5,abs(p.x)));
  // Roll off sunlit whites while retaining small specular reflections.
@@ -210,8 +245,16 @@ export function snowSurface(cord) {
  occlusion+=exp(-ski*ski*195.-z*z*z*z*1.42);
  outgoingLight*=1.-.33*occlusion*exp(-contact.y*3.);
  outgoingLight+=vec3(1.,.94,.76)*smoothstep(.774,.975,crystal)*(.13+direct*(.87+shine*2.5));
+ // Intermittent dye, feathered into the snow and faded near the skis.
+ float ahead=p.y-progress;
+ float dye=(1.-smoothstep(.055,.185+abs(dust)*.16,abs(offsetFromLine)))*smoothstep(1.7,5.,ahead)*(1.-smoothstep(35.,57.,ahead));
+ float dash=1.-smoothstep(1.15,1.51,abs(mod(p.y,4.)-2.));
+ outgoingLight*=mix(vec3(1.),vec3(.09,.54,.88),dye*guide*dash*.84);
+ #ifdef NIGHT
+ outgoingLight+=vec3(.05,.46,.81)*dye*guide*dash*.74;
+ #endif
  #include <opaque_fragment>`,
         );
   };
-  return { material, progress, carve, clear, contact };
+  return { material, progress, guide, carve, clear, contact };
 }

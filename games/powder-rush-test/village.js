@@ -2,6 +2,7 @@ import * as T from "three";
 import { mergeGeometries } from "../any-city/vendor/utils/BufferGeometryUtils.js";
 import {
   centre,
+  night,
   ground,
   height,
   finish,
@@ -9,7 +10,7 @@ import {
   lips,
   section,
   clamp,
-} from "./piste.js?v=2";
+} from "./piste.js?v=3";
 const { sin, cos, PI } = Math;
 let seed = 71;
 const rand = () =>
@@ -213,12 +214,18 @@ export function buildVillage(
   const tail = new T.Plane(new T.Vector3(0, 0, -1), 0);
   for (const m of [standard, cards, lamp, needles, fabric])
     m.clippingPlanes = [tail];
+  if (night) {
+    needles.color.setHex(0x566e99);
+    cards.color.setHex(0x4c5c81);
+    fabric.emissive.setHex(0x282938);
+    lamp.color.multiplyScalar(2.5);
+  }
   const glow = glowTexture(),
     halo = new T.SpriteMaterial({
       map: glow,
       transparent: true,
       color: 0xffb85b,
-      opacity: 0.72,
+      opacity: night ? 0.89 : 0.72,
       depthWrite: false,
       blending: T.AdditiveBlending,
       fog: false,
@@ -392,8 +399,11 @@ export function buildVillage(
     }
     const block = (first + 36) / 36;
     for (const side of [-1, 1]) {
-      const town =
-        side > 0
+      const town = night
+        ? side < 0
+          ? [0, 1, 2, 5, 6, 9, 10, 14, 16, 17, 18, 19, 23, 24].includes(block)
+          : [1, 2, 3, 7, 8, 11, 12, 16, 18, 20, 22, 23].includes(block)
+        : side > 0
           ? [0, 1, 2, 3, 7, 8, 10, 13, 14, 15, 19, 20, 21, 22].includes(block)
           : [3, 4, 5, 9, 10, 11, 14, 17, 18, 19, 20, 22].includes(block);
       for (let j = 0; j < 3; j++) {

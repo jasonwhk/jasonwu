@@ -10,11 +10,11 @@
     <meta name="theme-color" content="#172232" />
     <title>Val d’Aube · Powder Rush</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <script type="importmap">
       { "imports": { "three": "../first-drop/vendor/three.module.js" } }
     </script>
-    <script type="module" src="game.js?v=2"></script>
+    <script type="module" src="game.js?v=3"></script>
   </head>
   <body>
     <canvas
@@ -24,19 +24,34 @@
     <header>
       <a href="../powder-rush/" id="home">‹ Powder Rush</a>
       <button id="pause" hidden aria-label="Pause">Ⅱ</button>
-      <button id="settings" aria-label="Settings">⚙</button>
+      <div id="actions">
+        <button id="view" aria-label="Switch camera" title="Switch camera (C)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            width="21"
+            height="21"
+          >
+            <path d="M3 7h4l2-3h6l2 3h4v13H3Z" stroke-linejoin="round" />
+            <circle cx="12" cy="13" r="4" /></svg
+          ><span id="mode"></span>
+        </button>
+        <button id="settings" aria-label="Settings">⚙</button>
+      </div>
     </header>
     <section id="menu">
       <div class="intro">
-        <small>Powder Rush &nbsp; / &nbsp; Village descent</small>
-        <h1>Val d’Aube</h1>
-        <p>720 m &nbsp; · &nbsp; 18 gates &nbsp; · &nbsp; 4 jumps</p>
+        <small id="route">Powder Rush &nbsp; / &nbsp; Village descent</small>
+        <h1 id="course">Val d’Aube</h1>
+        <p id="stats">720 m &nbsp; · &nbsp; 18 gates &nbsp; · &nbsp; 4 jumps</p>
+        <p id="target"></p>
+        <span id="record"></span>
       </div>
       <div class="foot">
         <button class="go" id="start">Start descent &nbsp; ↗</button>
-        <div>
-          <button id="help">How to ski</button><span id="record"></span>
-        </div>
+        <div><button id="help">How to ski</button><a id="swap"></a></div>
       </div>
     </section>
     <section id="race" hidden>
@@ -44,17 +59,27 @@
         <strong id="clock"></strong><small id="score"></small>
       </div>
       <div class="progress"><div id="bar"></div></div>
+      <div id="split"></div>
       <div id="call"></div>
+      <div id="guides" aria-hidden="true"><span>‹</span><span>›</span></div>
+      <div id="edge"></div>
       <div id="cue"></div>
       <div class="speed"><b id="speed"></b> km/h</div>
       <div class="left" id="left"></div>
       <div id="tip"></div>
     </section>
     <dialog id="panel" aria-labelledby="title">
-      <small>Val d’Aube</small>
+      <small id="name">Val d’Aube</small>
       <h2 id="title"></h2>
       <p id="message"></p>
       <div id="options">
+        <label
+          >Steer<select id="steering">
+            <option value="hold">Hold sides</option>
+            <option value="drag">Drag</option>
+          </select></label
+        >
+        <label>Racing line<input id="guide" type="checkbox" checked /></label>
         <label
           >Graphics<select id="quality">
             <option value="auto">Auto</option>

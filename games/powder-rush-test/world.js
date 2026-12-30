@@ -1,3 +1,4 @@
+import { helmetView } from "./helmet.js";
 import * as T from "three";
 import { GLTFLoader } from "../any-city/vendor/loaders/GLTFLoader.js";
 import {
@@ -7,29 +8,36 @@ import {
   height,
   ground,
   snowSurface,
-} from "./piste.js?v=2";
-import { buildVillage } from "./village.js?v=2";
+  night,
+} from "./piste.js?v=3";
+import { buildVillage } from "./village.js?v=3";
 import { makeLens } from "./lens.js";
 const { sin, cos } = Math;
 const amber = 0xffd098;
 function backdrop(ridge, fog, cloud) {
   const material = new T.ShaderMaterial({
+    defines: night ? { NIGHT: 1 } : {},
     depthTest: false,
     depthWrite: false,
     uniforms: {
       ridge: { value: ridge },
       cloud: { value: cloud },
       crop: { value: new T.Vector3() },
+      tilt: { value: 0 },
+      ratio: { value: 1 },
       haze: { value: fog },
     },
     vertexShader: `varying vec2 screen;
  void main(){screen=uv; gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader: `varying vec2 screen;
  uniform sampler2D ridge,cloud;
- uniform vec3 crop;
+ uniform vec3 crop;uniform float tilt,ratio;
  uniform vec3 haze;
  void main(){
-  vec2 uv=vec2(screen.x*crop.x+crop.y,1.-(1.-screen.y)*1.93+crop.z);
+  vec2 delta=(screen-.5)*vec2(ratio,1.);
+  float a=cos(tilt),b=sin(tilt);
+  delta=mat2(a,b,-b,a)*delta*vec2(crop.x*2.81/ratio,1.93);
+  vec2 uv=vec2(delta.x/2.81+crop.y+crop.x*.5,delta.y+.035+crop.z);
   vec3 c=texture2D(ridge,uv).rgb;
   float d=length((uv-vec2(.438,.49))*vec2(2.81,1.));
   c+=vec3(1.,.75,.48)*(.14*exp(-5.*d)+.95*exp(-24.*d));
@@ -39,6 +47,20 @@ function backdrop(ridge, fog, cloud) {
   c=mix(c,c*vec3(.63,.77,1.14),air);
   c+=vec3(.29,.215,.194)*air*smoothstep(.79,1.16,veil);
   c=mix(c,haze,.83*(1.-smoothstep(.11,.5,uv.y)));
+  #ifdef NIGHT
+  float skyMix=smoothstep(.47,.67,uv.y);
+  vec2 star=uv*vec2(631.,225.);
+  vec2 cell=floor(star);
+  float flicker=fract(sin(dot(mod(cell,100.),vec2(12.81,51.57)))*417.91);
+  float stars=smoothstep(.965,1.,flicker)*(1.-smoothstep(.0,.21,length(fract(star)-.5)));
+  float band=uv.y-.73-.085*sin(uv.x*13.)-.041*cos(uv.x*33.);
+  float ribbon=exp(-abs(band)*11.)*(.46+.33*texture2D(cloud,vec2(uv.x*.91,band*.014)).b);
+  float moon=length((uv-vec2(.594,.726))*vec2(ratio*1.93/crop.x,1.));
+  vec3 dusk=vec3(.018,.038,.105)+vec3(.035,.12,.17)*veil*.35;
+  dusk+=vec3(.033,.32,.256)*ribbon+stars*.79;
+  dusk+=vec3(.68,.81,1.)*((1.-smoothstep(.033,.037,moon))+.46*exp(-moon*18.));
+  c=mix(c*vec3(.096,.168,.34),dusk,skyMix);
+  #endif
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
  }`,
@@ -110,7 +132,8 @@ function powder(scene, cord) {
       snow.count = wake.count = 0;
       return;
     }
-    const carve = Math.abs(p.lean);
+    const carve =
+      Math.abs(p.lean) + Math.abs(p.slip || 0) + 0.72 * (p.brake || 0);
     carry += dt * 35;
     while (carry >= 1) {
       carry--;
@@ -198,12 +221,20 @@ export async function makeWorld(canvas) {
     map.colorSpace = T.SRGBColorSpace;
     map.flipY = false;
     map.anisotropy = 4;
-    return {
-      geo: model.scene.children[0].geometry,
-      material: new T.MeshBasicMaterial({ map }),
-    };
+    const material = new T.MeshBasicMaterial({ map });
+    if (night)
+      material.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `
+     float lit=smoothstep(.24,.57,outgoingLight.r)*smoothstep(.07,.31,outgoingLight.r-outgoingLight.b);
+     outgoingLight=mix(outgoingLight*vec3(.115,.19,.39),outgoingLight*vec3(2.6,1.93,1.48),lit);
+     #include <opaque_fragment>`,
+        );
+      };
+    return { geo: model.scene.children[0].geometry, material };
   }
-  const [ridge, firs, lodge, inn, chapel, bough, cord, skier] =
+  const [ridge, firs, lodge, inn, chapel, bough, cord, hands, skier] =
     await Promise.all([
       tex.loadAsync("../powder-rush/ridge0.webp"),
       tex.loadAsync("../powder-rush/fir.webp"),
@@ -212,10 +243,14 @@ export async function makeWorld(canvas) {
       building("chapel"),
       tex.loadAsync("bough.webp"),
       tex.loadAsync("cord.webp"),
+      loader.loadAsync("grip.glb"),
       fetch("skier.glb?v=2").then((r) => r.arrayBuffer()),
     ]);
   for (const t of [ridge, firs, bough]) t.colorSpace = T.SRGBColorSpace;
-  scene.fog = new T.FogExp2(0xd3c6c6, 0.0093);
+  scene.fog = new T.FogExp2(
+    night ? 0x465581 : 0xd3c6c6,
+    night ? 0.012 : 0.0093,
+  );
   const sky = backdrop(ridge, scene.fog.color, cord);
   scene.add(sky);
   const surface = snowSurface(cord);
@@ -229,6 +264,13 @@ export async function makeWorld(canvas) {
   const bounce = new T.DirectionalLight(0xffd9cf, 0.39);
   bounce.position.set(1, 2, 1);
   const dome = new T.HemisphereLight(0x9abafe, 0xe7d1cd, 1.53);
+  if (night) {
+    sun.color.setHex(0x9ec8ff);
+    sun.intensity = 1.44;
+    dome.intensity = 0.62;
+    bounce.color.setHex(0x809cff);
+    bounce.intensity = 0.2;
+  }
   scene.add(sun, sun.target, dome, bounce);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -277,6 +319,7 @@ export async function makeWorld(canvas) {
     }
   });
   const spray = powder(scene, cord);
+  const helmet = helmetView(scene, camera, hands.scene.children[0], env);
   let aspect,
     quality = 1,
     automatic = true,
@@ -331,9 +374,9 @@ export async function makeWorld(canvas) {
         0.14 * p.impact +
         0.033 * p.y;
     const course = heading(s);
-    const bearing = Math.atan(
-      Math.tan(course) + (p.v / (p.speed * Math.cos(course))) * 0.83,
-    );
+    const bearing =
+      (p.slip || 0) * 0.32 +
+      Math.atan(Math.tan(course) + (p.v / (p.speed * Math.cos(course))) * 0.83);
     const at = ground(s, x);
     // Resolve pitch and roll along the actual ski axes, including banked turns.
     const elevation = (dx, ds) => height(s + ds, at.x + dx - centre(s + ds));
@@ -406,16 +449,19 @@ export async function makeWorld(canvas) {
     village.update(s, time, quality);
     const at = ground(s, x);
     surface.progress.value = s;
+    surface.guide.value = !menu && p.guide ? 1 : 0;
     surface.contact.value.set(x, y, Math.atan2(p.v, p.speed));
     if (!menu && dt) surface.carve(s, x, y, lean);
-    pose(p, menu, skierRoot, joints);
-    ghost.visible = !!other;
+    const firstPerson = !menu && p.helmet;
+    skierRoot.visible = !firstPerson;
+    if (!firstPerson) pose(p, menu, skierRoot, joints);
+    ghost.visible = !!other && (!firstPerson || other.s > p.s + 1.6);
     if (other) pose(other, false, ghost, echoJoints);
     spray(p, menu ? 0 : dt);
     sun.target.position.set(at.x, at.y - 2, at.z - 9);
     sun.position.copy(sun.target.position).add(new T.Vector3(-18, 10, -55));
     const speed = clamp((p.speed - 8) / 17, 0, 1);
-    const back = menu ? 7.42 : 7.75 + 0.58 * speed;
+    const back = menu ? 7.42 : 7.04 + 0.81 * speed;
     const aim = ground(s + 21, x * 0.42);
     const behind = centre(s - back) + x * 0.87;
     const rolling = height(s, 5.95);
@@ -431,11 +477,11 @@ export async function makeWorld(canvas) {
     const follow = menu || time < 0.02 ? 1 : 1 - Math.exp(-dt * 7);
     yaw += (desiredYaw - yaw) * follow;
     pitch += (desiredPitch - pitch) * follow;
-    roll += ((p.motion ? -lean * 0.043 : 0) - roll) * follow;
+    roll += ((p.motion ? lean * 0.072 : 0) - roll) * follow;
     const vibration =
       menu || !p.motion
         ? 0
-        : 0.008 * speed * sin(s * 2.1) + 0.058 * p.impact * sin(time * 22);
+        : 0.006 * speed * sin(s * 2.1) + 0.058 * p.impact * sin(time * 22);
     // Keep the racer in frame even when the fall line turns away from the camera.
     const lateral = clamp(
       (behind - at.x - Math.tan(yaw) * back) * 0.42,
@@ -453,17 +499,30 @@ export async function makeWorld(canvas) {
     camera.position.set(cx, cy + vibration, back - s);
     camera.rotation.order = "YXZ";
     camera.rotation.set(pitch, viewYaw, roll);
-    camera.fov = (aspect > 1 ? 45 : 50) + speed * 3.1;
+    camera.fov = (aspect > 1 ? 45 : 50) + speed * 5.2;
+    helmet(firstPerson, p, dt, time, speed);
     camera.updateProjectionMatrix();
-    const width = Math.min(0.91, aspect * 0.585);
+    const width = Math.min(0.94, aspect * (firstPerson ? 0.86 : 0.585));
+    sky.material.uniforms.tilt.value = camera.rotation.z;
+    sky.material.uniforms.ratio.value = aspect;
     sky.material.uniforms.crop.value.set(
       width,
-      clamp((1 - width) * 0.5 - viewYaw * 0.265, 0, 1 - width),
-      clamp((pitch + 0.27) * 1.28, -0.16, 0.19),
+      clamp((1 - width) * 0.5 - camera.rotation.y * 0.265, 0, 1 - width),
+      clamp(
+        (camera.rotation.x + 0.27) * (firstPerson ? 0.76 : 1.28),
+        -0.16,
+        0.19,
+      ),
     );
-    lens(scene, camera, quality, menu || !p.motion ? 0 : 0.002 + speed * 0.009);
+    lens(
+      scene,
+      camera,
+      quality,
+      menu || !p.motion ? 0 : 0.002 + speed * (firstPerson ? 0.017 : 0.011),
+    );
   }
   function reset() {
+    helmet(false);
     surface.clear();
     spray.reset();
     pitch = -0.27;

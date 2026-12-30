@@ -1,18 +1,86 @@
-import { makeWorld } from "./world.js?v=2";
+import { makeWorld } from "./world.js?v=3";
 import {
   clamp,
   gates,
   lips,
   finish,
   slope,
+  night,
   height,
   heading,
-} from "./piste.js?v=2";
+} from "./piste.js?v=3";
+import { raceSound } from "./wind.js";
 const $ = (id) => document.getElementById(id);
 const canvas = $("slope"),
   panel = $("panel");
-const key = "powder-rush.val-daube.v1";
+const key = night
+  ? "powder-rush.col-bleu.sprint"
+  : "powder-rush.val-daube.sprint";
+const settingsKey = "powder-rush.controls";
+const title = night ? "Col Bleu" : "Val d’Aube";
+$("course").textContent = title;
+$("name").textContent = title;
+$("stats").textContent = night
+  ? "840 m   ·   22 gates   ·   5 jumps"
+  : "720 m   ·   18 gates   ·   4 jumps";
+$("route").textContent = night
+  ? "Powder Rush  /  Night slalom"
+  : "Powder Rush  /  Village descent";
+$("swap").href = night ? "./" : "?run=night";
+$("swap").textContent = night ? "☀   Val d’Aube" : "☾   Col Bleu";
+document.title = title + " · Powder Rush";
+canvas.setAttribute("aria-label", "Downhill ski race through " + title);
 let best;
+const controls = new Map();
+const medals = night
+  ? [
+      ["Gold", 37],
+      ["Silver", 41],
+      ["Bronze", 47],
+    ]
+  : [
+      ["Gold", 31],
+      ["Silver", 34],
+      ["Bronze", 39],
+    ];
+let helmet = true,
+  drift = 0;
+const options = ["steering", "motion", "ghost", "guide", "quality", "audio"];
+function preference(id) {
+  const e = $(id);
+  return e.type === "checkbox" ? e.checked : e.value;
+}
+function save() {
+  try {
+    localStorage.setItem(
+      settingsKey,
+      JSON.stringify({
+        helmet,
+        ...Object.fromEntries(options.map((id) => [id, preference(id)])),
+      }),
+    );
+  } catch {}
+}
+function viewLabel() {
+  $("mode").textContent = state === "menu" ? (helmet ? "Helmet" : "Chase") : "";
+  $("view").setAttribute(
+    "aria-label",
+    helmet ? "Switch to chase camera" : "Switch to helmet camera",
+  );
+  $("race").classList.toggle("helmet", helmet);
+}
+function changeView() {
+  helmet = !helmet;
+  viewLabel();
+  save();
+}
+function target() {
+  const next = medals
+    .slice()
+    .reverse()
+    .find(([, time]) => !best || time < best.time);
+  return next || ["Best", best.time];
+}
 try {
   best = JSON.parse(localStorage.getItem(key));
   if (!Array.isArray(best?.line) || !Number.isFinite(best.time)) best = null;
@@ -32,8 +100,22 @@ let world,
   drag,
   pressed = new Set(),
   last = 0,
-  audio;
+  audio,
+  ambience;
 $("motion").checked = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+try {
+  const config = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+  helmet = config.helmet ?? true;
+  for (const id of options)
+    if (config[id] != null) {
+      const e = $(id);
+      if (e.type === "checkbox") e.checked = config[id];
+      else if (Array.from(e.options).some((o) => o.value === config[id]))
+        e.value = config[id];
+    }
+} catch {}
+for (const id of options) $(id).addEventListener("change", save);
+$("view").onclick = changeView;
 function sound(freq) {
   if (!audio || !$("audio").checked) return;
   const tone = audio.createOscillator(),
@@ -49,6 +131,8 @@ function sound(freq) {
 function release() {
   drag = null;
   pressed.clear();
+  controls.clear();
+  drift = 0;
   goal = player?.x || 0;
 }
 function reset(menu) {
@@ -57,11 +141,22 @@ function reset(menu) {
   $("menu").hidden = $("home").hidden = !menu;
   $("race").hidden = $("pause").hidden = menu;
   $("record").textContent = best ? "Best " + format(best.time) : "";
+  viewLabel();
+  const [name, time] = target();
+  $("target").textContent = name + " target  ·  " + format(time);
   player = {
     s: 0,
     x: 0,
     y: 0,
-    speed: 8,
+    guided: false,
+    speed: 10,
+    brake: 0,
+    slip: 0,
+    splits: [],
+    split: "",
+    splitUntil: 0,
+    peak: 0,
+    clean: 0,
     v: 0,
     lean: 0,
     impact: 0,
@@ -77,6 +172,7 @@ function reset(menu) {
   world.reset();
   last = 0;
   if (!menu) {
+    if ($("audio").checked) openAudio();
     sound(720);
     hud();
   }
@@ -84,6 +180,7 @@ function reset(menu) {
 function popup(title, message, action, options = false) {
   release();
   if (state === "run") state = "paused";
+  ambience?.(null);
   $("title").textContent = title;
   $("message").textContent = message;
   $("primary").textContent = action;
@@ -115,26 +212,37 @@ function dismiss() {
 }
 function end() {
   state = "finish";
-  const { elapsed, penalty, hits, line } = player;
+  const { elapsed, penalty, hits, line, splits } = player;
   const time = elapsed + penalty;
   const record = !best || time < best.time;
   if (record) {
-    best = { time, line };
+    best = { time, line, splits };
     try {
       localStorage.setItem(key, JSON.stringify(best));
     } catch {}
   }
+  const award = medals.find(([, t]) => time <= t);
+  const next = medals
+    .slice()
+    .reverse()
+    .find(([, t]) => time > t);
   popup(
-    record ? "Personal best" : "Finish",
+    award ? award[0] + " medal" : "Finish",
     format(time) +
-      "  ·  " +
+      (record ? "   ·   Personal best" : "") +
+      "\n" +
       hits +
       " / " +
       gates.length +
-      " gates\n" +
+      " gates   ·   " +
+      Math.round(player.peak * 3.6) +
+      " km/h peak\n" +
+      player.clean +
+      " centre passes   ·   " +
       (penalty ? "Includes " + penalty + " s in penalties" : "Clean run") +
-      "  ·  Best " +
-      format(best.time),
+      "\nBest " +
+      format(best.time) +
+      (next ? "\n" + (time - next[1]).toFixed(2) + " s to " + next[0] : ""),
     "Ski again",
   );
 }
@@ -155,11 +263,32 @@ function replay(p) {
     return null;
   return { s, x, y, lean, v, speed: p.speed, impact: 0 };
 }
+function steer() {
+  let left = pressed.has("arrowleft") || pressed.has("a"),
+    right = pressed.has("arrowright") || pressed.has("d");
+  for (const side of controls.values()) {
+    if (side === -1) left = true;
+    if (side === 1) right = true;
+  }
+  if (drift && !(drift < 0 ? left : right)) drift = 0;
+  const down = pressed.has("arrowdown") || pressed.has(" ");
+  const turn = Number(right) - Number(left);
+  const skid = drift || (pressed.has("shift") || down ? turn : 0);
+  return {
+    left,
+    right,
+    skid,
+    turn: skid || turn,
+    braking: !skid && ((left && right) || down || (drag && controls.size > 1)),
+  };
+}
 function advance(dt) {
   const p = player;
-  const right = pressed.has("ArrowRight") || pressed.has("d"),
-    left = pressed.has("ArrowLeft") || pressed.has("a");
-  goal = clamp(goal + (right - left) * dt * 9, -6.55, 6.55);
+  const input = steer();
+  const { turn, skid, braking } = input;
+  if (turn || drag || braking) p.guided = true;
+  const useDrag = $("steering").value === "drag" && !turn;
+  if (!useDrag) goal = p.x;
   const before = p.s,
     grade = slope(p.s, p.x),
     curve = Math.tan(heading(p.s));
@@ -167,26 +296,46 @@ function advance(dt) {
   p.elapsed += dt;
   if (p.line.length <= p.elapsed * 20)
     p.line.push([p.s, p.x, p.y, p.lean, p.v].map((v) => Math.round(v * 100)));
-  p.v += (clamp((goal - p.x) * 7, -10, 10) - p.v) * dt * (p.y > 0 ? 2 : 13);
-  p.x = clamp(p.x + dt * p.v, -6.55, 6.55);
-  const lean = clamp(
-    p.v * 0.122 + (heading(p.s + 5) - heading(p.s)) * 2.8,
-    -1,
-    1,
-  );
-  p.lean += (lean - p.lean) * dt * 8;
+  p.brake += (Number(!!braking) - p.brake) * dt * 10;
+  p.slip += (skid - p.slip) * dt * 9;
+  const curvature = heading(p.s + 5) - heading(p.s);
+  const targetV = useDrag
+    ? clamp((goal - p.x) * 8, -11, 11)
+    : turn * (skid ? 13.4 : 9.1) - curvature * p.speed * (turn ? 0.47 : 0.82);
+  const grip = p.y > 0.04 ? 2.45 : skid ? 12 : turn || useDrag ? 9.8 : 6.3;
+  p.v += (targetV - p.v) * dt * grip;
+  p.x += dt * p.v;
+  if (Math.abs(p.x) > 6.55) {
+    const side = Math.sign(p.x);
+    p.x = side * 6.55;
+    if (p.v * side > 2 && p.y < 0.2) {
+      p.impact = 0.85;
+      p.speed *= 0.74;
+      p.v = -side * 2.7;
+      call("Snowbank", 107);
+    } else p.v = 0;
+  }
+  const lean = clamp(p.v * 0.108 + curvature * 2.8 + skid * 0.26, -1, 1);
+  p.lean += (lean - p.lean) * dt * 9;
   p.impact *= Math.exp(-dt * 6);
-  const accel =
-    0.34 -
-    (9.81 * grade) / path -
-    0.0064 * p.speed * p.speed -
-    0.84 * Math.abs(p.lean);
-  p.speed = clamp(p.speed + dt * accel, 7, 26);
-  p.s += (p.speed * dt) / path;
+  // A push from the start wand, gravity, aerodynamic drag and edge friction.
+  const push = p.s < 52 ? 14 * Math.max(0, 1 - p.speed / 28) : 0;
+  const dragForce = 0.0049 * p.speed * p.speed;
+  const gravity = (9.81 * -grade) / path;
+  const friction =
+    1.35 * Math.abs(p.lean) +
+    5.9 * Math.abs(p.slip) +
+    16 * p.brake +
+    (Math.abs(p.x) > 6.32 ? 8.4 : 0);
+  const accel = p.y > 0 ? -0.44 : push + 1.66 + gravity - dragForce - friction;
+  p.speed = clamp(p.speed + dt * accel, 7, 31.5);
+  p.peak = Math.max(p.speed, p.peak);
+  p.s += (p.speed * dt) / Math.hypot(path, p.v / p.speed);
   for (const lip of lips)
     if (before < lip && p.s >= lip && Math.abs(p.x) < 3.35) {
       p.alt = height(lip, p.x);
-      p.vy = (p.speed / path) * slope(lip - 0.52, p.x);
+      const ds = p.speed / path;
+      p.vy = ds * slope(lip - 7.6, p.x) + Math.min(4.2, ds * 0.245);
     }
   if (p.alt != null) {
     p.alt += p.vy * dt;
@@ -215,11 +364,30 @@ function advance(dt) {
     p.gate++;
     if (Math.abs(gate.x - p.x) <= gate.width) {
       p.hits++;
+      if (Math.abs(p.x - gate.x) < 1.25) {
+        p.speed = Math.min(31.5, p.speed + 0.82);
+        p.clean++;
+        p.centreUntil = p.elapsed + 0.54;
+      }
       sound(612 + p.hits * 15);
     } else {
       p.penalty += 2;
       call("Missed gate  +2 s", 184);
     }
+    const t = p.elapsed + p.penalty;
+    p.splits.push(t);
+    const prev = best?.splits?.[p.gate - 1];
+    const [label, limit] = target();
+    const diff =
+      t - (prev ?? (limit * gate.s) / finish + 1.12 * (1 - gate.s / finish));
+    p.split =
+      (prev != null ? "Best" : label) +
+      "   " +
+      (diff <= 0 ? "−" : "+") +
+      Math.abs(diff).toFixed(2) +
+      " s";
+    p.ahead = diff <= 0;
+    p.splitUntil = p.elapsed + 1.2;
   }
   if (p.s >= finish) end();
 }
@@ -230,12 +398,30 @@ function hud() {
   $("score").textContent = p.hits + " / " + gates.length + " gates";
   $("left").textContent = Math.ceil(Math.max(0, finish - p.s)) + " m left";
   $("bar").style.transform = "scaleX(" + p.s / finish + ")";
+  const input = steer();
+  const hold = $("steering").value === "hold";
+  $("guides").hidden = !hold;
+  $("guides").firstElementChild.classList.toggle("on", input.left);
+  $("guides").lastElementChild.classList.toggle("on", input.right);
+  $("edge").textContent = input.braking
+    ? "Braking"
+    : input.skid
+      ? "Skid"
+      : p.y > 0.25
+        ? "Air"
+        : p.elapsed < p.centreUntil
+          ? "Centre"
+          : "";
   $("tip").textContent =
-    p.s < 28 && !drag && !pressed.size
+    p.s < 38 && !p.guided
       ? matchMedia("(pointer: coarse)").matches
-        ? "Drag sideways to steer"
-        : "Drag or use ← → to steer"
+        ? hold
+          ? "Hold either side to turn"
+          : "Drag sideways to steer"
+        : "← →  Turn    ·    Space  Brake"
       : "";
+  $("split").textContent = p.elapsed < p.splitUntil ? p.split : "";
+  $("split").style.color = p.ahead ? "#90ffca" : "#ffba99";
   $("call").textContent = p.elapsed < p.until ? p.call : "";
   const gate = gates[p.gate],
     cue = $("cue");
@@ -257,9 +443,12 @@ function frame(now) {
       const steps = Math.ceil(dt * 120);
       for (let i = 0; i < steps && state === "run"; i++) advance(dt / steps);
     }
+    player.helmet = helmet;
+    player.guide = $("guide").checked;
     player.motion = $("motion").checked;
     world.render(player, !run, dt, run && replay(player));
     if (run) hud();
+    if (state === "run" && $("audio").checked) ambience?.(player);
   }
   requestAnimationFrame(frame);
 }
@@ -274,29 +463,53 @@ panel.oncancel = (e) => {
   else dismiss();
 };
 $("quality").onchange = (e) => world.detail(e.target.value);
+function openAudio() {
+  if (!window.AudioContext) return;
+  audio ??= new AudioContext();
+  ambience ??= raceSound(audio);
+  audio.resume();
+}
 $("audio").onchange = () => {
   if ($("audio").checked) {
-    audio ??= new AudioContext();
-    audio.resume();
+    openAudio();
     sound(520);
   }
 };
 $("help").onclick = () =>
   popup(
     "How to ski",
-    "Drag left or right, or use the arrow keys. Lift your finger to hold your line.\n\nPass between the flags. Each miss costs two seconds. Dodge rocks and trees, and aim between the orange markers to jump.\n\nThe blue skier follows your best run.",
+    "Hold the left or right side to turn. Lift to glide. Hold both sides together to brake. To skid, lean into a turn, tap the other side and release your first thumb to straighten.\n\nFollow the blue line. A centre pass builds speed. Miss a gate and lose two seconds.\n\nUse ← → to turn, Shift to skid, Space to brake and C to switch views. Drag steering is in Settings.",
     "Got it",
   );
 window.addEventListener("keydown", (e) => {
   if (e.repeat || panel.open || !world) return;
-  if (e.key === "Escape" && state === "run") pause();
-  else if (state === "run") pressed.add(e.key);
+  const key = e.key.toLowerCase();
+  if (key === "escape" && state === "run") pause();
+  else if (key === "c") changeView();
+  else if (state === "run") {
+    if ([" ", "arrowleft", "arrowright", "arrowdown"].includes(key))
+      e.preventDefault();
+    pressed.add(key);
+  }
 });
-window.addEventListener("keyup", (e) => pressed.delete(e.key));
+window.addEventListener("keyup", (e) => pressed.delete(e.key.toLowerCase()));
 canvas.onpointerdown = (e) => {
-  if (state !== "run" || drag) return;
+  if (state !== "run") return;
   canvas.setPointerCapture(e.pointerId);
-  drag = { id: e.pointerId, x: e.clientX };
+  if ($("steering").value === "drag") {
+    if (!drag) drag = { id: e.pointerId, x: e.clientX };
+    controls.set(e.pointerId, 0);
+    return;
+  }
+  const side = e.clientX < innerWidth / 2 ? -1 : 1;
+  if (
+    controls.size === 1 &&
+    Math.abs(player.lean) > 0.39 &&
+    Math.sign(player.lean) === -side &&
+    [...controls.values()][0] === -side
+  )
+    drift = -side;
+  controls.set(e.pointerId, side);
 };
 canvas.onpointermove = (e) => {
   if (drag?.id !== e.pointerId) return;
@@ -307,9 +520,14 @@ canvas.onpointermove = (e) => {
   );
   drag.x = e.clientX;
 };
-canvas.onlostpointercapture = canvas.onpointercancel = (e) => {
-  if (drag?.id === e.pointerId) drag = null;
-};
+canvas.onpointerup =
+  canvas.onlostpointercapture =
+  canvas.onpointercancel =
+    (e) => {
+      controls.delete(e.pointerId);
+      if (drag?.id === e.pointerId) drag = null;
+      steer();
+    };
 function suspend() {
   if (state === "run") pause();
 }
@@ -319,6 +537,7 @@ document.addEventListener("visibilitychange", () => {
 });
 try {
   world = await makeWorld(canvas);
+  world.detail($("quality").value);
   reset(true);
   frame(performance.now());
   $("loading").hidden = true;

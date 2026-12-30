@@ -314,3 +314,208 @@ select {
     font-size: 17px;
   }
 }
+#actions {
+  display: flex;
+  gap: 8px;
+}
+#view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#mode {
+  font-size: 14px;
+}
+#menu:not([hidden]) ~ #race {
+  display: none;
+}
+body:has(#menu:not([hidden])) #view {
+  padding: 0 12px;
+}
+#target {
+  margin: 12px auto;
+  width: fit-content;
+  font-size: 14px;
+  border: 1px solid #fff4;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: #1a293ba8;
+  color: var(--gold);
+  font-weight: 600;
+}
+#race {
+  background: linear-gradient(
+    #1120394d,
+    transparent 23%,
+    transparent 73%,
+    #10213956
+  );
+}
+#race.helmet {
+  box-shadow: inset 0 0 32px 1px #0e162a78;
+}
+#guides {
+  position: absolute;
+  top: 56%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4%;
+  font: 400 56px/1 Body;
+  color: #ffffffe3;
+  text-shadow: 0 2px 6px #10172b99;
+}
+#guides span {
+  opacity: 0.55;
+  transition: opacity 120ms;
+}
+#guides span.on {
+  opacity: 1;
+  color: var(--gold);
+}
+#edge {
+  position: absolute;
+  bottom: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 13px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-radius: 30px;
+  background: var(--glass);
+  color: var(--gold);
+}
+#edge:empty,
+#split:empty {
+  display: none;
+}
+#split {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: bold;
+  background: #0e1e33cd;
+  padding: 5px 12px;
+  border-radius: 18px;
+}
+#call {
+  top: 24%;
+  font-size: 20px;
+}
+#tip {
+  bottom: 15%;
+  font-size: 14px;
+}
+#race .speed b {
+  font-size: 23px;
+}
+#race .speed {
+  font-size: 12px;
+  padding: 4px 12px;
+}
+@media (max-width: 380px) {
+  #actions {
+    gap: 4px;
+  }
+  #view {
+    min-width: 40px;
+  }
+  #race .left {
+    font-size: 14px;
+  }
+  .status {
+    padding: 5px 9px;
+  }
+  #race .speed {
+    padding: 5px 7px;
+  }
+  #edge {
+    font-size: 11px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #target {
+    margin: 4px auto;
+    font-size: 12px;
+  }
+  #guides {
+    top: 50%;
+  }
+  #call {
+    top: 29%;
+    font-size: 17px;
+  }
+  #tip {
+    bottom: 14%;
+    font-size: 13px;
+  }
+}
+#route,
+#stats {
+  white-space: pre-wrap;
+}
+#swap {
+  background: #152741e6;
+  border: 1px solid #ffffff44;
+  gap: 6px;
+  white-space: pre;
+}
+#record {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+}
+#record:empty {
+  display: none;
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .foot {
+    width: 37%;
+    right: 2%;
+  }
+  #swap,
+  #help {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  #record {
+    display: none;
+  }
+}
+dialog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog p:empty {
+  display: none;
+}
+@media (max-height: 550px) and (min-width: 500px) {
+  dialog {
+    width: min(590px, 94%);
+    padding: 11px 20px;
+    font-size: 15px;
+  }
+  dialog h2 {
+    font-size: 25px;
+  }
+  dialog p {
+    margin: 5px 0;
+  }
+  #options {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    column-gap: 24px;
+  }
+  #options label {
+    padding: 1px 0;
+    min-height: 44px;
+  }
+  dialog .go {
+    width: auto;
+    min-width: 32%;
+    min-height: 44px;
+  }
+}
