@@ -1,11 +1,11 @@
 // The cars of the street: four bodies and a wheel on one set of pictures (made with tools/cars, see README).
 // cars-c: colours, cars-n: dents (red, green) and shade (blue), cars-x: where the paint goes, roughness, lamps.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=53';
+import {snowy} from './sky.js?v=54';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {kitMaterial,loadKit,lacquer} from './kit.js?v=53';
-import {carLights} from './looks.js?v=53';
-import {LIVERY} from './extras.js?v=53';
+import {kitMaterial,loadKit,lacquer} from './kit.js?v=54';
+import {carLights} from './looks.js?v=54';
+import {LIVERY} from './extras.js?v=54';
 const PI=Math.PI;
 export const RIM={hatch:.345,sedan:.345,suv:.365,van:.345,coupe:.345},TRACK={coupe:.87,hatch:.83,sedan:.83,suv:.85,van:.88};
 // look: 0 many cars that drive, 1 many that are parked, 2 one car in the paint of the garage
@@ -25,7 +25,7 @@ function material(T,look,paint,livery){const stripe=LIVERY[livery];const m=new T
  return snowy(m,null,{k:['.42','1.','uOwn'][look],from:['.62','.3','.5'][look],to:['.95','.72','.9'][look]});}
 async function set(name,small){
  const pic=(k,srgb)=>new Promise((ok,no)=>new THREE.TextureLoader().load(`cars/${name}-${k}${small?'-s':''}.jpg`,t=>{if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=small?2:8;ok(t);},0,no));
- const[b,c,n,x]=await Promise.all([fetch(`cars/${name}.bin?v=53`).then(r=>{if(!r.ok)throw Error('cars');return r.arrayBuffer();}),pic('c',1),pic('n'),pic('x')]);
+ const[b,c,n,x]=await Promise.all([fetch(`cars/${name}.bin?v=54`).then(r=>{if(!r.ok)throw Error('cars');return r.arrayBuffer();}),pic('c',1),pic('n'),pic('x')]);
  const l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k).slice(),G={};
  for(const k in H){const q=H[k],g=G[k]=new THREE.BufferGeometry(),N=A(Int8Array,q.n),M=new Int8Array(N.length/4*3);for(let i=0,j=0;i<N.length;i+=4){M[j++]=N[i];M[j++]=N[i+1];M[j++]=N[i+2];}
   g.setAttribute('position',new THREE.BufferAttribute(A(Float32Array,q.p),3));g.setAttribute('normal',new THREE.BufferAttribute(M,3,true));g.setAttribute('uv',new THREE.BufferAttribute(A(Uint16Array,q.u),2,true));g.setIndex(new THREE.BufferAttribute(A(Uint16Array,q.t),1));}

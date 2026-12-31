@@ -53,7 +53,9 @@ export class Mirror{
   this.f=0;this.n=0;this.U={tStreet:{value:this.rt.texture},uStreet:{value:0}};}
  // forget the old place at once; the sky alone is mirrored until the new one is complete
  clear(){this.n=0;this.U.uStreet.value=0;}
- update(r,scene,pos,hide,dt){const c=this.cube;if(c.position.distanceTo(pos)>40)this.clear();const auto=r.shadowMap.autoUpdate,was=hide.map(o=>o&&o.visible);hide.forEach(o=>{if(o)o.visible=false;});r.shadowMap.autoUpdate=false;
+ update(r,scene,pos,hide,dt){
+  // lamps must stay: with one lamp fewer, every material of the city would be translated once more
+  hide=hide.flatMap(o=>o?.isGroup?o.children.filter(k=>!k.isLight):[o]);const c=this.cube;if(c.position.distanceTo(pos)>40)this.clear();const auto=r.shadowMap.autoUpdate,was=hide.map(o=>o&&o.visible);hide.forEach(o=>{if(o)o.visible=false;});r.shadowMap.autoUpdate=false;
   // other cars with the same glass (a friend's, one left standing) must not mirror the picture that is just being painted
   const t=this.U.tStreet,v=this.U.uStreet.value;t.value=null;this.U.uStreet.value=0;c.position.copy(pos);c.updateMatrixWorld(true);r.setRenderTarget(this.rt,this.f);r.clear();r.render(scene,c.children[this.f]);r.setRenderTarget(null);t.value=this.rt.texture;this.U.uStreet.value=v;
   r.shadowMap.autoUpdate=auto;hide.forEach((o,i)=>{if(o)o.visible=was[i];});this.f=(this.f+1)%6;this.n++;const u=this.U.uStreet;u.value=this.n<6?0:Math.min(1,u.value+dt*2.5);}
