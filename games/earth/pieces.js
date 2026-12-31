@@ -3,9 +3,10 @@
 // The wall itself opens up near the player: its material (openings()) leaves out the painting and cuts the holes, but only as far as parts
 // stand ready all around (uCut), so there is never a hole without its window. Beyond that, and on phones, the paintings and fronts.js remain.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=55';
-import {relief,close,AGE} from './scans.js?v=55';
-import {FRONT_N,KINDS} from './fronts.js?v=55';
+import {snowy} from './sky.js?v=59';
+import {relief,close,AGE} from './scans.js?v=59';
+import {FRONT_N,KINDS} from './fronts.js?v=59';
+import {createRooms,opened} from './rooms.js?v=59';
 const {floor,min,max,hypot,round,abs,ceil}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 const GF=3.7,lin=h=>new THREE.Color(h).toArray();
 // ---------- openings: for each kind of front the hole in every one of the 16 cells of its painting (4 columns, 4 rows from the top), in 256ths:
@@ -22,7 +23,7 @@ export const KIND={
  // the ground floor of homes: one row of four, the second one is the door
  H:{op:each(c=>c==1?[76,180,58,256]:[78,178,58,194]),base:'#cbbfb3',pat:RUST,rows:1,met:[16.8,3.7]}};
 export const cut={uCut:{value:0}};
-export function openings(m,k){const K=KIND[k];if(!K)return m;const o=m.onBeforeCompile,B=K.pat==BRICK,U={...cut,uOp:{value:K.op.map(r=>new THREE.Vector4(...(r||[-9,-9,-9,-9])))},uBase:{value:new THREE.Vector3(...lin(K.base))},uMet:{value:new THREE.Vector2(...(K.met||[12.4,12.8]))},tH:{value:close(B?'hi/brick':'hi/plaster')},tHN:{value:relief(B?'hi/brick-n':'hi/plaster-n')}},key=m.customProgramCacheKey();
+export function openings(m,k){if(k=='S')return opened(m);const K=KIND[k];if(!K)return m;const o=m.onBeforeCompile,B=K.pat==BRICK,U={...cut,uOp:{value:K.op.map(r=>new THREE.Vector4(...(r||[-9,-9,-9,-9])))},uBase:{value:new THREE.Vector3(...lin(K.base))},uMet:{value:new THREE.Vector2(...(K.met||[12.4,12.8]))},tH:{value:close(B?'hi/brick':'hi/plaster')},tHN:{value:relief(B?'hi/brick-n':'hi/plaster-n')}},key=m.customProgramCacheKey();
  m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);Object.assign(s.uniforms,U);const had=s.fragmentShader.includes('vec3 aged(');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec4 uOp[16];uniform vec3 uBase;uniform float uCut;uniform vec2 uMet;uniform sampler2D tH,tHN;float pc_=0.;vec2 mP,mS=vec2(0.);vec4 oP;'+(had?'':AGE)+`
 float jn(float x,float gap,float w,out float s){float f=max(fwidth(x),1e-4),q=(fract(x/gap+.5)-.5)*gap;s=sign(q)*smoothstep(w*2.,w*.6,abs(q))*smoothstep(0.,w*.5,abs(q))*clamp(w/f,0.,1.);return(1.-smoothstep(w-f*.5,w+f*.5,abs(q)))*clamp(2.*w/f,0.,1.);}`)
@@ -47,7 +48,7 @@ float jn(float x,float gap,float w,out float s){float f=max(fwidth(x),1e-4),q=(f
 
 // ---------- the parts
 const STRIDE=18,got={};
-async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=55',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
+async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=59',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
  for(const k in H){if(k=='meta')continue;const q=H[k],[W,h]=S[k.replace('-','')],p=A(Uint16Array,q.p),n=p.length/3,P=new Float32Array(p.length),E=new Float32Array(n*2),g=new THREE.InstancedBufferGeometry();for(let i=0;i<p.length;i++)P[i]=q.lo[i%3]+p[i]/65535*q.d[i%3];
   // how much of a change in size each corner follows: those at an edge all of it
   for(let i=0;i<n;i++){E[i*2]=max(-1,min(1,P[i*3]/(W/2)));E[i*2+1]=h?max(0,min(1,P[i*3+1]/h)):0;}
@@ -75,7 +76,7 @@ vec3 inside(vec3 p,vec3 e,vec2 sz,float s,out float cloth,out float near_){vec3 
  if(r4<.62){float w=sz.x*(.12+.24*r3),e_=sz.x*.5-abs(v.x);float o=smoothstep(w+.02,w-.02,e_+.03*sin(v.y*2.+s));vec3 cc=mix(vec3(.72,.69,.62),mix(vec3(.45,.16,.12),vec3(.2,.28,.3),step(.5,r1)),step(.72,r2))*fold;c=mix(c,cc,o*.94);cloth=o;if(r1<.45){float n=.55*(1.-o);c=mix(c,vec3(.78,.77,.73)*(.8+.2*sin(v.x*70.)*smoothstep(.03,.01,px_)),n);cloth=max(cloth,n);}}
  else if(r4<.8){float o=step(sz.y*(.25+.6*r3),v.y),sl=smoothstep(.2,.45,abs(fract(v.y/.05)-.5));c=mix(c,vec3(.68,.67,.63)*(.6+.4*sl),o*.95);cloth=o;}
  c+=bulb*vec3(5.,3.8,2.2)*(1.-cloth*.8);return c;}`;
-export function createPieces({scene,T,glow,sight,light}){const R=150,FULL=46,CELL=24,PER=26000,cells=new Map(),pools=new Map();let total=0,wait=0,ready=false,first=true,seen='',room=0;
+export function createPieces({scene,T,glow,sight,light,sun}){const inn=createRooms({scene,T,sight,light});const R=150,FULL=46,CELL=24,PER=26000,cells=new Map(),pools=new Map();let total=0,wait=0,ready=false,first=true,seen='',room=0;
  const m=new THREE.MeshStandardMaterial({roughness:.8,envMapIntensity:1});m.name='pieces';const u={...cut,uIn:{value:new THREE.Color()},uGlow:glow,tH:{value:close('hi/plaster')}};
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HEAD+'attribute vec4 aV;varying vec4 vV,vK;varying vec3 vL,vE;flat varying vec3 vA,vB,vZ;')
    .replace('#include <beginnormal_vertex>',SHAPE+'vec3 objectNormal=dA*normal.x+vec3(0.,normal.y,0.)+dN*normal.z;')
@@ -165,8 +166,8 @@ export function createPieces({scene,T,glow,sight,light}){const R=150,FULL=46,CEL
    q.b.clearUpdateRanges();q.b.addUpdateRange(0,i);q.b.needsUpdate=true;q.g.instanceCount=i/STRIDE;q.o.visible=true;q.o.position.set(ex,0,ez);q.o.updateMatrix();q.o.updateMatrixWorld(true);n+=i/STRIDE;}
   sums.n=n;}
  const hideAll=()=>{for(const q of pools.values())q.o.visible=false;seen='';};
- const self={m,cells,pools,get total(){return total;},sums,get ready(){return ready;},reach:R,per:PER,full:FULL,clear(){for(const c of[...cells.values()])cutOut(c);wait=0;first=true;cut.uCut.value=0;hideAll();},forget(t){for(const c of[...cells.values()])if(c.t==t)cutOut(c);t.pr=null;},
-  update(eye,dt,on,work=2.5){if(!ready)return;if(!on){cut.uCut.value=0;hideAll();return;}const lit=light();u.uIn.value.copy(lit);
+ const self={rooms:inn,m,cells,pools,get total(){return total;},sums,get ready(){return ready;},reach:R,per:PER,full:FULL,clear(){inn.clear();for(const c of[...cells.values()])cutOut(c);wait=0;first=true;cut.uCut.value=0;hideAll();},forget(t){inn.forget(t);for(const c of[...cells.values()])if(c.t==t)cutOut(c);t.pr=null;},
+  update(eye,dt,on,work=2.5){inn.update(eye,dt,on,work,sun?.());if(!ready)return;if(!on){cut.uCut.value=0;hideAll();return;}const lit=light();u.uIn.value.copy(lit);
    if((wait-=dt)<=0){wait=.1;const L=[],R=self.reach;for(const t of T.values()){if(!t.o?.fronts||!t.solid)continue;const x=eye.x-t.ox,z=eye.z-t.oz;if(x<-R||z<-R||x>t.ts_+R||z>t.ts_+R)continue;t.pr??=sort(t);for(const[q,c]of t.pr){const d=max(0,hypot(c.x-x,c.z-z)-CELL*.71-c.e);if(d<R)L.push([d,t.k+'/'+q,t,c]);}}
     const keep=new Set(L.map(l=>l[1]));for(const c of[...cells.values()])if(!keep.has(c.k)||T.get(c.t.k)!=c.t)cutOut(c);
     L.sort((a,b)=>a[0]-b[0]);const t0=performance.now(),ms=cut.uCut.value<45?max(work,5):work;let edge=R;for(const[d,k,t,c]of L){if(cells.has(k))continue;if(total>self.per||performance.now()-t0>ms){edge=d;if(total<=self.per)wait=0;break;}cells.set(k,plant(k,t,c));seen='';}

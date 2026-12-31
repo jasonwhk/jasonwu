@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=55';
-import {choose} from './style.js?v=55';
-import {MARKS,turn} from './marks.js?v=55';
+import {plan,pick,nameOf} from './plan.js?v=59';
+import {choose} from './style.js?v=59';
+import {MARKS,turn} from './marks.js?v=59';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -193,7 +193,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  // which trade it is (the numbers are the order in shops.js); where the map is silent, a likely mixture
  const near=(x,z,rad)=>{let b=-1,d=rad;for(const q of KL){const e=hypot(q[0]-x,q[1]-z);if(e<d){d=e;b=q[2];}}return b;},MIX=[0,1,2,2,2,3,4,4,4,5,6,7,8,9,10,12];
  // the windows of one front, bay by bay: neighbours of the same trade share a room
- const windows=(ax,az,ex,ez,nx,nz,l,gy,h,uo,k)=>{const n=max(1,round(l/4.2));let i=0;while(i<n){const w=min(n-i,1+floor(hash(k,i+3)*3)),t=(i+w/2)/n,x=lerp(ax,ex,t),z=lerp(az,ez,t);let q=near(x-nx*4,z-nz*4,10);if(q<0)q=MIX[floor(hash(k,i+31)*MIX.length)];const a=[lerp(ax,ex,i/n),lerp(az,ez,i/n)],e=[lerp(ax,ex,(i+w)/n),lerp(az,ez,(i+w)/n)],u=uo+i/4;geo('S',ax,az).quad([e[0],gy,e[1]],[a[0],gy,a[1]],[a[0],gy+h,a[1]],[e[0],gy+h,e[1]],[nx,0,nz],[u,0,u+w/4,0,u+w/4,1,u,1],[(q+.5)/16,hash(k,i+57),0]);i+=w;}};
+ const RM=[],windows=(ax,az,ex,ez,nx,nz,l,gy,h,uo,k)=>{const n=max(1,round(l/4.2));let i=0;while(i<n){const w=min(n-i,1+floor(hash(k,i+3)*3)),t=(i+w/2)/n,x=lerp(ax,ex,t),z=lerp(az,ez,t);let q=near(x-nx*4,z-nz*4,10);if(q<0)q=MIX[floor(hash(k,i+31)*MIX.length)];const a=[lerp(ax,ex,i/n),lerp(az,ez,i/n)],e=[lerp(ax,ex,(i+w)/n),lerp(az,ez,(i+w)/n)],u=uo+(n-i-w)/4;RM.push([...a,...e,gy,q,hash(k,i+57),w]);geo('S',ax,az).quad([e[0],gy,e[1]],[a[0],gy,a[1]],[a[0],gy+h,a[1]],[e[0],gy+h,e[1]],[nx,0,nz],[u,0,u+w/4,0,u+w/4,1,u,1],[(q+.5)/16,hash(k,i+57),0]);i+=w;}};
  // ---------- buildings
  // churches are bare stone: every building or part inside a footprint with a place of worship
  const PIP=(P,u,v)=>{let c=false;for(const r of P)for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>v)!=(r[j][1]>v)&&u<(r[j][0]-r[i][0])*(v-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c;return c;},holy=[],rel=f=>{const t=(f.p.subclass||'')+' '+(f.p.religion||'')+' '+(f.p.name||'');return/muslim|mosque|masjid|cami/i.test(t)?'muslim':/buddh|shinto|taois|temple|pagoda|shrine/i.test(t)&&/buddhist/.test(CFG.style.faith)?'buddhist':/hindu|mandir/i.test(t)?'hindu':/jewish|synagog/i.test(t)?'jewish':/christ|church|kirche|chapel|cathedral|église|iglesia|chiesa/i.test(t)?'christian':CFG.style.faith;};{const W_=F('poi').filter(f=>f.t==1&&/worship|monastery/.test(f.p.class+f.p.subclass)&&f.g[0]).map(f=>[...f.g[0][0],rel(f)]);if(W_.length)for(const f of BF)if(f.t==3)for(const P of polys(f)){let x0=1,x1=0,y0=1,y1=0;for(const p of P[0]){x0=min(x0,p[0]);x1=max(x1,p[0]);y0=min(y0,p[1]);y1=max(y1,p[1]);}for(const w of W_)if(w[0]>=x0&&w[0]<=x1&&w[1]>=y0&&w[1]<=y1&&abs(area(P[0]))*TS*TS<12000&&PIP([P[0]],w[0],w[1])){holy.push([P[0],x0,x1,y0,y1,w[2]]);break;}}}
@@ -323,7 +323,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  // ---------- ground
  const gp=new Float32Array((N+1)**2*3),gn=new Int8Array((N+1)**2*3),st=TS/N;for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,c=(j+MG)*PW+i+MG,y=HG[k];gp.set([i*st,y,j*st],k*3);const X_=(A0[c-1]-A0[c+1])/(2*st),Z_=(A0[c-PW]-A0[c+PW])/(2*st),l=hypot(X_,1,Z_);gn.set([round(X_/l*127),round(127/l),round(Z_/l*127)],k*3);}
  const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),sub=blocks(parts,TS),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
- const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,18),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
+ const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,18),rooms:flat(RM,8),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
  const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.sub.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i','s'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
 self.onmessage=async e=>{const d=e.data;if(d.cfg){CFG=d.cfg;dem.clear();return;}if(d.probe){try{const a=await demTile(floor(d.probe[0]),floor(d.probe[1]));postMessage({probe:a[floor(d.probe[1]%1*256)*256+floor(d.probe[0]%1*256)]});}catch(x){postMessage({probe:null});}return;}
  if(d.long){try{const r=await long(d);postMessage({long:d.long,r},r?.img?[r.img]:r?.x?.buffer?[r.c.buffer,r.x.buffer,r.h.buffer]:[]);}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
