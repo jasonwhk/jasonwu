@@ -34,6 +34,6 @@ export const CANYON=`uniform sampler2D tSky,tLand;uniform highp sampler2D tSun;u
 vec3 street(vec3 c,vec3 P,vec3 n,float d){vec2 q=(P.xz+n.xz*1.6-uAt.xz)*uAt.w;q=vec2(q.x,-q.y)+.5;vec2 e=smoothstep(vec2(.5),vec2(.42),abs(q-.5));float k=uCan*e.x*e.y;if(k<.01)return c;
  vec4 s=texture2D(tSky,q);float h=P.y-uAt.y-texture2D(tLand,q).r;float V=h<8.?mix(s.r,s.g,clamp((h-1.5)/6.5,0.,1.)):mix(mix(s.g,s.b,clamp((h-8.)/12.,0.,1.)),1.,clamp((h-20.)/16.,0.,1.));
  // is it in the sun? the same map that throws the shadows says so
- float nl=max(0.,dot(n,uSunD));highp vec4 m=uSunM*vec4(P+n*.12,1.);m.xyz/=m.w;float li=1.;if(all(greaterThan(m.xyz,vec3(0.)))&&all(lessThan(m.xyz,vec3(1.))))li=step(m.z-.0012,SUNZ(texture2D(tSun,m.xy)));
+ float nl=max(0.,dot(n,uSunD));highp vec4 m=uSunM*vec4(P+n*.2,1.);m.xyz/=m.w;float li=1.;if(all(greaterThan(m.xyz,vec3(0.)))&&all(lessThan(m.xyz,vec3(1.)))){vec2 z=vec2(textureSize(tSun,0)),q0=m.xy*z-.5,f=fract(q0);li=0.;for(int j=-1;j<3;j++)for(int i=-1;i<3;i++){vec2 o=vec2(i,j),w=max(vec2(0.),1.-abs(o-f)*.5);li+=w.x*w.y*step(m.z-.0012,SUNZ(texture2D(tSun,(floor(q0)+o+.5)/z)));}li*=.25;}
  vec3 S=uSunC*nl*li,back=uSunC*uSunD.y*s.a*vec3(.30,.27,.23)*(.5-.42*n.y)*exp(-max(h,0.)*.11);
  vec3 r=(uAmb*mix(.38,1.,V)+back*1.35+S)/(uAmb+S+1e-4);return c*mix(vec3(1.),clamp(r,.1,2.2),k);}`;

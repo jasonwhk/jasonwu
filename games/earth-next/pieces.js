@@ -3,9 +3,9 @@
 // The wall itself opens up near the player: its material (openings()) leaves out the painting and cuts the holes, but only as far as parts
 // stand ready all around (uCut), so there is never a hole without its window. Beyond that, and on phones, the paintings and fronts.js remain.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=50';
-import {relief,close,AGE} from './scans.js?v=50';
-import {FRONT_N,KINDS} from './fronts.js?v=50';
+import {snowy} from './sky.js?v=51';
+import {relief,close,AGE} from './scans.js?v=51';
+import {FRONT_N,KINDS} from './fronts.js?v=51';
 const {floor,min,max,hypot,round,abs,ceil}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 const GF=3.7,lin=h=>new THREE.Color(h).toArray();
 // ---------- openings: for each kind of front the hole in every one of the 16 cells of its painting (4 columns, 4 rows from the top), in 256ths:
@@ -47,7 +47,7 @@ float jn(float x,float gap,float w,out float s){float f=max(fwidth(x),1e-4),q=(f
 
 // ---------- the parts
 const STRIDE=18,got={};
-async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=50',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
+async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=51',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
  for(const k in H){if(k=='meta')continue;const q=H[k],[W,h]=S[k.replace('-','')],p=A(Uint16Array,q.p),n=p.length/3,P=new Float32Array(p.length),E=new Float32Array(n*2),g=new THREE.InstancedBufferGeometry();for(let i=0;i<p.length;i++)P[i]=q.lo[i%3]+p[i]/65535*q.d[i%3];
   // how much of a change in size each corner follows: those at an edge all of it
   for(let i=0;i<n;i++){E[i*2]=max(-1,min(1,P[i*3]/(W/2)));E[i*2+1]=h?max(0,min(1,P[i*3+1]/h)):0;}
@@ -163,11 +163,11 @@ export function createPieces({scene,T,glow,sight,light}){const R=150,FULL=46,CEL
    q.b.clearUpdateRanges();q.b.addUpdateRange(0,i);q.b.needsUpdate=true;q.g.instanceCount=i/STRIDE;q.o.visible=true;q.o.position.set(ex,0,ez);q.o.updateMatrix();q.o.updateMatrixWorld(true);n+=i/STRIDE;}
   sums.n=n;}
  const hideAll=()=>{for(const q of pools.values())q.o.visible=false;seen='';};
- const self={m,cells,pools,get total(){return total;},sums,get ready(){return ready;},reach:R,full:FULL,clear(){for(const c of[...cells.values()])cutOut(c);wait=0;first=true;cut.uCut.value=0;hideAll();},forget(t){for(const c of[...cells.values()])if(c.t==t)cutOut(c);t.pr=null;},
+ const self={m,cells,pools,get total(){return total;},sums,get ready(){return ready;},reach:R,per:PER,full:FULL,clear(){for(const c of[...cells.values()])cutOut(c);wait=0;first=true;cut.uCut.value=0;hideAll();},forget(t){for(const c of[...cells.values()])if(c.t==t)cutOut(c);t.pr=null;},
   update(eye,dt,on,work=2.5){if(!ready)return;if(!on){cut.uCut.value=0;hideAll();return;}const lit=light();u.uIn.value.copy(lit);
    if((wait-=dt)<=0){wait=.1;const L=[],R=self.reach;for(const t of T.values()){if(!t.o?.fronts||!t.solid)continue;const x=eye.x-t.ox,z=eye.z-t.oz;if(x<-R||z<-R||x>t.ts_+R||z>t.ts_+R)continue;t.pr??=sort(t);for(const[q,c]of t.pr){const d=max(0,hypot(c.x-x,c.z-z)-CELL*.71-c.e);if(d<R)L.push([d,t.k+'/'+q,t,c]);}}
     const keep=new Set(L.map(l=>l[1]));for(const c of[...cells.values()])if(!keep.has(c.k)||T.get(c.t.k)!=c.t)cutOut(c);
-    L.sort((a,b)=>a[0]-b[0]);const t0=performance.now(),ms=cut.uCut.value<45?max(work,5):work;let edge=R;for(const[d,k,t,c]of L){if(cells.has(k))continue;if(total>PER||performance.now()-t0>ms){edge=d;if(total<=PER)wait=0;break;}cells.set(k,plant(k,t,c));seen='';}
+    L.sort((a,b)=>a[0]-b[0]);const t0=performance.now(),ms=cut.uCut.value<45?max(work,5):work;let edge=R;for(const[d,k,t,c]of L){if(cells.has(k))continue;if(total>self.per||performance.now()-t0>ms){edge=d;if(total<=self.per)wait=0;break;}cells.set(k,plant(k,t,c));seen='';}
     room=edge;}
    // the openings: back at once where something is missing, outwards step by step
    const v=cut.uCut;v.value=room<v.value?room:first?room:min(room,v.value+dt*70);first=first&&room<20;
