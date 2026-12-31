@@ -9,7 +9,7 @@
         " ",
       );
     const hard =
-      "lost-in-the-noise dont-look-yet strings-attached crash-course weak-at-the-knees poles-apart special-delivery thick-as-thieves fieldwork light-eater slippery-slope fat-chance chord-detective the-way-home grand-staff-hotel both-paws doomish bull-at-a-gate".split(
+      "lost-in-the-noise dont-look-yet strings-attached crash-course weak-at-the-knees poles-apart special-delivery thick-as-thieves fieldwork light-eater slippery-slope fat-chance chord-detective the-way-home grand-staff-hotel both-paws doomish dead-rail bull-at-a-gate".split(
         " ",
       );
     const level = easy.includes(slug)
@@ -18,7 +18,7 @@
         ? "Hard"
         : "Medium";
     const age =
-      slug === "doomish"
+      slug === "doomish" || slug === "dead-rail"
         ? 13
         : slug === "goat-in-a-coat"
         ? 3
