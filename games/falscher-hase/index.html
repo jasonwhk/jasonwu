@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Falscher Hase</title>
+<meta name="claude:search" content="Falscher Hase is a story adventure for learning German. Someone on a flooded North Sea island has swapped the golden hare for one made of marzipan, and you question six suspects, read notes and torn letters, and prove who lied, all in German. It has easy (A2) and full (B1 to B2) text, tap-to-translate words and lines read aloud, drawn like a linocut print. Similar to classic point-and-click detective games and graded readers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A mystery to solve in German. Someone swapped the island's golden hare for a marzipan one. Question six suspects, in easy (A2) or full (B1 to B2) German.">
+<meta name="theme-color" content="#1f6469">
+<link rel="preload" href="londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="alegreya-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Londrina;font-weight:900;src:url(londrina-900.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Londrina;font-weight:400;src:url(londrina-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-weight:400;src:url(alegreya-sans-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-weight:400;font-style:italic;src:url(alegreya-sans-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-weight:700;src:url(alegreya-sans-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Reenie;src:url(reenie-beanie.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Homemade;src:url(homemade-apple.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Kalam;src:url(kalam.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#10343b;--teal:#1f6469;--mid:#64aaa1;--pale:#cfe8dc;--paper:#f8f4e7;--red:#c93c26;--dark:#96271f;--gold:#f6b91a;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 19px/1.4 Alegreya,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:Londrina,Impact,sans-serif;font-weight:400;line-height:1.05}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.ic{width:24px;height:24px;flex:none;display:block}
+.en{color:#46676b;font-size:16px;line-height:1.35}
+
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0 var(--r) 0 var(--l)}
+#stage{position:relative;overflow:hidden;background:var(--teal);margin:0 calc(-1*var(--r)) 0 calc(-1*var(--l))}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#side{background:var(--paper);height:max(330px,47vh);display:flex;flex-direction:column;position:relative}
+#panel{flex:1;overflow-y:auto;padding:16px 18px 12px;overscroll-behavior:contain}
+nav{display:flex;background:var(--ink);color:var(--paper);padding-bottom:var(--b)}
+nav button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;gap:1px;position:relative}
+nav button[disabled]{opacity:.4}
+nav i{position:absolute;top:7px;left:calc(50% + 9px);width:11px;height:11px;border-radius:50%;background:var(--gold)}
+#where{position:absolute;left:calc(12px + var(--l));top:calc(12px + var(--t));background:var(--paper);padding:5px 12px 6px;font:400 22px/1 Londrina,Impact,sans-serif}
+
+h2{font-size:29px}
+.who{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.say{font-size:22px;line-height:1.42;margin-top:8px;text-wrap:pretty}
+.say.n{font-style:italic}
+.w{cursor:pointer;border-radius:3px;text-decoration:underline dotted #64aaa1 1.5px;text-underline-offset:5px}
+.w.on{background:var(--gold)}
+.say+.en,.ask+.en{margin-top:6px}
+.tools{display:flex;gap:8px;align-items:center;margin-top:14px}
+.tools .btn:last-child{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 16px;background:var(--pale);font-weight:700;line-height:1.15}
+.btn.go{background:var(--red);color:#fff}
+.btn:active{transform:translateY(2px)}
+.list{display:grid;gap:8px;margin-top:12px}
+.list button{display:flex;gap:4px 12px;align-items:center;min-height:52px;padding:8px 14px;background:#fff;box-shadow:inset 0 0 0 2px var(--pale);line-height:1.22}
+.list button>span{flex:1}
+.list button.old{background:none;color:#46676b}
+.list button.no{text-decoration:line-through;color:#7a6a62;background:none}
+.list button.yes{background:var(--gold)}
+.list small{display:block;font-size:15px;color:#46676b}
+.list .face{width:52px;height:52px;flex:none;background:var(--mid);border-radius:50%;margin:-2px 0 -2px -6px}
+.two{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ci{width:44px;height:44px;flex:none;background:var(--teal);margin-left:-6px}
+.ask{font-size:21px;line-height:1.35;font-weight:700}
+.why{background:var(--ink);color:var(--paper);padding:10px 14px;margin-top:12px}
+.why .en{color:var(--pale)}.why .w{text-decoration-color:var(--gold)}.why .w.on{color:var(--ink)}
+.clocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.clocks button svg{display:block;width:100%;max-width:120px;margin:auto}
+.clocks button.no{opacity:.3}
+.strips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.strips button{background:#fff;min-height:48px;padding:6px 14px;font:20px/1.2 Homemade,cursive;box-shadow:inset 0 0 0 2px var(--pale);clip-path:polygon(0 6%,5% 0,97% 3%,100% 100%,4% 95%)}
+.sheet{background:#fff;padding:14px 16px;margin-top:12px;font-size:22px;line-height:1.35;white-space:pre-line;transform:rotate(-.6deg);box-shadow:0 3px 0 #10343b33}
+.h-fiete{font-family:Reenie,cursive;font-size:32px;line-height:1.05}.h-stelzer,.h-quast{font-family:Homemade,cursive;font-size:17px;line-height:1.75}.h-quast{font-family:Alegreya;font-style:italic;font-size:22px}
+.h-ottilie{font-family:Kalam,cursive;font-size:22px;line-height:1.3}.h-druck{background:#f0e3c3;font-weight:700}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;max-width:360px}
+.sw button{height:92px;background:var(--ink);display:grid;justify-items:center;align-items:end;padding:10px}
+.sw button::after{content:"";width:44px;height:32px;background:var(--red)}
+.sw button.yes{align-items:start}.sw button.yes::after{background:var(--gold)}
+
+#tip{position:absolute;z-index:6;max-width:min(330px,calc(100% - 24px));background:var(--ink);color:var(--paper);padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;line-height:1.25}
+#tip b{display:block;font-size:20px}#tip button{width:44px;height:44px;display:grid;place-items:center;flex:none}
+#toast{position:absolute;z-index:4;left:50%;top:calc(62px + var(--t));transform:translateX(-50%);background:var(--gold);padding:8px 16px 8px 8px;display:flex;gap:10px;align-items:center;font-weight:700;white-space:nowrap;line-height:1.15;max-width:calc(100% - 24px)}
+#toast .ci{margin:0}#toast small{display:block;font-weight:400}
+
+#over{position:fixed;inset:0;z-index:5;background:var(--paper);overflow-y:auto;padding:calc(16px + var(--t)) calc(18px + var(--r)) calc(28px + var(--b)) calc(18px + var(--l))}
+#over>div{max-width:760px;margin:auto}
+#over header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#over h2{font-size:38px}
+.tabs{display:flex;gap:8px;margin:12px 0 4px}.tabs .btn[aria-pressed=true],.opt .btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#over h3{font-size:25px;margin-top:22px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.words{list-style:none;padding:0;margin-top:10px}.words li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:10px;align-items:center;border-bottom:2px solid var(--pale);min-height:50px;line-height:1.2}
+.words button{height:44px;display:grid;place-items:center}.words .cov{background:var(--pale);color:transparent;border-radius:3px}
+
+#title{position:fixed;inset:0;z-index:7;background:var(--teal);overflow:hidden;color:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+#title>svg{position:absolute;inset:0;width:100%;height:100%}
+#title header,#title form{position:relative;padding:calc(16px + var(--t)) 20px 0;text-align:center}
+#title h1{font-weight:900;font-size:clamp(58px,min(19vw,15vh),150px);line-height:.86;color:var(--paper)}
+#title header p{font:400 23px/1.1 Londrina,Impact,sans-serif;margin-top:8px}
+#title form{background:var(--ink);padding:16px max(20px,var(--r)) calc(18px + var(--b)) max(20px,var(--l));margin:0}
+#title form>*{max-width:560px;margin-inline:auto}
+#title form p{line-height:1.35}
+.start{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px!important}
+.start button{min-height:60px;padding:6px 10px;background:var(--gold);color:var(--ink);text-align:center;font:400 24px/1 Londrina,Impact,sans-serif}
+.start button small{display:block;font:400 16px/1.2 Alegreya,sans-serif}
+.start .cont{grid-column:1/-1;background:var(--red);color:#fff}
+.end h1{font-weight:900;font-size:clamp(44px,12vw,64px);line-height:.95}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.nums b{display:block;font:400 38px/1 Londrina,Impact,sans-serif;color:var(--red)}.nums{line-height:1.15;font-size:17px}
+
+.hot,.person{cursor:pointer}.hot:focus{outline:none}.hot rect{fill:transparent}.hot:focus-visible rect{stroke:#f6b91a;stroke-width:4}
+.hot circle{fill:#f8f4e7;stroke:#10343b;stroke-width:3}.hot.new circle{fill:#f6b91a}
+.talkmode .hot,.talkmode #where{display:none}
+.open{display:none}.speaking .open{animation:talk .26s steps(1) infinite}
+.spot text{font:400 19px Londrina,Impact,sans-serif;text-anchor:middle;fill:#10343b;stroke:#f8f4e7;stroke-width:5;paint-order:stroke;stroke-linejoin:round}.spot{cursor:pointer}.spot.off{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+.eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}.sway{animation:sway 5s ease-in-out infinite;transform-origin:80px 270px}
+.rain{animation:rain .55s linear infinite}.boat{animation:none}.boat>*{animation:bob 4s ease-in-out infinite}
+.wave.w0{animation:wave 7s ease-in-out infinite}.wave.w1{animation:wave 9s ease-in-out infinite reverse}
+.hot.new circle{animation:pulse 1.6s infinite;transform-box:fill-box;transform-origin:center}
+.shadow path{animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:50% 100%}
+}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes sway{50%{transform:rotate(.7deg)}}
+@keyframes talk{0%{display:block}50%{display:none}}
+@keyframes rain{from{transform:translate(12px,-60px)}to{transform:translate(-3px,0)}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@keyframes wave{50%{transform:translateX(22px)}}
+@keyframes pulse{50%{transform:scale(1.35)}}
+@keyframes grow{from{transform:scale(.2);opacity:0}}
+@media(min-aspect-ratio:1/1) and (min-width:640px){
+#app{grid-template:minmax(0,1fr)/minmax(0,1.25fr) minmax(320px,1fr)}#side{height:100%}#panel{padding:26px 26px 14px}
+#title{justify-content:flex-start}#title header{width:40%;text-align:left;padding:7vh 0 0 max(4vw,var(--l))}#title h1{font-size:clamp(50px,min(9.5vw,21vh),150px)}#title form{width:40%;background:none;padding:18px 0 18px max(4vw,var(--l))}#title form>*{margin-inline:0;text-align:left}
+}
+@media(min-aspect-ratio:1/1) and (min-width:640px) and (max-height:460px){#title header{padding-top:3vh;width:46%}#title form{width:46%;padding:8px 0 8px max(4vw,var(--l))}#title h1{font-size:19vh}#title form p{font-size:16px}.start button{min-height:52px}}
+@media(min-width:1000px) and (min-height:640px){.say{font-size:26px}#panel{padding:44px 40px 20px}}
+#title .home{display:grid;place-items:center;min-height:44px;margin-top:8px;margin-bottom:-12px;color:var(--paper);text-underline-offset:4px}
+@media(min-aspect-ratio:1/1) and (min-width:640px){#title form .home{position:fixed;right:max(20px,var(--r));top:10px;margin:0}}
+</style></head><body>
+<div id="app"><main id="stage"></main>
+<section id="side"><div id="panel" aria-live="polite"></div>
+<nav aria-label="Menu"><button id="nmap"></button><button id="nbook"></button><button id="nhint"></button><button id="nset"></button></nav>
+<div id="tip" hidden></div></section></div>
+<div id="over" role="dialog" aria-modal="true" hidden></div>
+<div id="title"><header><h1>Falscher Hase</h1><p>A mystery in German</p></header>
+<form><p id="blurb">Someone has stolen the island’s golden hare and left one made of marzipan. Question six suspects in German before the morning ferry. Tap any word to translate it.</p><div class="start" id="start"></div><a class="home" href="/games/">All of Jason’s games</a></form></div>
+<script src="story.js"></script><script src="words.js"></script><script src="art.js"></script><script src="sound.js"></script><script src="game.js"></script>
+</body></html>
