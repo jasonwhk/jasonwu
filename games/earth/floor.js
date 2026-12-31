@@ -2,7 +2,7 @@
 // metres whether there is lawn, wood or open land (o.mask); the rest is decided here from the place alone, so that everything stands
 // where it stood when one comes back. The shapes come from floor_() in tools/grow.js, in two steps of detail; at the end of their reach they sink into the ground.
 import * as THREE from 'three';
-import {U as SEASON} from './sky.js?v=52';
+import {U as SEASON} from './sky.js?v=55';
 const {floor,min,max,hypot,sin,cos,abs}=Math,fr=x=>x-floor(x),hash=(a,b=0)=>fr(sin(a*127.1+b*311.7)*43758.5453),ss=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
 const noise=(x,z,s)=>{x/=s;z/=s;const i=floor(x),j=floor(z),u=ss(0,1,x-i),v=ss(0,1,z-j),q=(a,b)=>hash(i+a+s,j+b);return(q(0,0)*(1-u)+q(1,0)*u)*(1-v)+(q(0,1)*(1-u)+q(1,1)*u)*v;};
 const KINDS=[3,4,5,6,7,8,9,10,11,12,13],LAWN=3,GRASS=4,FERN=5,BUSH=6,TREE=7,MAPLE=8,STICK=9,LOG=10,DAISY=11,HERB=12,DRY=13;

@@ -1,7 +1,7 @@
 // Races for the jet: canyon runs through the Alps, rings in the sky over any city, and the speed record from city to city.
 // play.js holds the clock's frame, the panel and the result card (host); world.js calls through it with every step and picture.
 import * as THREE from 'three';
-import {arc,course,rad,km} from './flight.js?v=52';
+import {arc,course,rad,km} from './flight.js?v=55';
 const $=id=>document.getElementById(id),{PI,sin,cos,abs,min,max,hypot,atan2,floor,round,random,ceil,sqrt}=Math,RAD=PI/180;
 const clamp=(v,a,b)=>min(b,max(a,v)),wrap=a=>atan2(sin(a),cos(a)),lerp=(a,b,t)=>a+(b-a)*t;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};

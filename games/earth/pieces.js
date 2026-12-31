@@ -3,9 +3,9 @@
 // The wall itself opens up near the player: its material (openings()) leaves out the painting and cuts the holes, but only as far as parts
 // stand ready all around (uCut), so there is never a hole without its window. Beyond that, and on phones, the paintings and fronts.js remain.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=52';
-import {relief,close,AGE} from './scans.js?v=52';
-import {FRONT_N,KINDS} from './fronts.js?v=52';
+import {snowy} from './sky.js?v=55';
+import {relief,close,AGE} from './scans.js?v=55';
+import {FRONT_N,KINDS} from './fronts.js?v=55';
 const {floor,min,max,hypot,round,abs,ceil}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 const GF=3.7,lin=h=>new THREE.Color(h).toArray();
 // ---------- openings: for each kind of front the hole in every one of the 16 cells of its painting (4 columns, 4 rows from the top), in 256ths:
@@ -47,7 +47,7 @@ float jn(float x,float gap,float w,out float s){float f=max(fwidth(x),1e-4),q=(f
 
 // ---------- the parts
 const STRIDE=18,got={};
-async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=52',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
+async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=55',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
  for(const k in H){if(k=='meta')continue;const q=H[k],[W,h]=S[k.replace('-','')],p=A(Uint16Array,q.p),n=p.length/3,P=new Float32Array(p.length),E=new Float32Array(n*2),g=new THREE.InstancedBufferGeometry();for(let i=0;i<p.length;i++)P[i]=q.lo[i%3]+p[i]/65535*q.d[i%3];
   // how much of a change in size each corner follows: those at an edge all of it
   for(let i=0;i<n;i++){E[i*2]=max(-1,min(1,P[i*3]/(W/2)));E[i*2+1]=h?max(0,min(1,P[i*3+1]/h)):0;}
@@ -95,7 +95,7 @@ export function createPieces({scene,T,glow,sight,light}){const R=150,FULL=46,CEL
   if(glass_>.5){vec3 rW=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);float az=atan(rW.z,rW.x)*7.+vZ.y,el=rW.y/max(.05,length(rW.xz)),i0=floor(az),hS=.38+.4*rh(i0*3.1)-.012*cameraPosition.y*0.;float o=1.-smoothstep(hS-.02,hS+.02,el);vec2 w_=abs(fract(vec2(az*4.,el*7.))-.5);reflectedLight.indirectSpecular=mix(reflectedLight.indirectSpecular,reflectedLight.indirectSpecular*mix(vec3(.5,.43,.36),vec3(.34,.33,.33),rh(i0))*(1.-.45*mix(smoothstep(.3,.24,max(w_.x,w_.y)),.35,smoothstep(.1,.4,max(fwidth(el)*7.,fwidth(az)*4.)))),o*.85);}`);};
  m.customProgramCacheKey=()=>'pieces';snowy(m,'piecesS');
  const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dm.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HEAD).replace('#include <begin_vertex>',SHAPE+PLACE);};dm.customProgramCacheKey=()=>'piecesD';
- load().then(()=>{ready=true;}).catch(e=>console.warn('pieces',e));
+ load().then(()=>{early();ready=true;}).catch(e=>console.warn('pieces',e));
 
  // ---------- the rules: all parts of one front
  function dress(F,k,out,ox,oz){const a=F.subarray(k,k+FRONT_N),[ax,az,ex,ez,y0,ys,top,kn,uo,vo,n,gk,gy,rnd]=a,FL=a[17],l=hypot(ax-ex,az-ez),dx=(ax-ex)/l,dz=(az-ez)/l,k_=KINDS[kn],Q=KIND[k_],w=l/n,col=[a[14],a[15],a[16]];
@@ -154,6 +154,8 @@ export function createPieces({scene,T,glow,sight,light}){const R=150,FULL=46,CEL
  function plant(k,t,c){const out={};for(const i of c)dress(t.o.fronts,i,out,0,0);let n=0,lo=1e9,hi=-1e9;for(const p in out){const A=out[p]=new Float32Array(out[p]);n+=A.length/STRIDE;for(let i=1;i<A.length;i+=STRIDE){lo=min(lo,A[i]);hi=max(hi,A[i]);}}total+=n;return{k,t,n,out,x:c.x,z:c.z,y:(lo+hi)/2,r:hypot(CELL*.72+6,(hi-lo)/2+3),lod:1};}
  const cutOut=c=>{total-=c.n;cells.delete(c.k);seen='';};
  const sort=t=>{const F=t.o.fronts,M=new Map();for(let k=0;k<F.length;k+=FRONT_N){const x=(F[k]+F[k+2])/2,z=(F[k+1]+F[k+3])/2,q=floor(x/CELL)+','+floor(z/CELL);let c=M.get(q);if(!c)M.set(q,c=Object.assign([],{x:(floor(x/CELL)+.5)*CELL,z:(floor(z/CELL)+.5)*CELL,y:F[k+4],e:0}));c.push(k);c.e=max(c.e,hypot(F[k]-F[k+2],F[k+1]-F[k+3])/2);}return M;};
+ // one part without any size stays in the scene, so that warm.js can have the material and its shadow translated during the dive
+ function early(){const g=new THREE.InstancedBufferGeometry(),q=got[Object.keys(got)[0]].g;for(const k in q.attributes)if(!/^a[PDSAB]$/.test(k))g.setAttribute(k,q.attributes[k]);g.setIndex(q.index);for(const[k,z]of[['aP',4],['aD',4],['aS',4],['aA',3],['aB',3]])g.setAttribute(k,new THREE.InstancedBufferAttribute(new Float32Array(z),z));g.instanceCount=1;const o=new THREE.Mesh(g,m);o.customDepthMaterial=dm;o.frustumCulled=false;o.receiveShadow=o.castShadow=true;o.name='early';scene.add(o);}
  function pool(p){let q=pools.get(p);if(q)return q;const g=got[p].g,o=new THREE.Mesh(g,m);o.customDepthMaterial=dm;o.frustumCulled=false;o.receiveShadow=true;o.castShadow=true;o.matrixAutoUpdate=false;o.name=p;scene.add(o);pools.set(p,q={o,g,cap:0,n:0});return q;}
  function need(q,n){if(n<=q.cap)return;q.cap=ceil(n*1.4+16);q.b?.dispose?.();const b=q.b=new THREE.InstancedInterleavedBuffer(new Float32Array(q.cap*STRIDE),STRIDE);b.setUsage(THREE.DynamicDrawUsage);const A=(k,z,o)=>q.g.setAttribute(k,new THREE.InterleavedBufferAttribute(b,z,o));A('aP',4,0);A('aD',4,4);A('aS',4,8);A('aA',3,12);A('aB',3,15);}
  let sums={};
