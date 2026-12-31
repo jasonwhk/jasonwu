@@ -164,3 +164,15 @@ From the driver's seat every closed car used to show an older model's bonnet, or
 - The shapes come from `floor_()` in `tools/grow.js`. `bundle()` only appends to `trees.bin`; the pictures stay as they are as long as the dice (`rng`) in `trees.html` are not touched.
 - The floor of a wood is brown with fallen leaves: `litter()` in `world.js`, wherever the worker painted `#50ff00`.
 - Trap: a card that dissolves into leaves point by point turns nearly black in the soft shade (see v43), therefore the change happens at once.
+
+## v50: the parts kit, and light between the houses (computers only)
+
+Houses near the eye are put together from real parts instead of being painted. The parts know nothing about a city, so they can be used anywhere; phones keep the painted houses of `fronts.js`.
+
+- `tools/pieces/pieces.py` makes the parts in Blender (`python pieces.py ../../pieces [look]`, needs `bpy`, `numpy`, `scipy`; `look` adds test pictures). Every part comes twice, full and light (`name-`), in `pieces/pieces.bin`: windows, surrounds, shutters, doors, balconies, railings, ledges, shop fronts, signs, lanterns and so on.
+- To add a part: write a function there, call it in `build()`, run the script. Vertex colour holds the shade, `paint` says whether a surface takes the first or the second colour that the game chooses.
+- `pieces.js`: `KIND` says for every style of house where the openings are, the colour and pattern of its wall; `dress()` holds the rules which part goes where. A new style of house is a row in `KIND` and a few lines in `dress()`. `openings()` cuts the holes into the wall material, `inside()` works out the rooms behind the glass.
+- Parts stand up to 150 m around the eye, in full within 46 m, at most 26,000 at once (`R`, `FULL`, `PER`). Values that are the same for a whole part must be `flat varying`: interpolated, they differ by a hair from pixel to pixel and the dice (`rh`) turn that into noise.
+- The worker marks walls that take parts by adding 32 to u, plinths and parapets by adding 64.
+- `canyon.js`: two small height maps from above say how much sky every spot sees and how much sunny ground lies nearby. `clouds.js` lays that over the picture: narrow streets are darker, walls above sunny ground glow. Worked out again only after 24 m, new houses or a moved sun.
+- `lacquer()` in `kit.js`: car paint with houses mirrored in it. `../any-city/scans/hi` holds finer surfaces (Poly Haven, CC0: white_stucco_02, painted_plaster_wall, brick_wall_006, clay_roof_tiles_03, asphalt_04, concrete_pavement_02, cobblestone_floor_08).

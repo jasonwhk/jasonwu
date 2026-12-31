@@ -2,12 +2,12 @@
 // The worker only sends one short row of numbers per front (see FRONT_N); the boxes are made here when a front comes near, sit exactly on
 // the painted windows, and are thrown away again when it is far. Everything is one box shape, drawn many times.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=49';
+import {snowy} from './sky.js?v=50';
 const {floor,min,max,hypot,ceil,round}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 // a front: ax az ex ez · height of the first floor line, bottom and top of the painted wall · kind · first column and row of the painting · bays ·
-// ground floor (0 none, 1 homes, 2 shops), its height above the sea · chance · red green blue
-export const FRONT_N=17,KINDS='ABCDFIGNWVXKJT';
-const SOLID=0,BARS=1,GLASS=2,GREEN=3,FL=3.2,GF=3.7;
+// ground floor (0 none, 1 homes, 2 shops), its height above the sea · chance · red green blue · height of a floor
+export const FRONT_N=18,KINDS='ABCDFIGNWVXKJT';
+const SOLID=0,BARS=1,GLASS=2,GREEN=3,GF=3.7;
 export function createFronts({scene,touch,T,glow}){const R=touch?84:165,CELL=touch?40:48,cells=new Map(),PER=touch?5200:26000;let total=0,wait=0;
  const base=new THREE.BoxGeometry(1,1,1).translate(0,.5,.5);{const I=[...base.index.array];I.splice(30,6);base.setIndex(I);}
  const u={uEye:{value:new THREE.Vector3()},uFar:{value:R}},m=new THREE.MeshStandardMaterial({roughness:.8});m.alphaToCoverage=true;
@@ -27,12 +27,12 @@ diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,.12,vB.z+step(.5,vF.z)));`).replace('
  const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dm.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HEAD).replace('#include <begin_vertex>',MOVE+'vec3 transformed=aP.xyz+(dA*position.x*aS.x+vec3(0.,position.y*aS.y,0.)+dN*(aD.z+position.z*aS.z)*near_)*(abs(aP.w-1.)<.5?0.:1.);');};dm.customProgramCacheKey=()=>'frontsD';
 
  // all boxes of one front, the big ones apart from the small ones
- function dress(F,k,ox,BIG,FINE){const a=F.subarray(k,k+FRONT_N),[ax,az,ex,ez,y0,ys,top,kn,uo,vo,n,gk,gy,rnd]=a,l=hypot(ax-ex,az-ez),dx=(ax-ex)/l,dz=(az-ez)/l,K=KINDS[kn],w=l/n,col=[a[14],a[15],a[16]];
+ function dress(F,k,ox,BIG,FINE){const a=F.subarray(k,k+FRONT_N),[ax,az,ex,ez,y0,ys,top,kn,uo,vo,n,gk,gy,rnd]=a,FL=a[17],l=hypot(ax-ex,az-ez),dx=(ax-ex)/l,dz=(az-ez)/l,K=KINDS[kn],w=l/n,col=[a[14],a[15],a[16]];
   const lift=(c,k,t=[.7,.66,.59])=>c.map((v,i)=>v+(t[i]-v)*k),trim=/[CGN]/.test(K)?[.62,.57,.48]:lift(col,.5),iron=[.018,.017,.021],shut=[[.11,.2,.13],[.14,.08,.06],[.075,.125,.18],[.19,.07,.06]];
   const box=(x,y,W,H,off,D,c=trim,mode=SOLID,big=D+off>.32||W>4)=>{if(H<.02||W<.02)return;(big?BIG:FINE).push(ex+dx*x,y,ez+dz*x,mode,dx,dz,off,hash(rnd*97+x,y),W,H,D,c[0],c[1],c[2]);};
   // a balcony between two places along the wall: floor, railing and the brackets below
   const balcony=(x0,x1,y,D,style,c=trim)=>{const W=x1-x0,x=(x0+x1)/2;box(x,y-.16,W,.16,0,D,c);if(style)box(x,y,W-.06,.98,.04,D-.06,iron,BARS,true);else{box(x,y,W,.95,D-.09,.09,lift(col,.2));for(const s of[x0+.045,x1-.045])box(s,y,.09,.95,0,D-.09,lift(col,.2));}if(!touch&&hash(rnd*31+x0,y)<.3)box(x+(hash(x0,y)-.5)*W*.5,y+.62,W*.4,.4,D-.2,.3,[.1,.2,.05],GREEN);};
-  const r2=hash(rnd,2),r3=hash(rnd,3),floors=[];for(let q=ceil((ys-y0)/FL-.12);y0+(q+1)*FL<=top+.35;q++)floors.push(q);const nf=floors.length;
+  const r2=hash(rnd,2),r3=hash(rnd,3),floors=[];for(let q=0;y0+(q+1)*FL<=top+.05;q++)floors.push(q);const nf=floors.length;
   // homes of the plainer kinds get balconies in one or two columns, above one another
   const own=/[ABCD]/.test(K)&&l>7&&nf>1&&r2<(K=='D'?.4:.5),pair=r3<.45,cN=floor(hash(rnd,5)*max(1,n-(pair?1:0)));
   floors.forEach((q,qi)=>{const yb=y0+q*FL,f=3-(((round(vo*4)+q)%4)+4)%4,Y=p=>yb+FL*(1-p/256);

@@ -1,7 +1,7 @@
 // Materials and set dressing: façades with relief, shop interiors, leaf-card trees, baked car paint, the final film pass.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {overWall} from './scans.js?v=49';
+import {overWall} from './scans.js?v=50';
 const {PI,sin,cos,min,max,floor,hypot,sqrt}=Math;
 let sd=4711;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R(),pick=a=>a[floor(R()*a.length)];
 const canvas=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -67,7 +67,7 @@ export function groundFloor(){const W=1024,H=256,P=Painter(W,H),{c}=P;c.fillStyl
   else{P.box(x+62,44,132,158,'#f4ecdf',186);P.box(x+54,196,148,11,'#fbf4ea',232);P.shade(x+58,207,140,12,.4);P.box(x+118,34,20,30,'#fff8ee',220);P.glass(x+78,58,100,136,lit,true,(a,b,w,l)=>{P.bar(a,b,5,l);P.bar(a+w-5,b,5,l);P.bar(a+w/2-4,b,8,l);P.bar(a,b+l*.3,w,6);P.bar(a,b,w,5);P.bar(a,b+l-6,w,6);});P.box(x+94,232,68,18,'#26232a',70);for(let k=0;k<6;k++)P.box(x+98+k*11,232,3,18,'#6d6870',110);}}
  return finish(P,2.4,{emissiveIntensity:.7});}
 
-export{shopFront}from './shops.js?v=49';
+export{shopFront}from './shops.js?v=50';
 
 // ---------- trees made of leaf cards
 export function leafCrown(blossom,n=74,big=1){const g=[],up=new THREE.Vector3(),q=new THREE.Quaternion(),m=new THREE.Matrix4(),lobes=[[0,6.7,0,2.3],[1.6,5.7,.5,1.7],[-1.5,5.8,.9,1.7],[.1,5.5,-1.6,1.7],[.3,8.2,-.2,1.5]];
@@ -98,12 +98,12 @@ export const filmShader={uniforms:{tDiffuse:{value:null},uSun:{value:new THREE.V
  float far(float z){return uNF.x*uNF.y/(uNF.y-z*(uNF.y-uNF.x));}
  vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.432951)+.238081;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b),0.,1.);}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23))+uT)*43758.5);}
- void main(){vec2 d=u-.5;float r2=dot(d*vec2(uAsp,1.),d*vec2(uAsp,1.));float ab=(.0011+uSpeed*.0016)*r2*4.;
+ void main(){vec2 d=u-.5;float r2=dot(d*vec2(uAsp,1.),d*vec2(uAsp,1.));float ab=(.0011*(1.-.75*uDay)+uSpeed*.0016)*r2*4.;
   vec3 c=vec3(texture2D(tDiffuse,u+d*ab).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-d*ab).b);
   // blur by movement: every point is smeared along the way it has come since the last frame; the car or plane itself stays sharp
   if(uBlur>.01){highp float z=texture2D(tDepth,u).r;if(far(z)>uKeep){highp vec4 q=uM*vec4(u*2.-1.,z*2.-1.,1.);vec2 v=(u-(q.xy/q.w*.5+.5))*uBlur;float l=length(v*vec2(uAsp,1.));v*=min(1.,.05/max(l,1e-5));if(l>.0012){vec3 b=c;float w=1.,j=h(u*631.)-.5;for(int i=1;i<8;i++){vec2 p=u-v*((float(i)+j)/7.5-.5);float k=step(uKeep,far(texture2D(tDepth,p).r));b+=min(texture2D(tDiffuse,p).rgb,20.)*k;w+=k;}c=b/w;}}}
-  if(uSun.z>.01){vec2 s=(uSun.xy-u)/22.*.85;vec2 p=u+s*h(u*913.);float w=1.;vec3 a=vec3(0.);for(int i=0;i<22;i++){p+=s;vec3 q=min(texture2D(tDiffuse,p).rgb,6.);a+=max(q-.85,0.)*w;w*=.94;}float fall=exp(-1.7*length((uSun.xy-u)*vec2(uAsp,1.)));c+=a/22.*vec3(1.,.62,.4)*.8*uSun.z*fall;}
+  if(uSun.z>.01){vec2 s=(uSun.xy-u)/22.*.85;vec2 p=u+s*h(u*913.);float w=1.;vec3 a=vec3(0.);for(int i=0;i<22;i++){p+=s;vec3 q=min(texture2D(tDiffuse,p).rgb,6.);a+=max(q-.85,0.)*w;w*=.94;}float fall=exp(-1.7*length((uSun.xy-u)*vec2(uAsp,1.)));c+=a/22.*vec3(1.,.62,.4)*mix(.8,.2,uDay)*uSun.z*fall;}
   // the exposure settles like that of a camera, and what is very bright bends gently instead of burning out
   c*=uExp;if(uEye>.01){float e=texture2D(tEye,vec2(.5)).r;c*=exp2(clamp((mix(-2.6,-6.5,uNight)-e)*.45,-.55,.22)*uEye);float y=dot(c,vec3(.21,.72,.07)),t=.62;if(y>t)c*=mix(1.,(t+(y-t)/(1.+(y-t)*.75))/y,uEye);}c=aces(c/.6);
   float l=dot(c,vec3(.21,.72,.07));vec3 cool=mix(mix(vec3(.90,1.0,1.10),vec3(.86,.96,1.16),uNight),vec3(1.02,1.,.96),uDay),warm=vec3(1.05,1.,.94);c*=mix(cool,warm,smoothstep(.05,.62,l));c=mix(vec3(l),c,mix(1.13,.84,uDay));c=mix(c,c*c*(3.-2.*c),mix(.18,.36,uDay));
-  c*=1.-smoothstep(.22,1.05,r2)*.55;c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(u*vec2(1931.,1077.))-.5)*.022;gl_FragColor=vec4(c,1.);}`};
+  c*=1.-smoothstep(.22,1.05,r2)*.55;c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(u*vec2(1931.,1077.))-.5)*mix(.022,.01,uDay);gl_FragColor=vec4(c,1.);}`};
