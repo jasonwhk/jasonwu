@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cold Feet</title>
+<meta name="claude:search" content="Cold Feet is a 3D winter sports game for phones. Desert and jungle animals in knitted jumpers compete in six events: ski jump, speed skating, tortoise curling, biathlon, halfpipe and a bathtub run down an ice track. You play by tilting the phone, tapping and swiping, alone against seven teams or with up to four players sharing one phone, and win gold, silver and bronze socks. Similar to classic winter games and winter sports party games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Desert animals in knitted jumpers at their first winter games. Ski jump, speed skating, tortoise curling, biathlon, halfpipe and a bathtub run, for one to four players on one phone.">
+<meta name="theme-color" content="#d8385e">
+<link rel="preload" href="chango.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chango;src:url(chango.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(figtree.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--plum:#4a1238;--red:#e2402f;--sun:#ffd24a;--wool:#fff4e2;--ink:#2d0b22;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#d8385e;color:var(--ink);font:600 17px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+[hidden]{display:none!important}
+#view,#over,#pad{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#view{display:block}#over{pointer-events:none}
+#pad{-webkit-appearance:auto;margin:0;opacity:0}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2,.num{font-family:Chango,system-ui,sans-serif;font-weight:400;line-height:1.05}
+button{font:800 18px/1.15 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--wool);border:0;border-radius:14px;min-height:50px;padding:12px 20px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 #c9a98f}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #c9a98f}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.go{background:var(--sun);box-shadow:0 4px 0 #c48f12;font-size:21px;min-height:60px}
+button.text{background:none;box-shadow:none;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:17px;min-height:44px;padding:8px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--t) + 18px) calc(var(--r) + 18px) calc(var(--b) + 18px) calc(var(--l) + 18px)}
+/* title */
+#home{pointer-events:none;justify-content:space-between;align-items:center}
+#home>*{pointer-events:auto}
+#top{width:100%;max-width:560px;text-align:center}
+#top h1{font-size:clamp(50px,16vw,92px);color:var(--wool);text-shadow:0 4px 0 var(--plum),0 8px 24px rgb(74 18 56/.45);margin-top:4px}
+#line{width:100%;display:block;margin-top:2px;overflow:visible}
+#menu{width:min(100%,360px);display:grid;gap:12px;text-align:center}
+#menu div{display:flex;gap:12px}#menu div button{flex:1}
+/* cards */
+.card{margin:auto;width:min(100%,460px);max-height:100%;overflow:auto;background:var(--wool);border-radius:22px;padding:0 20px 20px;box-shadow:0 14px 40px rgb(45 11 34/.4);-webkit-overflow-scrolling:touch}
+.card.low{margin-top:auto;margin-bottom:0}
+.knit{height:26px;margin:0 -20px 16px;background-size:52px 52px;image-rendering:pixelated}
+.card h2{font-size:30px;color:var(--plum);margin-bottom:6px;overflow-wrap:break-word}
+.card p{margin-bottom:12px}
+.card .go{width:100%;margin-top:6px}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.row button{flex:1}
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 16px}
+.teams button{padding:0 0 6px;min-height:92px;overflow:hidden;font-size:14px;letter-spacing:-.02em;position:relative;background:#fff;box-shadow:0 3px 0 #dcc3ac}
+.teams button i{display:block;height:50px;margin-bottom:6px;background-size:50px 50px;image-rendering:pixelated}
+.teams button span{display:block;font-weight:600;font-size:13px;line-height:1.1}
+.teams button[aria-pressed=true]{outline:4px solid var(--red);outline-offset:-1px}
+.teams button b{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 15px/26px Figtree;text-align:center}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.seg button{font-size:16px;padding:10px 4px;box-shadow:none;background:#f0d9c0;min-height:48px}
+.seg button[aria-pressed=true]{background:var(--plum);color:#fff}
+.lab{font-weight:800;color:var(--plum)}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.events button{text-align:left;padding:12px 12px 10px;min-height:84px;color:#fff;box-shadow:none;font-size:17px}
+.events button span{display:block;font-weight:600;font-size:14px;margin-top:4px}
+ol{list-style:none;margin:6px 0 10px;padding:0}
+li{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto 44px;gap:9px;align-items:center;padding:6px 8px;border-radius:10px;font-variant-numeric:tabular-nums}
+li i{height:30px;border-radius:7px;background-size:30px 30px;image-rendering:pixelated}
+li.me{background:var(--sun)}
+li b{text-align:right}li .p{font-weight:800;text-align:right;color:var(--red)}li.me .p{color:var(--ink)}
+.big{font-size:44px;color:var(--red)}
+.how{display:grid;gap:8px;margin:8px 0 14px;list-style:none}
+.how li{display:flex;gap:10px;align-items:flex-start;padding:0}
+.how li::before{content:"";flex:none;width:12px;height:12px;margin-top:6px;border-radius:50%;background:var(--red)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.set button{min-width:92px;box-shadow:none;background:#f0d9c0}.set button[aria-pressed=true]{background:var(--plum);color:#fff}
+/* while playing */
+#hud{pointer-events:none}
+#hud button{pointer-events:auto}
+#pause{position:absolute;right:calc(var(--r) + 12px);top:calc(var(--t) + 12px);width:48px;height:48px;padding:0;display:grid;place-items:center;background:rgb(74 18 56/.7);box-shadow:none;border-radius:50%}
+#pause::before{content:"";width:14px;height:18px;border:solid #fff;border-width:0 5px}
+#main{position:absolute;left:calc(var(--l) + 16px);top:calc(var(--t) + 12px);color:#fff;text-shadow:0 2px 0 var(--plum),0 2px 10px rgb(45 11 34/.7)}
+#main .num{font-size:36px;font-variant-numeric:tabular-nums}
+#sub{font-size:17px;font-weight:700}
+#say{position:absolute;left:16px;right:16px;top:calc(var(--t) + 112px);text-align:center;color:#fff;font:400 31px/1.05 Chango,sans-serif;text-shadow:0 3px 0 var(--plum),0 3px 14px rgb(45 11 34/.6)}
+#say.pop{animation:pop 1.3s both}
+#tip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 190px);width:max-content;max-width:84vw;background:var(--plum);color:#fff;border-radius:14px;padding:11px 16px;text-align:center;font-weight:700}
+#hud.ring #tip{bottom:calc(var(--b) + 22px)}
+#fire{position:absolute;right:calc(var(--r) + 18px);bottom:calc(var(--b) + 34px);width:104px;height:104px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 5px 0 #97231a;font-size:20px;touch-action:none}
+#spin{position:absolute;left:16px;right:16px;bottom:calc(var(--b) + 18px);display:flex;justify-content:center;gap:10px}
+#spin button{background:rgb(74 18 56/.75);color:#fff;box-shadow:none;font-size:16px;padding:10px 16px}#spin button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+@keyframes pop{0%{opacity:0;transform:scale(1.5)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){#say.pop{animation:none}}
+@media(min-aspect-ratio:1/1){#home{align-items:flex-start;padding-left:max(5vw,calc(var(--l) + 18px))}#top{width:min(46vw,520px)}#top h1{font-size:clamp(44px,8vw,96px)}#menu{width:min(42vw,360px)}.card{width:min(100%,560px)}#podium .card{margin:auto 0 auto auto;width:min(52vw,420px)}#say{top:calc(var(--t) + 60px)}}
+@media(max-width:350px){.teams{gap:6px}.teams button{font-size:12px}.teams button span{font-size:13px}}
+@media(max-height:480px){#menu{gap:8px}#menu .go{min-height:50px}button{min-height:44px;padding-block:8px}#top h1{font-size:46px}#line{max-width:340px;margin:auto}#tip{bottom:calc(var(--b) + 110px)}.card h2{font-size:25px}#spin{left:auto;right:calc(var(--r) + 18px);flex-direction:column}}
+#menu .home{min-height:44px;padding:10px 4px;color:var(--plum);font-weight:800;text-underline-offset:4px}
+@media(max-height:480px){#menu .home{padding:4px;min-height:32px}}
+</style></head><body>
+<canvas id="view" aria-label="The game"></canvas><input id="pad" type="checkbox" switch aria-label="Play" tabindex="-1" hidden><canvas id="over"></canvas>
+<video id="cam" hidden muted playsinline></video>
+<main id="home" class="screen"><div id="top"><h1>Cold Feet</h1><svg id="line" viewBox="0 0 360 86" role="img" aria-label="Your socks"></svg></div><div id="menu"><button class="go" id="games">Play all six events</button><div><button id="one">One event</button><button id="set">Settings</button></div><a class="home" href="/games/">All of Jason’s games</a></div></main>
+<div id="panel" class="screen" hidden></div>
+<div id="hud" class="screen" hidden><div id="main"><div class="num" id="num"></div><div id="sub"></div></div><div id="say" role="status"></div><div id="tip" hidden></div><button id="fire" hidden>Fire</button><div id="spin" hidden><button data-s="-1">Curl left</button><button data-s="1">Curl right</button></div><button id="pause" aria-label="Pause"></button></div>
+<script src="three.min.js"></script><script src="sim.js"></script><script src="ar.js"></script><script src="haptic.js"></script><script src="sound.js"></script><script src="people.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>

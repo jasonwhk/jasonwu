@@ -36,7 +36,7 @@
       "cut-to-the-quick",
     ].includes(slug)
       ? 2
-      : slug === "dice"
+      : ["dice", "cold-feet"].includes(slug)
         ? 3
         : 1;
     games.push({
