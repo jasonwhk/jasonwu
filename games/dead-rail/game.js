@@ -1,6 +1,8 @@
-import { createStation, stops } from "./station.js";
-import { drawActor, gun, supply, glow2 } from "./art.js";
-import { enable, fx } from "./fx.js";
+import { createStation } from "./station.js?v=2";
+import { campaign } from "./campaign.js?v=2";
+const stops = campaign.map((level) => level.name);
+import { drawActor, gun, supply, glow2 } from "./art.js?v=2";
+import { enable, fx } from "./fx.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("action"),
@@ -91,91 +93,269 @@ const colors = {
   red: "#ff4637",
   mint: "#71f6c6",
 };
-// Entries are spawn time, lane and character. A stop completes only once
-// the last scheduled actor is gone, including delayed flankers.
-const routes = [
-  [
-    [[0, 0, "porter"]],
-    [
-      [0, -1, "porter"],
-      [0.76, 1, "porter"],
-    ],
-    [
-      [0, 0.85, "rush"],
-      [0.6, -0.85, "porter"],
-      [1.9, 0, "porter"],
-    ],
-    [
-      [0, -1, "porter"],
-      [0.22, 1, "porter"],
-      [1.4, 0, "rush"],
-      [2.65, -1, "porter"],
-    ],
-    [
-      [0, 0, "guard"],
-      [0.7, -1, "porter"],
-      [1.55, 1, "rush"],
-      [2.7, 0.45, "porter"],
-    ],
-  ],
-  [
-    [
-      [0, 0.8, "rush"],
-      [0.8, -1, "rush"],
-      [1.9, 0.35, "porter"],
-    ],
-    [
-      [0, -1, "guard"],
-      [0.45, 1, "porter"],
-      [1.5, 0, "rush"],
-      [2.7, 1, "guard"],
-    ],
-    [
-      [0, 0.8, "porter"],
-      [0.25, -1, "porter"],
-      [1, 0, "guard"],
-      [2.1, 1, "rush"],
-      [3.2, -1, "rush"],
-    ],
-    [
-      [0, -0.8, "rush"],
-      [0.31, 0.8, "rush"],
-      [1.8, 0, "guard"],
-      [2.56, -1, "porter"],
-    ],
-    [
-      [0, -1, "guard"],
-      [0.4, 1, "guard"],
-      [1.45, 0, "rush"],
-      [2.65, 1, "rush"],
-      [3.55, -1, "porter"],
-    ],
-  ],
-  [
-    [
-      [0, 0, "rush"],
-      [0.45, -1, "guard"],
-      [0.95, 1, "porter"],
-      [2.35, 0.2, "rush"],
-    ],
-    [
-      [0, 1, "guard"],
-      [0.5, -1, "rush"],
-      [1.4, 0.1, "porter"],
-      [2.1, -0.8, "guard"],
-      [3, 1, "rush"],
-    ],
-    [
-      [0, -1, "guard"],
-      [0, 1, "guard"],
-      [1.25, 0, "rush"],
-      [2.3, -1, "rush"],
-      [3.1, 1, "porter"],
-    ],
-    [[0, 0, "chief"]],
-  ],
+const checkpointKey = "dead-rail.campaign.2";
+let wave,
+  walkStart = 0,
+  orbs = [],
+  dodgeTime = 0,
+  direction = 0,
+  offset = 0;
+const fingers = new Map();
+function readCheckpoint() {
+  try {
+    const data = JSON.parse(localStorage.getItem(checkpointKey));
+    if (
+      !data ||
+      !Number.isInteger(data.stage) ||
+      !campaign[data.stage] ||
+      data.stage === 0
+    )
+      return null;
+    if (
+      [
+        "score",
+        "kills",
+        "combo",
+        "max",
+        "shots",
+        "hits",
+        "heads",
+        "health",
+        "power",
+        "dodges",
+      ].some((k) => !Number.isSafeInteger(data.run[k]) || data.run[k] < 0)
+    )
+      return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+function saveCheckpoint(value) {
+  try {
+    if (value) localStorage.setItem(checkpointKey, JSON.stringify(value));
+    else localStorage.removeItem(checkpointKey);
+  } catch {}
+}
+// Short service passages between the third and fourth encounters.
+// Each gate accepts corrections until it reaches the camera.
+let gateIndex = 0,
+  chosen = 0;
+const passages = [
+  [],
+  [-1, 1, -1],
+  [1, -1, -1],
+  [-1, -1, 1],
+  [1, -1, 1],
+  [-1, 1, 1],
+  [1, 1, -1],
 ];
-
+function sectionStart() {
+  return beat * 10 + (beat >= 3 ? passages[stage].length * 9 : 0);
+}
+function barrierTime() {
+  return 2.25 - stage * 0.1;
+}
+function gateDirection() {
+  return passages[stage][gateIndex];
+}
+function announceGate() {
+  chosen = 0;
+  direction = 0;
+  dodgeTime = 0;
+  $("route").textContent = "DODGE   " + (gateIndex + 1) + " / 3";
+  tip(gateDirection() < 0 ? "«  Swipe left" : "Swipe right  »", barrierTime());
+  sfx("alert");
+}
+function sprint() {
+  const duration = barrierTime();
+  const f = clamp(elapsed / duration);
+  travel = f;
+  s = mix(walkStart, sectionStart(), (gateIndex + f) / 3);
+  if (f < 1) return;
+  if (chosen === gateDirection()) {
+    run.dodges++;
+    run.score += 250;
+    label(W / 2, H * 0.35, "CLEAR +250", colors.mint);
+    sfx("kit");
+    updateUI();
+  } else {
+    dodgeTime = 0;
+    hurt();
+    if (mode !== "run") return;
+  }
+  elapsed = 0;
+  if (++gateIndex === 3) {
+    chosen = 0;
+    direction = 0;
+    dodgeTime = 0;
+    encounter();
+  } else announceGate();
+}
+function barrier() {
+  const dir = gateDirection();
+  const scale = station.focal / (10.2 - 9.62 * travel);
+  const edge = W / 2 - offset * scale;
+  const top = H * 0.415 - 0.64 * scale;
+  const length = 3.6 * scale;
+  const height = 2.28 * scale;
+  ctx.save();
+  ctx.translate(edge, top);
+  ctx.scale(-dir, 1);
+  ctx.fillStyle = "#101626";
+  ctx.fillRect(-0.14 * scale, 0, length, height);
+  ctx.fillStyle = "#344457";
+  for (let i = 0; i < 8; i++)
+    ctx.fillRect(0, (0.06 + i * 0.27) * scale, length, 0.21 * scale);
+  ctx.fillStyle = "#ffb629";
+  ctx.fillRect(0, 0.69 * scale, length, 0.61 * scale);
+  ctx.fillStyle = "#171821";
+  for (let i = 0; i < 9; i++) {
+    const x = (i * 0.47 + 0.23) * scale;
+    ctx.beginPath();
+    ctx.moveTo(x, 0.69 * scale);
+    ctx.lineTo(x + 0.24 * scale, 0.69 * scale);
+    ctx.lineTo(x, 1.3 * scale);
+    ctx.lineTo(x - 0.24 * scale, 1.3 * scale);
+    ctx.fill();
+  }
+  ctx.fillStyle = colors.red;
+  ctx.fillRect(-0.115 * scale, 0, 0.065 * scale, height);
+  for (let i = 0; i < 4; i++) {
+    const x = scale * (i * 0.7 + 0.17);
+    glow2(ctx, x, 0, scale * 0.46, "#ff3311");
+    ctx.fillStyle = "#fff1bc";
+    ctx.fillRect(x - scale * 0.07, -0.04 * scale, 0.14 * scale, 0.1 * scale);
+  }
+  ctx.restore();
+  const x = W * (0.5 + dir * 0.24),
+    y = H * 0.42;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir, 1);
+  glow2(ctx, 0, 0, 64, "#058e7a");
+  ctx.lineWidth = 7;
+  ctx.lineJoin = "miter";
+  ctx.lineCap = "square";
+  ctx.strokeStyle = chosen === dir ? "#fff" : "#7affd6";
+  for (const i of [-16, 4]) {
+    ctx.beginPath();
+    ctx.moveTo(i, -17);
+    ctx.lineTo(i + 16, 0);
+    ctx.lineTo(i, 17);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function dodge(dir) {
+  if (phase === "sprint" && mode === "run") {
+    chosen = dir;
+    tip(
+      chosen === gateDirection()
+        ? "Hold the line"
+        : gateDirection() < 0
+          ? "« Swipe left"
+          : "Swipe right »",
+      barrierTime() - elapsed,
+    );
+    sfx("slide");
+    return;
+  }
+  if (mode !== "run" || dodgeTime > 0) return;
+  direction = dir;
+  dodgeTime = 1.08;
+  sfx("slide");
+}
+function escapeHit() {
+  if (dodgeTime < 0.51) return false;
+  run.dodges++;
+  run.score += 75;
+  label(W * 0.5, H * 0.33, "DODGED +75", colors.mint);
+  sfx("crit");
+  updateUI();
+  return true;
+}
+function laneX(lane, d) {
+  return (
+    lane *
+    Math.min(
+      stage === 1 ? 1.06 : 1.55,
+      ((0.22 + 0.07 * clamp(d - 3)) * d * W) / station.focal,
+    )
+  );
+}
+function launch(a) {
+  orbs.push({
+    lane: a.lane,
+    d: a.d,
+    age: 0,
+    duration: stage === 6 ? 1.38 : 1.68,
+  });
+  sfx("spit");
+}
+function moveEnemy(a, dt) {
+  const t = a.time,
+    side = a.entry || 1;
+  const prev = a.lane;
+  a.lift = 0;
+  a.crouch = 0;
+  const turn = ease(clamp((t - 0.24) / 1.52));
+  switch (a.move) {
+    case "cross":
+      a.lane = side * (1 - 1.82 * turn);
+      break;
+    case "weave":
+      a.lane = 0.87 * side * Math.cos(t * 2.85);
+      break;
+    case "flank":
+      a.lane =
+        side * (1.55 - 1.45 * ease(clamp(t / 1.26)) + 0.34 * Math.sin(t * 2));
+      break;
+    case "drop":
+      a.lift = 2 * (1 - clamp(t / 0.74) ** 2);
+      a.crouch = 0.38 * Math.sin(Math.PI * clamp((t - 0.74) / 0.46));
+      break;
+    case "jump": {
+      const f = clamp((t - 0.38) / 1.02);
+      a.lift = 0.93 * 4 * f * (1 - f);
+      a.lane = side * (0.91 - 1.44 * ease(f));
+      a.crouch =
+        0.32 * Math.sin(Math.PI * clamp(t / 0.38)) +
+        0.26 * Math.sin(Math.PI * clamp((t - 1.4) / 0.47));
+      break;
+    }
+    case "hide":
+      a.crouch = 0.41 * Math.sin(Math.PI * clamp((t - 0.26) / 1.42));
+      a.lane = side * Math.cos(t * 2.12) * 0.84;
+      break;
+    case "charge":
+      a.lane = a.entry * (1 - 0.82 * ease(clamp((t - 0.58) / 1.1)));
+      a.crouch = t < 0.63 ? 0.2 : 0;
+      break;
+    default:
+      a.lane = a.entry + 0.065 * Math.sin(t * 2.5 + a.seed);
+  }
+  a.bank = mix(
+    a.bank,
+    clamp((a.lane - prev) / dt, -1, 1) * 0.26,
+    clamp(dt * 9),
+  );
+}
+function moveCamera() {
+  const start = sectionStart();
+  const f = clamp(elapsed / wave.duration);
+  const easeIn = ease(f);
+  const curve = wave.path;
+  let progress = 7 * easeIn;
+  if (curve === "retreat") progress = 9 * easeIn - 3.1 * Math.sin(f * Math.PI);
+  if (curve === "rush") progress = 9 * (1 - (1 - f) ** 2);
+  if (curve === "creep") progress = 4 * easeIn;
+  if (curve === "duel")
+    progress = 2.3 * ease(clamp(elapsed / 2)) + 0.83 * Math.sin(elapsed * 1.35);
+  if (curve === "push")
+    progress = 4 * ease(clamp(f * 3)) + 4 * ease(clamp((f - 0.52) * 2.1));
+  s = start + progress;
+}
 const fallback = (e) => {
   $("play").querySelector("span").textContent = "Unavailable";
   $("record").textContent = "Enable WebGL 2 and reload to play";
@@ -199,6 +379,7 @@ function resize() {
 }
 function show(next) {
   mode = next;
+  fingers.clear();
   $("panel").hidden = next === "run" || next === "menu";
   $("hud").hidden = next !== "run";
   $("menu").hidden = next !== "menu";
@@ -218,27 +399,46 @@ function panel(type, sub, heading, msg, action, label) {
 }
 function title() {
   show("menu");
+  const saved = readCheckpoint();
+  $("resume").hidden = !saved;
+  $("resume").textContent = "New run";
+  $("play").onclick = saved ? resume : start;
+  $("play").querySelector("span").textContent = saved
+    ? "Continue"
+    : "Start run";
   stage = 0;
   station.build(stage);
   clock = 0;
-  $("record").textContent = best
-    ? "BEST   " + String(best).padStart(6, "0")
-    : "";
+  $("record").textContent = saved
+    ? "STOP " + (saved.stage + 1) + " / 7 · " + stops[saved.stage].toUpperCase()
+    : best
+      ? "BEST   " + String(best).padStart(6, "0")
+      : "";
 }
 $("help").onclick = () =>
   panel(
     "help",
     "Field manual",
     "How to play",
-    "<p><b>Tap an enemy to fire.</b> You move automatically. Aim for the head. Shoot twice to get through a visor.</p><p><b>Tap the ammo to reload early.</b> An empty magazine reloads automatically. A red ring means an attack is coming.</p><p>Shoot red barrels to blast nearby enemies and green kits to heal. Chain five kills without missing or taking damage for three gold rounds.</p>",
+    "<p><b>Tap an enemy to fire.</b> Swipe sideways or use ← and → to dodge red attack rings. Follow green arrows past barriers.</p><p><b>Tap the ammo to reload early.</b> Empty magazines reload automatically. Aim for heads. Visors take two hits.</p><p>Shoot barrels to blast enemies, green kits to heal and orbs to block them. Chain five kills for gold rounds. Hit gold rings to break boss shields.</p>",
     title,
     "Got it",
   );
+function resume() {
+  const saved = readCheckpoint();
+  if (!saved) return;
+  if (sound) enable();
+  stage = saved.stage;
+  run = saved.run;
+  begin();
+}
 function start() {
+  saveCheckpoint(null);
   if (sound) enable();
   run = {
     score: 0,
     kills: 0,
+    dodges: 0,
     combo: 0,
     max: 0,
     shots: 0,
@@ -252,6 +452,13 @@ function start() {
 }
 function begin() {
   checkpoint = { ...run };
+  if (stage) saveCheckpoint({ stage, run: checkpoint });
+  wave = null;
+  orbs = [];
+  offset = 0;
+  direction = 0;
+  dodgeTime = 0;
+  walkStart = 0;
   station.build(stage);
   actors = [];
   events = [];
@@ -272,14 +479,14 @@ function begin() {
   updateUI();
   sfx("go");
 }
-$("play").onclick = start;
+$("resume").onclick = start;
 function pause() {
   if (mode !== "run") return;
   panel(
     "pause",
     stops[stage],
     "Paused",
-    "Tap the undead to shoot. Aim for glowing eyes.<br>Tap your ammo to reload.",
+    "Tap to shoot. Swipe sideways to dodge.<br>Tap your ammo to reload.",
     () => {
       show("run");
       last = performance.now();
@@ -290,6 +497,8 @@ function pause() {
 $("pause").onclick = pause;
 window.addEventListener("keydown", (e) => {
   if (e.repeat) return;
+  if (["arrowleft", "a"].includes(e.key.toLowerCase())) dodge(-1);
+  if (["arrowright", "d"].includes(e.key.toLowerCase())) dodge(1);
   if (e.key === "Escape") {
     if (mode === "pause") $("primary").click();
     else pause();
@@ -301,6 +510,7 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("blur", pause);
 function results(won) {
+  if (won) saveCheckpoint(null);
   const record = run.score > best;
   if (record) {
     best = run.score;
@@ -331,7 +541,9 @@ function results(won) {
       accuracy +
       "% accuracy  ·  " +
       run.max +
-      " best chain</p>" +
+      " best chain · " +
+      run.dodges +
+      " dodges</p>" +
       (won
         ? "The last train made it out."
         : "Retry this stop with full health and your score from the start of the stop."),
@@ -372,7 +584,7 @@ function updateUI() {
   if (boss) {
     $("boss").hidden = boss.dead > 0;
     $("boss").querySelector("i").style.transform =
-      "scaleX(" + clamp(boss.hp / 24) + ")";
+      "scaleX(" + clamp(boss.hp / boss.total) + ")";
   }
 }
 function tip(text, seconds = 1.8) {
@@ -393,41 +605,46 @@ $("reload").onclick = load;
 function encounter() {
   phase = "wave";
   elapsed = 0;
-  events = routes[stage][beat].map(([time, lane, kind]) => ({
-    time,
-    lane,
-    kind,
-  }));
-  if (stage === 0 && beat === 0) tip("Tap the undead • Aim for the head", 3.3);
-  if (stage === 0 && beat === 1) tip("Tap your ammo to reload early");
-  if (stage === 0 && beat === 2) tip("Shoot the green kit to heal");
-  if (beat === 3 && stage === 0) tip("Shoot the red barrel");
-  if (stage === 0 && beat === 4)
-    tip("Break the visor • Then hit the head", 2.4);
-  if (stage === 2 && beat === 3)
-    tip("Break the gold seals • Stop his attack", 3.6);
-  if (
-    (stage === 0 && beat === 3) ||
-    (stage === 1 && beat === 2) ||
-    (stage === 2 && beat === 1)
-  )
-    items.push({ kind: "drum", d: 4.7, lane: 0 });
-  if (
-    (stage === 0 && beat === 2) ||
-    (stage === 1 && beat === 3) ||
-    (stage === 2 && beat === 2)
-  )
-    items.push({ kind: "kit", d: 4.15, lane: stage === 1 ? -0.93 : 0.92 });
+  wave = campaign[stage].waves[beat];
+  events = wave.entries.slice();
+  $("route").textContent =
+    stage +
+    1 +
+    "/7  ·  " +
+    stops[stage] +
+    "  ·  " +
+    (beat + 1) +
+    "/" +
+    campaign[stage].waves.length;
+  if (wave.hint) tip(wave.hint, 3);
+  if (wave.prop)
+    items.push({
+      kind: wave.prop,
+      d: 4.7,
+      lane: wave.prop === "kit" ? 0.86 : 0,
+    });
 }
-function spawn({ kind, lane }) {
+function spawn({ kind, lane, move = "walk" }) {
   const boss = kind === "chief";
   const a = {
     kind,
     lane,
+    entry: lane,
+    move,
+    bank: 0,
+    lift: 0,
+    crouch: 0,
+    total: boss ? campaign[stage].seals * 4 : 0,
     d: boss ? 8.5 : 7.7 + Math.random() * 0.9,
     time: 0,
     seed: Math.random() * 5,
-    hp: boss ? 24 : kind === "guard" ? 4 : kind === "rush" ? 2 : 3,
+    hp: boss
+      ? campaign[stage].seals * 4
+      : kind === "guard"
+        ? 4
+        : kind === "rush"
+          ? 2
+          : 3,
     armor: kind === "guard",
     dead: 0,
     hurt: 0,
@@ -438,18 +655,23 @@ function spawn({ kind, lane }) {
   };
   actors.push(a);
   if (boss) {
+    $("boss").querySelector("span").textContent = campaign[stage].boss;
     sfx("boom");
     updateUI();
   }
 }
 function changeBeat() {
-  if (++beat === routes[stage].length) {
-    if (stage === 2) {
+  if (++beat === campaign[stage].waves.length) {
+    if (stage === campaign.length - 1) {
       run.score += run.health * 500;
       results(true);
       return;
     }
     run.score += 1000;
+    saveCheckpoint({
+      stage: stage + 1,
+      run: { ...run, health: Math.min(5, run.health + 1) },
+    });
     panel(
       "stop",
       "Stop 0" + (stage + 1) + " clear",
@@ -474,9 +696,16 @@ function changeBeat() {
   events = [];
   items = [];
   elapsed = 0;
-  phase = "walk";
+  walkStart = s;
+  if (beat === 3 && passages[stage].length) {
+    phase = "sprint";
+    gateIndex = 0;
+    travel = 0;
+    announceGate();
+  } else phase = "walk";
 }
 function hurt(a) {
+  if (escapeHit() || damage > 0.15) return;
   damage = 0.48;
   shake = 0.27;
   run.health--;
@@ -487,10 +716,6 @@ function hurt(a) {
     results(false);
     return;
   }
-  if (a.kind !== "chief") {
-    a.d = 4.75;
-    a.cool = 0.47;
-  }
 }
 function enemyStep(a, dt) {
   if (a.dead) {
@@ -500,34 +725,66 @@ function enemyStep(a, dt) {
   a.time += dt;
   a.hurt = Math.max(0, a.hurt - dt);
   a.cool = Math.max(0, a.cool - dt);
-  const boss = a.kind === "chief";
+  const boss = a.kind === "chief",
+    spit = a.kind === "spitter";
+  if (!boss && !a.warning) moveEnemy(a, dt);
   if (a.warning > 0) {
     a.warning = Math.max(0, a.warning - dt);
     if (!a.warning) {
-      hurt(a);
+      if (spit) launch(a);
+      else hurt(a);
       a.cycle++;
-      a.cool = boss ? 0.6 : 0.18;
+      a.cool = boss ? 0.6 : spit ? 1.2 : 0.43;
+      if (!boss && !spit) a.d = 4.78;
     }
   } else if (!a.cool) {
-    const limit = boss ? 5.4 : 2.55;
-    a.d = Math.max(limit, a.d - dt * a.speed * (a.hurt && !boss ? 0.34 : 1));
+    const limit = boss ? 5.4 : spit ? 5.8 : 2.55;
+    let speed = a.speed * (a.hurt && !boss ? 0.34 : 1);
+    if (a.move === "charge") speed *= a.time < 0.63 ? 0.21 : 2.38;
+    if (a.move === "hide") speed *= a.crouch > 0.1 ? 0.52 : 1.42;
+    if (a.move === "jump" && a.lift > 0) speed *= 1.24;
+    a.d = Math.max(limit, a.d - dt * speed);
     if (a.d <= limit) {
       a.warnLength = boss
         ? a.hp <= 8
-          ? 1.18
-          : 1.68
-        : a.kind === "rush"
-          ? 0.79
-          : 0.96;
+          ? 1.26
+          : 1.78
+        : spit
+          ? 0.58
+          : a.kind === "rush"
+            ? 0.82
+            : 1.05;
       a.warning = a.warnLength;
       sfx("alert");
     }
   }
-  if (boss) a.lane = 0.36 * Math.sin(a.time * 1.72);
+  if (boss) {
+    a.lane =
+      (stage === 2 ? 0.35 : stage === 4 ? 0.72 : 0.58) *
+      Math.sin(a.time * (stage === 2 ? 1.65 : 2.1));
+    if (stage === 4) a.lift = 0.28 + 0.23 * Math.sin(tau * a.time * 0.52);
+    if (stage === 2 && a.warning)
+      a.crouch = 0.32 * Math.sin((Math.PI * a.warning) / a.warnLength);
+  }
 }
 function step(dt) {
   clock += dt;
   elapsed += dt;
+  dodgeTime = Math.max(0, dodgeTime - dt);
+  const dash = direction * Math.sin(Math.PI * clamp((1.08 - dodgeTime) / 0.75));
+  const path = wave?.path;
+  const strafe = path === "bend" ? 0.46 : path === "duel" ? 0.24 : 0.12;
+  const targetOffset =
+    (reduced ? 0.3 : 1) *
+    (dash * 0.71 + (phase === "wave" ? strafe * Math.sin(elapsed * 1.39) : 0));
+  offset = mix(
+    offset,
+    phase === "sprint" ? chosen * (reduced ? 0.42 : 0.93) : targetOffset,
+    1 - Math.exp(-dt * 17),
+  );
+  $("dash").style.setProperty("--fill", 100 * (1 - dodgeTime / 1.08) + "%");
+  $("dash").classList.toggle("ready", !dodgeTime);
+  $("dash").classList.toggle("evade", dodgeTime >= 0.51);
   kick = Math.max(0, kick - dt * 6.6);
   damage = Math.max(0, damage - dt);
   shake = Math.max(0, shake - dt);
@@ -542,25 +799,36 @@ function step(dt) {
   }
   $("reload").lastElementChild.style.transform =
     "scaleX(" + (reload ? 1 - reload / reloadTime : 0) + ")";
-  if (phase === "wave") {
+  if (phase === "sprint") {
+    sprint();
+  } else if (phase === "wave") {
+    moveCamera();
+    for (const orb of orbs) {
+      orb.age += dt;
+      if (orb.age >= orb.duration) {
+        hurt();
+        if (mode !== "run") return;
+      }
+    }
+    orbs = orbs.filter((orb) => orb.age < orb.duration);
     while (events.length && events[0].time <= elapsed) spawn(events.shift());
     for (const a of actors) {
       enemyStep(a, dt);
       if (mode !== "run") return;
     }
     actors = actors.filter((a) => a.dead < 0.46);
-    if (!events.length && !actors.length) {
+    if (!events.length && !actors.length && !orbs.length) {
       phase = "clear";
       elapsed = 0;
     }
   } else if (phase === "clear") {
-    if (elapsed > 1) changeBeat();
+    if (elapsed > 0.67) changeBeat();
   } else {
-    travel = clamp(elapsed / (phase === "enter" ? 1.8 : 1.72));
+    travel = clamp(elapsed / (phase === "enter" ? 1.8 : 1.19));
     s =
       phase === "enter"
         ? mix(-3, 0, ease(travel))
-        : 7 * (beat - 1 + ease(travel));
+        : mix(walkStart, sectionStart(), ease(travel));
     if (travel === 1) encounter();
   }
   for (const p of particles) {
@@ -624,14 +892,16 @@ function hit(a, amount, head = false, weak = false) {
     a.warning = 0;
     a.cycle++;
     a.cool = 0.76;
-    if (a.hp === 16 || a.hp === 8) {
+    if (stage === 4 || (stage === 6 && a.hp <= 12)) launch(a);
+    if ((a.total - a.hp) % 8 === 0) {
       a.d = 7.15;
       events.push({
         time: elapsed + 0.18,
-        lane: a.hp === 16 ? -1 : 1,
+        lane: a.hp === 8 ? 1 : -1,
+        move: "jump",
         kind: "rush",
       });
-      if (a.hp === 8)
+      if (stage === 6 && a.hp === 12)
         events.push({ time: elapsed + 0.8, lane: -1, kind: "porter" });
     }
     label(q.weakX, q.weakY - 24, "BREAK!", colors.mint);
@@ -639,19 +909,15 @@ function hit(a, amount, head = false, weak = false) {
   }
   updateUI();
 }
-function shoot(x, y) {
-  if (mode !== "run" || shootTime > 0 || reload || !run.ammo) return;
-  if (phase !== "wave" && !(phase === "clear" && items.length)) return;
-  run.shots++;
-  run.ammo--;
-  kick = 1;
-  shootTime = 0.105;
-  aimX = x;
-  aimY = y;
-  const power = run.power > 0;
-  if (power) run.power--;
-  sfx("bang");
+function targetAt(x, y) {
   const picks = [];
+  for (const orb of orbs) {
+    if (
+      orb.pose &&
+      Math.hypot(x - orb.pose.x, y - orb.pose.y) < orb.pose.radius + 12
+    )
+      picks.push({ orb, priority: -8 });
+  }
   for (const a of actors) {
     if (!a.pose || a.dead) continue;
     const { cx, cy, u, bx, by, weakX, weakY } = a.pose;
@@ -669,7 +935,7 @@ function shoot(x, y) {
         a,
         head,
         weak,
-        priority: weak ? -10 : head ? a.d - 1 : a.d,
+        priority: weak ? -10 : a.kind === "chief" ? 20 : head ? a.d - 1 : a.d,
       });
   }
   for (const item of items) {
@@ -681,11 +947,43 @@ function shoot(x, y) {
     )
       picks.push({ item, priority: item.d - 0.35 });
   }
-  const pick = picks.sort((a, b) => a.priority - b.priority)[0];
+  return picks.sort((a, b) => a.priority - b.priority)[0];
+}
+function shoot(x, y, contact) {
+  if (mode !== "run" || shootTime > 0 || reload || !run.ammo) return;
+  if (phase !== "wave" && !(phase === "clear" && items.length)) return;
+  run.shots++;
+  run.ammo--;
+  kick = 1;
+  shootTime = 0.105;
+  aimX = x;
+  aimY = y;
+  const power = run.power > 0;
+  if (power) run.power--;
+  sfx("bang");
+  // Credit a short tap at contact time, even if the runner has moved
+  // before the finger lifts. Don't revive a spent seal or projectile.
+  const prior = contact?.target;
+  const valid =
+    prior &&
+    clock - contact.time < 0.21 &&
+    ((prior.a &&
+      actors.includes(prior.a) &&
+      !prior.a.dead &&
+      (!prior.weak || prior.a.warning)) ||
+      orbs.includes(prior.orb) ||
+      items.includes(prior.item));
+  const pick = valid ? prior : targetAt(x, y);
   pending = { x, y, hit: !!pick, power };
   if (pick) {
     run.hits++;
-    if (pick.item) {
+    if (pick.orb) {
+      orbs.splice(orbs.indexOf(pick.orb), 1);
+      run.score += 100;
+      burst(x, y, 18, colors.mint);
+      label(x, y, "BLOCK +100", colors.mint);
+      sfx("crit");
+    } else if (pick.item) {
       const i = pick.item;
       items.splice(items.indexOf(i), 1);
       if (i.kind === "kit") {
@@ -726,12 +1024,49 @@ function shoot(x, y) {
   if (!run.ammo) load();
   updateUI();
 }
+// A swipe never spends a round. Fire mouse shots on press and touch
+// shots on release, using the original contact point for thumb accuracy.
 canvas.addEventListener("pointerdown", (e) => {
-  if (e.button === 0) {
-    e.preventDefault();
+  if (e.button !== 0 || mode !== "run") return;
+  e.preventDefault();
+  if (e.pointerType === "mouse") {
     shoot(e.clientX, e.clientY);
+    return;
   }
+  canvas.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY,
+    time: clock,
+    target: targetAt(e.clientX, e.clientY),
+  });
 });
+function swipe(e) {
+  const pt = fingers.get(e.pointerId);
+  if (!pt) return;
+  const dx = e.clientX - pt.x;
+  if (
+    Math.abs(dx) > clamp(W * 0.085, 29, 53) &&
+    Math.abs(dx) > Math.abs(e.clientY - pt.y)
+  ) {
+    fingers.delete(e.pointerId);
+    dodge(Math.sign(dx));
+  }
+}
+canvas.onpointermove = swipe;
+canvas.onpointerup = (e) => {
+  swipe(e);
+  const pt = fingers.get(e.pointerId);
+  fingers.delete(e.pointerId);
+  if (pt) shoot(pt.x, pt.y, pt);
+};
+canvas.onpointercancel = canvas.onlostpointercapture = (e) =>
+  fingers.delete(e.pointerId);
+for (const [id, dir] of [
+  ["left", -1],
+  ["right", 1],
+])
+  $(id).onclick = () => dodge(dir);
 function text(str, x, y, size, color = colors.cream, face = "Signs") {
   ctx.font = size + "px " + face + ", sans-serif";
   ctx.lineWidth = 4;
@@ -807,15 +1142,7 @@ function ring(x, y, r, f, warning) {
 function actor(a) {
   const boss = a.kind === "chief",
     t = a.time + a.seed;
-  const drift =
-    (a.kind === "rush" ? 0.18 : 0.064) * Math.sin(t * 3.4) * clamp(a.d - 2.8);
-  const lane = clamp(a.lane + drift, -1, 1);
-  const x =
-    lane *
-    Math.min(
-      stage === 1 ? 1.08 : 1.55,
-      ((0.264 + 0.053 * clamp(a.d - 3)) * a.d * W) / station.focal,
-    );
+  const x = laneX(a.lane, a.d);
   const foot = station.project(x, s + a.d);
   const h = boss ? 2.94 : a.kind === "guard" ? 2.18 : 1.98;
   // Keep weak spots below the HUD in both orientations.
@@ -830,33 +1157,61 @@ function actor(a) {
   const lunge = a.warning ? Math.pow(1 - a.warning / a.warnLength, 3) : 0;
   const hurt = a.hurt / 0.19;
   const fade = clamp(a.dead / 0.46);
+  const rise = Math.min(
+    foot.unit * a.lift,
+    Math.max(0, foot.y - 250 * u - (wide ? 55 : 114)),
+  );
   const cy =
     foot.y -
-    u * (233 - lunge * 23 + hurt * 8) -
-    Math.max(0, 1 - a.time / 0.32) * u * -40;
-  const baseX = foot.x + (a.kind === "rush" ? 9 : 4) * u * Math.sin(t * 4);
+    rise +
+    u * 137 * a.crouch -
+    u * (233 - lunge * 23 + hurt * 8) +
+    Math.max(0, 1 - a.time / 0.32) * u * 40;
+  const baseX = clamp(
+    foot.x + (a.kind === "rush" ? 9 : 4) * u * Math.sin(t * 4),
+    Math.max(31, 35 * u),
+    W - Math.max(31, 35 * u),
+  );
   const speed = a.warning ? 0.25 : 0.92;
   const bend =
-    -0.1 +
+    a.bank -
+    0.1 +
     0.125 * Math.sin(t * (a.kind === "rush" ? 9 : 5.7)) * speed +
     0.29 * lunge -
     0.44 * hurt;
-  const cx = baseX + u * (127 * Math.sin(bend) - 5);
+  const swing = u * (127 * Math.sin(bend) - 5);
+  const bound = Math.max(26, 31 * u);
+  const shoulder = 42 * u * Math.sin(bend);
+  const reach = 44 * u + Math.max(28, u * 25);
+  // Keep the entire sequence of boss seals in reach during a sidestep.
+  const aim = clamp(baseX + swing, bound, W - bound) - swing;
+  const anchor = boss
+    ? clamp(aim + shoulder, reach, W - reach) - shoulder
+    : aim;
+  const cx = anchor + swing;
   const by = cy + u * 85,
-    bx = baseX + u * 42 * Math.sin(bend);
-  groundShadow(foot.x, foot.y, 95 * u);
+    bx = anchor + u * 42 * Math.sin(bend);
+  groundShadow(anchor, foot.y, (95 * u) / (1 + 0.38 * a.lift));
   ctx.save();
-  ctx.translate(baseX, cy - 38 * u + fade * fade * 160 * u);
+  ctx.translate(anchor, cy - 38 * u + fade * fade * 160 * u);
   ctx.scale(u, u);
   ctx.globalAlpha = (1 - fade) * clamp(a.time * 6 + 0.28);
   ctx.rotate(fade * (a.lane >= 0 ? 1 : -1) * 0.84);
-  drawActor(ctx, a.kind, t, {
-    run: speed,
-    lunge,
-    hurt,
-    dead: fade,
-    armor: a.armor,
-  });
+  drawActor(
+    ctx,
+    boss && stage === 2 ? "dredger" : boss && stage === 4 ? "relay" : a.kind,
+    t,
+    {
+      crouch: a.crouch,
+      bank: a.bank,
+      air: clamp(a.lift * 1.9),
+      run: speed,
+      lunge,
+      hurt,
+      dead: fade,
+      armor: a.armor,
+    },
+  );
   ctx.restore();
   const spot = boss ? [0, -1, 1, 0, 1, -1][a.cycle % 6] : 0;
   const weakX = spot ? bx + spot * u * 44 : cx,
@@ -893,7 +1248,7 @@ function item(obj) {
     s + obj.d,
   );
   const u = Math.max(0.48, f.unit * (kit ? 0.0051 : 0.0067));
-  const x = f.x,
+  const x = clamp(f.x, 48 * u + 6, W - 48 * u - 6),
     y = f.y - u * (kit ? 42 : 60) - (kit ? Math.sin(clock * 4) * 3 : 0);
   groundShadow(f.x, f.y, 68 * u);
   glow2(ctx, x, y, 88 * u, kit ? "#2dd596" : "#ee490d");
@@ -903,6 +1258,35 @@ function item(obj) {
   supply(ctx, obj.kind);
   ctx.restore();
   obj.pose = { cx: x, cy: y, u };
+}
+function projectile(orb) {
+  const f = clamp(orb.age / orb.duration),
+    start = station.project(laneX(orb.lane, orb.d), s + orb.d, 1.66);
+  const x = clamp(mix(start.x, W * 0.5, f) - offset * f * W * 0.15, 28, W - 28);
+  const y = mix(start.y, H * 0.58, f) - Math.sin(Math.PI * f) * 0.14 * H;
+  const radius = 18 + f * f * 23;
+  orb.pose = { x, y, radius };
+  ctx.save();
+  ctx.translate(x, y);
+  glow2(ctx, 0, 0, radius * 2.35, "#6cff37");
+  ctx.rotate(clock * 4);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#caff66";
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, 0, tau);
+  ctx.stroke();
+  ctx.fillStyle = "#aaff35";
+  ctx.beginPath();
+  for (let i = 0; i < 24; i++) {
+    const r = radius * (i % 2 ? 0.54 : 0.9);
+    ctx.lineTo(r * Math.cos((i * tau) / 24), r * Math.sin((i * tau) / 24));
+  }
+  ctx.fill();
+  ctx.fillStyle = "#f6ffba";
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * 0.37, 0, tau);
+  ctx.fill();
+  ctx.restore();
 }
 function weapon() {
   const size = Math.min(H / 420, W / 240);
@@ -959,7 +1343,7 @@ function weapon() {
   ctx.restore();
 }
 function paint(dt) {
-  const moving = phase === "enter" || phase === "walk";
+  const moving = phase === "enter" || phase === "walk" || phase === "sprint";
   const pace = moving && !reduced ? Math.sin(travel * Math.PI) : 0;
   const bob = pace * Math.sin(clock * 14),
     sway = pace * 0.06 * Math.sin(clock * 7);
@@ -967,9 +1351,9 @@ function paint(dt) {
   station.render(
     s,
     clock,
-    sway + 0.026 * Math.sin(clock) * !reduced,
-    0.042 * bob + jolt * 0.15 * Math.sin(clock * 111),
-    sway * 0.46 + jolt * 0.14 * Math.sin(clock * 62),
+    offset + sway + 0.026 * Math.sin(clock) * !reduced,
+    0.042 * bob - 0.17 * Math.abs(offset) + jolt * 0.15 * Math.sin(clock * 111),
+    -0.087 * offset + sway * 0.46 + jolt * 0.14 * Math.sin(clock * 62),
   );
   ctx.clearRect(0, 0, W, H);
   motes(clock, 31);
@@ -977,10 +1361,12 @@ function paint(dt) {
   for (const a of order)
     if (a.kind === "drum" || a.kind === "kit") item(a);
     else actor(a);
+  for (const orb of orbs) projectile(orb);
   const response = 1 - Math.exp(-dt * 13);
   gunX = mix(gunX, W * (0.745 + (aimX / W - 0.5) * 0.24), response);
   gunY = mix(gunY, H * (1 + (aimY / H - 0.5) * 0.06) + bob * 6, response);
-  weapon();
+  if (phase === "sprint") barrier();
+  else weapon();
   for (const p of particles) {
     ctx.fillStyle = p.color;
     ctx.globalAlpha = clamp(p.life * 6);
@@ -1051,7 +1437,7 @@ async function boot() {
     else paint(0);
   });
   $("play").disabled = false;
-  $("play").querySelector("span").textContent = "Start run";
+
   frame(performance.now());
 }
 boot().catch(fallback);

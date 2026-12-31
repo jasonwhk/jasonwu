@@ -39,6 +39,14 @@ function burst(freq, end, duration, amp, wave = "noise", delay = 0) {
 export function fx(type) {
   if (!audio) return;
   switch (type) {
+    case "slide":
+      burst(480, 2600, 0.17, 0.24);
+      burst(880, 120, 0.31, 0.16, "noise", 0.12);
+      break;
+    case "spit":
+      burst(1300, 85, 0.44, 0.17, "triangle");
+      burst(780, 120, 0.33, 0.2);
+      break;
     case "bang":
       burst(4900, 90, 0.32, 0.55);
       burst(165, 36, 0.22, 0.52, "sine");

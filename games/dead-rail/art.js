@@ -7,6 +7,9 @@ const ink = "#090f19",
   gold = "#ffb134",
   cold = "#81e6d7";
 const styles = {
+  spitter: ["#265552", "#61b877", "#cde886", "#61ad6e", "#236448"],
+  dredger: ["#57302a", "#d35c1f", "#7fbbc4", "#498494", "#183e54"],
+  relay: ["#1a4755", "#47c098", "#d6f7a7", "#75c78d", "#293869"],
   porter: ["#34465b", "#516a78", "#7dc0b1", "#416979", "#25404c"],
   rush: ["#823236", "#bc563a", "#c3bd91", "#897463", "#4b3843"],
   guard: ["#8e5425", "#ec9e31", "#a2cbb8", "#507880", "#2e454d"],
@@ -153,7 +156,7 @@ function head(kind, [coat, lit, skin, mid, dark]) {
     p("M-6 0L0 -4 7 0 6 7 0 12 -6 6Z", gold, 1.5);
     line("M-3 2H4M0 2v5", ink, 1.8);
     line("M-37 0L-21 -10 1 -14", cold, 1.5);
-  } else if (kind === "guard") {
+  } else if (kind === "guard" || kind === "dredger") {
     p(
       "M-33 20L-30 7 -24 -2 -12 -6 -11 -9 9 -9 12 -6Q30 -5 33 18L38 23 11 21 -12 23 -37 22Z",
       gold,
@@ -179,7 +182,19 @@ function head(kind, [coat, lit, skin, mid, dark]) {
   }
   line("M-28 29l-1 6 -5 -2 2 7M-24 47l5 11M-15 69l4 4", cold, 1.4);
   line("M31 13L28 17 28 28M34 34L29 43 24 46 20 63", red, 2);
-  if (kind === "chief") {
+  if (kind === "spitter" || kind === "relay") {
+    p("M-26 42L-12 45 0 42 13 44 24 40 22 63 8 79 -10 78 -22 60Z", ink, 3);
+    mirror(() => {
+      p("M15 48L29 44 34 56 26 69 14 64Z", dark, 2);
+      line("M22 50l7 6M20 55l7 6", skin, 2);
+    });
+    dot(0, 62, 14, mid);
+    dot(0, 62, 11, ink);
+    dot(0, 62, 8, "#a4ff28");
+    glow(0, 62, 19, "#9aff40");
+    dot(0, 62, 4, flash);
+  }
+  if (kind === "chief" || kind === "dredger") {
     // Cast-iron jaw and carriage couplings.
     p(
       "M-28 43L-17 45 -7 55 6 55 19 43 29 44 24 65 15 79 3 85 -12 81 -23 67Z",
@@ -330,7 +345,9 @@ const sprites = {};
 function parts(k) {
   const a = styles[k];
   return (sprites[k] ??= {
-    engine: k === "chief" ? element(-8, -90, 128, 118, engine) : null,
+    engine: ["chief", "relay", "dredger"].includes(k)
+      ? element(-8, -90, 128, 118, engine)
+      : null,
     head: element(-47, -25, 94, 110, () => head(k, a), 6),
     coat: element(-78, 38, 156, 150, () => jacket(k, a)),
     leg: element(-24, -11, 52, 124, () => leg(a)),
@@ -342,20 +359,30 @@ export function drawActor(
   ctx,
   kind,
   t,
-  { lunge = 0, hurt = 0, run = 1, title = false, dead = 0, armor = false } = {},
+  {
+    lunge = 0,
+    hurt = 0,
+    run = 1,
+    title = false,
+    dead = 0,
+    armor = false,
+    bank = 0,
+    crouch = 0,
+    air = 0,
+  } = {},
 ) {
   const b = parts(kind),
     fast = kind === "rush",
-    boss = kind === "chief";
+    boss = ["chief", "dredger", "relay"].includes(kind);
   const step = Math.sin(t * (fast ? 9 : 5.7)),
     sway = step * run;
-  const bend = -0.1 + 0.125 * sway + 0.29 * lunge - 0.44 * hurt;
+  const bend = bank - 0.1 + 0.125 * sway + 0.29 * lunge - 0.44 * hurt;
   ctx.save();
   for (const d of [-1, 1]) {
     ctx.save();
-    ctx.translate(d * 18, 164);
-    ctx.rotate(-d * 0.11 + sway * 0.11);
-    ctx.scale(d, 1 - 0.16 * Math.max(0, d * sway));
+    ctx.translate(d * (18 + air * 6 + crouch * 14), 164);
+    ctx.rotate(-d * (0.11 + air * 0.48 + crouch * 0.52) + sway * 0.11);
+    ctx.scale(d, 1 - 0.16 * Math.max(0, d * sway) - crouch * 1.14 - air * 0.25);
     b.leg(ctx);
     ctx.restore();
   }
@@ -389,6 +416,7 @@ export function drawActor(
     b.claw(ctx);
     ctx.restore();
   }
+  lunge = Math.max(lunge, air * 0.78);
   const forward = (Math.sin(t * 3.4) + 1) / 2;
   const a = title ? 0.12 : Math.max(lunge, forward ** 3 * (fast ? 0.75 : 0.96));
   const r = title ? 0.8 : Math.max(lunge, (1 - forward) ** 3 * 0.9);

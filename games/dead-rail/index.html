@@ -9,12 +9,12 @@
     <meta name="theme-color" content="#070d12" />
     <meta
       name="description"
-      content="One last train out of Blackwater. Fight through three stops of a haunted subway in a one-thumb arcade shooter."
+      content="One last train out of Blackwater. Fight through seven stops of a haunted subway in a one-thumb arcade shooter."
     />
     <title>Dead Rail · Jason's Games</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="game.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script type="module" src="game.js?v=2"></script>
   </head>
   <body>
     <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
@@ -72,7 +72,10 @@
         <button class="main" id="play" disabled>
           <svg><use href="#cross" /></svg><span>Loading…</span><b>»</b>
         </button>
-        <button class="link" id="help">How to play</button>
+        <div class="options">
+          <button class="link" id="resume" hidden>Continue</button
+          ><button class="link" id="help">How to play</button>
+        </div>
       </div>
     </main>
     <section id="hud" hidden>
@@ -88,6 +91,10 @@
         <div><i></i></div>
       </div>
       <div id="tip"></div>
+      <div id="dash" class="ready">
+        <button id="left" aria-label="Dodge left">«</button><span>Dodge</span
+        ><button id="right" aria-label="Dodge right">»</button>
+      </div>
       <button id="reload">
         <span id="ammo"></span><span id="mag">Reload</span><i></i>
       </button>
