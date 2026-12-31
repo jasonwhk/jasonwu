@@ -99,6 +99,15 @@ def main(OUT):
         for o,(p,a) in zip(out[1:],L):o['a']=a
         # skin next to cloth steps back a little, so that nothing shows through
         b=out[0];cl=np.concatenate([o['P'] for o in out[1:] if o['a'] not in HAIRS and o['a'][:4] not in('eye_','brow') and o['a']!='lash']);n=normals(b['P'],b['F']);u=np.unique(b['F'][:,:,0]);d=cKDTree(cl).query(b['P'][u])[0];b['P'][u]-=n[u]*(.006*np.clip(1-d/.03,0,1)*(b['P'][u,1]>.12))[:,None]
+        # the leg of a shoe or its sock, where it is hidden in a trouser leg, gets narrower for the same reason
+        wear=[o for o in out[1:] if o['a'] not in HAIRS and o['a'][:4] not in('eye_','brow','shoe') and o['a']!='lash'];T=cKDTree(np.concatenate([o['P'][np.unique(o['F'][:,:,0])] for o in wear]))
+        for o in out[1:]:
+            if o['a'][:4]!='shoe':continue
+            P=o['P']
+            for sd in(-1,1):
+                d,j=T.query(P);own=P[:,0]*sd>0;hem=T.data[(T.data[:,0]*sd>0)][:,1].min();up=own&(P[:,1]>hem+.012)&(P[:,1]>.06)&(d<.035)
+                if hem>.25 or not up.any():continue
+                top=own&(P[:,1]>P[own,1].max()-.03);c=P[top][:,[0,2]].mean(0);v=c-P[up][:,[0,2]];r=np.linalg.norm(v,axis=1,keepdims=True)+1e-6;P[np.ix_(up,[0,2])]+=v/r*np.minimum(.018,r*.45)*np.clip((P[up,1:2]-hem-.012)/.02,0,1)
         people.append((out,J))
     # 1. every picture cut into its islands, those in use laid out on one sheet
     src={};R=[]

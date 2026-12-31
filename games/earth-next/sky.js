@@ -2,7 +2,7 @@
 // world.js asks once per frame and puts the result on its lights and materials. Without a choice by the player all of it is real:
 // the sun is computed for the place and the moment, the weather comes from Open-Meteo.
 import * as THREE from 'three';
-import {snowy as lay,falling} from './snow.js?v=58';
+import {snowy as lay,falling} from './snow.js?v=59';
 const {PI,sin,cos,tan,asin,atan2,min,max,abs,exp,hypot,floor,round,random}=Math,RAD=PI/180;
 const clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 export const CHOICES={
