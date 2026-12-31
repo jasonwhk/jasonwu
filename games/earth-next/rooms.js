@@ -3,14 +3,14 @@
 // of shop is a new entry there. Works for every shop front of every city: the worker sends one short row for each shop (ROOM_N numbers).
 // A room is only seen through its own front: its picture lies just behind the pane (gl_FragDepth), so it never pokes out of a house, however thin.
 import * as THREE from 'three';
-import {SHOPS} from './shops.js?v=57';
+import {SHOPS} from './shops.js?v=58';
 const {floor,min,max,hypot,round,abs,ceil,PI,sin,cos}=Math,hash=(a,b=0)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 // a shop: ax az ex ez (seen from the street e is on the left) · height of its floor · kind · chance · number of bays
 export const ROOM_N=8,cutRoom={uRoom:{value:0}};
 // the painted window opens where a real room stands behind it
-export function opened(m){const o=m.onBeforeCompile,key=m.customProgramCacheKey();m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);Object.assign(s.uniforms,cutRoom);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uRoom;').replace('vec4 emC=texture2D(emissiveMap,vEmissiveMapUv);','vec4 emC=texture2D(emissiveMap,vEmissiveMapUv);if(emC.r>.5&&emC.g>.5&&length(vViewPosition)<uRoom)discard;').replace('#include <lights_physical_fragment>','if(length(vViewPosition)<uRoom&&fract(vMapUv.x*4.)<.075)diffuseColor.rgb=vec3(.02);\n#include <lights_physical_fragment>');};m.customProgramCacheKey=()=>key+'|room';return m;}
+export function opened(m){const o=m.onBeforeCompile,key=m.customProgramCacheKey();m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);Object.assign(s.uniforms,cutRoom);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uRoom;').replace('vec4 emC=texture2D(emissiveMap,vEmissiveMapUv);','vec4 emC=texture2D(emissiveMap,vEmissiveMapUv);vec2 cE=vec2(fract(vMapUv.x*4.),1.-vMapUv.y)*256.;if((emC.r>.5&&emC.g>.5||cE.x>192.&&cE.x<201.&&cE.y>146.&&cE.y<188.)&&length(vViewPosition)<uRoom)discard;').replace('#include <lights_physical_fragment>','if(length(vViewPosition)<uRoom&&fract(vMapUv.x*4.)<.075)diffuseColor.rgb=vec3(.02);\n#include <lights_physical_fragment>');};m.customProgramCacheKey=()=>key+'|room';return m;}
 const HI=3.05,W4=4.2,STRIDE=22,got={};
-async function load(){const r=await fetch(new URL('rooms/rooms.bin?v=57',import.meta.url));if(!r.ok)throw Error('rooms');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size;
+async function load(){const r=await fetch(new URL('rooms/rooms.bin?v=58',import.meta.url));if(!r.ok)throw Error('rooms');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size;
  for(const k in H){if(k=='meta')continue;const q=H[k],p=A(Uint16Array,q.p),P=new Float32Array(p.length),g=new THREE.InstancedBufferGeometry();for(let i=0;i<p.length;i++)P[i]=q.lo[i%3]+p[i]/65535*q.d[i%3];
   g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(A(Int8Array,q.n).slice(),4,true));g.setAttribute('aV',new THREE.BufferAttribute(A(Uint8Array,q.c).slice(),4,true));g.setAttribute('aX',new THREE.BufferAttribute(A(Uint8Array,q.x).slice(),4,true));g.setIndex(new THREE.BufferAttribute(A(Uint16Array,q.t).slice(),1));g.instanceCount=0;const[W,h]=S[k.replace('-','')];got[k]={g,W,H:h};}return got;}
 
@@ -88,7 +88,7 @@ export function createRooms({scene,T,sight,light}){const R=48,FULL=15,PER=90,roo
 float pane(vec2 p,float w,float s){vec2 c=vec2(fract(p.x/4.2*0.+p.x/w)*256.,256.*(1.-p.y/3.7));float a=step(20.,c.x)*step(c.x,176.)*step(58.,c.y)*step(c.y,216.),d=step(190.,c.x)*step(c.x,244.)*step(64.,c.y)*step(c.y,194.);return max(a,d);}`)
    .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
  vec3 along=vec3(vF.z,0.,vF.w);gN=vec3(-vF.w,0.,vF.z);vec3 ray=vW-cameraPosition;float cz=vL.z+dot(-ray,gN);if(cz<.02)discard;float tq=cz/(cz+max(vL.z,0.));gQ=mix(vec2(vL.x-dot(ray,along),vL.y-ray.y),vL.xy,tq);if(gQ.x<0.||gQ.x>vG.x||gQ.y<0.||gQ.y>3.05||length(vViewPosition)*tq>uRoom)discard;
- {vec4 h=projectionMatrix*viewMatrix*vec4(cameraPosition+ray*(tq+(1.-tq)*.06),1.);gl_FragDepth=h.z/h.w*.5+.5;}`)
+ gl_FragDepth=.5-.5*projectionMatrix[2][2]+.5*projectionMatrix[3][2]/(vViewPosition.z*(tq+(1.-tq)*(.012+.0022*length(ray))));`)
    .replace('#include <color_fragment>',`k_=int(vK.w*25.5+.5);int kind=int(vG.w+.5);float s_=vC*9.7;vec3 own=vV.rgb*vV.rgb;vec3 tint=vK.z>.75?vA:vK.z>.25?vB:vec3(1.);
  {float f=max(fwidth(vV.r),fwidth(vV.g));
  if(k_==17){vec2 p=vL.xz;float fw=max(fwidth(p.x),fwidth(p.y));bool w=kind==2||kind==3||kind==5||kind==4&&vC<.5;if(w){vec2 q=vec2(p.y/.14,p.x/1.6+rh(floor(p.y/.14))*3.);float n=r2(floor(q));own=vB*(.72+.5*n)*(.85+.3*nz(vec2(p.x*3.+n*9.,p.y*60.)));own*=1.-.6*(1.-smoothstep(.02,.03+fw*7.,min(fract(q.x),1.-fract(q.x))));}

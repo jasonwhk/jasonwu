@@ -11,10 +11,14 @@ const FOLK=[{s:PALE,h:FAIR,w:[16,3,2]},{s:OLIVE,h:DARK,w:[5,30,1],suit:1},{s:DEE
 let WHO=BOOK;const DENIM=['#2c3d58','#39506e','#22304a','#1e222b','#4b6485','#5a5f68'];
 const wear=(q,A)=>{const k=WHO[q];return k.suit?A:pick(WHO==BOOK?LEG:k.work?DENIM:DENIM);},over=q=>pick(WHO[q].suit?SOBER:TOP);
 let book=null; // the eight people, made with tools/people (see README)
-// big pictures are unpacked beside the game's own work, not in the middle of it
-const picture=async(url,small)=>{if(small||!self.createImageBitmap)return new Promise((ok,no)=>new THREE.TextureLoader().load(url,ok,0,no));const b=await createImageBitmap(await(await fetch(url)).blob(),{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=new THREE.Texture(b);t.flipY=false;t.needsUpdate=true;return t;};
-const load=small=>book??=Promise.all([fetch(small?'people/people.bin':'people/folk.bin').then(r=>r.arrayBuffer()),...['c','n'].map(k=>picture(small?`people/people-${k}-s.jpg`:`people/folk-${k}.${k=='c'?'webp':'jpg'}`,small))]).then(([b,map,nor])=>{
- const n=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),O=n+4;map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=nor.anisotropy=small?2:4;
+// big pictures are unpacked beside the game's own work and handed to the graphics card in strips, one per frame, so that nothing stands still
+let card=null;const HOW={premultiplyAlpha:'none',colorSpaceConversion:'none'},STRIP=512;
+const picture=async(url,small,srgb)=>{const dress=t=>{if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=small?2:4;return t;};if(small||!card||!self.createImageBitmap)return dress(await new THREE.TextureLoader().loadAsync(url));
+ const b=await createImageBitmap(await(await fetch(url)).blob(),{imageOrientation:'flipY',...HOW}),t=dress(new THREE.Texture(b)),at=new THREE.Vector3();t.flipY=false;t.needsUpdate=true;t.source.dataReady=false;card.initTexture(t);t.generateMipmaps=false;
+ for(let y=0;y<b.height;y+=STRIP){const h=Math.min(STRIP,b.height-y),c=await createImageBitmap(b,0,y,b.width,h,HOW),q=new THREE.Texture(c);await new Promise(r=>setTimeout(r,16));at.y=y;if(y+h>=b.height)t.generateMipmaps=true;card.copyTextureToTexture(q,t,null,at);c.close();}
+ t.source.dataReady=true;return t;};
+const load=small=>book??=Promise.all([fetch(small?'people/people.bin':'people/folk.bin').then(r=>r.arrayBuffer()),...['c','n'].map(k=>picture(small?`people/people-${k}-s.jpg`:`people/folk-${k}.${k=='c'?'webp':'jpg'}`,small,k=='c'))]).then(([b,map,nor])=>{
+ const n=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),O=n+4;
  const geo=q=>{const g=new THREE.BufferGeometry(),A=(T,[o,l])=>new T(b,O+o,l).slice(),p=A(Uint16Array,q.p),m=p.length/4,P=new Float32Array(m*3);for(let i=0;i<m;i++){P[i*3]=p[i*4]/65535*1.2-.6;P[i*3+1]=p[i*4+1]/65535*2;P[i*3+2]=p[i*4+2]/65535*1.2-.6;}
   const w=A(Uint8Array,q.w),W=new THREE.InterleavedBuffer(w,8);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(A(Int8Array,q.n),4),3,0,true));g.setAttribute('aW',new THREE.InterleavedBufferAttribute(W,4,0,true));g.setAttribute('aV',new THREE.InterleavedBufferAttribute(W,4,4,true));
   if(q.u)g.setAttribute('uv',new THREE.BufferAttribute(A(Uint16Array,q.u),2,true));if(q.c)g.setAttribute('color',new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(A(Uint8Array,q.c),4),3,0,true));g.setIndex(new THREE.BufferAttribute(A(Uint16Array,q.t),1));return g;};
@@ -52,7 +56,7 @@ const hook=(m,j,far,depth,big)=>{const J={value:j};m.onBeforeCompile=s=>{s.unifo
 const mats=(B,q)=>{const W=B.who[q],b=B.big,D={depthPacking:THREE.RGBADepthPacking};return W.M??={near:hook(new THREE.MeshStandardMaterial({map:B.map,normalMap:B.nor,side:THREE.DoubleSide,...b?{alphaTest:.45,alphaToCoverage:true}:{}}),W.j,false,false,b),far:hook(new THREE.MeshStandardMaterial({vertexColors:true}),W.j,true,false,b),dep:hook(new THREE.MeshDepthMaterial(D),W.j,false,true),cut:b&&hook(new THREE.MeshDepthMaterial({...D,map:B.map,alphaTest:.5}),W.j,false,true,true)};};
 // one set of figures that all look alike in shape; colours and pose come per figure
 function herd(B,q,far,n,mid){const W=B.who[q],g=(far?W.far:mid?W.mid:W.near).clone(),M=mats(B,q),m=new THREE.InstancedMesh(g,far?M.far:M.near,n);m.customDepthMaterial=!far&&M.cut||M.dep;m.castShadow=true;m.frustumCulled=false;m.count=0;const at=(k,c)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(n*c),c);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a);return a;};return{m,ph:at('aPh',4),A:at('iA',3),B:at('iB',3),C:at('iC',3),D:at('iD',3)};}
-export function createPeople({H,scene,S,nearRoad,wallDist,TR,count,sound,small,where}){
+export function createPeople({H,scene,S,nearRoad,wallDist,TR,count,sound,small,where,renderer}){card=renderer;
  if(!small)WHO=FOLK;const NEAR=small?11:9,MID=30,CAP=small?5:6;let H0=null;load(small).then(B=>{H0=B.who.map((_,q)=>[herd(B,q,false,CAP),herd(B,q,true,count),...B.big?[herd(B,q,false,14,true)]:[]]);for(const h of H0)for(const k of h){k.m.visible=false;scene.add(k.m);}}).catch(e=>console.warn('people',e));
  let share=1;const P=[],c=new THREE.Color(),col=h=>{c.set(h);return[c.r,c.g,c.b];};
  // who walks here: by the part of the world, and nobody in a summer dress in the cold

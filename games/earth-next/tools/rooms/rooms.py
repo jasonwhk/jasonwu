@@ -213,8 +213,8 @@ def desk(n='desk'):
     # the chair behind it, towards the back of the room is -z: the visitor's side is +z
     add(n,'dark',box((.05,.48,-.72),(.48,.08,.46),pick(.03,0),2),box((.05,.86,-.95),(.46,.6,.06),pick(.025,0),2),bar((.05,.08,-.72),(.05,.46,-.72),.03,n=pick(8,5)))
     for i in range(5):a=i/5*2*pi;add(n,'dark',tube([(.05,.08,-.72),(.05+.28*math.cos(a),.04,-.72+.28*math.sin(a))],.018,4,2,straight=True))
-def poster(n='poster',W=.8,H=1.1):SIZE[n]=(W,H);add(n,'black',bx(-W/2,W/2,0,H,0,.025,.004));pack(n,(0,H/2,.027),(W-.06,H-.06,.002),'poster',.5,'front')
-def menu(n='menu',W=1.6,H=.8):SIZE[n]=(W,H);add(n,'wood',bx(-W/2,W/2,0,H,0,.03,.006));pack(n,(0,H/2,.032),(W-.08,H-.08,.002),'chalk',.5,'front')
+def poster(n='poster',W=.8,H=1.1):SIZE[n]=(W,H);add(n,'black',bx(-W/2,W/2,0,H,0,.025,.004));pack(n,(0,H/2,.037),(W-.06,H-.06,.002),'poster',.5,'front')
+def menu(n='menu',W=1.6,H=.8):SIZE[n]=(W,H);add(n,'wood',bx(-W/2,W/2,0,H,0,.03,.006));pack(n,(0,H/2,.042),(W-.08,H-.08,.002),'chalk',.5,'front')
 def leaves(n,at,k,R,s,up=.6,kind='leaf',rr=None):
     P=[];N=[];T=[];U=[]
     for i in range(k):
@@ -238,7 +238,7 @@ def gadgets(n='gadgets'):
         for j in range(2):
             x=-.66+i*.264;z=(j-.5)*.42;M=K.R((1,0,0),(-.9 if j else .9)+(pi if False else 0));big=i%3==2;w,h=(.17,.24) if big else (.075,.155);M=K.R((1,0,0),-.75);s=1 if j else -1;S=np.diag([s,1,s]);R_=S@M;p=np.array([x,.9+h*.36+.02,z]);add(n,'black',move(box((0,0,0),(w,h,.009),pick(.003,0),1),p,R_));pack(n,p+R_@np.array([0,0,.006]),(w*.92,h*.93,.001),'screen',rnd(),'front',R_);add(n,'steel',bar((x,.9,z),(x,.93,z),.018,n=pick(8,4)))
 def screens(n='screens'):
-    SIZE[n]=(2.,1.2);add(n,'black',bx(-1.,1.,0,1.15,0,.05,.006));pack(n,(0,.575,.052),(1.95,1.1,.002),'screen',.95,'front')
+    SIZE[n]=(2.,1.2);add(n,'black',bx(-1.,1.,0,1.15,0,.05,.006));pack(n,(0,.575,.062),(1.95,1.1,.002),'screen',.95,'front')
 def hams(n='hams',W=1.2):
     SIZE[n]=(W,1.);add(n,'steel',tube([(-W/2,.95,.2),(W/2,.95,.2)],.012,pick(8,4),2,straight=True))
     for i in range(7):
