@@ -1,2 +1,0 @@
-Surfaces, skies and objects: photo scans from Poly Haven (polyhaven.com), CC0, resized and packed by the scripts in build/.
-The figure's body, face marks and eyes: MakeHuman / MPFB (makehumancommunity.org), CC0. Uniform, hair, bag and cap made for this game.

@@ -1,0 +1,2 @@
+Surfaces, skies and objects: photo scans from Poly Haven (polyhaven.com), CC0, resized and packed by the scripts in build/.
+The figure's body, face marks and eyes: MakeHuman / MPFB (makehumancommunity.org), CC0. Tailcoat, hair, mask and hairpin made for this game. The paintings in the corridor are made from the same photographs and from the figure herself (build/paint.py).
