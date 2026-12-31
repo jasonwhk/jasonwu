@@ -1,8 +1,8 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=49';
-import {choose} from './style.js?v=49';
-import {MARKS,turn} from './marks.js?v=49';
+import {plan,pick,nameOf} from './plan.js?v=51';
+import {choose} from './style.js?v=51';
+import {MARKS,turn} from './marks.js?v=51';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -268,13 +268,19 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
    if(!nb&&!shed&&l>1.2){let f=1e9;for(const t of[.15,.5,.85]){const q=next(b,lerp(ax,ex,t)+nx*.4,lerp(az,ez,t)+nz*.4);f=min(f,q&&q.h>3.6?drop(q):-1e9);if(f<0)break;}if(f>from)from=f;}
    const open=!nb&&from<=yb;if(gate)from=max(from,max(base,H((ax+ex)/2,(az+ez)/2))+4.7);if(gone||from>=top-.1)continue;if(b.m<3&&!pier&&!gate)WL.push([ax,az,ex,ez,nx,nz,yb,top]);
    const wall=(m,ya,y1,u0,u1,v0,v1,tone=col)=>geo(m,ax,az).quad([ex,ya,ez],[ax,ya,az],[ax,y1,az],[ex,y1,ez],[nx,0,nz],[u0,v0,u1,v0,u1,v1,u0,v1],tone);
-   let gk=0;const small=l<1.7||shed||hh<2.2,u=small?.03:max(1,round(l/3.1))/4;let ys=max(yb,from),gyy=0;const flatTop=!ridge&&!b.mans&&R_==r0&&open&&!b.m&&!small,lipH=ch?0:kd=='D'||kd=='Q'||kd=='K'||kd=='J'||kd=='T'?.75:.45;let up=0;
+   let gk=0,home=0;const small=l<1.7||shed||hh<2.2,u=small?.03:max(1,round(l/3.1))/4;let ys=max(yb,from),gyy=0;const flatTop=!ridge&&!b.mans&&R_==r0&&open&&!b.m&&!small,lipH=ch?0:kd=='D'||kd=='Q'||kd=='K'||kd=='J'||kd=='T'?.75:.45;let up=0;
    // here and there one house of the block stands a floor higher than the others
    if(ns>1&&flatTop&&hash(id,key+3.5)<.34&&l>6){const q=t=>[lerp(ax,ex,t)-nx*8.5,lerp(az,ez,t)-nz*8.5];if([.04,.5,.96].every(t=>{const[x,z]=q(t);return PIP(b.P,x/TS,z/TS);}))up=3.2;}
    const eav=eave+up+(flatTop?lipH:0);
-   if(!ch&&!small&&!b.m&&from<=yb&&l>2.4&&b.h>5.2){const shop=b.h>6&&shopNear((ax+ex)/2,(az+ez)/2),rd=(shop||b.h>ST.ground)&&roadNear((ax+ex)/2+nx*3,(az+ez)/2+nz*3,11);if(rd){const gy=max(H(ax,az),H(ex,ez)),n=max(1,round(l/4.2))/4;if(shop&&ST.sign&&l>3.4&&low-gy>8.6&&TOP.length<5000){const q=hash(id,i+20);if(q<ST.sign)TOP.push([ax+(ex-ax)*.5,az+(ez-az)*.5,nx,nz,gy+4.1,min(4.6,low-gy-4.4),floor(q*97%8)]);}if(shop){FRONT.push([ax,az,ex,ez,nx,nz,gy,l]);awn(ax,az,ex,ez,nx,nz,gy,l,hash(id,i+40));}gk=shop?2:1;gyy=gy;shop?windows(ax,az,ex,ez,nx,nz,l,gy,G,uo,id+i*3.7+rn):wall('H',gy,gy+G,uo,uo+n,0,1,kd=='Q'?[.55,.54,.52]:col);if(gy>yb+.05)wall('stone',yb,gy,0,l/4,0,.3);ys=gy+G;}}
-   if(open&&!small&&!b.m&&!gate&&!pier&&kd!='Q'&&eave-ys>2.4&&(!ch)){const by=ys>yb+1?ys-G:base;FA.push([ax,az,ex,ez,by+G,ys,eave+up,KN.indexOf(kd),uo,vo,round(u*4),gk,gyy,rn,...col]);}
-   if(eav-ys>.1){if(ch){const n=max(1,round(l/4.6)),h=eave-ys;if(!pier&&!b.m&&l>3&&h>4.5)wall(W,ys,eave,40,40+n,40,40+max(1,round(h/15)));else wall(W,ys,eave,0,l/4,ys/4,eave/4);}else{const by=from>yb?base:ys>yb+1?ys-G:base;wall(W,ys,eav,small?0:uo,(small?0:uo)+u,small?.01:vo+(ys-by-G)/12.8,small?.03:vo+(eav-by-G)/12.8);}}
+   if(!ch&&!small&&!b.m&&from<=yb&&l>2.4&&b.h>5.2){const shop=b.h>6&&shopNear((ax+ex)/2,(az+ez)/2),rd=(shop||b.h>ST.ground)&&roadNear((ax+ex)/2+nx*3,(az+ez)/2+nz*3,11);if(rd){const gy=max(H(ax,az),H(ex,ez)),n=max(1,round(l/4.2))/4;if(shop&&ST.sign&&l>3.4&&low-gy>8.6&&TOP.length<5000){const q=hash(id,i+20);if(q<ST.sign)TOP.push([ax+(ex-ax)*.5,az+(ez-az)*.5,nx,nz,gy+4.1,min(4.6,low-gy-4.4),floor(q*97%8)]);}if(shop){FRONT.push([ax,az,ex,ez,nx,nz,gy,l]);awn(ax,az,ex,ez,nx,nz,gy,l,hash(id,i+40));}gk=shop?2:1;gyy=gy;home=shop?0:n;shop?windows(ax,az,ex,ez,nx,nz,l,gy,G,uo,id+i*3.7+rn):0;if(gy>yb+.05)wall('stone',yb,gy,0,l/4,0,.3);ys=gy+G;}}
+   // a front that can be dressed with parts (pieces.js, fronts.js): whole floors from the ground floor or the plinth up to the eaves. 32 more
+   // in u tells the wall's material that the openings of such a front may really be open
+   const s0=gk?ys:max(ys,base+.35),own_=open&&!small&&!b.m&&!gate&&!pier&&kd!='Q'&&!ch&&eave+up-s0>2.3,nf=max(1,round((eave+up-s0)/3.2));
+   if(own_)FA.push([ax,az,ex,ez,s0,s0,eave+up,KN.indexOf(kd),uo,vo,round(u*4),gk,gyy,rn,...col,(eave+up-s0)/nf]);
+   if(home)wall('H',gyy,gyy+G,uo+(own_?32:0),uo+(own_?32:0)+home,0,1,kd=='Q'?[.55,.54,.52]:col);
+   if(eav-ys>.1){if(ch){const n=max(1,round(l/4.6)),h=eave-ys;if(!pier&&!b.m&&l>3&&h>4.5)wall(W,ys,eave,40,40+n,40,40+max(1,round(h/15)));else wall(W,ys,eave,0,l/4,ys/4,eave/4);}
+    else if(own_){const k=eave+up;wall(W,s0,k,uo+32,uo+32+u,vo,vo+nf/4);const P_=CFG.touch?[0,.03,1e3]:[64,64+l/12.4,12.8];if(s0>ys+.03)wall(W,ys,s0,P_[0],P_[1],.002,.002+(s0-ys)/P_[2]);if(eav>k+.03)wall(W,k,eav,P_[0],P_[1],.002,.002+(eav-k)/P_[2]);}
+    else{const by=from>yb?base:ys>yb+1?ys-G:base;wall(W,ys,eav,small?0:uo,(small?0:uo)+u,small?.01:vo+(ys-by-G)/12.8,small?.03:vo+(eav-by-G)/12.8);}}
    if(up)block('stone',(ax+ex)/2-nx*4.26,(az+ez)/2-nz*4.26,(ex-ax)/l,(ez-az)/l,l/2,4.24,yt-.1,yt+up,col.map(v=>v*.7)),block('stone',(ax+ex)/2-nx*4.26,(az+ez)/2-nz*4.26,(ex-ax)/l,(ez-az)/l,l/2+.05,4.27,yt+up-.3,yt+up+.03,[.24,.23,.23]);
    // the edge of the roof: a ledge that sticks out, or a gutter under the tiles
    if(flatTop&&!ch&&l>(CFG.touch?3.4:2.2)){const lite=CFG.touch||l<5,o=kd=='D'||kd=='Q'||kd=='J'||kd=='T'?.1:kd=='K'?.06:lerp(.3,.55,rn),h=o>.2?.42:.16,y=eav,C=/[CGN]/.test(kd)?[.6,.55,.47]:col.map(v=>lerp(v,.85,.45)),g=geo('stone',ax,az),q=(t,o)=>[lerp(ax,ex,t)+nx*o,lerp(az,ez,t)+nz*o],k=(p,y)=>[p[0],y,p[1]],A=q(0,o),E=q(1,o),a=q(0,-.28),e=q(1,-.28),A0=q(0,0),E0=q(1,0),U=[0,0,l/4,0,l/4,.12,0,.12];
@@ -317,7 +323,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  // ---------- ground
  const gp=new Float32Array((N+1)**2*3),gn=new Int8Array((N+1)**2*3),st=TS/N;for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,c=(j+MG)*PW+i+MG,y=HG[k];gp.set([i*st,y,j*st],k*3);const X_=(A0[c-1]-A0[c+1])/(2*st),Z_=(A0[c-PW]-A0[c+PW])/(2*st),l=hypot(X_,1,Z_);gn.set([round(X_/l*127),round(127/l),round(Z_/l*127)],k*3);}
  const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),sub=blocks(parts,TS),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
- const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,17),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
+ const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,18),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
  const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.sub.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i','s'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
 self.onmessage=async e=>{const d=e.data;if(d.cfg){CFG=d.cfg;dem.clear();return;}if(d.probe){try{const a=await demTile(floor(d.probe[0]),floor(d.probe[1]));postMessage({probe:a[floor(d.probe[1]%1*256)*256+floor(d.probe[0]%1*256)]});}catch(x){postMessage({probe:null});}return;}
  if(d.long){try{const r=await long(d);postMessage({long:d.long,r},r?.img?[r.img]:r?.x?.buffer?[r.c.buffer,r.x.buffer,r.h.buffer]:[]);}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
