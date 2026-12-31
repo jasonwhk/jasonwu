@@ -11,7 +11,9 @@ const FOLK=[{s:PALE,h:FAIR,w:[16,3,2]},{s:OLIVE,h:DARK,w:[5,30,1],suit:1},{s:DEE
 let WHO=BOOK;const DENIM=['#2c3d58','#39506e','#22304a','#1e222b','#4b6485','#5a5f68'];
 const wear=(q,A)=>{const k=WHO[q];return k.suit?A:pick(WHO==BOOK?LEG:k.work?DENIM:DENIM);},over=q=>pick(WHO[q].suit?SOBER:TOP);
 let book=null; // the eight people, made with tools/people (see README)
-const load=small=>book??=Promise.all([fetch(small?'people/people.bin':'people/folk.bin').then(r=>r.arrayBuffer()),...['c','n'].map(k=>new Promise((ok,no)=>new THREE.TextureLoader().load(small?`people/people-${k}-s.jpg`:`people/folk-${k}.${k=='c'?'webp':'jpg'}`,ok,0,no)))]).then(([b,map,nor])=>{
+// big pictures are unpacked beside the game's own work, not in the middle of it
+const picture=async(url,small)=>{if(small||!self.createImageBitmap)return new Promise((ok,no)=>new THREE.TextureLoader().load(url,ok,0,no));const b=await createImageBitmap(await(await fetch(url)).blob(),{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=new THREE.Texture(b);t.flipY=false;t.needsUpdate=true;return t;};
+const load=small=>book??=Promise.all([fetch(small?'people/people.bin':'people/folk.bin').then(r=>r.arrayBuffer()),...['c','n'].map(k=>picture(small?`people/people-${k}-s.jpg`:`people/folk-${k}.${k=='c'?'webp':'jpg'}`,small))]).then(([b,map,nor])=>{
  const n=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),O=n+4;map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=nor.anisotropy=small?2:4;
  const geo=q=>{const g=new THREE.BufferGeometry(),A=(T,[o,l])=>new T(b,O+o,l).slice(),p=A(Uint16Array,q.p),m=p.length/4,P=new Float32Array(m*3);for(let i=0;i<m;i++){P[i*3]=p[i*4]/65535*1.2-.6;P[i*3+1]=p[i*4+1]/65535*2;P[i*3+2]=p[i*4+2]/65535*1.2-.6;}
   const w=A(Uint8Array,q.w),W=new THREE.InterleavedBuffer(w,8);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(A(Int8Array,q.n),4),3,0,true));g.setAttribute('aW',new THREE.InterleavedBufferAttribute(W,4,0,true));g.setAttribute('aV',new THREE.InterleavedBufferAttribute(W,4,4,true));

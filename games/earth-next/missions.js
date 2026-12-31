@@ -1,9 +1,9 @@
 // Jobs in any city, paid in coins: a taxi shift, courier orders, thieves to catch and getaways from the police.
 // play.js holds the clock's frame, the panel and the result card (host) and calls sim() with every step of the driving.
 import * as THREE from 'three';
-import {pace} from './nav.js?v=56';
-import {CARS} from './garage.js?v=56';
-import * as PU from './purse.js?v=56';
+import {pace} from './nav.js?v=57';
+import {CARS} from './garage.js?v=57';
+import * as PU from './purse.js?v=57';
 const $=id=>document.getElementById(id),{PI,sin,cos,abs,min,max,hypot,atan2,floor,round,random,ceil,exp,sqrt}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),wrap=a=>atan2(sin(a),cos(a)),lerp=(a,b,t)=>a+(b-a)*t,pick=a=>a[floor(random()*a.length)];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};

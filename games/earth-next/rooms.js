@@ -3,14 +3,14 @@
 // of shop is a new entry there. Works for every shop front of every city: the worker sends one short row for each shop (ROOM_N numbers).
 // A room is only seen through its own front: its picture lies just behind the pane (gl_FragDepth), so it never pokes out of a house, however thin.
 import * as THREE from 'three';
-import {SHOPS} from './shops.js?v=56';
+import {SHOPS} from './shops.js?v=57';
 const {floor,min,max,hypot,round,abs,ceil,PI,sin,cos}=Math,hash=(a,b=0)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 // a shop: ax az ex ez (seen from the street e is on the left) · height of its floor · kind · chance · number of bays
 export const ROOM_N=8,cutRoom={uRoom:{value:0}};
 // the painted window opens where a real room stands behind it
 export function opened(m){const o=m.onBeforeCompile,key=m.customProgramCacheKey();m.onBeforeCompile=(s,r)=>{o?.call(m,s,r);Object.assign(s.uniforms,cutRoom);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uRoom;').replace('vec4 emC=texture2D(emissiveMap,vEmissiveMapUv);','vec4 emC=texture2D(emissiveMap,vEmissiveMapUv);if(emC.r>.5&&emC.g>.5&&length(vViewPosition)<uRoom)discard;').replace('#include <lights_physical_fragment>','if(length(vViewPosition)<uRoom&&fract(vMapUv.x*4.)<.075)diffuseColor.rgb=vec3(.02);\n#include <lights_physical_fragment>');};m.customProgramCacheKey=()=>key+'|room';return m;}
 const HI=3.05,W4=4.2,STRIDE=22,got={};
-async function load(){const r=await fetch(new URL('rooms/rooms.bin?v=56',import.meta.url));if(!r.ok)throw Error('rooms');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size;
+async function load(){const r=await fetch(new URL('rooms/rooms.bin?v=57',import.meta.url));if(!r.ok)throw Error('rooms');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size;
  for(const k in H){if(k=='meta')continue;const q=H[k],p=A(Uint16Array,q.p),P=new Float32Array(p.length),g=new THREE.InstancedBufferGeometry();for(let i=0;i<p.length;i++)P[i]=q.lo[i%3]+p[i]/65535*q.d[i%3];
   g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(A(Int8Array,q.n).slice(),4,true));g.setAttribute('aV',new THREE.BufferAttribute(A(Uint8Array,q.c).slice(),4,true));g.setAttribute('aX',new THREE.BufferAttribute(A(Uint8Array,q.x).slice(),4,true));g.setIndex(new THREE.BufferAttribute(A(Uint16Array,q.t).slice(),1));g.instanceCount=0;const[W,h]=S[k.replace('-','')];got[k]={g,W,H:h};}return got;}
 
