@@ -42,5 +42,5 @@ export function createSight({T,W,cam,sun}){
     for(const m of t.m){const w=m.userData.view;if(!w)continue;const a=V.a[w.cell]&w.have,b=V.b[w.cell]&w.have;if(a!=w.a)stretch(w.A,w.s,w.a=a);if(b!=w.b)stretch(w.B,w.s,w.b=b);m.layers.mask=wide||a||m.castShadow&&b?1:0;}}},
   // one thing of a certain size: is it in the picture, does its shadow fall into it?
   sees(x,y,z,r){if(wide&&hypot(x-e.x,z-e.z)<wide)return true;sp.center.set(x,y,z);sp.radius=r;return F.intersectsSphere(sp)&&!under(x-r,z-r,x+r,y+r,z+r);},
-  shades(x,y,z,r){sp.center.set(x,y,z);sp.radius=r;return SF.intersectsSphere(sp);},
+  shades(x,y,z,r){sp.center.set(x,y,z);sp.radius=r;return !SF||SF.intersectsSphere(sp);},
   get eye(){return e;},eyes,below,get hide(){return hide;}};}

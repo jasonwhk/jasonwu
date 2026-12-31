@@ -1,7 +1,7 @@
 // The cabins of the cars, for the driver's view: a steering wheel that turns, needles that move, wipers when it rains, sunshine that
 // falls in through the windows. The shapes lie in cars/<body>-in.bin (-s for phones), made by tools/cars/cabin.py to fit the bodies.
 import * as THREE from 'three';
-import {loadKit,cabinU} from './kit.js?v=51';
+import {loadKit,cabinU} from './kit.js?v=52';
 const {PI,abs,min,max,cos,exp}=Math,GEARS=[0,11,20,31,44,80];
 export function createCabin({small,mat,sun}){
  // drawn first, so that the street behind dashboard and roof costs nothing
