@@ -3,9 +3,9 @@
 // the distance: two triangles each, photographed from all sides when the game starts and lit afresh for every frame.
 // From one step to the next a tree dissolves point by point, so nothing pops up.
 import * as THREE from 'three';
-import {U as SEASON} from './sky.js?v=55';
-import {createLeaves} from './leaves.js?v=55';
-import {createFloor} from './floor.js?v=55';
+import {U as SEASON} from './sky.js?v=56';
+import {createLeaves} from './leaves.js?v=56';
+import {createFloor} from './floor.js?v=56';
 const {floor,min,max,hypot,sin,cos,abs}=Math,DIR=new URL('./trees/',import.meta.url).href,fr=x=>x-floor(x),hash=(a,b=0)=>fr(sin(a*127.1+b*311.7)*43758.5453);
 export const KINDS=['lime','beech','maple','oak','cypress','birch','fir'];
 // the colour that light leaves take, by kind
@@ -92,7 +92,7 @@ gl_FragColor=mode==0?vec4(sqrt(clamp(lf.rgb,0.,1.)),1.):vec4(normalize(vN).xy*.5
      from.value=tmp.texture;rt[n].viewport.set(0,i*3*PX,AZ*PX,3*PX);renderer.setRenderTarget(rt[n]);renderer.render(side,flat);}});
    tmp.dispose();for(const q of rt)q.viewport.set(0,0,q.width,q.height);renderer.setRenderTarget(was);renderer.setClearColor(old,a);renderer.autoClear=auto;}};}
 
-export async function createTrees({scene,renderer,sun,touch,T,H,road,bare,line,me}){const [head,bin,...pics]=await Promise.all([fetch(DIR+'trees.json?v=55').then(r=>r.json()),fetch(DIR+'trees.bin?v=55').then(r=>r.arrayBuffer()),...['leaves','leaves-n','bark','bark-n'].map(async(n,i)=>{const b=await(await fetch(DIR+n+'.webp?v=55')).blob(),s=touch?[1024,512,256,256][i]:0,o={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none',...(s?{resizeWidth:s,resizeHeight:s,resizeQuality:'high'}:{})};
+export async function createTrees({scene,renderer,sun,touch,T,H,road,bare,line,me}){const [head,bin,...pics]=await Promise.all([fetch(DIR+'trees.json?v=56').then(r=>r.json()),fetch(DIR+'trees.bin?v=56').then(r=>r.arrayBuffer()),...['leaves','leaves-n','bark','bark-n'].map(async(n,i)=>{const b=await(await fetch(DIR+n+'.webp?v=56')).blob(),s=touch?[1024,512,256,256][i]:0,o={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none',...(s?{resizeWidth:s,resizeHeight:s,resizeQuality:'high'}:{})};
   const t=new THREE.Texture(await createImageBitmap(b,o));t.flipY=false;t.colorSpace=i%2?THREE.NoColorSpace:THREE.SRGBColorSpace;t.wrapS=t.wrapT=i>1?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;t.anisotropy=touch?2:6;t.needsUpdate=true;t.onUpdate=()=>{t.image.close?.();t.onUpdate=null;};return t;})]);
  const [leaf,leafN,bark,barkN]=pics,G={};
  for(const h of head){if(!h.v)continue;let o=h.o;const n=h.v*4,P=new Int16Array(bin,o,n);o+=n*2;const N=new Int8Array(bin,o,n);o+=n;const K=new Uint8Array(bin,o,n);o+=n;const I=new Uint16Array(bin,o,h.i),g=new THREE.BufferGeometry(),kind=KINDS.indexOf(h.name.slice(0,-1));if(kind>=0)for(let i=2;i<n;i+=4)if(K[i]==16)K[i]=16+kind;

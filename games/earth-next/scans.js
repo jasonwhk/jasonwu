@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const DIR=new URL('../any-city/scans/',import.meta.url).href,have=new Map();
 // computers get finer pictures of what one stands next to; phones keep the small ones
 const HI=matchMedia('(pointer:coarse)').matches?[]:['asphalt','paving','paving-n','cobble','cobble-n','roof','roof-n'],shots={n:0,of:0};export{shots};
-function fetchInto(t,name){shots.of++;new THREE.ImageLoader().load(DIR+(HI.includes(name)?'hi/':'')+name+'.jpg?v=55',im=>{const c=t.image;t.dispose();t.image=im;t.needsUpdate=true;shots.n++;if(c?.getContext)c.width=c.height=0;},undefined,()=>{});return t;}
+function fetchInto(t,name){shots.of++;new THREE.ImageLoader().load(DIR+(HI.includes(name)?'hi/':'')+name+'.jpg?v=56',im=>{const c=t.image;t.dispose();t.image=im;t.needsUpdate=true;shots.n++;if(c?.getContext)c.width=c.height=0;},undefined,()=>{});return t;}
 const grey=(r,g,b)=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle=`rgb(${r},${g},${b})`;x.fillRect(0,0,4,4);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;};
 // swap a painted texture for its scan
 export const scanned=(name,t)=>fetchInto(t,name);
