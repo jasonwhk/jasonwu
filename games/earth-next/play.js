@@ -1,9 +1,9 @@
 // Things to do: deliveries against the clock, races round the block and landings by hand. world.js calls sim() with every
 // step of the driving (so that 2× and 4× count as game time) and update() once per picture.
 import * as THREE from 'three';
-import {createAces} from './aces.js?v=52';
-import {createJobs} from './missions.js?v=52';
-import * as PU from './purse.js?v=52';
+import {createAces} from './aces.js?v=53';
+import {createJobs} from './missions.js?v=53';
+import * as PU from './purse.js?v=53';
 const $=id=>document.getElementById(id),{PI,sin,cos,abs,min,max,hypot,atan2,floor,round,random,ceil}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e;};

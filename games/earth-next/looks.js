@@ -1,7 +1,7 @@
 // Materials and set dressing: façades with relief, shop interiors, leaf-card trees, baked car paint, the final film pass.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {overWall} from './scans.js?v=52';
+import {overWall} from './scans.js?v=53';
 const {PI,sin,cos,min,max,floor,hypot,sqrt}=Math;
 let sd=4711;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R(),pick=a=>a[floor(R()*a.length)];
 const canvas=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -67,7 +67,7 @@ export function groundFloor(){const W=1024,H=256,P=Painter(W,H),{c}=P;c.fillStyl
   else{P.box(x+62,44,132,158,'#f4ecdf',186);P.box(x+54,196,148,11,'#fbf4ea',232);P.shade(x+58,207,140,12,.4);P.box(x+118,34,20,30,'#fff8ee',220);P.glass(x+78,58,100,136,lit,true,(a,b,w,l)=>{P.bar(a,b,5,l);P.bar(a+w-5,b,5,l);P.bar(a+w/2-4,b,8,l);P.bar(a,b+l*.3,w,6);P.bar(a,b,w,5);P.bar(a,b+l-6,w,6);});P.box(x+94,232,68,18,'#26232a',70);for(let k=0;k<6;k++)P.box(x+98+k*11,232,3,18,'#6d6870',110);}}
  return finish(P,2.4,{emissiveIntensity:.7});}
 
-export{shopFront}from './shops.js?v=52';
+export{shopFront}from './shops.js?v=53';
 
 // ---------- trees made of leaf cards
 export function leafCrown(blossom,n=74,big=1){const g=[],up=new THREE.Vector3(),q=new THREE.Quaternion(),m=new THREE.Matrix4(),lobes=[[0,6.7,0,2.3],[1.6,5.7,.5,1.7],[-1.5,5.8,.9,1.7],[.1,5.5,-1.6,1.7],[.3,8.2,-.2,1.5]];

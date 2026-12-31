@@ -4,7 +4,7 @@
 // The pass that lays things over the picture (clouds.js) then darkens or brightens only that share of the light that comes from the sky.
 import * as THREE from 'three';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-const N=256,SPAN=360,STEP=24,VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const EMPTY=new THREE.BufferGeometry(),N=256,SPAN=360,STEP=24,VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 export function createCanyon({renderer,T,sun,weather}){
  const near={type:THREE.HalfFloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter},rtH=[0,1].map(()=>new THREE.WebGLRenderTarget(N,N,near)),soft={type:THREE.HalfFloatType,depthBuffer:false},A=new THREE.WebGLRenderTarget(N,N,soft),B=new THREE.WebGLRenderTarget(N,N,soft);
  const cam=new THREE.OrthographicCamera(-SPAN/2,SPAN/2,SPAN/2,-SPAN/2,1,6000);cam.up.set(0,0,-1);const sc=new THREE.Scene(),mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uY:{value:0}},vertexShader:'varying float y;uniform float uY;void main(){vec4 w=modelMatrix*vec4(position,1.);y=w.y-uY;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'varying float y;void main(){gl_FragColor=vec4(y,1.,0.,1.);}'});
@@ -27,8 +27,10 @@ void main(){vec3 V=vec3(0.);float w=0.,L=0.,k=0.;for(int y=-4;y<5;y++)for(int x=
   y=Math.round(eye.y/50)*50;mat.uniforms.uY.value=y;cam.position.set(x,eye.y+2500,z);cam.lookAt(x,eye.y,z);cam.updateMatrixWorld();const was=renderer.getRenderTarget(),au=renderer.autoClear,cc=new THREE.Color(),ca=renderer.getClearAlpha();renderer.getClearColor(cc);renderer.setClearColor(0,0);renderer.autoClear=true;const sm=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
   for(const[i,Q]of[[0,G],[1,H]]){Q.forEach((m,j)=>{const p=proxy(j);p.visible=true;p.geometry=m.geometry;p.userData.src=m;p.matrix.copy(m.matrixWorld);p.matrixWorld.copy(m.matrixWorld);p.matrixWorldNeedsUpdate=false;});for(let j=Q.length;j<pool.length;j++)pool[j].visible=false;renderer.setRenderTarget(rtH[i]);renderer.render(sc,cam);}
   U.uS.value.copy(L);renderer.setRenderTarget(A);vis.render(renderer);renderer.setRenderTarget(B);blur.render(renderer);renderer.setRenderTarget(was);renderer.autoClear=au;renderer.setClearColor(cc,ca);renderer.shadowMap.autoUpdate=sm;self.at.set(x,y,z,1/SPAN);for(const p of pool)p.geometry=EMPTY;};
+ // translate the three shaders now, on the start page, and not at the first landing
+ {const g=new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(9),3)),p=proxy(0),t=renderer.getRenderTarget();p.geometry=g;p.userData.src=p;p.frustumCulled=false;renderer.setRenderTarget(rtH[0]);renderer.render(sc,cam);p.frustumCulled=true;renderer.setRenderTarget(A);vis.render(renderer);renderer.setRenderTarget(B);blur.render(renderer);renderer.setRenderTarget(t);p.geometry=EMPTY;g.dispose();}
  return self;}
-const EMPTY=new THREE.BufferGeometry();
+
 // for the shader of the laying pass: c is the picture, P the point in the world, n the way the surface faces
 export const CANYON=`uniform sampler2D tSky,tLand;uniform highp sampler2D tSun;uniform vec4 uAt;uniform float uCan;uniform vec3 uAmb,uSunC,uSunD;uniform highp mat4 uSunM;
 vec3 street(vec3 c,vec3 P,vec3 n,float d){vec2 q=(P.xz+n.xz*1.6-uAt.xz)*uAt.w;q=vec2(q.x,-q.y)+.5;vec2 e=smoothstep(vec2(.5),vec2(.42),abs(q-.5));float k=uCan*e.x*e.y;if(k<.01)return c;

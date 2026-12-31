@@ -1,7 +1,7 @@
 // What the landmarks are made of. The shapes in marks.js are plain; here their walls get courses of stone, pointed windows with
 // tracery, panes and mullions, seams, streaks and soot, all worked out from the place on the wall, without a single picture.
 import * as THREE from 'three';
-import {AGE} from './scans.js?v=52';
+import {AGE} from './scans.js?v=53';
 const LIB=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.55);}
 // a line of width w at distance d, never thinner than the picture can show, only fainter
 float ln(float d,float w,float f){return smoothstep(w+f,w*.4,d)*min(1.,w*1.6/f);}
