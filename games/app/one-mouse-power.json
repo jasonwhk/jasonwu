@@ -1,0 +1,15 @@
+{
+"bytes": 138082,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/one-mouse-power/art.js": "2f14e88324",
+"/games/one-mouse-power/bevan.woff2": "b541da2ae4",
+"/games/one-mouse-power/engine.js": "d4cadb3615",
+"/games/one-mouse-power/game.js": "75f49b08d3",
+"/games/one-mouse-power/": "4248b3aed7",
+"/games/one-mouse-power/levels.js": "095fd79785",
+"/games/one-mouse-power/style.css": "c0e551add8",
+"/games/one-mouse-power/zilla-500.woff2": "e39395a089",
+"/games/one-mouse-power/zilla-700.woff2": "5be5906473"
+}
+}

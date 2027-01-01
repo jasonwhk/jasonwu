@@ -1,0 +1,23 @@
+{
+ "id": "/games/tetris/",
+ "name": "Tetris",
+ "short_name": "Tetris",
+ "description": "Stack the blocks from sunrise up into space. Play on forever or race to 40 lines.",
+ "start_url": "/games/tetris/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ff8f6b",
+ "theme_color": "#ff8f6b",
+ "icons": [
+  {
+   "src": "/games/app/icons/tetris.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/tetris.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

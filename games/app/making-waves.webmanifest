@@ -1,0 +1,23 @@
+{
+ "id": "/games/making-waves/",
+ "name": "Making Waves",
+ "short_name": "Making Waves",
+ "description": "Frogs want surf, ducks want to sleep. Make waves add up and cancel in 21 pool puzzles.",
+ "start_url": "/games/making-waves/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffc832",
+ "theme_color": "#ffc832",
+ "icons": [
+  {
+   "src": "/games/app/icons/making-waves.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/making-waves.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

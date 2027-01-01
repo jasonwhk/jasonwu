@@ -10,6 +10,10 @@ Personal GitHub Pages site for Jason Wu. The site is a static collection of inte
 - **Simulators**: Physics/system simulations like the FFT simulator.
 - **Lab**: Experimental projects, starting with temperature conversion dials.
 
+## Offline games
+
+Every game can be put on a phone's Home Screen and played offline. `games/sw.js` and `games/app/app.js` do the work. After adding or changing a game, run `python3 games/app/build.py`, which refreshes its icon, manifest and file list.
+
 ## Repository Layout
 
 ```

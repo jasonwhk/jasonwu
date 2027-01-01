@@ -1,0 +1,22 @@
+{
+"bytes": 240404,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/saucer-serenade/art.js": "9a935723b5",
+"/games/saucer-serenade/fonts/atomic-age.woff2": "4a96848683",
+"/games/saucer-serenade/fonts/figtree.woff2": "57fd1acf8d",
+"/games/saucer-serenade/game.js": "9fb67b6967",
+"/games/saucer-serenade/": "6eb42bc38e",
+"/games/saucer-serenade/songs.js": "46cb93809c",
+"/games/saucer-serenade/sound.js": "7be7876838",
+"/games/saucer-serenade/sounds/bass-33.mp3": "14a0305db6",
+"/games/saucer-serenade/sounds/bass-40.mp3": "b32b10dcc9",
+"/games/saucer-serenade/sounds/bass-47.mp3": "0762580fdf",
+"/games/saucer-serenade/sounds/vibes-48.mp3": "744264c0b7",
+"/games/saucer-serenade/sounds/vibes-55.mp3": "a1433099bf",
+"/games/saucer-serenade/sounds/vibes-62.mp3": "812033a9fb",
+"/games/saucer-serenade/sounds/vibes-69.mp3": "f22c7a9ce0",
+"/games/saucer-serenade/sounds/vibes-76.mp3": "9a5c1c3057",
+"/games/saucer-serenade/style.css": "94f71ca4a2"
+}
+}

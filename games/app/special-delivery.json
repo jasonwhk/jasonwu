@@ -1,0 +1,15 @@
+{
+"bytes": 2153744,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/special-delivery/bricolage.woff2": "c9b08a23dc",
+"/games/special-delivery/engine.js": "c4abec1309",
+"/games/special-delivery/game.js": "05f72526ca",
+"/games/special-delivery/": "dd86a9801d",
+"/games/special-delivery/levels.js": "7ce478fee9",
+"/games/special-delivery/style.css": "4d019bb4be",
+"/games/special-delivery/vendor/three.core.js": "01f06f11cb",
+"/games/special-delivery/vendor/three.module.js": "985eb92490",
+"/games/special-delivery/world.js": "668ca6c1b5"
+}
+}

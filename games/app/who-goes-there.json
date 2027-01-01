@@ -1,0 +1,15 @@
+{
+"bytes": 793748,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/who-goes-there/game.js": "fedd646f55",
+"/games/who-goes-there/hall.js": "99c8c9d344",
+"/games/who-goes-there/": "259e0ecf74",
+"/games/who-goes-there/jost.woff2": "3b5fb1c2cd",
+"/games/who-goes-there/limelight.woff2": "c87c1be14e",
+"/games/who-goes-there/look.js": "58ed44c0d8",
+"/games/who-goes-there/sim.js": "b55ee9b355",
+"/games/who-goes-there/sound.js": "2fe64f01d9",
+"/games/who-goes-there/three.min.js": "ccabb6c3b0"
+}
+}

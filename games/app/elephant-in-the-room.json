@@ -1,0 +1,16 @@
+{
+"bytes": 93436,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/elephant-in-the-room/art.js": "1fa1a8511e",
+"/games/elephant-in-the-room/engine.js": "ff88da1073",
+"/games/elephant-in-the-room/game.js": "afc872c72c",
+"/games/elephant-in-the-room/": "c4b8445440",
+"/games/elephant-in-the-room/levels.js": "643bf4c299",
+"/games/elephant-in-the-room/style.css": "d44ba3f95e",
+"/games/elephant-in-the-room/title.woff2": "082188c3a8",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

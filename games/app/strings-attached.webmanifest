@@ -1,0 +1,23 @@
+{
+ "id": "/games/strings-attached/",
+ "name": "Strings Attached",
+ "short_name": "Strings Attached",
+ "description": "Quarks are lambs that can never be alone. Pull one away and you get two more. 22 levels about the strong force, from quarks to nuclei.",
+ "start_url": "/games/strings-attached/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2a1538",
+ "theme_color": "#2a1538",
+ "icons": [
+  {
+   "src": "/games/app/icons/strings-attached.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/strings-attached.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

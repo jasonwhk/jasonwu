@@ -1,0 +1,23 @@
+{
+ "id": "/games/maestro-please/",
+ "name": "Maestro, Please",
+ "short_name": "Maestro, Please",
+ "description": "Swing the baton and an orchestra of penguins follows: your speed, your loudness, your entries.",
+ "start_url": "/games/maestro-please/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#7d0f2b",
+ "theme_color": "#7d0f2b",
+ "icons": [
+  {
+   "src": "/games/app/icons/maestro-please.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/maestro-please.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

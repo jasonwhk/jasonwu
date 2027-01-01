@@ -1,0 +1,23 @@
+{
+ "id": "/games/bad-day-for-hats/",
+ "name": "A Bad Day for Hats",
+ "short_name": "A Bad Day for Hats",
+ "description": "Wait for the bell, draw, and shoot the other hat off first. Eight wanted posters, or a friend on the same phone.",
+ "start_url": "/games/bad-day-for-hats/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ef7d3c",
+ "theme_color": "#ef7d3c",
+ "icons": [
+  {
+   "src": "/games/app/icons/bad-day-for-hats.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/bad-day-for-hats.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

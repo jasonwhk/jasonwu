@@ -1,0 +1,23 @@
+{
+ "id": "/games/walking-on-eggshells/",
+ "name": "Walking on Eggshells",
+ "short_name": "Walking on Eggshells",
+ "description": "A hen’s eggs walk off with their eyes shut. Dig, tunnel and build through the cake to get enough of them home. 20 levels.",
+ "start_url": "/games/walking-on-eggshells/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#fff3dc",
+ "theme_color": "#fff3dc",
+ "icons": [
+  {
+   "src": "/games/app/icons/walking-on-eggshells.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/walking-on-eggshells.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+"bytes": 194272,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/hum-the-dragon/fonts/figtree.woff2": "57fd1acf8d",
+"/games/hum-the-dragon/fonts/ranchers.woff2": "e837fddcd2",
+"/games/hum-the-dragon/game.js": "6d96088528",
+"/games/hum-the-dragon/": "f8c3ab4548",
+"/games/hum-the-dragon/sound.js": "7be7876838",
+"/games/hum-the-dragon/sounds/drum-43.mp3": "1e556980ef",
+"/games/hum-the-dragon/sounds/drum-50.mp3": "145f6f608e",
+"/games/hum-the-dragon/sounds/koto-50.mp3": "51ac08991b",
+"/games/hum-the-dragon/sounds/koto-57.mp3": "ea960b91eb",
+"/games/hum-the-dragon/sounds/koto-64.mp3": "700a7fc447",
+"/games/hum-the-dragon/sounds/koto-71.mp3": "54f2baab36",
+"/games/hum-the-dragon/sounds/koto-78.mp3": "21fe32cb99",
+"/games/hum-the-dragon/style.css": "3fdff71953",
+"/games/hum-the-dragon/voice.js": "728af3551e"
+}
+}

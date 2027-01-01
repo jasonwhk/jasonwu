@@ -1,0 +1,22 @@
+{
+"bytes": 390164,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/scale-the-peak/art.js": "0c50c08905",
+"/games/scale-the-peak/base.css": "8e3554aa98",
+"/games/scale-the-peak/base.js": "d20a09ad16",
+"/games/scale-the-peak/fonts/alfa-slab-one.woff2": "0e4655eb31",
+"/games/scale-the-peak/fonts/figtree.woff2": "57fd1acf8d",
+"/games/scale-the-peak/fonts/score-signs.woff2": "c158252d47",
+"/games/scale-the-peak/game.js": "95b267b1ed",
+"/games/scale-the-peak/": "af02fb436d",
+"/games/scale-the-peak/piano/42.mp3": "81c6234088",
+"/games/scale-the-peak/piano/48.mp3": "8a0e9c96a7",
+"/games/scale-the-peak/piano/54.mp3": "df78b910a7",
+"/games/scale-the-peak/piano/60.mp3": "2c9971d2c9",
+"/games/scale-the-peak/piano/66.mp3": "e58f268327",
+"/games/scale-the-peak/piano/72.mp3": "2a06cc9cd5",
+"/games/scale-the-peak/piano/78.mp3": "d5709f71f1",
+"/games/scale-the-peak/style.css": "e11beaf4b9"
+}
+}

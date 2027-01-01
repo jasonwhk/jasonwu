@@ -1,0 +1,23 @@
+{
+ "id": "/games/give-peas-a-chance/",
+ "name": "Give Peas a Chance",
+ "short_name": "Give Peas a Chance",
+ "description": "Hold your phone like a plate and tilt it until every pea has rolled home. Twenty plates with soup, sausages, turntables and forks.",
+ "start_url": "/games/give-peas-a-chance/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#d8392b",
+ "theme_color": "#d8392b",
+ "icons": [
+  {
+   "src": "/games/app/icons/give-peas-a-chance.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/give-peas-a-chance.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+"bytes": 845705,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/cold-feet/ar.js": "874726f47e",
+"/games/cold-feet/chango.woff2": "000cf835b8",
+"/games/cold-feet/figtree.woff2": "57fd1acf8d",
+"/games/cold-feet/game.js": "4949a9defa",
+"/games/cold-feet/haptic.js": "c11a611de4",
+"/games/cold-feet/": "69de7d3c7c",
+"/games/cold-feet/people.js": "91886f47a4",
+"/games/cold-feet/sim.js": "7b4c3e950f",
+"/games/cold-feet/sound.js": "413f69b6a8",
+"/games/cold-feet/three.min.js": "ccabb6c3b0",
+"/games/cold-feet/world.js": "600608f32b"
+}
+}

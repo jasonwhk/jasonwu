@@ -1,0 +1,23 @@
+{
+ "id": "/games/tickets-please/",
+ "name": "Tickets, Please",
+ "short_name": "Tickets, Please",
+ "description": "Read the rhythm on the ticket and punch it in time. Ten train lines, from quarter notes to 6/8.",
+ "start_url": "/games/tickets-please/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2456d6",
+ "theme_color": "#2456d6",
+ "icons": [
+  {
+   "src": "/games/app/icons/tickets-please.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/tickets-please.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

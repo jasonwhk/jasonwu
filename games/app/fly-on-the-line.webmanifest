@@ -1,0 +1,23 @@
+{
+ "id": "/games/fly-on-the-line/",
+ "name": "Fly on the Line",
+ "short_name": "Fly on the Line",
+ "description": "Read the note, tap its piano key, and the frog eats it. Eight levels of sight reading and a one minute race.",
+ "start_url": "/games/fly-on-the-line/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ff9dbb",
+ "theme_color": "#ff9dbb",
+ "icons": [
+  {
+   "src": "/games/app/icons/fly-on-the-line.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/fly-on-the-line.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/falling-around/",
+ "name": "Falling Around",
+ "short_name": "Falling Around",
+ "description": "Speed up, slow down, and gravity does the rest. 19 missions from Newton's cannon to the way home from the Moon.",
+ "start_url": "/games/falling-around/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#c8372b",
+ "theme_color": "#c8372b",
+ "icons": [
+  {
+   "src": "/games/app/icons/falling-around.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/falling-around.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

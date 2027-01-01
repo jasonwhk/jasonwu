@@ -1,0 +1,23 @@
+{
+ "id": "/games/multiball/",
+ "name": "Multiball",
+ "short_name": "Multiball",
+ "description": "A pinball machine that runs on uranium. Keep the chain reaction going without a tilt. 20 levels about nuclear physics.",
+ "start_url": "/games/multiball/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2a0a2e",
+ "theme_color": "#2a0a2e",
+ "icons": [
+  {
+   "src": "/games/app/icons/multiball.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/multiball.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

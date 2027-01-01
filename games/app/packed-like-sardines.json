@@ -1,0 +1,16 @@
+{
+"bytes": 82046,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f",
+"/games/packed-like-sardines/art.js": "17268fb347",
+"/games/packed-like-sardines/engine.js": "19ab09c453",
+"/games/packed-like-sardines/game.js": "cc9514f407",
+"/games/packed-like-sardines/": "590de25e09",
+"/games/packed-like-sardines/levels.js": "1a1aa4988d",
+"/games/packed-like-sardines/style.css": "e95fe15579",
+"/games/packed-like-sardines/title.woff2": "3e8580696e"
+}
+}

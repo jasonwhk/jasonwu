@@ -1,0 +1,23 @@
+{
+ "id": "/games/rain-check/",
+ "name": "Rain Check",
+ "short_name": "Rain Check",
+ "description": "Six sandcastles, three crabs and a lot of rain. Tap the sky to throw parasols and keep the castles dry.",
+ "start_url": "/games/rain-check/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#083f4b",
+ "theme_color": "#083f4b",
+ "icons": [
+  {
+   "src": "/games/app/icons/rain-check.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/rain-check.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

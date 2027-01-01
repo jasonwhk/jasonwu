@@ -1,0 +1,23 @@
+{
+ "id": "/games/drummer-overboard/",
+ "name": "Drummer Overboard",
+ "short_name": "Drummer Overboard",
+ "description": "The drummer falls into the river. Keep the cats paddling in time until the duck is back.",
+ "start_url": "/games/drummer-overboard/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0f9d9a",
+ "theme_color": "#0f9d9a",
+ "icons": [
+  {
+   "src": "/games/app/icons/drummer-overboard.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/drummer-overboard.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

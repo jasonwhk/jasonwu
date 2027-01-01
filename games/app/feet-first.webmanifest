@@ -1,0 +1,23 @@
+{
+ "id": "/games/feet-first/",
+ "name": "Feet First",
+ "short_name": "Feet First",
+ "description": "Help Biscuit the cat skate, dive, fall and walk a wire. 22 levels about spin and balance.",
+ "start_url": "/games/feet-first/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#12394a",
+ "theme_color": "#12394a",
+ "icons": [
+  {
+   "src": "/games/app/icons/feet-first.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/feet-first.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

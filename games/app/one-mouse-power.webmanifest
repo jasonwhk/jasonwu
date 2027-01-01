@@ -1,0 +1,23 @@
+{
+ "id": "/games/one-mouse-power/",
+ "name": "One Mouse Power",
+ "short_name": "One Mouse Power",
+ "description": "Lift pianos, hippos and a whale onto the stage with one small mouse. 20 puzzles about levers, pulleys and gears.",
+ "start_url": "/games/one-mouse-power/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#a51f28",
+ "theme_color": "#a51f28",
+ "icons": [
+  {
+   "src": "/games/app/icons/one-mouse-power.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/one-mouse-power.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

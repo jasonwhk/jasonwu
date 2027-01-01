@@ -1,0 +1,23 @@
+{
+ "id": "/games/rocket/",
+ "name": "Save the Rocket!",
+ "short_name": "Save the Rocket!",
+ "description": "Tap, find or count the numbers to fill the tank, and fly the dog to eight planets.",
+ "start_url": "/games/rocket/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2a1f6b",
+ "theme_color": "#2a1f6b",
+ "icons": [
+  {
+   "src": "/games/app/icons/rocket.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/rocket.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

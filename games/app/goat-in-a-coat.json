@@ -1,0 +1,16 @@
+{
+"bytes": 1327338,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/goat-in-a-coat/art.js": "f444bb21d3",
+"/games/goat-in-a-coat/fonts/figtree.woff2": "57fd1acf8d",
+"/games/goat-in-a-coat/fonts/grandstander.woff2": "3cf10dfbcf",
+"/games/goat-in-a-coat/game.js": "a119d6abb1",
+"/games/goat-in-a-coat/": "e5117f3d93",
+"/games/goat-in-a-coat/pics.js": "d418cffc9b",
+"/games/goat-in-a-coat/sound.js": "723ffbc10c",
+"/games/goat-in-a-coat/style.css": "2ad2c963e7",
+"/games/goat-in-a-coat/voice.js": "acccb75719",
+"/games/goat-in-a-coat/voice.mp3": "ba3a278b94"
+}
+}

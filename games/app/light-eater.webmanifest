@@ -1,0 +1,23 @@
+{
+ "id": "/games/light-eater/",
+ "name": "Light Eater",
+ "short_name": "Light Eater",
+ "description": "The gentleman at table nine is a black hole, and he eats only light. 20 orders about bent space, slow time and the edge of no return.",
+ "start_url": "/games/light-eater/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#12392f",
+ "theme_color": "#12392f",
+ "icons": [
+  {
+   "src": "/games/app/icons/light-eater.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/light-eater.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

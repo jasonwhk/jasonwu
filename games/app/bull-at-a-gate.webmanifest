@@ -1,0 +1,23 @@
+{
+ "id": "/games/bull-at-a-gate/",
+ "name": "Bull at a Gate",
+ "short_name": "Bull at a Gate",
+ "description": "A beaver fences off a field, and the bull inside hates fences. Win the land piece by piece. 16 fields and an endless ranch.",
+ "start_url": "/games/bull-at-a-gate/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffc62e",
+ "theme_color": "#ffc62e",
+ "icons": [
+  {
+   "src": "/games/app/icons/bull-at-a-gate.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/bull-at-a-gate.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

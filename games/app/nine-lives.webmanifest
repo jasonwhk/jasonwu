@@ -1,0 +1,23 @@
+{
+ "id": "/games/nine-lives/",
+ "name": "Nine Lives",
+ "short_name": "Nine Lives",
+ "description": "Hop a cat through Istanbul’s traffic and over the Bosporus by dolphin and ferry. Five houses, five dinners, nine lives.",
+ "start_url": "/games/nine-lives/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#c2187a",
+ "theme_color": "#c2187a",
+ "icons": [
+  {
+   "src": "/games/app/icons/nine-lives.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/nine-lives.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

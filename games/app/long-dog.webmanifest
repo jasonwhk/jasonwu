@@ -1,0 +1,23 @@
+{
+ "id": "/games/long-dog/",
+ "name": "Long Dog",
+ "short_name": "Long Dog",
+ "description": "A brick breaker with a dachshund. Bounce the ball off his back, crunch the biscuits, and eat sausages to make him longer.",
+ "start_url": "/games/long-dog/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#e8452f",
+ "theme_color": "#e8452f",
+ "icons": [
+  {
+   "src": "/games/app/icons/long-dog.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/long-dog.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

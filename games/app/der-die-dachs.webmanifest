@@ -1,0 +1,23 @@
+{
+ "id": "/games/der-die-dachs/",
+ "name": "Der Die Dachs",
+ "short_name": "Der Die Dachs",
+ "description": "Dig down with a badger and learn German grammar, from der, die, das to reported speech. 59 lessons from A1 to B2, two quick games and four bosses.",
+ "start_url": "/games/der-die-dachs/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#97d9e5",
+ "theme_color": "#97d9e5",
+ "icons": [
+  {
+   "src": "/games/app/icons/der-die-dachs.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/der-die-dachs.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

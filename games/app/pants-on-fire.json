@@ -1,0 +1,16 @@
+{
+"bytes": 95451,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f",
+"/games/pants-on-fire/art.js": "e7539f2ce4",
+"/games/pants-on-fire/engine.js": "89cabd9eb6",
+"/games/pants-on-fire/game.js": "69feac3336",
+"/games/pants-on-fire/": "b281b5e68b",
+"/games/pants-on-fire/levels.js": "2aa68a959f",
+"/games/pants-on-fire/style.css": "d57d2752d5",
+"/games/pants-on-fire/title.woff2": "2bc90bd84c"
+}
+}

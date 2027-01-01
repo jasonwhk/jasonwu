@@ -1,0 +1,23 @@
+{
+ "id": "/games/deep-breath/",
+ "name": "Deep Breath",
+ "short_name": "Deep Breath",
+ "description": "Trim a submarine through caves by changing its weight and volume. 19 dives about why things float, sink or hover.",
+ "start_url": "/games/deep-breath/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ff9a8c",
+ "theme_color": "#ff9a8c",
+ "icons": [
+  {
+   "src": "/games/app/icons/deep-breath.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/deep-breath.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+"bytes": 152806,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/weak-at-the-knees/art.js": "4bd60c0cf1",
+"/games/weak-at-the-knees/engine.js": "b2e599bf6b",
+"/games/weak-at-the-knees/game.js": "09cf5954f6",
+"/games/weak-at-the-knees/": "5a8cd90fac",
+"/games/weak-at-the-knees/levels.js": "0f4d3b959f",
+"/games/weak-at-the-knees/modes.js": "7169b0c93f",
+"/games/weak-at-the-knees/sansita-bold.woff2": "9a644d5053",
+"/games/weak-at-the-knees/sansita-swashed.woff2": "0a60908198",
+"/games/weak-at-the-knees/sansita.woff2": "dc6203d911",
+"/games/weak-at-the-knees/style.css": "184a7e1d4a"
+}
+}

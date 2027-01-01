@@ -1,0 +1,23 @@
+{
+ "id": "/games/counting-sheep/",
+ "name": "Counting Sheep",
+ "short_name": "Counting Sheep",
+ "description": "How many ways are there to line up, dress up or share a room? Answer, and they all appear. 20 puzzles about combinations.",
+ "start_url": "/games/counting-sheep/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#17123a",
+ "theme_color": "#17123a",
+ "icons": [
+  {
+   "src": "/games/app/icons/counting-sheep.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/counting-sheep.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

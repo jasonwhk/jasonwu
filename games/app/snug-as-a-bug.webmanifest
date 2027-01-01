@@ -1,0 +1,23 @@
+{
+ "id": "/games/snug-as-a-bug/",
+ "name": "Snug as a Bug",
+ "short_name": "Snug as a Bug",
+ "description": "A very long bug has moved into the best rugs in the house, and it splits where you hit it. Send the hoopoe. 12 rugs.",
+ "start_url": "/games/snug-as-a-bug/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#8edcd0",
+ "theme_color": "#8edcd0",
+ "icons": [
+  {
+   "src": "/games/app/icons/snug-as-a-bug.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/snug-as-a-bug.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

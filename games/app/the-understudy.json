@@ -1,0 +1,16 @@
+{
+"bytes": 233860,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/the-understudy/alegreya-sans-500.woff2": "005c64e2da",
+"/games/the-understudy/alegreya-sans-700.woff2": "403b09118b",
+"/games/the-understudy/alegreya-sans-800.woff2": "4abf3e8a29",
+"/games/the-understudy/art.js": "7fae21f830",
+"/games/the-understudy/game.js": "71525274ac",
+"/games/the-understudy/gravitas-one.woff2": "85c211dfed",
+"/games/the-understudy/": "c892b57c9f",
+"/games/the-understudy/levels.js": "7f9c6b2997",
+"/games/the-understudy/sim.js": "391de27327",
+"/games/the-understudy/sound.js": "f00030c678"
+}
+}

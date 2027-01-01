@@ -1,0 +1,24 @@
+{
+"bytes": 376617,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/der-die-dachs/arcade.js": "e14a65d53d",
+"/games/der-die-dachs/art.js": "c317bbf10b",
+"/games/der-die-dachs/core.js": "798fdee88c",
+"/games/der-die-dachs/fira-sans-400-italic.woff2": "fef72eb45d",
+"/games/der-die-dachs/fira-sans-400-normal.woff2": "4e1f0a8ef0",
+"/games/der-die-dachs/fira-sans-600-italic.woff2": "102e82f385",
+"/games/der-die-dachs/fira-sans-600-normal.woff2": "d8874d8b57",
+"/games/der-die-dachs/fira-sans-800-normal.woff2": "520b4c548e",
+"/games/der-die-dachs/grenze-gotisch-700.woff2": "ff85b2942f",
+"/games/der-die-dachs/": "0e5bdc2498",
+"/games/der-die-dachs/lessons/a1.js": "518553b9c6",
+"/games/der-die-dachs/lessons/a2.js": "984f104a7f",
+"/games/der-die-dachs/lessons/b1.js": "ab846ddb9d",
+"/games/der-die-dachs/lessons/b2.js": "c8cc326086",
+"/games/der-die-dachs/main.js": "b9227869cd",
+"/games/der-die-dachs/play.js": "b88f8e9d9e",
+"/games/der-die-dachs/save.js": "20e8cfdc79",
+"/games/der-die-dachs/words.js": "b8f3b5b89d"
+}
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/spitting-distance/",
+ "name": "Spitting Distance",
+ "short_name": "Spitting Distance",
+ "description": "A bubble shooter with a llama. Spit pompoms, match three and catch the guinea pigs. 30 levels and an endless blanket.",
+ "start_url": "/games/spitting-distance/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#a80f3c",
+ "theme_color": "#a80f3c",
+ "icons": [
+  {
+   "src": "/games/app/icons/spitting-distance.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/spitting-distance.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

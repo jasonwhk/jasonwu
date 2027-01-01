@@ -1,0 +1,23 @@
+{
+ "id": "/games/x-marks-the-spot/",
+ "name": "X Marks the Spot",
+ "short_name": "X Marks the Spot",
+ "description": "Read the clues and dig in the right place. 20 treasure maps with coordinates, lines and distances.",
+ "start_url": "/games/x-marks-the-spot/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#17181d",
+ "theme_color": "#17181d",
+ "icons": [
+  {
+   "src": "/games/app/icons/x-marks-the-spot.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/x-marks-the-spot.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

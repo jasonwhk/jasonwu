@@ -1,0 +1,23 @@
+{
+ "id": "/games/grand-staff-hotel/",
+ "name": "The Grand Staff Hotel",
+ "short_name": "The Grand Staff Hotel",
+ "description": "Every guest shows a key signature. Hand over the right key. Ten levels, major and minor.",
+ "start_url": "/games/grand-staff-hotel/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#8e1238",
+ "theme_color": "#8e1238",
+ "icons": [
+  {
+   "src": "/games/app/icons/grand-staff-hotel.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/grand-staff-hotel.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

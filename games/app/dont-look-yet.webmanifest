@@ -1,0 +1,23 @@
+{
+ "id": "/games/dont-look-yet/",
+ "name": "Don’t Look Yet",
+ "short_name": "Don’t Look Yet",
+ "description": "Hide and seek with a quantum rabbit. It is a wave until you look. 20 puzzles about chance, tunnelling and atoms.",
+ "start_url": "/games/dont-look-yet/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#123b32",
+ "theme_color": "#123b32",
+ "icons": [
+  {
+   "src": "/games/app/icons/dont-look-yet.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/dont-look-yet.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

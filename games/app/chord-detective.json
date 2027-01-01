@@ -1,0 +1,25 @@
+{
+"bytes": 723620,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/chord-detective/fonts/figtree.woff2": "57fd1acf8d",
+"/games/chord-detective/fonts/londrina-solid.woff2": "83ee345a30",
+"/games/chord-detective/game.js": "1e9ebae5cf",
+"/games/chord-detective/": "a0c5f31d37",
+"/games/chord-detective/piano/42.mp3": "81c6234088",
+"/games/chord-detective/piano/45.mp3": "ec31c7ff4f",
+"/games/chord-detective/piano/48.mp3": "8a0e9c96a7",
+"/games/chord-detective/piano/51.mp3": "cbaa8742ec",
+"/games/chord-detective/piano/54.mp3": "df78b910a7",
+"/games/chord-detective/piano/57.mp3": "bbe30d576a",
+"/games/chord-detective/piano/60.mp3": "2c9971d2c9",
+"/games/chord-detective/piano/63.mp3": "9b4d95624d",
+"/games/chord-detective/piano/66.mp3": "e58f268327",
+"/games/chord-detective/piano/69.mp3": "4959084e1f",
+"/games/chord-detective/piano/72.mp3": "2a06cc9cd5",
+"/games/chord-detective/piano/75.mp3": "685900f0e0",
+"/games/chord-detective/piano/78.mp3": "d5709f71f1",
+"/games/chord-detective/piano/81.mp3": "a9d3f3bae2",
+"/games/chord-detective/style.css": "539aa69cf4"
+}
+}

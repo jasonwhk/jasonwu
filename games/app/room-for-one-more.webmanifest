@@ -1,0 +1,23 @@
+{
+ "id": "/games/room-for-one-more/",
+ "name": "Room for One More",
+ "short_name": "Room for One More",
+ "description": "Your own walls break off into space. Turn round, hook the drifting passengers and winch them in. Eight rescues, one whale, one black hole.",
+ "start_url": "/games/room-for-one-more/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#07202b",
+ "theme_color": "#07202b",
+ "icons": [
+  {
+   "src": "/games/app/icons/room-for-one-more.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/room-for-one-more.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

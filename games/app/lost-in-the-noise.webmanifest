@@ -1,0 +1,23 @@
+{
+ "id": "/games/lost-in-the-noise/",
+ "name": "Lost in the Noise",
+ "short_name": "Lost in the Noise",
+ "description": "Help Pip find pulsars and fast radio bursts. Aim the dish, listen for a beat and straighten the sweeps in 20 missions.",
+ "start_url": "/games/lost-in-the-noise/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ee6f93",
+ "theme_color": "#ee6f93",
+ "icons": [
+  {
+   "src": "/games/app/icons/lost-in-the-noise.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/lost-in-the-noise.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+"bytes": 90435,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/flip-flop/art.js": "988fb73635",
+"/games/flip-flop/engine.js": "d8c076e2e5",
+"/games/flip-flop/game.js": "8289059b0a",
+"/games/flip-flop/": "564293f16b",
+"/games/flip-flop/levels.js": "2cd89a0588",
+"/games/flip-flop/style.css": "0444275c7a",
+"/games/flip-flop/title.woff2": "b1a265e8fd",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

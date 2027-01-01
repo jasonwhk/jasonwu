@@ -1,0 +1,23 @@
+{
+ "id": "/games/demon-at-the-door/",
+ "name": "Demon at the Door",
+ "short_name": "Demon at the Door",
+ "description": "Sort fast and slow molecules and make one room hot, the other freezing. 20 levels about heat, pressure and entropy.",
+ "start_url": "/games/demon-at-the-door/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0e4a40",
+ "theme_color": "#0e4a40",
+ "icons": [
+  {
+   "src": "/games/app/icons/demon-at-the-door.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/demon-at-the-door.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

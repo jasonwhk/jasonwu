@@ -1,0 +1,23 @@
+{
+ "id": "/games/pie-in-the-sky/",
+ "name": "Pie in the Sky",
+ "short_name": "Pie in the Sky",
+ "description": "The gulls have stolen everyone’s chips. Fly a pelican up the coast, throw pies, and roll through chips to eat them. Five big bosses.",
+ "start_url": "/games/pie-in-the-sky/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2cb3b8",
+ "theme_color": "#2cb3b8",
+ "icons": [
+  {
+   "src": "/games/app/icons/pie-in-the-sky.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/pie-in-the-sky.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

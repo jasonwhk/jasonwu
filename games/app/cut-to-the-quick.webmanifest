@@ -1,0 +1,23 @@
+{
+ "id": "/games/cut-to-the-quick/",
+ "name": "Cut to the Quick",
+ "short_name": "Cut to the Quick",
+ "description": "A samurai duel of nerves. Wait for the red sun, then tap first. Eight opponents full of tricks, or a friend on the same phone.",
+ "start_url": "/games/cut-to-the-quick/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2f7f9e",
+ "theme_color": "#2f7f9e",
+ "icons": [
+  {
+   "src": "/games/app/icons/cut-to-the-quick.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/cut-to-the-quick.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

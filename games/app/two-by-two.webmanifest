@@ -1,0 +1,23 @@
+{
+ "id": "/games/two-by-two/",
+ "name": "Two by Two",
+ "short_name": "Two by Two",
+ "description": "A matching game with notes, names and piano keys. Alone, or with a friend on the same phone.",
+ "start_url": "/games/two-by-two/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1f6f78",
+ "theme_color": "#1f6f78",
+ "icons": [
+  {
+   "src": "/games/app/icons/two-by-two.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/two-by-two.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

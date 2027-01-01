@@ -1,0 +1,23 @@
+{
+ "id": "/games/bonn-madness/",
+ "name": "Bonn Madness",
+ "short_name": "Bonn Madness",
+ "description": "The real Bonn in 3D, from Alfter to the Drachenfels. Drive, take the bus or get out and walk.",
+ "start_url": "/games/bonn-madness/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#101418",
+ "theme_color": "#101418",
+ "icons": [
+  {
+   "src": "/games/app/icons/bonn-madness.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/bonn-madness.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

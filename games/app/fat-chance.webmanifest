@@ -1,0 +1,23 @@
+{
+ "id": "/games/fat-chance/",
+ "name": "Fat Chance",
+ "short_name": "Fat Chance",
+ "description": "Bet on the hamster with the best chance. 20 races with dice, coins and doors, and answers that people have argued about for centuries.",
+ "start_url": "/games/fat-chance/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#3a0a2a",
+ "theme_color": "#3a0a2a",
+ "icons": [
+  {
+   "src": "/games/app/icons/fat-chance.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/fat-chance.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

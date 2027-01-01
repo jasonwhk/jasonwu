@@ -1,0 +1,23 @@
+{
+ "id": "/games/piece-of-cake/",
+ "name": "Piece of Cake",
+ "short_name": "Piece of Cake",
+ "description": "Race a wedding cake along the coast on the roof of a very small car. Pick a road at every fork, but mind the bends.",
+ "start_url": "/games/piece-of-cake/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#12343b",
+ "theme_color": "#12343b",
+ "icons": [
+  {
+   "src": "/games/app/icons/piece-of-cake.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/piece-of-cake.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

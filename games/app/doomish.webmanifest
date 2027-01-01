@@ -1,0 +1,23 @@
+{
+ "id": "/games/doomish/",
+ "name": "Doomish",
+ "short_name": "Doomish",
+ "description": "A big shotgun and a lot of grumpy imps in three torchlit mazes. Play with your thumbs or a keyboard.",
+ "start_url": "/games/doomish/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#160805",
+ "theme_color": "#160805",
+ "icons": [
+  {
+   "src": "/games/app/icons/doomish.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/doomish.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/who-goes-there/",
+ "name": "Who Goes There?",
+ "short_name": "Who Goes There?",
+ "description": "Guard your sandwich in a dark museum. Listen, turn right round with your phone and catch the dodo in your torchlight. Twelve nights.",
+ "start_url": "/games/who-goes-there/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0b0812",
+ "theme_color": "#0b0812",
+ "icons": [
+  {
+   "src": "/games/app/icons/who-goes-there.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/who-goes-there.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

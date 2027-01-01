@@ -1,0 +1,18 @@
+{
+"bytes": 885604,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/moonslide/car.js": "3a8276ecc7",
+"/games/moonslide/courses.js": "4f87b861aa",
+"/games/moonslide/fx.js": "1c37f43977",
+"/games/moonslide/game.js": "04a2cf85a4",
+"/games/moonslide/": "b08ac54851",
+"/games/moonslide/overpass-italic.woff2": "1581c66146",
+"/games/moonslide/overpass.woff2": "12a77ad6ae",
+"/games/moonslide/sim.js": "c8d90a797a",
+"/games/moonslide/sound.js": "46cf128454",
+"/games/moonslide/three.min.js": "ccabb6c3b0",
+"/games/moonslide/tilt.js": "32b8fb3f3c",
+"/games/moonslide/world.js": "5d686e8fcc"
+}
+}

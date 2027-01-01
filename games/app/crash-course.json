@@ -1,0 +1,15 @@
+{
+"bytes": 163028,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/crash-course/engine.js": "286202f08e",
+"/games/crash-course/game.js": "8dd9d48060",
+"/games/crash-course/": "c0b9249a00",
+"/games/crash-course/instrument.woff2": "adbdfd9a78",
+"/games/crash-course/lemon.woff2": "49c48fcf6e",
+"/games/crash-course/levels.js": "7a936f1e34",
+"/games/crash-course/particles.js": "11a5241ae0",
+"/games/crash-course/style.css": "135f7aba0b",
+"/games/crash-course/view.js": "f7904e5aa1"
+}
+}

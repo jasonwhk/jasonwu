@@ -1,0 +1,16 @@
+{
+"bytes": 79911,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f",
+"/games/x-marks-the-spot/art.js": "377a7a6f15",
+"/games/x-marks-the-spot/engine.js": "cbc880d67d",
+"/games/x-marks-the-spot/game.js": "b2233421ba",
+"/games/x-marks-the-spot/": "f99d910813",
+"/games/x-marks-the-spot/levels.js": "258a970273",
+"/games/x-marks-the-spot/style.css": "6318353991",
+"/games/x-marks-the-spot/title.woff2": "c374e15f38"
+}
+}

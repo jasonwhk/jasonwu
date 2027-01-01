@@ -1,0 +1,23 @@
+{
+ "id": "/games/elephant-in-the-room/",
+ "name": "Elephant in the Room",
+ "short_name": "Elephant in the Room",
+ "description": "How heavy is x? Take the same off both sides until the elephant sits alone. 20 equations with weights, balloons and crates.",
+ "start_url": "/games/elephant-in-the-room/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#3d1f4d",
+ "theme_color": "#3d1f4d",
+ "icons": [
+  {
+   "src": "/games/app/icons/elephant-in-the-room.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/elephant-in-the-room.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

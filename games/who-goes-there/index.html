@@ -52,7 +52,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #say{position:fixed;left:50%;top:calc(var(--t) + 74px);transform:translateX(-50%);width:max-content;max-width:min(88vw,400px);background:var(--paper);padding:11px 17px;border-radius:6px;text-align:center;pointer-events:none;z-index:4}
 @media(max-height:480px){#home{padding-top:calc(var(--t) + 12px);padding-bottom:calc(var(--b) + 10px)}#menu{grid-auto-flow:column;width:auto;align-items:center}#menu .go{min-height:52px;font-size:23px}#panel.low{max-height:94%}}
 @media(prefers-reduced-motion:reduce){#food g{transition:none}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/who-goes-there.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/who-goes-there.png"><meta name="apple-mobile-web-app-title" content="Who Goes There?"><script defer src="/games/app/app.js" data-app="who-goes-there"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="A dark museum hall"></canvas><div id="ears" aria-hidden="true"></div><div id="flash"></div>
 <main id="home"><h1>Who<br>goes<br>there?</h1><div id="menu"><button class="go" id="play">Play</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>
 <div id="hud" hidden><svg id="food" viewBox="0 0 92 48" role="img" aria-label="Your sandwich"><g><path d="M4 40 L30 40 L30 12z" fill="#e2a75a"/><path d="M8 37 L30 37 L30 17z" fill="#fbe3b2"/><path d="M3 40h27v5H3z" fill="#7fae49"/></g><g><path d="M32 40V10L46 3 60 10V40z" fill="#e2a75a"/><path d="M32 37V15L46 8 60 15V37z" fill="#fbe3b2"/><path d="M32 40h28v5H32z" fill="#e4574a"/></g><g><path d="M88 40 L62 40 L62 12z" fill="#e2a75a"/><path d="M84 37 L62 37 L62 17z" fill="#fbe3b2"/><path d="M62 40h27v5H62z" fill="#7fae49"/></g></svg><div id="time"></div><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>

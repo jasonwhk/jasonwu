@@ -1,0 +1,21 @@
+{
+"bytes": 494449,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/snowfall-piano/fonts/berkshire-swash.woff2": "8205fa4dfb",
+"/games/snowfall-piano/fonts/figtree.woff2": "57fd1acf8d",
+"/games/snowfall-piano/game.js": "c52d7ab527",
+"/games/snowfall-piano/": "ce13152b66",
+"/games/snowfall-piano/piano/42.mp3": "81c6234088",
+"/games/snowfall-piano/piano/48.mp3": "8a0e9c96a7",
+"/games/snowfall-piano/piano/54.mp3": "df78b910a7",
+"/games/snowfall-piano/piano/60.mp3": "2c9971d2c9",
+"/games/snowfall-piano/piano/63.mp3": "9b4d95624d",
+"/games/snowfall-piano/piano/66.mp3": "e58f268327",
+"/games/snowfall-piano/piano/69.mp3": "4959084e1f",
+"/games/snowfall-piano/piano/72.mp3": "2a06cc9cd5",
+"/games/snowfall-piano/piano/75.mp3": "685900f0e0",
+"/games/snowfall-piano/songs.js": "10c5538afa",
+"/games/snowfall-piano/style.css": "ac7640a416"
+}
+}

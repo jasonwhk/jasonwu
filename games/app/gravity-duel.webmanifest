@@ -1,0 +1,23 @@
+{
+ "id": "/games/gravity-duel/",
+ "name": "Gravity Duel",
+ "short_name": "Gravity Duel",
+ "description": "Planets bend every shot. Play the computer, or a friend on the same phone.",
+ "start_url": "/games/gravity-duel/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#101418",
+ "theme_color": "#101418",
+ "icons": [
+  {
+   "src": "/games/app/icons/gravity-duel.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/gravity-duel.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

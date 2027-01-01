@@ -1,0 +1,23 @@
+{
+ "id": "/games/live-wire/",
+ "name": "Live Wire",
+ "short_name": "Live Wire",
+ "description": "Lay cable through a dark city and light it up without blowing a fuse. 20 puzzles about electric circuits.",
+ "start_url": "/games/live-wire/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0b2029",
+ "theme_color": "#0b2029",
+ "icons": [
+  {
+   "src": "/games/app/icons/live-wire.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/live-wire.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

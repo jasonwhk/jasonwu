@@ -1,0 +1,16 @@
+{
+"bytes": 2149681,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/first-drop/bungee.woff2": "5ec5c9e8c0",
+"/games/first-drop/game.js": "a831f72390",
+"/games/first-drop/": "af2160648e",
+"/games/first-drop/levels.js": "4ed637961c",
+"/games/first-drop/style.css": "fc6aafdc2a",
+"/games/first-drop/track.js": "705bc858c6",
+"/games/first-drop/vendor/three.core.js": "01f06f11cb",
+"/games/first-drop/vendor/three.module.js": "985eb92490",
+"/games/first-drop/world.js": "e01a37ff7d"
+}
+}

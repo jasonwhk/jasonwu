@@ -1,0 +1,23 @@
+{
+ "id": "/games/good-as-gold/",
+ "name": "Good as Gold",
+ "short_name": "Good as Gold",
+ "description": "Eight villages, eight summer sports. Sprint, swim, dive, throw and shoot your way up the medal table. Up to four can share the phone.",
+ "start_url": "/games/good-as-gold/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#e8502f",
+ "theme_color": "#e8502f",
+ "icons": [
+  {
+   "src": "/games/app/icons/good-as-gold.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/good-as-gold.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

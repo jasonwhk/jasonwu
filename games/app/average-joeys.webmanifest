@@ -1,0 +1,23 @@
+{
+ "id": "/games/average-joeys/",
+ "name": "Average Joeys",
+ "short_name": "Average Joeys",
+ "description": "Make the kangaroos jump until mean, median and range are right. 20 puzzles about averages, and how one show-off can fool them.",
+ "start_url": "/games/average-joeys/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1d6b52",
+ "theme_color": "#1d6b52",
+ "icons": [
+  {
+   "src": "/games/app/icons/average-joeys.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/average-joeys.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/block-party/",
+ "name": "Block Party",
+ "short_name": "Block Party",
+ "description": "Hop a kangaroo over the rooftops and start a party on every one, before the hippo in number 9 catches her. 20 streets.",
+ "start_url": "/games/block-party/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#f4733d",
+ "theme_color": "#f4733d",
+ "icons": [
+  {
+   "src": "/games/app/icons/block-party.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/block-party.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

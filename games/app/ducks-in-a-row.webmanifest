@@ -1,0 +1,23 @@
+{
+ "id": "/games/ducks-in-a-row/",
+ "name": "Ducks in a Row",
+ "short_name": "Ducks in a Row",
+ "description": "One duck in the row has no number. Find the rule and pick the egg that fits. 20 sequences, from even numbers to Fibonacci.",
+ "start_url": "/games/ducks-in-a-row/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffd400",
+ "theme_color": "#ffd400",
+ "icons": [
+  {
+   "src": "/games/app/icons/ducks-in-a-row.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/ducks-in-a-row.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

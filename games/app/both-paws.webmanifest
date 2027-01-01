@@ -1,0 +1,23 @@
+{
+ "id": "/games/both-paws/",
+ "name": "Both Paws",
+ "short_name": "Both Paws",
+ "description": "Juggle a different beat in each hand, up to four against five.",
+ "start_url": "/games/both-paws/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffc93c",
+ "theme_color": "#ffc93c",
+ "icons": [
+  {
+   "src": "/games/app/icons/both-paws.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/both-paws.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

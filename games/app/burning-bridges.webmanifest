@@ -1,0 +1,23 @@
+{
+ "id": "/games/burning-bridges/",
+ "name": "Burning Bridges",
+ "short_name": "Burning Bridges",
+ "description": "A fox burns every bridge behind her. Find the walk that crosses them all. 20 maps, from a simple ring to Königsberg.",
+ "start_url": "/games/burning-bridges/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#08262b",
+ "theme_color": "#08262b",
+ "icons": [
+  {
+   "src": "/games/app/icons/burning-bridges.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/burning-bridges.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

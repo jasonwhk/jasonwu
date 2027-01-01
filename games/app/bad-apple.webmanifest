@@ -1,0 +1,23 @@
+{
+ "id": "/games/bad-apple/",
+ "name": "Bad Apple",
+ "short_name": "Bad Apple",
+ "description": "Every apple in the crate is a note of a tune. Find the one that sounds wrong.",
+ "start_url": "/games/bad-apple/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#4fc3c7",
+ "theme_color": "#4fc3c7",
+ "icons": [
+  {
+   "src": "/games/app/icons/bad-apple.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/bad-apple.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+"bytes": 484262,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/bear-in-the-basement/art.js": "0e0f3f5710",
+"/games/bear-in-the-basement/base.css": "8e3554aa98",
+"/games/bear-in-the-basement/base.js": "d20a09ad16",
+"/games/bear-in-the-basement/bass/36.mp3": "ced4a63b03",
+"/games/bear-in-the-basement/bass/40.mp3": "2b0248f429",
+"/games/bear-in-the-basement/bass/44.mp3": "c71500e131",
+"/games/bear-in-the-basement/bass/48.mp3": "f865ea3211",
+"/games/bear-in-the-basement/bass/52.mp3": "c3480cfe29",
+"/games/bear-in-the-basement/fonts/figtree.woff2": "57fd1acf8d",
+"/games/bear-in-the-basement/fonts/ranchers.woff2": "b963b366cd",
+"/games/bear-in-the-basement/fonts/score-signs.woff2": "c158252d47",
+"/games/bear-in-the-basement/game.js": "78b5ed734a",
+"/games/bear-in-the-basement/": "091c1363cc",
+"/games/bear-in-the-basement/piano/42.mp3": "81c6234088",
+"/games/bear-in-the-basement/piano/48.mp3": "8a0e9c96a7",
+"/games/bear-in-the-basement/piano/54.mp3": "df78b910a7",
+"/games/bear-in-the-basement/piano/60.mp3": "2c9971d2c9",
+"/games/bear-in-the-basement/piano/66.mp3": "e58f268327",
+"/games/bear-in-the-basement/piano/72.mp3": "2a06cc9cd5",
+"/games/bear-in-the-basement/piano/78.mp3": "d5709f71f1",
+"/games/bear-in-the-basement/style.css": "b85a13b2ac"
+}
+}

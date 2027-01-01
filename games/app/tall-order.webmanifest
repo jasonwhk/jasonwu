@@ -1,0 +1,23 @@
+{
+ "id": "/games/tall-order/",
+ "name": "Tall Order",
+ "short_name": "Tall Order",
+ "description": "Two giraffes see the same building from different sides. Build what both of them see. 20 puzzles about 3D views and volume.",
+ "start_url": "/games/tall-order/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffcf33",
+ "theme_color": "#ffcf33",
+ "icons": [
+  {
+   "src": "/games/app/icons/tall-order.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/tall-order.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

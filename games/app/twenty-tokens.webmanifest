@@ -1,0 +1,23 @@
+{
+ "id": "/games/twenty-tokens/",
+ "name": "Twenty Tokens",
+ "short_name": "Twenty Tokens",
+ "description": "Twenty original little games in the classic arcade styles, made for thumbs. Chase through a maze, stack pastries or defend a snowy village.",
+ "start_url": "/games/twenty-tokens/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#d81e5b",
+ "theme_color": "#d81e5b",
+ "icons": [
+  {
+   "src": "/games/app/icons/twenty-tokens.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/twenty-tokens.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

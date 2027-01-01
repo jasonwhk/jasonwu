@@ -1,0 +1,23 @@
+{
+ "id": "/games/small-game/",
+ "name": "Small Game",
+ "short_name": "Small Game",
+ "description": "Tiny forests grow on your own floor, seen through the camera. Hold for the scope, hold your breath and let go to fire. Ten hunts, one cross mammoth.",
+ "start_url": "/games/small-game/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1d2a22",
+ "theme_color": "#1d2a22",
+ "icons": [
+  {
+   "src": "/games/app/icons/small-game.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/small-game.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -87,7 +87,8 @@ li b{text-align:right}li .p{font-weight:800;text-align:right;color:var(--red)}li
 @media(max-height:480px){#menu{gap:8px}#menu .go{min-height:50px}button{min-height:44px;padding-block:8px}#top h1{font-size:46px}#line{max-width:340px;margin:auto}#tip{bottom:calc(var(--b) + 110px)}.card h2{font-size:25px}#spin{left:auto;right:calc(var(--r) + 18px);flex-direction:column}}
 #menu .home{min-height:44px;padding:10px 4px;color:var(--plum);font-weight:800;text-underline-offset:4px}
 @media(max-height:480px){#menu .home{padding:4px;min-height:32px}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/cold-feet.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/cold-feet.png"><meta name="apple-mobile-web-app-title" content="Cold Feet"><script defer src="/games/app/app.js" data-app="cold-feet"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="The game"></canvas><input id="pad" type="checkbox" switch aria-label="Play" tabindex="-1" hidden><canvas id="over"></canvas>
 <video id="cam" hidden muted playsinline></video>
 <main id="home" class="screen"><div id="top"><h1>Cold Feet</h1><svg id="line" viewBox="0 0 360 86" role="img" aria-label="Your socks"></svg></div><div id="menu"><button class="go" id="games">Play all six events</button><div><button id="one">One event</button><button id="set">Settings</button></div><a class="home" href="/games/">All of Jason’s games</a></div></main>

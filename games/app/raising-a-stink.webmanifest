@@ -1,0 +1,23 @@
+{
+ "id": "/games/raising-a-stink/",
+ "name": "Raising a Stink",
+ "short_name": "Raising a Stink",
+ "description": "Mow the lawn, but let the skunks sleep. The numbers tell you where they are, and you never have to guess.",
+ "start_url": "/games/raising-a-stink/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ff8db5",
+ "theme_color": "#ff8db5",
+ "icons": [
+  {
+   "src": "/games/app/icons/raising-a-stink.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/raising-a-stink.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/pop-goes-the-weasel/",
+ "name": "Pop Goes the Weasel",
+ "short_name": "Pop Goes the Weasel",
+ "description": "A paddle duel with a weasel for a paddle. Beat seven long rivals, or a friend on the same phone.",
+ "start_url": "/games/pop-goes-the-weasel/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#a8431f",
+ "theme_color": "#a8431f",
+ "icons": [
+  {
+   "src": "/games/app/icons/pop-goes-the-weasel.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/pop-goes-the-weasel.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

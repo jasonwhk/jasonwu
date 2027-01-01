@@ -1,0 +1,23 @@
+{
+ "id": "/games/snowfall-piano/",
+ "name": "Snowfall Piano",
+ "short_name": "Snowfall Piano",
+ "description": "Catch the snowflakes on the keys to play a carol. Every catch lights a lamp on the tree.",
+ "start_url": "/games/snowfall-piano/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0d3140",
+ "theme_color": "#0d3140",
+ "icons": [
+  {
+   "src": "/games/app/icons/snowfall-piano.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/snowfall-piano.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

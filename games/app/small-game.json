@@ -1,0 +1,17 @@
+{
+"bytes": 819674,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/small-game/ar.js": "5303fb32fe",
+"/games/small-game/art.js": "e01452a159",
+"/games/small-game/barlow-500.woff2": "a9abc997cf",
+"/games/small-game/barlow-700.woff2": "ebd7f815f6",
+"/games/small-game/bevan.woff2": "1a111249ea",
+"/games/small-game/game.js": "988fee1796",
+"/games/small-game/haptic.js": "bf09ec6a96",
+"/games/small-game/": "206e51de9e",
+"/games/small-game/sim.js": "a0cc2eef31",
+"/games/small-game/sound.js": "7ca1e35c43",
+"/games/small-game/three.min.js": "ccabb6c3b0"
+}
+}

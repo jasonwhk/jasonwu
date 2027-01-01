@@ -1,0 +1,23 @@
+{
+ "id": "/games/cat-and-moon/",
+ "name": "The Cat and the Moon",
+ "short_name": "The Cat and the Moon",
+ "description": "The moon hums a note. Slide the fiddle string until the wobble stops and the cat purrs.",
+ "start_url": "/games/cat-and-moon/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#c9b2fb",
+ "theme_color": "#c9b2fb",
+ "icons": [
+  {
+   "src": "/games/app/icons/cat-and-moon.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/cat-and-moon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

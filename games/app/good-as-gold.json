@@ -1,0 +1,16 @@
+{
+"bytes": 193294,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/good-as-gold/art.js": "d46ae6dc24",
+"/games/good-as-gold/game.js": "4c802476ac",
+"/games/good-as-gold/haptic.js": "8057d6feec",
+"/games/good-as-gold/": "82981a7342",
+"/games/good-as-gold/lexend.woff2": "c6443bcefc",
+"/games/good-as-gold/monoton.woff2": "235d8dcb9a",
+"/games/good-as-gold/sim.js": "436e6ca4bc",
+"/games/good-as-gold/sound.js": "13553fd615",
+"/games/good-as-gold/tilt.js": "fddf45fb8e",
+"/games/good-as-gold/views.js": "5c26b9de0a"
+}
+}

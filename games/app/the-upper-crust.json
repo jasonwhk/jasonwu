@@ -1,0 +1,16 @@
+{
+"bytes": 90422,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f",
+"/games/the-upper-crust/art.js": "ede3054091",
+"/games/the-upper-crust/engine.js": "b3ce245443",
+"/games/the-upper-crust/game.js": "8e7bff1b3e",
+"/games/the-upper-crust/": "aa7891c041",
+"/games/the-upper-crust/levels.js": "d6f2adb9ec",
+"/games/the-upper-crust/style.css": "6de8f9ed3a",
+"/games/the-upper-crust/title.woff2": "ffb81fbf6d"
+}
+}

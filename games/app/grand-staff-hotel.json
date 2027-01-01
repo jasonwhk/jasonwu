@@ -1,0 +1,23 @@
+{
+"bytes": 407352,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/grand-staff-hotel/fonts/figtree.woff2": "57fd1acf8d",
+"/games/grand-staff-hotel/fonts/score-signs.woff2": "c158252d47",
+"/games/grand-staff-hotel/fonts/title.woff2": "3a92675c7c",
+"/games/grand-staff-hotel/game.js": "8322d9b1d1",
+"/games/grand-staff-hotel/glyphs.js": "3e04e2d220",
+"/games/grand-staff-hotel/": "dd2573473f",
+"/games/grand-staff-hotel/kit.css": "79262d6d5f",
+"/games/grand-staff-hotel/kit.js": "be7692c889",
+"/games/grand-staff-hotel/piano/42.mp3": "81c6234088",
+"/games/grand-staff-hotel/piano/48.mp3": "8a0e9c96a7",
+"/games/grand-staff-hotel/piano/54.mp3": "df78b910a7",
+"/games/grand-staff-hotel/piano/60.mp3": "2c9971d2c9",
+"/games/grand-staff-hotel/piano/66.mp3": "e58f268327",
+"/games/grand-staff-hotel/piano/72.mp3": "2a06cc9cd5",
+"/games/grand-staff-hotel/piano/78.mp3": "d5709f71f1",
+"/games/grand-staff-hotel/piano.js": "b5506858bc",
+"/games/grand-staff-hotel/style.css": "af2f184471"
+}
+}

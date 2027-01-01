@@ -1,0 +1,23 @@
+{
+ "id": "/games/any-city/",
+ "name": "Any City Madness Light",
+ "short_name": "Any City Madness Light",
+ "description": "Drive real streets around the world, on older phones too.",
+ "start_url": "/games/any-city/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#101418",
+ "theme_color": "#101418",
+ "icons": [
+  {
+   "src": "/games/app/icons/any-city.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/any-city.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

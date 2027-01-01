@@ -1,0 +1,23 @@
+{
+ "id": "/games/open-wide/",
+ "name": "Open Wide",
+ "short_name": "Open Wide",
+ "description": "Nonna flings meatballs into hungry mouths, over churches, through wind and on the Moon. 22 levels about how things fly.",
+ "start_url": "/games/open-wide/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#f8c81c",
+ "theme_color": "#f8c81c",
+ "icons": [
+  {
+   "src": "/games/app/icons/open-wide.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/open-wide.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

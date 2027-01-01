@@ -1,0 +1,23 @@
+{
+ "id": "/games/apples-and-turnips/",
+ "name": "Apples and Turnips",
+ "short_name": "Apples and Turnips",
+ "description": "Read the notes far above and below the staff, and a badger climbs or digs for them.",
+ "start_url": "/games/apples-and-turnips/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffb347",
+ "theme_color": "#ffb347",
+ "icons": [
+  {
+   "src": "/games/app/icons/apples-and-turnips.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/apples-and-turnips.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

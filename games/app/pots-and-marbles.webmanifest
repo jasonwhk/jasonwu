@@ -1,0 +1,23 @@
+{
+ "id": "/games/pots-and-marbles/",
+ "name": "Pots and Marbles",
+ "short_name": "Pots and Marbles",
+ "description": "Turn the spoons so that one marble wakes every pot. Twelve puzzles, and a kitchen of your own that plays in a loop.",
+ "start_url": "/games/pots-and-marbles/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2450c8",
+ "theme_color": "#2450c8",
+ "icons": [
+  {
+   "src": "/games/app/icons/pots-and-marbles.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/pots-and-marbles.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

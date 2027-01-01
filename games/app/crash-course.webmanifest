@@ -1,0 +1,23 @@
+{
+ "id": "/games/crash-course/",
+ "name": "Crash Course",
+ "short_name": "Crash Course",
+ "description": "Smash particles and work out what came out, from antimatter to the Higgs. 22 levels and a sticker album of the 17 known particles.",
+ "start_url": "/games/crash-course/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffb0bf",
+ "theme_color": "#ffb0bf",
+ "icons": [
+  {
+   "src": "/games/app/icons/crash-course.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/crash-course.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

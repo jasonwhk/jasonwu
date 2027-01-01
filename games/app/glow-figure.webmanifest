@@ -1,0 +1,23 @@
+{
+ "id": "/games/glow-figure/",
+ "name": "Glow Figure",
+ "short_name": "Glow Figure",
+ "description": "A bat needs a number to read by. Light the right jars of fireflies. 20 nights with binary numbers and other bases.",
+ "start_url": "/games/glow-figure/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#101b3d",
+ "theme_color": "#101b3d",
+ "icons": [
+  {
+   "src": "/games/app/icons/glow-figure.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/glow-figure.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

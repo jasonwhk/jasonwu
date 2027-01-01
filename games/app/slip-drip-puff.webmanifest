@@ -1,0 +1,23 @@
+{
+ "id": "/games/slip-drip-puff/",
+ "name": "Slip, Drip, Puff",
+ "short_name": "Slip, Drip, Puff",
+ "description": "Turn from ice to water to steam and slip through a tiled maze. 22 puzzles about melting, boiling and hidden heat.",
+ "start_url": "/games/slip-drip-puff/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2450c4",
+ "theme_color": "#2450c4",
+ "icons": [
+  {
+   "src": "/games/app/icons/slip-drip-puff.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/slip-drip-puff.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+"bytes": 414661,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/two-by-two/animals.js": "e48a19ff0c",
+"/games/two-by-two/fonts/figtree.woff2": "57fd1acf8d",
+"/games/two-by-two/fonts/score-signs.woff2": "c158252d47",
+"/games/two-by-two/fonts/title.woff2": "b963b366cd",
+"/games/two-by-two/game.js": "882294cbd9",
+"/games/two-by-two/glyphs.js": "3e04e2d220",
+"/games/two-by-two/": "d0cfd0dfdb",
+"/games/two-by-two/kit.css": "79262d6d5f",
+"/games/two-by-two/kit.js": "be7692c889",
+"/games/two-by-two/piano/42.mp3": "81c6234088",
+"/games/two-by-two/piano/48.mp3": "8a0e9c96a7",
+"/games/two-by-two/piano/54.mp3": "df78b910a7",
+"/games/two-by-two/piano/60.mp3": "2c9971d2c9",
+"/games/two-by-two/piano/66.mp3": "e58f268327",
+"/games/two-by-two/piano/72.mp3": "2a06cc9cd5",
+"/games/two-by-two/piano/78.mp3": "d5709f71f1",
+"/games/two-by-two/piano.js": "b5506858bc",
+"/games/two-by-two/style.css": "5f929eb6f1"
+}
+}

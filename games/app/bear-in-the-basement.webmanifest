@@ -1,0 +1,23 @@
+{
+ "id": "/games/bear-in-the-basement/",
+ "name": "Bear in the Basement",
+ "short_name": "Bear in the Basement",
+ "description": "Three mice play a chord upstairs. Find the note the bear plays below.",
+ "start_url": "/games/bear-in-the-basement/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#c9402f",
+ "theme_color": "#c9402f",
+ "icons": [
+  {
+   "src": "/games/app/icons/bear-in-the-basement.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/bear-in-the-basement.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

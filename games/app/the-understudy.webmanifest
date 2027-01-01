@@ -1,0 +1,23 @@
+{
+ "id": "/games/the-understudy/",
+ "name": "The Understudy",
+ "short_name": "The Understudy",
+ "description": "A failed actress takes contracts. Steal a costume, slip past the guards and stage an accident. Four missions, five endings each.",
+ "start_url": "/games/the-understudy/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0a4a50",
+ "theme_color": "#0a4a50",
+ "icons": [
+  {
+   "src": "/games/app/icons/the-understudy.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/the-understudy.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

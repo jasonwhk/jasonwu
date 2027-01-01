@@ -1,0 +1,23 @@
+{
+ "id": "/games/birds-on-a-wire/",
+ "name": "Birds on a Wire",
+ "short_name": "Birds on a Wire",
+ "description": "The birds sing a tune and you tap it back. Alone, or taking turns with a friend.",
+ "start_url": "/games/birds-on-a-wire/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#101418",
+ "theme_color": "#101418",
+ "icons": [
+  {
+   "src": "/games/app/icons/birds-on-a-wire.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/birds-on-a-wire.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/mud-comet/",
+ "name": "Mud Comet",
+ "short_name": "Mud Comet",
+ "description": "Dirt bikes, loops and never quite enough nitro. Eight tracks, against the clock or a rival.",
+ "start_url": "/games/mud-comet/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#e2492b",
+ "theme_color": "#e2492b",
+ "icons": [
+  {
+   "src": "/games/app/icons/mud-comet.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/mud-comet.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

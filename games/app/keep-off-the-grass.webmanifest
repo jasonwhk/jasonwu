@@ -1,0 +1,23 @@
+{
+ "id": "/games/keep-off-the-grass/",
+ "name": "Keep Off the Grass",
+ "short_name": "Keep Off the Grass",
+ "description": "Alien tourists march down on Mrs Moss’s lawn. She has a mower and a potato cannon. 12 waves and three flying coaches.",
+ "start_url": "/games/keep-off-the-grass/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffb49c",
+ "theme_color": "#ffb49c",
+ "icons": [
+  {
+   "src": "/games/app/icons/keep-off-the-grass.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/keep-off-the-grass.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -48,7 +48,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 p+p{margin-top:8px}
 @media(max-height:480px){h1{font-size:23px}h1 span{font-size:1.7em}#menu{grid-template-columns:repeat(5,auto);width:auto}#menu .go,#menu #set{grid-column:auto;font-size:18px;min-height:50px}#home{padding-block:14px}}
 @media(max-width:350px){h2{font-size:22px}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/bad-day-for-hats.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/bad-day-for-hats.png"><meta name="apple-mobile-web-app-title" content="A Bad Day for Hats"><script defer src="/games/app/app.js" data-app="bad-day-for-hats"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="The duel"></canvas><div id="safe"></div>
 <main id="home"><h1>A bad day for<span>Hats</span></h1><div id="menu"><button class="go" id="road">Wanted posters</button><button id="two">Two players</button><button id="six">Six bottles</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>
 <button id="pause" aria-label="Pause" hidden></button><div id="live" role="status" style="position:fixed;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>

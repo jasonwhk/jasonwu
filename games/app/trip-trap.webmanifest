@@ -1,0 +1,23 @@
+{
+ "id": "/games/trip-trap/",
+ "name": "Trip Trap",
+ "short_name": "Trip Trap",
+ "description": "Build bridges for three goats and a grumpy troll. 20 levels about what stretches, what squashes and why triangles hold.",
+ "start_url": "/games/trip-trap/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#f5bb2d",
+ "theme_color": "#f5bb2d",
+ "icons": [
+  {
+   "src": "/games/app/icons/trip-trap.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/trip-trap.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

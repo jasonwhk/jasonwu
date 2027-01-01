@@ -1,0 +1,23 @@
+{
+ "id": "/games/wurst-case/",
+ "name": "Wurst Case Scenario",
+ "short_name": "Wurst Case Scenario",
+ "description": "Run a sausage stand where every customer orders in German. Listen, fill the tray and count the change. Ten days, 70 customers.",
+ "start_url": "/games/wurst-case/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#d3202e",
+ "theme_color": "#d3202e",
+ "icons": [
+  {
+   "src": "/games/app/icons/wurst-case.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/wurst-case.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

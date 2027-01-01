@@ -1,0 +1,23 @@
+{
+ "id": "/games/sweet-revenge/",
+ "name": "Sweet Revenge",
+ "short_name": "Sweet Revenge",
+ "description": "You are the piñata. Eat every sweet in the maze before the children find you, or eat a chilli and chase them.",
+ "start_url": "/games/sweet-revenge/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#5d0b38",
+ "theme_color": "#5d0b38",
+ "icons": [
+  {
+   "src": "/games/app/icons/sweet-revenge.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/sweet-revenge.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

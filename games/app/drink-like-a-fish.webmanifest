@@ -1,0 +1,23 @@
+{
+ "id": "/games/drink-like-a-fish/",
+ "name": "Drink Like a Fish",
+ "short_name": "Drink Like a Fish",
+ "description": "A thirsty fish wants exactly 4 litres, and you only have jugs for 5 and 3. 20 puzzles about measuring and common divisors.",
+ "start_url": "/games/drink-like-a-fish/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ff6f61",
+ "theme_color": "#ff6f61",
+ "icons": [
+  {
+   "src": "/games/app/icons/drink-like-a-fish.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/drink-like-a-fish.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

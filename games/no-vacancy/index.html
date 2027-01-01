@@ -61,7 +61,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #say{position:fixed;left:50%;top:calc(var(--t) + 84px);transform:translateX(-50%);width:max-content;max-width:min(86vw,390px);background:var(--ink);color:#fff;padding:11px 17px;border-radius:12px;text-align:center;pointer-events:none;z-index:4}
 @media(max-height:480px){#home{padding-top:calc(var(--t) + 14px);padding-bottom:calc(var(--b) + 12px)}h1{padding:12px 20px 10px}h1 b{margin:0 .2em 0 0}h1 span{display:inline-block}#menu{grid-auto-flow:column;width:auto;align-items:center}#menu .go{min-height:52px;font-size:20px}#panel.low{max-height:94%;margin-right:calc(var(--r) + 12px)}#fire,.drag #trigger{width:92px;height:92px;bottom:calc(var(--b) + 98px)}#say{top:calc(var(--t) + 66px)}}
 #menu .home{min-height:44px;padding:4px;background:none;color:#fff3dc;text-shadow:0 0 5px #17222b,0 1px 3px #17222b;text-underline-offset:4px}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/no-vacancy.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/no-vacancy.png"><meta name="apple-mobile-web-app-title" content="No Vacancy"><script defer src="/games/app/app.js" data-app="no-vacancy"></script><!-- /app -->
+</head><body>
 <video id="cam" playsinline muted autoplay hidden></video><canvas id="view" aria-label="Your room, with visitors"></canvas>
 <div id="lens" aria-hidden="true"></div><div id="flash"></div><div id="fire" aria-hidden="true" hidden>Fire</div><input id="trigger" type="checkbox" switch aria-label="Fire" tabindex="-1" hidden>
 <main id="home"><h1><b>No</b><span>Vacancy</span></h1><div id="menu"><button class="go" id="play">Play</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>

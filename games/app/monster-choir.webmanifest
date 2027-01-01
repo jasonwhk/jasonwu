@@ -1,0 +1,23 @@
+{
+ "id": "/games/monster-choir/",
+ "name": "Monster Choir",
+ "short_name": "Monster Choir",
+ "description": "The monsters sing a tune, you sing it back, and it keeps growing. Sometimes the lights go out.",
+ "start_url": "/games/monster-choir/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#b51f33",
+ "theme_color": "#b51f33",
+ "icons": [
+  {
+   "src": "/games/app/icons/monster-choir.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/monster-choir.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

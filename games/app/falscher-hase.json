@@ -1,0 +1,20 @@
+{
+"bytes": 382548,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/falscher-hase/alegreya-sans-400-italic.woff2": "cb86f4a96c",
+"/games/falscher-hase/alegreya-sans-400-normal.woff2": "81a5d5cbce",
+"/games/falscher-hase/alegreya-sans-700-normal.woff2": "763e76cbea",
+"/games/falscher-hase/art.js": "6041da92f0",
+"/games/falscher-hase/game.js": "d3cbcb636d",
+"/games/falscher-hase/homemade-apple.woff2": "03c03d338a",
+"/games/falscher-hase/": "01dd773104",
+"/games/falscher-hase/kalam.woff2": "ec1afebf7f",
+"/games/falscher-hase/londrina-400.woff2": "77c79e63ed",
+"/games/falscher-hase/londrina-900.woff2": "568b04414b",
+"/games/falscher-hase/reenie-beanie.woff2": "462fe17237",
+"/games/falscher-hase/sound.js": "2035215608",
+"/games/falscher-hase/story.js": "0ef69474b9",
+"/games/falscher-hase/words.js": "0754eb4fe2"
+}
+}

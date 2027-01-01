@@ -1,0 +1,23 @@
+{
+ "id": "/games/slippery-slope/",
+ "name": "Slippery Slope",
+ "short_name": "Slippery Slope",
+ "description": "Change the equation, and a sloth on a sled follows its graph to the cocoa. 20 rides from straight lines to waves.",
+ "start_url": "/games/slippery-slope/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#14284b",
+ "theme_color": "#14284b",
+ "icons": [
+  {
+   "src": "/games/app/icons/slippery-slope.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/slippery-slope.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

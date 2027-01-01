@@ -1,0 +1,23 @@
+{
+ "id": "/games/moonslide/",
+ "name": "Moonslide",
+ "short_name": "Moonslide",
+ "description": "Drift down five mountain roads by night. Steer with a thumb or by tilting the phone. Score runs, duels and five cars to unlock.",
+ "start_url": "/games/moonslide/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0a0f1f",
+ "theme_color": "#0a0f1f",
+ "icons": [
+  {
+   "src": "/games/app/icons/moonslide.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/moonslide.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/scale-the-peak/",
+ "name": "Scale the Peak",
+ "short_name": "Scale the Peak",
+ "description": "Every scale is a mountain. Tap the right keys and a goat runs up and down, even in fog.",
+ "start_url": "/games/scale-the-peak/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1f5fc4",
+ "theme_color": "#1f5fc4",
+ "icons": [
+  {
+   "src": "/games/app/icons/scale-the-peak.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/scale-the-peak.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

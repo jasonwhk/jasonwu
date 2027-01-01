@@ -1,0 +1,23 @@
+{
+ "id": "/games/cute-as-a-button/",
+ "name": "Cute as a Button",
+ "short_name": "Cute as a Button",
+ "description": "Webster is a spider and a tailor. Swap buttons, line up three and mend the holes. 30 levels and an endless jar.",
+ "start_url": "/games/cute-as-a-button/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#8fe3cf",
+ "theme_color": "#8fe3cf",
+ "icons": [
+  {
+   "src": "/games/app/icons/cute-as-a-button.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/cute-as-a-button.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

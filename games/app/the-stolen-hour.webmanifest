@@ -1,0 +1,23 @@
+{
+ "id": "/games/the-stolen-hour/",
+ "name": "The Stolen Hour",
+ "short_name": "The Stolen Hour",
+ "description": "Somebody stole an hour from a grand hotel. Turn time round, pin moments still and team up with yourself to steal it back. 13 rooms.",
+ "start_url": "/games/the-stolen-hour/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#14101c",
+ "theme_color": "#14101c",
+ "icons": [
+  {
+   "src": "/games/app/icons/the-stolen-hour.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/the-stolen-hour.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

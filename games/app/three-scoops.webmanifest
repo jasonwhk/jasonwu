@@ -1,0 +1,23 @@
+{
+ "id": "/games/three-scoops/",
+ "name": "Three Scoops",
+ "short_name": "Three Scoops",
+ "description": "The order is a chord. Stack its notes on the staff and serve it as an ice cream.",
+ "start_url": "/games/three-scoops/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#59d0c8",
+ "theme_color": "#59d0c8",
+ "icons": [
+  {
+   "src": "/games/app/icons/three-scoops.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/three-scoops.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

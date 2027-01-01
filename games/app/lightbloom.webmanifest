@@ -1,0 +1,23 @@
+{
+ "id": "/games/lightbloom/",
+ "name": "Lightbloom",
+ "short_name": "Lightbloom",
+ "description": "Turn mirrors, split beams and mix colours until every flower opens. 22 puzzles about how light works.",
+ "start_url": "/games/lightbloom/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#5c1f3a",
+ "theme_color": "#5c1f3a",
+ "icons": [
+  {
+   "src": "/games/app/icons/lightbloom.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/lightbloom.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

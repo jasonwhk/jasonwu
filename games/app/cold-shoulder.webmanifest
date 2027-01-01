@@ -1,0 +1,23 @@
+{
+ "id": "/games/cold-shoulder/",
+ "name": "Cold Shoulder",
+ "short_name": "Cold Shoulder",
+ "description": "Fling puffins, seals and walruses across the ice and let them bump. 20 levels about momentum.",
+ "start_url": "/games/cold-shoulder/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2a1a52",
+ "theme_color": "#2a1a52",
+ "icons": [
+  {
+   "src": "/games/app/icons/cold-shoulder.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/cold-shoulder.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

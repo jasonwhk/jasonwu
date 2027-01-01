@@ -1,0 +1,23 @@
+{
+ "id": "/games/down-for-the-count/",
+ "name": "Down for the Count",
+ "short_name": "Down for the Count",
+ "description": "Slide tomato juice to thirsty vampires and catch the empty glasses. Twelve shifts for one skeleton waiter.",
+ "start_url": "/games/down-for-the-count/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1d1024",
+ "theme_color": "#1d1024",
+ "icons": [
+  {
+   "src": "/games/app/icons/down-for-the-count.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/down-for-the-count.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

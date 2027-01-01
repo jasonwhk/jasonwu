@@ -1,0 +1,23 @@
+{
+ "id": "/games/moth-picture-show/",
+ "name": "The Moth Picture Show",
+ "short_name": "The Moth Picture Show",
+ "description": "Run a cinema for moths and bring the hidden film into focus. 20 puzzles about lenses, water and how light bends.",
+ "start_url": "/games/moth-picture-show/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#35123f",
+ "theme_color": "#35123f",
+ "icons": [
+  {
+   "src": "/games/app/icons/moth-picture-show.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/moth-picture-show.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

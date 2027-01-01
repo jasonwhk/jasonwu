@@ -1,0 +1,16 @@
+{
+"bytes": 1640073,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/wurst-case/art.js": "0c775d1aa9",
+"/games/wurst-case/chango.woff2": "e32fb15696",
+"/games/wurst-case/game.js": "91427fed38",
+"/games/wurst-case/": "cbddb4dfd4",
+"/games/wurst-case/kit.js": "f6304ec0ab",
+"/games/wurst-case/orders.js": "5922f384ab",
+"/games/wurst-case/pics.js": "62b371df30",
+"/games/wurst-case/rubik.woff2": "40a67122b3",
+"/games/wurst-case/voice.js": "dd0e00e554",
+"/games/wurst-case/voice.mp3": "043c0238ac"
+}
+}

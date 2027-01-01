@@ -1,0 +1,23 @@
+{
+ "id": "/games/powder-rush/",
+ "name": "Powder Rush",
+ "short_name": "Powder Rush",
+ "description": "Three downhill ski courses. Slide to steer and race your ghost.",
+ "start_url": "/games/powder-rush/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#13427a",
+ "theme_color": "#13427a",
+ "icons": [
+  {
+   "src": "/games/app/icons/powder-rush.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/powder-rush.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

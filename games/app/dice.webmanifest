@@ -1,0 +1,23 @@
+{
+ "id": "/games/dice/",
+ "name": "Family Dice",
+ "short_name": "Family Dice",
+ "description": "Lost the dice for your board game? Throw up to six, from a coin to a d20.",
+ "start_url": "/games/dice/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#12795f",
+ "theme_color": "#12795f",
+ "icons": [
+  {
+   "src": "/games/app/icons/dice.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/dice.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

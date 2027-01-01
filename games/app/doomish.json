@@ -1,0 +1,16 @@
+{
+"bytes": 2170415,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/doomish/fonts/figtree.woff2": "57fd1acf8d",
+"/games/doomish/fonts/metal-mania.woff2": "03e50ede23",
+"/games/doomish/game.js": "6a069a4fcd",
+"/games/doomish/": "07adccc80b",
+"/games/doomish/levels.js": "e63a7865ec",
+"/games/doomish/sound.js": "d0d392e2ef",
+"/games/doomish/style.css": "b5f181c1db",
+"/games/doomish/vendor/three.core.js": "01f06f11cb",
+"/games/doomish/vendor/three.module.js": "985eb92490",
+"/games/doomish/world.js": "37ceeeabb0"
+}
+}

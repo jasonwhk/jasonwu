@@ -1,0 +1,22 @@
+{
+"bytes": 405900,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/three-in-a-bun/art.js": "6604f33092",
+"/games/three-in-a-bun/base.css": "8e3554aa98",
+"/games/three-in-a-bun/base.js": "d20a09ad16",
+"/games/three-in-a-bun/fonts/figtree.woff2": "57fd1acf8d",
+"/games/three-in-a-bun/fonts/modak.woff2": "0306810c83",
+"/games/three-in-a-bun/fonts/score-signs.woff2": "c158252d47",
+"/games/three-in-a-bun/game.js": "9af7551619",
+"/games/three-in-a-bun/": "3f8b2a57ba",
+"/games/three-in-a-bun/piano/42.mp3": "81c6234088",
+"/games/three-in-a-bun/piano/48.mp3": "8a0e9c96a7",
+"/games/three-in-a-bun/piano/54.mp3": "df78b910a7",
+"/games/three-in-a-bun/piano/60.mp3": "2c9971d2c9",
+"/games/three-in-a-bun/piano/66.mp3": "e58f268327",
+"/games/three-in-a-bun/piano/72.mp3": "2a06cc9cd5",
+"/games/three-in-a-bun/piano/78.mp3": "d5709f71f1",
+"/games/three-in-a-bun/style.css": "1dba39b83e"
+}
+}

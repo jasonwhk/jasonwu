@@ -1,0 +1,17 @@
+{
+"bytes": 2167746,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/feet-first/cat.js": "505f318dcf",
+"/games/feet-first/chango.woff2": "000cf835b8",
+"/games/feet-first/engine.js": "55ec8f712a",
+"/games/feet-first/game.js": "8a442fae55",
+"/games/feet-first/": "f0443c56e2",
+"/games/feet-first/levels.js": "155e4cc5bb",
+"/games/feet-first/stage.js": "84e38a2873",
+"/games/feet-first/style.css": "1334000415",
+"/games/first-drop/vendor/three.core.js": "01f06f11cb",
+"/games/first-drop/vendor/three.module.js": "985eb92490"
+}
+}

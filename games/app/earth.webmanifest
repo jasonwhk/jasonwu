@@ -1,0 +1,23 @@
+{
+ "id": "/games/earth/",
+ "name": "Any City Madness",
+ "short_name": "Any City Madness",
+ "description": "Name a place, dive from orbit and drive through its real streets.",
+ "start_url": "/games/earth/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#05030c",
+ "theme_color": "#05030c",
+ "icons": [
+  {
+   "src": "/games/app/icons/earth.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/earth.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

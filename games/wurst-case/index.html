@@ -54,7 +54,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:active{tra
 @media(max-height:520px) and (orientation:landscape){#app{max-width:none;grid-template:minmax(0,1fr)/1fr 1fr}#counter{align-content:end;box-shadow:-8px 0 0 #6b3416;padding-top:8px;overflow:auto}#shelf{grid-template-columns:repeat(5,minmax(0,1fr))}#shelf button{min-height:50px}#shelf .pic{width:25px;height:25px}#home .hero{height:90vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.home{position:relative;display:grid;place-items:center;min-height:48px;margin:14px auto 0;padding-bottom:var(--b);font-weight:600;color:#fff;text-underline-offset:4px}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/wurst-case.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/wurst-case.png"><meta name="apple-mobile-web-app-title" content="Wurst Case Scenario"><script defer src="/games/app/app.js" data-app="wurst-case"></script><!-- /app -->
+</head><body>
 <main id="home"><div class="hero"><div id="hsc"></div><div id="hawn"></div><h1>Wurst Case Scenario</h1><div class="crowd"></div></div><div class="wrap"><p>They’re hungry, they’re in a queue, and they only speak German. Listen, fill the tray and count the change.</p><div class="lv"></div><a class="home" href="/games/">All of Jason’s games</a></div></main>
 <section id="app" hidden><div id="shop"><div id="sc"></div><div id="aw"></div><div id="bar"><button class="sq" id="back" aria-label="Close the stand"></button><span><b id="name"></b></span><button class="sq" id="mute"></button></div><div id="guest" class="off"></div><div id="talk" role="status"></div></div><div id="counter"></div></section>
 <section id="sheet" hidden><div></div></section>

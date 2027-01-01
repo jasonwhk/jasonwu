@@ -1,0 +1,23 @@
+{
+ "id": "/games/the-way-home/",
+ "name": "The Way Home",
+ "short_name": "The Way Home",
+ "description": "The last chords are missing. Find the ones that bring the hedgehog home.",
+ "start_url": "/games/the-way-home/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#5b2a6e",
+ "theme_color": "#5b2a6e",
+ "icons": [
+  {
+   "src": "/games/app/icons/the-way-home.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/the-way-home.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+"bytes": 188384,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/brass-racket/art.js": "4059e17ffa",
+"/games/brass-racket/game.js": "4446b70e69",
+"/games/brass-racket/": "2e9e6beae6",
+"/games/brass-racket/levels.js": "bdee85d1b8",
+"/games/brass-racket/lilita-one.woff2": "6f07a78dcf",
+"/games/brass-racket/rubik.woff2": "528204bda9",
+"/games/brass-racket/scenes.js": "20214d7a96",
+"/games/brass-racket/sim.js": "d431bff8bd",
+"/games/brass-racket/sound.js": "f26f54041e"
+}
+}

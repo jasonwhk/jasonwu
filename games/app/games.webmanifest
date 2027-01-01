@@ -1,0 +1,23 @@
+{
+ "id": "/games/",
+ "name": "Jason’s Games",
+ "short_name": "Jason’s Games",
+ "description": "All of Jason’s games in one place.",
+ "start_url": "/games/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#4b3fd6",
+ "theme_color": "#4b3fd6",
+ "icons": [
+  {
+   "src": "/games/app/icons/games.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/games.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

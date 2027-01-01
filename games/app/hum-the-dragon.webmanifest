@@ -1,0 +1,23 @@
+{
+ "id": "/games/hum-the-dragon/",
+ "name": "Hum the Dragon",
+ "short_name": "Hum the Dragon",
+ "description": "Hum or sing, and the dragon flies as high as your voice. Catch the lanterns to spell out a tune. A finger works too.",
+ "start_url": "/games/hum-the-dragon/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffc93c",
+ "theme_color": "#ffc93c",
+ "icons": [
+  {
+   "src": "/games/app/icons/hum-the-dragon.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/hum-the-dragon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

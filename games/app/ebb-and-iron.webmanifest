@@ -1,0 +1,23 @@
+{
+ "id": "/games/ebb-and-iron/",
+ "name": "Ebb & Iron",
+ "short_name": "Ebb & Iron",
+ "description": "The sea has gone, so the boats went to war on tracks. Dig salt, build a base and command an army with your thumbs. Five missions and three free battles.",
+ "start_url": "/games/ebb-and-iron/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1d3f9c",
+ "theme_color": "#1d3f9c",
+ "icons": [
+  {
+   "src": "/games/app/icons/ebb-and-iron.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/ebb-and-iron.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

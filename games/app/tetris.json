@@ -1,0 +1,11 @@
+{
+"bytes": 72778,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/tetris/fonts/figtree.woff2": "57fd1acf8d",
+"/games/tetris/fonts/unbounded.woff2": "35dbe2095e",
+"/games/tetris/game.js": "edb0e62441",
+"/games/tetris/": "e4a638a61d",
+"/games/tetris/style.css": "5256b79dc1"
+}
+}

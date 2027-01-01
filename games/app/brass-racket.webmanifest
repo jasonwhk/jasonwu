@@ -1,0 +1,23 @@
+{
+ "id": "/games/brass-racket/",
+ "name": "Brass Racket",
+ "short_name": "Brass Racket",
+ "description": "A librarian with a stapler against a marching band. Run, gun and drive the bookmobile through four missions, with four giant bosses.",
+ "start_url": "/games/brass-racket/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#a3182a",
+ "theme_color": "#a3182a",
+ "icons": [
+  {
+   "src": "/games/app/icons/brass-racket.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/brass-racket.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

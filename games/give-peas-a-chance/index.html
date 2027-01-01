@@ -63,7 +63,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #say{position:fixed;left:50%;bottom:calc(var(--b) + 18px);transform:translateX(-50%);width:max-content;max-width:min(92vw,420px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;text-align:center;z-index:5;pointer-events:none}
 #panel.low:not([hidden])~#say{bottom:auto;top:calc(var(--t) + 62px)}
 @media(max-height:480px){#home{gap:4px}#menu .go{min-height:50px;font-size:22px}#menu{gap:6px}#hud{flex-direction:column;align-items:flex-start;bottom:8px;right:auto}#info{margin:0;flex-direction:column;height:auto;padding:10px;gap:4px}#pips{flex-wrap:wrap;max-width:88px}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/give-peas-a-chance.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/give-peas-a-chance.png"><meta name="apple-mobile-web-app-title" content="Give Peas a Chance"><script defer src="/games/app/app.js" data-app="give-peas-a-chance"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="A plate with peas"></canvas><div id="safe"></div>
 <main id="home"><h1>Give<span>peas</span>a chance</h1><div id="menu"><button class="go" id="play">Play</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>
 <div id="hud" hidden><div id="info"><div id="pips" role="img"></div><div id="time">0</div></div><button id="done">Finish</button><button id="mid" aria-label="Make this position level"><span id="ring"><span id="dot"></span></span></button><button id="again" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M5 12a7.5 7.5 0 1 0 2.4-5.5M7 2.5v4.4h4.4"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>

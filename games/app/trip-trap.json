@@ -1,0 +1,15 @@
+{
+"bytes": 171510,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/trip-trap/alegreya-sans-bold.woff2": "4abf3e8a29",
+"/games/trip-trap/alegreya-sans.woff2": "005c64e2da",
+"/games/trip-trap/art.js": "3e9db6a97b",
+"/games/trip-trap/engine.js": "e535dd71db",
+"/games/trip-trap/game.js": "f85b80b975",
+"/games/trip-trap/": "65065e06ea",
+"/games/trip-trap/levels.js": "f836a2cf21",
+"/games/trip-trap/londrina.woff2": "fb9365c571",
+"/games/trip-trap/style.css": "ca7fda30b5"
+}
+}

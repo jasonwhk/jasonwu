@@ -1,0 +1,23 @@
+{
+ "id": "/games/dead-rail/",
+ "name": "Dead Rail",
+ "short_name": "Dead Rail",
+ "description": "Tap to shoot zombies on the last train out of Blackwater. Swipe to dodge attacks and break three boss shields across seven stops.",
+ "start_url": "/games/dead-rail/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#070d12",
+ "theme_color": "#070d12",
+ "icons": [
+  {
+   "src": "/games/app/icons/dead-rail.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/dead-rail.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/fieldwork/",
+ "name": "Fieldwork",
+ "short_name": "Fieldwork",
+ "description": "Bend beams of electrons with charges, plates and magnets. 20 puzzles about electric and magnetic fields.",
+ "start_url": "/games/fieldwork/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffc62e",
+ "theme_color": "#ffc62e",
+ "icons": [
+  {
+   "src": "/games/app/icons/fieldwork.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/fieldwork.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

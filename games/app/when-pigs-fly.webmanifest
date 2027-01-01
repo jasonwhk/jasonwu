@@ -1,0 +1,23 @@
+{
+ "id": "/games/when-pigs-fly/",
+ "name": "When Pigs Fly",
+ "short_name": "When Pigs Fly",
+ "description": "Shape a glider’s wings, balance it with turnips and ride the air. 20 flights about lift, drag and stalls.",
+ "start_url": "/games/when-pigs-fly/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffd42e",
+ "theme_color": "#ffd42e",
+ "icons": [
+  {
+   "src": "/games/app/icons/when-pigs-fly.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/when-pigs-fly.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

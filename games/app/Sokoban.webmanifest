@@ -1,0 +1,23 @@
+{
+ "id": "/games/Sokoban/",
+ "name": "Sokoban 倉庫番",
+ "short_name": "Sokoban 倉庫番",
+ "description": "Push every crate onto its mat. Thirty rooms, and you can undo.",
+ "start_url": "/games/Sokoban/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1f3a5f",
+ "theme_color": "#1f3a5f",
+ "icons": [
+  {
+   "src": "/games/app/icons/Sokoban.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/Sokoban.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

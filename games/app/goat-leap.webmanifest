@@ -1,0 +1,23 @@
+{
+ "id": "/games/goat-leap/",
+ "name": "Goat Leap",
+ "short_name": "Goat Leap",
+ "description": "Hear two notes and leap to the ledge that is just as far away. Eight climbs through all the intervals.",
+ "start_url": "/games/goat-leap/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffb199",
+ "theme_color": "#ffb199",
+ "icons": [
+  {
+   "src": "/games/app/icons/goat-leap.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/goat-leap.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

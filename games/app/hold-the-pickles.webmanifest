@@ -1,0 +1,23 @@
+{
+ "id": "/games/hold-the-pickles/",
+ "name": "Hold the Pickles",
+ "short_name": "Hold the Pickles",
+ "description": "A moose has stolen lunch. Climb the ladders, jump his pickle barrels and get the sandwich back. Six arcade stages.",
+ "start_url": "/games/hold-the-pickles/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#14342b",
+ "theme_color": "#14342b",
+ "icons": [
+  {
+   "src": "/games/app/icons/hold-the-pickles.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/hold-the-pickles.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

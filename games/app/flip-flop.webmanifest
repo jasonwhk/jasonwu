@@ -1,0 +1,23 @@
+{
+ "id": "/games/flip-flop/",
+ "name": "Flip Flop",
+ "short_name": "Flip Flop",
+ "description": "Bring lost flip-flops back to their footprints with mirrors, parasols and waves. 20 puzzles about flips, turns and slides.",
+ "start_url": "/games/flip-flop/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#3b1a78",
+ "theme_color": "#3b1a78",
+ "icons": [
+  {
+   "src": "/games/app/icons/flip-flop.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/flip-flop.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

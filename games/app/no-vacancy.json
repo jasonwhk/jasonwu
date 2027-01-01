@@ -1,0 +1,16 @@
+{
+"bytes": 802632,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/no-vacancy/ar.js": "874726f47e",
+"/games/no-vacancy/art.js": "f5439d9c08",
+"/games/no-vacancy/bungee.woff2": "6e353efbb9",
+"/games/no-vacancy/game.js": "ad47027ea7",
+"/games/no-vacancy/hanken-grotesk.woff2": "325a709ee4",
+"/games/no-vacancy/haptic.js": "24e74b639d",
+"/games/no-vacancy/": "795f40e669",
+"/games/no-vacancy/sim.js": "8c57cb0bfa",
+"/games/no-vacancy/sound.js": "a2572a7ab9",
+"/games/no-vacancy/three.min.js": "ccabb6c3b0"
+}
+}

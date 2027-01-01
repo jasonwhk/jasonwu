@@ -1,0 +1,23 @@
+{
+ "id": "/games/rough-cut/",
+ "name": "Rough Cut",
+ "short_name": "Rough Cut",
+ "description": "Slice dull space rocks open, grab the gems inside and keep them from a thieving magpie.",
+ "start_url": "/games/rough-cut/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#152347",
+ "theme_color": "#152347",
+ "icons": [
+  {
+   "src": "/games/app/icons/rough-cut.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/rough-cut.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

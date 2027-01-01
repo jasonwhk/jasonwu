@@ -1,0 +1,16 @@
+{
+"bytes": 94052,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/counting-sheep/art.js": "a65a126a0b",
+"/games/counting-sheep/engine.js": "0cb6b707af",
+"/games/counting-sheep/game.js": "2b98d3baeb",
+"/games/counting-sheep/": "490c0ba3e5",
+"/games/counting-sheep/levels.js": "9ef0e401e5",
+"/games/counting-sheep/style.css": "87ad6a833b",
+"/games/counting-sheep/title.woff2": "24e27b6265",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

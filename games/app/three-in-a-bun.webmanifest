@@ -1,0 +1,23 @@
+{
+ "id": "/games/three-in-a-bun/",
+ "name": "Three in a Bun",
+ "short_name": "Three in a Bun",
+ "description": "Every filling is a note. Stack three that make a chord, and serve the burger.",
+ "start_url": "/games/three-in-a-bun/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ffcf47",
+ "theme_color": "#ffcf47",
+ "icons": [
+  {
+   "src": "/games/app/icons/three-in-a-bun.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/three-in-a-bun.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

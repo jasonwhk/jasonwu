@@ -1,0 +1,23 @@
+{
+ "id": "/games/cold-feet/",
+ "name": "Cold Feet",
+ "short_name": "Cold Feet",
+ "description": "Desert animals at their first winter games. Ski jump, skating, tortoise curling, biathlon, halfpipe and a bathtub run, for up to four on one phone.",
+ "start_url": "/games/cold-feet/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#d8385e",
+ "theme_color": "#d8385e",
+ "icons": [
+  {
+   "src": "/games/app/icons/cold-feet.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/cold-feet.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

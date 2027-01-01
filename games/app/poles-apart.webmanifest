@@ -1,0 +1,23 @@
+{
+ "id": "/games/poles-apart/",
+ "name": "Poles Apart",
+ "short_name": "Poles Apart",
+ "description": "A tern flies mail between a bear and a penguin, and every stamp is a quantum gate. 20 puzzles about how quantum computers really work.",
+ "start_url": "/games/poles-apart/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1f4fc4",
+ "theme_color": "#1f4fc4",
+ "icons": [
+  {
+   "src": "/games/app/icons/poles-apart.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/poles-apart.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

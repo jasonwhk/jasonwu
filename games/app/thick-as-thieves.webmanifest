@@ -1,0 +1,23 @@
+{
+ "id": "/games/thick-as-thieves/",
+ "name": "Thick as Thieves",
+ "short_name": "Thick as Thieves",
+ "description": "Two lemurs, two rooms, one inspector, and answers that match far too well. 18 levels about quantum entanglement.",
+ "start_url": "/games/thick-as-thieves/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#17120f",
+ "theme_color": "#17120f",
+ "icons": [
+  {
+   "src": "/games/app/icons/thick-as-thieves.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/thick-as-thieves.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

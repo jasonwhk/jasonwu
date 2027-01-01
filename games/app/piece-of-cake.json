@@ -1,0 +1,17 @@
+{
+"bytes": 158130,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/piece-of-cake/art.js": "9371dca38c",
+"/games/piece-of-cake/engine.js": "29bff883ad",
+"/games/piece-of-cake/game.js": "01e5e941f5",
+"/games/piece-of-cake/": "1a95d8fbcc",
+"/games/piece-of-cake/molle.woff2": "f65ffa1a52",
+"/games/piece-of-cake/overlock-black.woff2": "79fe5f2c61",
+"/games/piece-of-cake/overlock.woff2": "b9b118f922",
+"/games/piece-of-cake/places.js": "04c0e3f671",
+"/games/piece-of-cake/sound.js": "bd7eb4ddf8",
+"/games/piece-of-cake/style.css": "45691a53fd",
+"/games/piece-of-cake/view.js": "5d76135918"
+}
+}

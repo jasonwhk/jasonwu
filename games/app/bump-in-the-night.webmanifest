@@ -1,0 +1,23 @@
+{
+ "id": "/games/bump-in-the-night/",
+ "name": "Bump in the Night",
+ "short_name": "Bump in the Night",
+ "description": "A tiny ghost with a tiny breath wakes a whole hotel by finding the right rhythm. 19 levels about resonance.",
+ "start_url": "/games/bump-in-the-night/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#3b0f26",
+ "theme_color": "#3b0f26",
+ "icons": [
+  {
+   "src": "/games/app/icons/bump-in-the-night.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/bump-in-the-night.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

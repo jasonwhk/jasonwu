@@ -1,0 +1,23 @@
+{
+ "id": "/games/weak-at-the-knees/",
+ "name": "Weak at the Knees",
+ "short_name": "Weak at the Knees",
+ "description": "Grey flamingos turn pink, a hippo carries the message and gnats fly through anything. 20 levels about the weak force, from beta decay to the Sun.",
+ "start_url": "/games/weak-at-the-knees/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0b3b46",
+ "theme_color": "#0b3b46",
+ "icons": [
+  {
+   "src": "/games/app/icons/weak-at-the-knees.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/weak-at-the-knees.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

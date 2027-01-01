@@ -48,7 +48,8 @@ p+p{margin-top:7px}h2+p{margin-top:7px}
 @media(max-height:480px){#home{padding-block:calc(var(--t) + 12px) calc(var(--b) + 14px)}h1{font-size:17vh}h1 b{display:inline;font-size:1em}#menu{grid-template-columns:repeat(3,auto);width:auto}#menu .go{grid-column:auto;min-height:52px;font-size:18px}#pads i{width:92px;height:92px}#tip{top:calc(var(--t) + 82px)}#panel.low{left:auto;right:0;width:min(440px,54%);height:100%;border-radius:26px 0 0 26px}}
 #menu .home{grid-column:1/-1;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:#fff;font-weight:600;text-underline-offset:4px}#menu .home:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:480px){#menu .home{grid-column:auto;min-height:52px;border-radius:26px}#menu{grid-template-columns:repeat(4,auto)!important}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/good-as-gold.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/good-as-gold.png"><meta name="apple-mobile-web-app-title" content="Good as Gold"><script defer src="/games/app/app.js" data-app="good-as-gold"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="The games"></canvas><div id="safe"></div>
 <main id="home"><h1>Good as<b>Gold</b></h1><div id="menu"><button class="go" id="games">Play the games</button><button id="single">Single events</button><button id="set">Settings</button><a class="home" href="/games/">All of Jason’s games</a></div></main>
 <div id="hud" hidden><div id="lead"></div><div id="mine"></div><div id="pips"></div><button id="pause" aria-label="Pause"></button></div>

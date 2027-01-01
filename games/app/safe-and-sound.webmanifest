@@ -1,0 +1,23 @@
+{
+ "id": "/games/safe-and-sound/",
+ "name": "Safe and Sound",
+ "short_name": "Safe and Sound",
+ "description": "Twist your phone like the dial of a safe, listen for the deep click and turn back. Twelve safes, one light sleeper of a dog.",
+ "start_url": "/games/safe-and-sound/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#b3262e",
+ "theme_color": "#b3262e",
+ "icons": [
+  {
+   "src": "/games/app/icons/safe-and-sound.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/safe-and-sound.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

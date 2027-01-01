@@ -1,0 +1,23 @@
+{
+"bytes": 419407,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/apples-and-turnips/fonts/figtree.woff2": "57fd1acf8d",
+"/games/apples-and-turnips/fonts/score-signs.woff2": "c158252d47",
+"/games/apples-and-turnips/fonts/title.woff2": "0f504d2e10",
+"/games/apples-and-turnips/game.js": "72e4d27451",
+"/games/apples-and-turnips/glyphs.js": "3e04e2d220",
+"/games/apples-and-turnips/": "f131d033d5",
+"/games/apples-and-turnips/kit.css": "79262d6d5f",
+"/games/apples-and-turnips/kit.js": "be7692c889",
+"/games/apples-and-turnips/piano/42.mp3": "81c6234088",
+"/games/apples-and-turnips/piano/48.mp3": "8a0e9c96a7",
+"/games/apples-and-turnips/piano/54.mp3": "df78b910a7",
+"/games/apples-and-turnips/piano/60.mp3": "2c9971d2c9",
+"/games/apples-and-turnips/piano/66.mp3": "e58f268327",
+"/games/apples-and-turnips/piano/72.mp3": "2a06cc9cd5",
+"/games/apples-and-turnips/piano/78.mp3": "d5709f71f1",
+"/games/apples-and-turnips/piano.js": "b5506858bc",
+"/games/apples-and-turnips/style.css": "01e4b1cfd7"
+}
+}

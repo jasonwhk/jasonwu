@@ -1,0 +1,23 @@
+{
+ "id": "/games/the-upper-crust/",
+ "name": "The Upper Crust",
+ "short_name": "The Upper Crust",
+ "description": "Cut the pies and give every posh guest exactly what the card says. 20 tea parties about fractions, decimals and percent.",
+ "start_url": "/games/the-upper-crust/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1d4a3b",
+ "theme_color": "#1d4a3b",
+ "icons": [
+  {
+   "src": "/games/app/icons/the-upper-crust.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/the-upper-crust.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

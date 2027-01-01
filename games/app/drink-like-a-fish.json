@@ -1,0 +1,16 @@
+{
+"bytes": 87800,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/drink-like-a-fish/art.js": "ab83711810",
+"/games/drink-like-a-fish/engine.js": "7b8ab3cfec",
+"/games/drink-like-a-fish/game.js": "ae55573f1d",
+"/games/drink-like-a-fish/": "3ffa7fd880",
+"/games/drink-like-a-fish/levels.js": "1b4fa8a664",
+"/games/drink-like-a-fish/style.css": "7b3ceff759",
+"/games/drink-like-a-fish/title.woff2": "cca9557a56",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

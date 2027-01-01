@@ -1,0 +1,23 @@
+{
+ "id": "/games/falscher-hase/",
+ "name": "Falscher Hase",
+ "short_name": "Falscher Hase",
+ "description": "Someone swapped the island’s golden hare for one made of marzipan. Question six suspects and solve the mystery, all in German, easy or full.",
+ "start_url": "/games/falscher-hase/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1f6469",
+ "theme_color": "#1f6469",
+ "icons": [
+  {
+   "src": "/games/app/icons/falscher-hase.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/falscher-hase.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

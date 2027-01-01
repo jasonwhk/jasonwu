@@ -1,0 +1,14 @@
+{
+"bytes": 120673,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/bad-day-for-hats/art.js": "ee70d0fff7",
+"/games/bad-day-for-hats/game.js": "d10d296fe1",
+"/games/bad-day-for-hats/holtwood.woff2": "7631b2ca4d",
+"/games/bad-day-for-hats/": "08752b0905",
+"/games/bad-day-for-hats/rokkitt-500.woff2": "8b2c23e84e",
+"/games/bad-day-for-hats/rokkitt-700.woff2": "e8592d588d",
+"/games/bad-day-for-hats/scenes.js": "497620c296",
+"/games/bad-day-for-hats/sound.js": "7e22ebf15b"
+}
+}

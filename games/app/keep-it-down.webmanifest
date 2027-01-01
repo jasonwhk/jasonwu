@@ -1,0 +1,23 @@
+{
+ "id": "/games/keep-it-down/",
+ "name": "Keep It Down",
+ "short_name": "Keep It Down",
+ "description": "Nora the wombat wants to sleep. Dig to her noisy neighbours, shush them, or drop a rock on the whole band. 12 nights.",
+ "start_url": "/games/keep-it-down/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#10233f",
+ "theme_color": "#10233f",
+ "icons": [
+  {
+   "src": "/games/app/icons/keep-it-down.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/keep-it-down.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

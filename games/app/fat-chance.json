@@ -1,0 +1,16 @@
+{
+"bytes": 92806,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/fat-chance/art.js": "8dc83e8553",
+"/games/fat-chance/engine.js": "957ec036b0",
+"/games/fat-chance/game.js": "b04293d4bb",
+"/games/fat-chance/": "861ae5571a",
+"/games/fat-chance/levels.js": "3ff35d53d0",
+"/games/fat-chance/style.css": "72adc7ed31",
+"/games/fat-chance/title.woff2": "85c211dfed",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

@@ -1,0 +1,15 @@
+{
+"bytes": 148235,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/light-eater/art.js": "35bce1a536",
+"/games/light-eater/engine.js": "12b3670bdb",
+"/games/light-eater/game.js": "f2fcca68a1",
+"/games/light-eater/": "61bd5a29e3",
+"/games/light-eater/levels.js": "e60ab56509",
+"/games/light-eater/lily.woff2": "46c3c57a9e",
+"/games/light-eater/sans-bold.woff2": "4abf3e8a29",
+"/games/light-eater/sans.woff2": "005c64e2da",
+"/games/light-eater/style.css": "597a104d6d"
+}
+}

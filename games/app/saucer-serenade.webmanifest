@@ -1,0 +1,23 @@
+{
+ "id": "/games/saucer-serenade/",
+ "name": "Saucer Serenade",
+ "short_name": "Saucer Serenade",
+ "description": "Trace a tune through the sky and the saucer sings it like a theremin. Play it well and the animals come aboard.",
+ "start_url": "/games/saucer-serenade/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0a4f57",
+ "theme_color": "#0a4f57",
+ "icons": [
+  {
+   "src": "/games/app/icons/saucer-serenade.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/saucer-serenade.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

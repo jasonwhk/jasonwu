@@ -1,0 +1,14 @@
+{
+"bytes": 108655,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/cut-to-the-quick/art.js": "d8a19e1c46",
+"/games/cut-to-the-quick/game.js": "3c6fe0858d",
+"/games/cut-to-the-quick/": "d27fcd9a78",
+"/games/cut-to-the-quick/potta-one.woff2": "24bcf669c0",
+"/games/cut-to-the-quick/scenes.js": "0e901bc4e9",
+"/games/cut-to-the-quick/sound.js": "8ac0b24080",
+"/games/cut-to-the-quick/zen-kaku-500.woff2": "b787e773a9",
+"/games/cut-to-the-quick/zen-kaku-900.woff2": "72e5fd4853"
+}
+}

@@ -1,0 +1,22 @@
+{
+"bytes": 3327416,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/any-city/vendor/loaders/GLTFLoader.js": "0bebb80b4d",
+"/games/any-city/vendor/utils/BufferGeometryUtils.js": "955c6364f1",
+"/games/app/app.js": "29735eb2cc",
+"/games/block-party/dela.woff2": "ff448d1575",
+"/games/first-drop/vendor/three.core.js": "01f06f11cb",
+"/games/first-drop/vendor/three.module.js": "985eb92490",
+"/games/powder-rush/fir.webp": "c215a69944",
+"/games/powder-rush/game.js": "6261fda06e",
+"/games/powder-rush/": "5211ac1eca",
+"/games/powder-rush/racer.glb": "7daef038fe",
+"/games/powder-rush/ridge0.webp": "b7e4ea72da",
+"/games/powder-rush/ridge1.webp": "3861bc6c14",
+"/games/powder-rush/ridge2.webp": "885ff6eff7",
+"/games/powder-rush/style.css": "9f00a8cf2f",
+"/games/powder-rush/winter.js": "9d76947959",
+"/games/powder-rush/world.js": "60a03b6ecd"
+}
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/order-order/",
+ "name": "Order, Order!",
+ "short_name": "Order, Order!",
+ "description": "Judge Walrus wants to hear a certain number. Put in the signs and brackets that make it. 20 cases about the order of operations.",
+ "start_url": "/games/order-order/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#7a1029",
+ "theme_color": "#7a1029",
+ "icons": [
+  {
+   "src": "/games/app/icons/order-order.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/order-order.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

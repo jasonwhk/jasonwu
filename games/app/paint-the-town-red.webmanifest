@@ -1,0 +1,23 @@
+{
+ "id": "/games/paint-the-town-red/",
+ "name": "Paint the Town Red",
+ "short_name": "Paint the Town Red",
+ "description": "A bomb maze with paint tins. Drop one, run for cover and turn every grey house red. 16 streets and a peacock who prefers blue.",
+ "start_url": "/games/paint-the-town-red/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#33363f",
+ "theme_color": "#33363f",
+ "icons": [
+  {
+   "src": "/games/app/icons/paint-the-town-red.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/paint-the-town-red.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

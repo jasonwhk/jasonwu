@@ -1,0 +1,23 @@
+{
+ "id": "/games/breed-like-rabbits/",
+ "name": "Breed Like Rabbits",
+ "short_name": "Breed Like Rabbits",
+ "description": "Two hutches together make far more rabbits than you think. 20 puzzles about powers, roots and exponents.",
+ "start_url": "/games/breed-like-rabbits/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#4b1d8f",
+ "theme_color": "#4b1d8f",
+ "icons": [
+  {
+   "src": "/games/app/icons/breed-like-rabbits.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/breed-like-rabbits.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

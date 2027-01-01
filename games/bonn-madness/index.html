@@ -67,7 +67,8 @@ h1{margin:0;font:400 clamp(58px,13vw,150px)/.86 Shrikhand,Georgia,serif;color:va
 @media(max-height:480px){.touch.navon #card{top:142px}}
 .touch.foot #drv{left:auto;right:calc(18px + env(safe-area-inset-right));transform:none;bottom:calc(124px + env(safe-area-inset-bottom));flex-direction:column-reverse;align-items:flex-end}.touch.foot.riding #drv{bottom:calc(24px + env(safe-area-inset-bottom))}
 @media(min-width:900px) and (min-height:500px){#drv{bottom:92px}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/bonn-madness.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/bonn-madness.png"><meta name="apple-mobile-web-app-title" content="Bonn Madness"><script defer src="/games/app/app.js" data-app="bonn-madness"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="Driving view"></canvas>
 <div id="count" class="hud off"></div><canvas id="map" class="hud off" width="376" height="376"></canvas>
 <div id="street" class="hud off"></div><div id="speed" class="hud off"><b>0</b>km/h<canvas id="limit" class="off" role="img"></canvas></div><div id="card" class="hud off"><b></b><span></span></div>

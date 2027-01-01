@@ -1,0 +1,22 @@
+{
+"bytes": 411811,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/the-way-home/art.js": "0c2fea6765",
+"/games/the-way-home/base.css": "8e3554aa98",
+"/games/the-way-home/base.js": "d20a09ad16",
+"/games/the-way-home/fonts/figtree.woff2": "57fd1acf8d",
+"/games/the-way-home/fonts/sansita-swashed.woff2": "a7958fc169",
+"/games/the-way-home/fonts/score-signs.woff2": "c158252d47",
+"/games/the-way-home/game.js": "c464075001",
+"/games/the-way-home/": "ab257b97fc",
+"/games/the-way-home/piano/42.mp3": "81c6234088",
+"/games/the-way-home/piano/48.mp3": "8a0e9c96a7",
+"/games/the-way-home/piano/54.mp3": "df78b910a7",
+"/games/the-way-home/piano/60.mp3": "2c9971d2c9",
+"/games/the-way-home/piano/66.mp3": "e58f268327",
+"/games/the-way-home/piano/72.mp3": "2a06cc9cd5",
+"/games/the-way-home/piano/78.mp3": "d5709f71f1",
+"/games/the-way-home/style.css": "449f5b883b"
+}
+}

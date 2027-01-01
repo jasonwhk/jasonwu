@@ -103,7 +103,8 @@ body.airtrip.fly #tripB{opacity:1;position:static;pointer-events:auto!important}
 .chips{display:flex;gap:5px;margin-top:9px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:1 0 auto;min-height:44px;padding:0 9px;border:0;border-radius:22px;background:#ffffff1c;font-size:16px}.chips button[aria-pressed=true]{background:var(--sun);color:#2a1138;font-weight:700}
 @media(orientation:landscape){#skyBox{left:auto;right:calc(12px + env(safe-area-inset-right));transform:none;width:min(400px,48vw)}}
 .space #skyBox,.garage #skyBox{opacity:0;pointer-events:none}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/any-city.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/any-city.png"><meta name="apple-mobile-web-app-title" content="Any City Madness Light"><script defer src="/games/app/app.js" data-app="any-city"></script><!-- /app -->
+</head><body>
 <canvas id="view" aria-label="Driving view"></canvas>
 <canvas id="map" class="hud off" width="376" height="376"></canvas>
 <canvas id="over" class="hud off" role="button" tabindex="0" aria-label="The whole trip on a map. Opens the trip page"></canvas>

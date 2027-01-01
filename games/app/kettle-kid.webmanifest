@@ -1,0 +1,23 @@
+{
+ "id": "/games/kettle-kid/",
+ "name": "Kettle Kid",
+ "short_name": "Kettle Kid",
+ "description": "Run, jump and puff steam to relight the town’s stoves. Nine levels, three bosses and 27 hidden spoons.",
+ "start_url": "/games/kettle-kid/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#168a83",
+ "theme_color": "#168a83",
+ "icons": [
+  {
+   "src": "/games/app/icons/kettle-kid.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/kettle-kid.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

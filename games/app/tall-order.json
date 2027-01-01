@@ -1,0 +1,16 @@
+{
+"bytes": 90508,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f",
+"/games/tall-order/art.js": "b1903e3223",
+"/games/tall-order/engine.js": "7e44ccd719",
+"/games/tall-order/game.js": "a1c5fee68c",
+"/games/tall-order/": "88b9d45104",
+"/games/tall-order/levels.js": "550d0dc338",
+"/games/tall-order/style.css": "25c40abc13",
+"/games/tall-order/title.woff2": "bebf2ca161"
+}
+}

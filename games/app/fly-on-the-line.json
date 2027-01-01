@@ -1,0 +1,21 @@
+{
+"bytes": 409093,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/fly-on-the-line/fonts/chicle.woff2": "1200ff4f60",
+"/games/fly-on-the-line/fonts/figtree.woff2": "57fd1acf8d",
+"/games/fly-on-the-line/fonts/score-signs.woff2": "c158252d47",
+"/games/fly-on-the-line/game.js": "eb88d5f8de",
+"/games/fly-on-the-line/glyphs.js": "3e04e2d220",
+"/games/fly-on-the-line/": "0726936286",
+"/games/fly-on-the-line/piano/42.mp3": "81c6234088",
+"/games/fly-on-the-line/piano/48.mp3": "8a0e9c96a7",
+"/games/fly-on-the-line/piano/54.mp3": "df78b910a7",
+"/games/fly-on-the-line/piano/60.mp3": "2c9971d2c9",
+"/games/fly-on-the-line/piano/66.mp3": "e58f268327",
+"/games/fly-on-the-line/piano/72.mp3": "2a06cc9cd5",
+"/games/fly-on-the-line/piano/78.mp3": "d5709f71f1",
+"/games/fly-on-the-line/piano.js": "b5506858bc",
+"/games/fly-on-the-line/style.css": "890f1ef900"
+}
+}

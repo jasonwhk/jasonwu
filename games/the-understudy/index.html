@@ -83,7 +83,8 @@ a.home:focus-visible{outline:3px solid var(--pink)}
 @media(min-width:720px){.shows{grid-template-columns:repeat(4,minmax(0,1fr))}#panel.wide .sheet{width:min(100%,960px)}}
 @media(max-height:480px){#panel.title{grid-template-rows:none;grid-template-columns:1fr 1fr}.front{border-top:0;border-left:4px solid var(--ink);align-content:center;gap:8px;padding:10px}.front h1{font-size:30px}#acts{bottom:calc(var(--b) + 84px)}.shows{grid-template-columns:repeat(4,minmax(0,1fr))}#bill{top:12%}}
 @media(prefers-reduced-motion:reduce){#curtain i{transition:none}}
-</style></head><body>
+</style><!-- app --><link rel="manifest" href="/games/app/the-understudy.webmanifest"><link rel="apple-touch-icon" href="/games/app/icons/the-understudy.png"><meta name="apple-mobile-web-app-title" content="The Understudy"><script defer src="/games/app/app.js" data-app="the-understudy"></script><!-- /app -->
+</head><body>
 <canvas id="view" role="img" aria-label="The Understudy, a stealth game seen from above"></canvas>
 <div id="hud" hidden>
 <div id="role"><canvas id="face" width="88" height="96"></canvas><div><b id="who"></b><span id="where"></span></div></div>

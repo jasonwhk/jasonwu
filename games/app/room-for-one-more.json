@@ -1,0 +1,17 @@
+{
+"bytes": 865735,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/room-for-one-more/albert-sans.woff2": "d14af3daff",
+"/games/room-for-one-more/ar.js": "5303fb32fe",
+"/games/room-for-one-more/art.js": "095fdec613",
+"/games/room-for-one-more/bowlby-one.woff2": "25fe153df9",
+"/games/room-for-one-more/game.js": "5d05db3cd3",
+"/games/room-for-one-more/haptic.js": "51f5ea4d0b",
+"/games/room-for-one-more/": "3c75a8785e",
+"/games/room-for-one-more/sim.js": "45b37278ed",
+"/games/room-for-one-more/sound.js": "508de8cd8f",
+"/games/room-for-one-more/space.js": "80296262f1",
+"/games/room-for-one-more/three.min.js": "ccabb6c3b0"
+}
+}

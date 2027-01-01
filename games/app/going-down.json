@@ -1,0 +1,16 @@
+{
+"bytes": 81329,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/going-down/art.js": "20770be231",
+"/games/going-down/engine.js": "36d5aa8bab",
+"/games/going-down/game.js": "e0d18ec3fa",
+"/games/going-down/": "83cefb7c08",
+"/games/going-down/levels.js": "144551d83b",
+"/games/going-down/style.css": "61a2b0dfd1",
+"/games/going-down/title.woff2": "68bde08a33",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

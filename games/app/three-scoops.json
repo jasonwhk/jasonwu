@@ -1,0 +1,23 @@
+{
+"bytes": 413170,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/three-scoops/fonts/figtree.woff2": "57fd1acf8d",
+"/games/three-scoops/fonts/score-signs.woff2": "c158252d47",
+"/games/three-scoops/fonts/title.woff2": "a1de6754dc",
+"/games/three-scoops/game.js": "1b0437700e",
+"/games/three-scoops/glyphs.js": "3e04e2d220",
+"/games/three-scoops/": "2776fd3f65",
+"/games/three-scoops/kit.css": "79262d6d5f",
+"/games/three-scoops/kit.js": "be7692c889",
+"/games/three-scoops/piano/42.mp3": "81c6234088",
+"/games/three-scoops/piano/48.mp3": "8a0e9c96a7",
+"/games/three-scoops/piano/54.mp3": "df78b910a7",
+"/games/three-scoops/piano/60.mp3": "2c9971d2c9",
+"/games/three-scoops/piano/66.mp3": "e58f268327",
+"/games/three-scoops/piano/72.mp3": "2a06cc9cd5",
+"/games/three-scoops/piano/78.mp3": "d5709f71f1",
+"/games/three-scoops/piano.js": "b5506858bc",
+"/games/three-scoops/style.css": "acf4c22097"
+}
+}

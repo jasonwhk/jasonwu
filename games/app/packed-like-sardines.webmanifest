@@ -1,0 +1,23 @@
+{
+ "id": "/games/packed-like-sardines/",
+ "name": "Packed Like Sardines",
+ "short_name": "Packed Like Sardines",
+ "description": "Every cat wants a tin with exactly the right number of fish. 20 puzzles about multiplication, factors and primes.",
+ "start_url": "/games/packed-like-sardines/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#d92b2b",
+ "theme_color": "#d92b2b",
+ "icons": [
+  {
+   "src": "/games/app/icons/packed-like-sardines.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/packed-like-sardines.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

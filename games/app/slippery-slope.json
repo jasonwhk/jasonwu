@@ -1,0 +1,16 @@
+{
+"bytes": 97859,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f",
+"/games/slippery-slope/art.js": "a388c8e825",
+"/games/slippery-slope/engine.js": "db77dc8f7e",
+"/games/slippery-slope/game.js": "59c90446d9",
+"/games/slippery-slope/": "eb9fcf6bbc",
+"/games/slippery-slope/levels.js": "ce3249e0b3",
+"/games/slippery-slope/style.css": "6a33a1913b",
+"/games/slippery-slope/title.woff2": "e99dd541fb"
+}
+}

@@ -1,0 +1,15 @@
+{
+"bytes": 113629,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/give-peas-a-chance/albert-sans.woff2": "d14af3daff",
+"/games/give-peas-a-chance/art.js": "ae7c6ecae5",
+"/games/give-peas-a-chance/game.js": "f48c56dae5",
+"/games/give-peas-a-chance/": "3da0f2e564",
+"/games/give-peas-a-chance/levels.js": "69f574ea10",
+"/games/give-peas-a-chance/shrikhand.woff2": "409deb4750",
+"/games/give-peas-a-chance/sim.js": "3bef71e98b",
+"/games/give-peas-a-chance/sound.js": "6f1f9362e8",
+"/games/give-peas-a-chance/tilt.js": "365c140afd"
+}
+}

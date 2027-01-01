@@ -1,0 +1,15 @@
+{
+"bytes": 107799,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/rough-cut/art.js": "716326d3b6",
+"/games/rough-cut/engine.js": "8caff1a152",
+"/games/rough-cut/game.js": "be22b0f352",
+"/games/rough-cut/gotisch.woff2": "ff85b2942f",
+"/games/rough-cut/grenze-bold.woff2": "7db8f136bd",
+"/games/rough-cut/grenze.woff2": "2ace3e71a3",
+"/games/rough-cut/": "545090f1c6",
+"/games/rough-cut/sound.js": "eeb12ae222",
+"/games/rough-cut/style.css": "ee8fd8529d"
+}
+}

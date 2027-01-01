@@ -1,0 +1,16 @@
+{
+"bytes": 86393,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/ducks-in-a-row/art.js": "c410d24536",
+"/games/ducks-in-a-row/engine.js": "53ba54c13b",
+"/games/ducks-in-a-row/game.js": "bca6bf65c3",
+"/games/ducks-in-a-row/": "c4f3f8c182",
+"/games/ducks-in-a-row/levels.js": "79a63499ef",
+"/games/ducks-in-a-row/style.css": "bd3f2acfc1",
+"/games/ducks-in-a-row/title.woff2": "49365281be",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

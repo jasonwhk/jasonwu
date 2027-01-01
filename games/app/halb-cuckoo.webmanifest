@@ -1,0 +1,23 @@
+{
+ "id": "/games/halb-cuckoo/",
+ "name": "Halb Cuckoo",
+ "short_name": "Halb Cuckoo",
+ "description": "Halb vier is 3:30, not 4:30. Turn the hands to the time the cuckoo calls out in German. Twelve levels and a race against the pine cones.",
+ "start_url": "/games/halb-cuckoo/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#ff8d80",
+ "theme_color": "#ff8d80",
+ "icons": [
+  {
+   "src": "/games/app/icons/halb-cuckoo.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/halb-cuckoo.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

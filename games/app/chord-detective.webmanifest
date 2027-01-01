@@ -1,0 +1,23 @@
+{
+ "id": "/games/chord-detective/",
+ "name": "Chord Detective",
+ "short_name": "Chord Detective",
+ "description": "Hear a chord and find it on the wheel. Eight cases, from major or minor to all 24 chords.",
+ "start_url": "/games/chord-detective/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#f6bd2b",
+ "theme_color": "#f6bd2b",
+ "icons": [
+  {
+   "src": "/games/app/icons/chord-detective.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/chord-detective.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "/games/a-cute-angle/",
+ "name": "A Cute Angle",
+ "short_name": "A Cute Angle",
+ "description": "A chameleon hits the fly only if you work out the exact angle. 20 puzzles with triangles, clocks, stars and circles.",
+ "start_url": "/games/a-cute-angle/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0c4a35",
+ "theme_color": "#0c4a35",
+ "icons": [
+  {
+   "src": "/games/app/icons/a-cute-angle.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/a-cute-angle.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

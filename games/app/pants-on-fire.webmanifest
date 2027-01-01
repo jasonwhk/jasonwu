@@ -1,0 +1,23 @@
+{
+ "id": "/games/pants-on-fire/",
+ "name": "Pants on Fire",
+ "short_name": "Pants on Fire",
+ "description": "Honest animals tell the truth, liars never do. Find out whose pants catch fire in 20 logic puzzles.",
+ "start_url": "/games/pants-on-fire/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#d4142a",
+ "theme_color": "#d4142a",
+ "icons": [
+  {
+   "src": "/games/app/icons/pants-on-fire.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/pants-on-fire.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

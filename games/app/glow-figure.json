@@ -1,0 +1,16 @@
+{
+"bytes": 89421,
+"files": {
+"/css/gabarito.woff2": "5b35317b55",
+"/games/app/app.js": "29735eb2cc",
+"/games/glow-figure/art.js": "f589e66f80",
+"/games/glow-figure/engine.js": "51622dbd35",
+"/games/glow-figure/game.js": "f1fbca88d8",
+"/games/glow-figure/": "c86ef9c054",
+"/games/glow-figure/levels.js": "cbbf35af49",
+"/games/glow-figure/style.css": "826545fbe8",
+"/games/glow-figure/title.woff2": "49c48fcf6e",
+"/games/math-kit/kit.css": "31566d1043",
+"/games/math-kit/kit.js": "13be1d0a1f"
+}
+}

@@ -1,0 +1,31 @@
+{
+"bytes": 292092,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/pots-and-marbles/art.js": "0094884f2b",
+"/games/pots-and-marbles/fonts/figtree.woff2": "57fd1acf8d",
+"/games/pots-and-marbles/fonts/titan-one.woff2": "0b799f196d",
+"/games/pots-and-marbles/game.js": "3b37cf34bc",
+"/games/pots-and-marbles/": "3bf67bb295",
+"/games/pots-and-marbles/levels.js": "1763e9f617",
+"/games/pots-and-marbles/physics.js": "b081d14a39",
+"/games/pots-and-marbles/sound.js": "7be7876838",
+"/games/pots-and-marbles/sounds/glass-72.mp3": "cbbcf24b92",
+"/games/pots-and-marbles/sounds/glass-79.mp3": "06fac0ce8d",
+"/games/pots-and-marbles/sounds/glass-86.mp3": "8fb0e1edfc",
+"/games/pots-and-marbles/sounds/glass-93.mp3": "dd56030691",
+"/games/pots-and-marbles/sounds/pot-52.mp3": "e2a0585b91",
+"/games/pots-and-marbles/sounds/pot-59.mp3": "09717ce410",
+"/games/pots-and-marbles/sounds/pot-66.mp3": "957a68423a",
+"/games/pots-and-marbles/sounds/pot-73.mp3": "023b5188c4",
+"/games/pots-and-marbles/sounds/pot-80.mp3": "f8d1b5a64b",
+"/games/pots-and-marbles/sounds/spoon-48.mp3": "a8540169c4",
+"/games/pots-and-marbles/sounds/spoon-55.mp3": "a99257efc4",
+"/games/pots-and-marbles/sounds/spoon-62.mp3": "140a5fc915",
+"/games/pots-and-marbles/sounds/spoon-69.mp3": "d81a11f16a",
+"/games/pots-and-marbles/sounds/spoon-76.mp3": "8e6531b678",
+"/games/pots-and-marbles/sounds/spoon-83.mp3": "f21d48e48b",
+"/games/pots-and-marbles/sounds/spoon-90.mp3": "2c13ac453f",
+"/games/pots-and-marbles/style.css": "729208a23f"
+}
+}

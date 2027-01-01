@@ -1,0 +1,23 @@
+{
+ "id": "/games/goat-in-a-coat/",
+ "name": "Goat in a Coat",
+ "short_name": "Goat in a Coat",
+ "description": "Say the words with C, K and G, and feed a hungry goat. For small children and a grown-up, no reading needed.",
+ "start_url": "/games/goat-in-a-coat/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#12a5b8",
+ "theme_color": "#12a5b8",
+ "icons": [
+  {
+   "src": "/games/app/icons/goat-in-a-coat.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/goat-in-a-coat.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

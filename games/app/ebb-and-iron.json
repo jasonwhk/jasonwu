@@ -1,0 +1,16 @@
+{
+"bytes": 220394,
+"files": {
+"/games/app/app.js": "29735eb2cc",
+"/games/ebb-and-iron/art.js": "7505235d31",
+"/games/ebb-and-iron/game.js": "2129adb29c",
+"/games/ebb-and-iron/": "ed4eb549a0",
+"/games/ebb-and-iron/maps.js": "d0807be5a4",
+"/games/ebb-and-iron/saira-semi-condensed-500.woff2": "1b4310f99d",
+"/games/ebb-and-iron/saira-semi-condensed-600.woff2": "3e6e1aecd6",
+"/games/ebb-and-iron/saira-semi-condensed-700.woff2": "f0d37a20bc",
+"/games/ebb-and-iron/saira-stencil-one.woff2": "0b383b2f89",
+"/games/ebb-and-iron/sim.js": "72df277847",
+"/games/ebb-and-iron/sound.js": "4fe1c213b4"
+}
+}

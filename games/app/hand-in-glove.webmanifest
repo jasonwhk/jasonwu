@@ -1,0 +1,23 @@
+{
+ "id": "/games/hand-in-glove/",
+ "name": "Hand in Glove",
+ "short_name": "Hand in Glove",
+ "description": "In German a glove is a hand shoe. Sew two words together to make a new one, then pick der, die or das. 90 words in 18 quilt squares.",
+ "start_url": "/games/hand-in-glove/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#f6b93b",
+ "theme_color": "#f6b93b",
+ "icons": [
+  {
+   "src": "/games/app/icons/hand-in-glove.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/hand-in-glove.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

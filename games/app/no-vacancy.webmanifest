@@ -1,0 +1,23 @@
+{
+ "id": "/games/no-vacancy/",
+ "name": "No Vacancy",
+ "short_name": "No Vacancy",
+ "description": "Crabs on holiday break through the walls of your own room. Turn your phone to aim, tap to shoot and send them home. Nine floors.",
+ "start_url": "/games/no-vacancy/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#17222b",
+ "theme_color": "#17222b",
+ "icons": [
+  {
+   "src": "/games/app/icons/no-vacancy.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/no-vacancy.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

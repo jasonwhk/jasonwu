@@ -1,0 +1,23 @@
+{
+ "id": "/games/snake/",
+ "name": "Snake",
+ "short_name": "Snake",
+ "description": "Swipe to steer, eat the fruit and grow. With a fence around the garden, or without.",
+ "start_url": "/games/snake/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#7cc94b",
+ "theme_color": "#7cc94b",
+ "icons": [
+  {
+   "src": "/games/app/icons/snake.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/snake.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

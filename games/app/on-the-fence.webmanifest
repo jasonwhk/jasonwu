@@ -1,0 +1,23 @@
+{
+ "id": "/games/on-the-fence/",
+ "name": "On the Fence",
+ "short_name": "On the Fence",
+ "description": "Fence in the sheep with exactly the right area and length of fence. 20 fields about area and perimeter.",
+ "start_url": "/games/on-the-fence/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#1c3f8f",
+ "theme_color": "#1c3f8f",
+ "icons": [
+  {
+   "src": "/games/app/icons/on-the-fence.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/on-the-fence.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

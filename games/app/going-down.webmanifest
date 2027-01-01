@@ -1,0 +1,23 @@
+{
+ "id": "/games/going-down/",
+ "name": "Going Down",
+ "short_name": "Going Down",
+ "description": "Half of this hotel is underground, and only a few lift buttons still work. 20 shifts with negative numbers.",
+ "start_url": "/games/going-down/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#7c2d12",
+ "theme_color": "#7c2d12",
+ "icons": [
+  {
+   "src": "/games/app/icons/going-down.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/going-down.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

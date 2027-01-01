@@ -1,0 +1,23 @@
+{
+ "id": "/games/first-drop/",
+ "name": "First Drop",
+ "short_name": "First Drop",
+ "description": "Shape a roller coaster and ride it, even in the front seat. 18 levels about how height turns into speed.",
+ "start_url": "/games/first-drop/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#2c1a4d",
+ "theme_color": "#2c1a4d",
+ "icons": [
+  {
+   "src": "/games/app/icons/first-drop.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/first-drop.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
