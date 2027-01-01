@@ -187,3 +187,14 @@ Houses near the eye are put together from real parts instead of being painted. T
 - A room is drawn just behind its pane (`gl_FragDepth`), whatever the house behind it looks like. The sun falls through the panes: every spot looks up the shadow where its ray leaves the room.
 
 v57 to v59: the people's big pictures are unpacked with `createImageBitmap` and handed to the graphics card in strips of 512 rows, one per frame (`picture()` in people.js), which took a stop of a third of a second out of the dive. `gl_FragDepth` of the rooms is worked out from the distance to the eye instead of the place in the world: the latter is too coarse and made posters flicker from afar. Socks are narrowed where trousers hide them (folk.py).
+
+## v60: the jump from orbit
+
+Choosing a place in orbit (list, search or a click on the globe) no longer flies the camera down by itself. An astronaut stands on a platform 420 km up, under a sign with the name of the place, jumps, falls, opens a parachute and lands beside the parked car. Night rides, trips, flights, resumed games and friends still use the plain dive (`go()` in world.js; `enter()` is the one with the jump).
+
+- `suit.js`: the shapes, made in code. Astronaut with poses (`POSE`, `mix`, `stroll`), platform with the sign, parachute, glow and wind, the pillar of light over the car. `GLOW` makes the figure readable at night.
+- `jump.js`: what happens, in phases: wait, come, stand, leap, fall, chute, land. The numbers to tune are at the top: platform at `TOP`, parachute opens by itself at `PULL`, the fall waits at `WAIT` (5,300 m) until the streets are ready. `move()` steers, and glides to the mark when nobody does; `houses()` keeps the landing out of walls and off roofs.
+- `space.js`: mode `jump` takes the eye from jump.js; the closed cloud layer (`uK` in the mist) hides the swap from globe to city between 8,500 and 2,000 m; `skip()` is the short way down.
+- `world.js`: the pass `falling` draws the figure over planet and city with the eye as origin, so that nothing trembles at 420 km. `waiting()` parks the car and picks the landing mark.
+- Keys: Space or Enter jumps and opens the parachute, arrows or WASD or the stick steer, F runs to the car, Esc or Skip goes straight to the car.
+- Tests: project files earth/tools/jump (drop.cjs takes pictures of one whole jump, sc.cjs runs single cases: skip1 skip2 skip3 walls water slow moto ride again base leave).
