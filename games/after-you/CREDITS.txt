@@ -2,7 +2,7 @@ After You - where the free parts came from. All of it is CC0 (public domain).
 
 Bodies and faces: MakeHuman / MPFB
 Movement: Quaternius, Universal Animation Library
-Surfaces: Poly Haven
+Surfaces, and the snow, firs and mountains outside (stierberg_sunrise, lago_disola): Poly Haven
 Gun sounds: The Free Firearm Sound Library (Ben Jaszczak and contributors)
 Footsteps, knocks, cloth, latches: Kenney; game-sound-effects collection (Freesound and OpenGameArt)
 Other sounds from freesound.org, by sound number: 148827 257709 397691 413186 464486 562189 666604 693421 788380 861044 863709 879282

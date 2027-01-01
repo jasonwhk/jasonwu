@@ -22,7 +22,7 @@ function pose(h) { const g = SET[h.g], out = [], a = sm(0, 1, h.aim), L = h.load
   const thr = h.mode === 'throw' ? h.t / .34 : -1, lh = hand || [g.left[0], g.left[1], g.left[2] + .085 * pump]; if (thr >= 0) { const k = min(1, thr), A = M(T(mix(-.30, -.06, sm(0, .6, k)), mix(-.38, -.05, sin(min(1, k * 1.5) * PI / 2)) - .5 * sm(.65, 1, k), mix(-.20, -.50, sm(.1, .6, k))), Y(-.35), X(.9 - 1.3 * sm(.1, .6, k))); put('a_fore', A); if (k < .5) put(h.gear, M(A, T(.0, .02, 0), S(.8))); }
   else if (h.use) { const k = sin(h.t * 9); put('a_fore', M(T(-.13 + .02 * k, -.16 + .012 * sin(h.t * 7), -.44), Y(-.35), X(.5))); }
   else if (h.g === 'pistol' && !hand) { if (a > .02 || L < 0) put('a_fore', M(G, T(...lh), Y(-.42), X(.42))); }
-  else put('a_fore', M(G, T(...lh), Y(hand ? -.55 : -.36), X(hand ? .75 : .30), Z(hand ? (h.g === "pistol" ? -.5 : 0) : -.62), UNDER));
+  else put('a_fore', M(G, hand ? T(...lh) : T(lh[0] + .02, lh[1] - .015, lh[2]), Y(hand ? -.55 : -.36), X(hand ? .75 : .30), Z(hand ? (h.g === "pistol" ? -.5 : 0) : -1.1), UNDER));
   if (h.mode === 'kick') { const k = sin(min(1, h.t / .34) * PI); put('shoe', M(T(.07, -.62 + .36 * k, -.30 - .38 * k), X(.55 - .5 * k), Y(-.05))); }
   return { list: out, muzzle: M(G, T(0, .04, { pistol: -.38, smg: -.54, shotgun: -.71, rifle: -.81 }[h.g])) }; }
 return { pose, T, X, Y, Z, M, SET };
