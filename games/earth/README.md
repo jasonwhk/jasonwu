@@ -207,3 +207,13 @@ Steer under the parachute and a roof is a place to land; let go of the stick abo
 - `world.js`: `roofAt()` asks houses and landmarks, `footY()` is where a foot stands, `overhead()` is the wall test on roofs, `onRoof()` decides about the button. Steeper than about 53 degrees cannot be stood on: one slides off.
 - Down again: "Jump off" (F or Space) lifts off with the jets of the suit, as high as the way to the car needs (`leap(true)`, phase `lift`); running over the edge jumps (`leap(false)`); walking stops at the edge.
 - Tests: project files earth/tools/jump/roof.cjs (land, walk, jump off; JET=1 uses the button) and lm.cjs (landmarks).
+
+## v62: places where another game begins
+
+Three real places lead to other games of the site: the Effelsberg telescope (Lost in the Noise, pulsar simulator), an arcade on Münsterplatz in Bonn (Snake, Tetris, Multiball, Sokoban, Gravity duel; the arcade itself is invented) and a ski start below the Hahnenkamm in Kitzbühel (Powder Rush). They are on the start page, in Play under "Where other games begin", and as a pink dot on the small map. At the pink light a button (key E) opens them; the way back leads to the same spot.
+
+- `places.js`: one entry per place, with its shape, its door and its games. **A new place is a new entry in `PLACES`, nothing else.** The shape follows the rules of marks2.js. `also` is a second building with a ground height of its own (the control room at Effelsberg, because the land falls away there). `square` starts exactly at `at`, for places without a street.
+- `doors.js`: the light at the door, the button, the sheet with the games, and the way back. `world.js` stops drawing and sound while `doors.on`.
+- `stage.js`: the other game in a frame, under a bar with the way back. Its own links to the lists of the site (Games, Simulators and so on) lead back too, and the back button of the browser.
+- `big: 1` marks a game that is too heavy beside a city on a phone. There, and only there, the city is left for `inside.html`, and the page builds it again on the way back. The spot waits in `sessionStorage` (`city-back`), which also brings the player back if the phone throws the page away or it is reloaded.
+- Tests: project files earth/tools/doors (e2e.cjs place phone|desk, more.cjs, chip.cjs, site.cjs).

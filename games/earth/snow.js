@@ -1,7 +1,7 @@
 // Snow: what falls, how it lies (grain, drifts, glints in the sun, soft rims on the eaves) and the tracks that wheels and shoes press into it.
 // How much of it lies is weather.P.cov in sky.js; the materials take the pieces of shader from here.
 import * as THREE from 'three';
-import {relief} from './scans.js?v=61';
+import {relief} from './scans.js?v=62';
 const {PI,sin,cos,tan,min,max,exp,hypot,floor,random}=Math,clamp=(v,a,b)=>min(b,max(a,v));
 
 // tSn the scanned relief, uOwn how much lies on the player's own car

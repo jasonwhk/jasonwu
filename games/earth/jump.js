@@ -2,7 +2,7 @@
 // below 180 m the game's own picture takes over (world.js), still with the numbers from here. Positions are metres east, up and south
 // of the place that was asked for, the same axes as in the city, so nothing jumps when the city appears.
 import * as THREE from 'three';
-import {GLOW,buildSuit,buildPlatform,buildCanopy,buildAir,buildBeacon,orbitScene,POSE,mix,strike,stroll} from './suit.js?v=61';
+import {GLOW,buildSuit,buildPlatform,buildCanopy,buildAir,buildBeacon,orbitScene,POSE,mix,strike,stroll} from './suit.js?v=62';
 const {PI,sin,cos,min,max,abs,exp,log,hypot,atan2,round,sqrt}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,wrap=a=>atan2(sin(a),cos(a)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 export const TOP=4.2e5,HAND=180;const WAIT=5300,PULL=430,BACK=2100;
 export function createJump(X){const{scene,cam,S,key_,stick,touch,renderer,show,note,calm}=X,$=id=>document.getElementById(id),V3=THREE.Vector3;

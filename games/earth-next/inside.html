@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Any City Madness</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#1a0620">
+<!-- One game on its own, entered from a place in the city (stage.js). Phones only: the city sleeps in city-back until the way back. -->
+<link rel="stylesheet" href="stage.css?v=62"><style>html,body{margin:0;height:100%;background:#1a0620}</style></head><body><div id="stage"></div>
+<script type="module">
+import {PLACES} from './places.js?v=62';import {stage} from './stage.js?v=62';
+const q=new URLSearchParams(location.search),p=PLACES.find(p=>p.id==q.get('p')),g=p?.games[q.get('g')|0],back=()=>location.replace('./');
+if(g){document.title=g.t;stage(document.getElementById('stage'),g,p.back,back);}else back();
+</script></body></html>

@@ -1,11 +1,11 @@
 // The garage: which car the player drives, its colour and how it handles.
 import * as THREE from 'three';
-import {buildMoto} from './moto.js?v=61';
-import {loadKit} from './kit.js?v=61';
-import {RIM,TRACK} from './cars.js?v=61';
-import {createCabin} from './cabin.js?v=61';
-import {wear} from './extras.js?v=61';
-import * as PU from './purse.js?v=61';
+import {buildMoto} from './moto.js?v=62';
+import {loadKit} from './kit.js?v=62';
+import {RIM,TRACK} from './cars.js?v=62';
+import {createCabin} from './cabin.js?v=62';
+import {wear} from './extras.js?v=62';
+import * as PU from './purse.js?v=62';
 // top speed m/s, pull, grip; wheels: half track, front and rear axle, radius; plate: x, height, distance behind the middle; eye: height, distance ahead and to the right for the driver's view, as in cabin.py
 export const CARS=[
  {id:'loreley',name:'Loreley',kind:'Sports coupé',text:'The one you started with. Quick, low and friendly.',top:62,acc:13.5,grip:9,tx:TRACK.coupe,zf:1.36,zr:1.33,r:0.345,plate:[0,.545,2.325],eye:[1.065,-.28,-.35],len:4.6,cd:0,ch:0,roll:1,c:'#d8124f'},

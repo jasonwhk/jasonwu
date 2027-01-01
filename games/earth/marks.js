@@ -1,6 +1,7 @@
 // Famous landmarks, built from simple shapes. Each stands at its real place and takes the place of the map's plain block.
 // x to the right, z to the back, in metres; `r` turns the whole thing clockwise from north, in degrees.
-import {MORE} from './marks2.js?v=61';
+import {MORE} from './marks2.js?v=62';
+import {PLACES} from './places.js?v=62';
 const {PI,sin,cos,hypot,sqrt,min,max,abs}=Math;
 const hex=h=>{const v=parseInt(h.slice(1),16);return[v>>16&255,v>>8&255,v&255].map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});};
 // what things are made of, for marble.js: a kind, and how large its windows, stones or panes are
@@ -94,6 +95,6 @@ export const MARKS=[
 {n:'Christ the Redeemer',a:-22.95191,o:-43.21049,r:90,hide:[12,12],solid:[[0,0,9,9]],f(K){const s='#d5d1c6';K.ink('#8d877c').box(0,0,0,9,8,9).ink(s,.35).lathe(0,0,[[3.4,8],[2.9,18],[2.6,28],[3,31],[1.1,33.6]],14).lathe(0,0,[[.9,33.4],[1.5,34.8],[1.4,36.6],[0,38]],12).box(0,29.4,0,20,2.9,2.4).box(-11.5,29.7,0,5,1.9,1.4).box(11.5,29.7,0,5,1.9,1.4).box(-6,26.6,0,6,3,1.4).box(6,26.6,0,6,3,1.4);}},
 {n:'The Loch Ness Monster',a:57.3223,o:-4.4138,r:.6,hide:[2,2],solid:[],swim:1,f(K){K.ink('#2f4a38');for(const[z,r,h]of[[9,2.2,1.7],[15,1.7,1.3],[20,1.1,.8]])K.dome(0,-.4,z,r,h+.4,16);K.dome(0,-.6,1.5,3,2.6,18).path([[0,.6,0],[0,3.2,-1.6],[0,5.6,-1.9],[0,7.4,-2.6]],1.15).box(0,7.1,-3.3,1.3,1,2.4,.9,1.7).ink('#f6e27a',1).box(.55,7.7,-3.6,.25,.3,.3).box(-.55,7.7,-3.6,.25,.3,.3);}},
 {n:'Obelisco',a:-34.60374,o:-58.38157,r:0,hide:[8,8],solid:[[0,0,9,9]],f(K){K.ink('#e9e4d9',.1).lathe(0,0,[[3.4,0],[1.8,63],[0,67.5]],4,true);}},
-...MORE].map(m=>({...m,r:m.r*PI/180,made:m.made||MADE[m.n]||['stone',1]}));
+...MORE,...PLACES.flatMap(p=>p.also?[p,p.also]:[p])].map(m=>({...m,r:m.r*PI/180,made:m.made||MADE[m.n]||['stone',1]}));
 // the corners of what cannot be driven through, turned to its place
 export const turn=(m,x,z)=>[x*cos(m.r)-z*sin(m.r),x*sin(m.r)+z*cos(m.r)];

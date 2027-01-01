@@ -1,9 +1,9 @@
 // Things to do: deliveries against the clock, races round the block and landings by hand. world.js calls sim() with every
 // step of the driving (so that 2× and 4× count as game time) and update() once per picture.
 import * as THREE from 'three';
-import {createAces} from './aces.js?v=61';
-import {createJobs} from './missions.js?v=61';
-import * as PU from './purse.js?v=61';
+import {createAces} from './aces.js?v=62';
+import {createJobs} from './missions.js?v=62';
+import * as PU from './purse.js?v=62';
 const $=id=>document.getElementById(id),{PI,sin,cos,abs,min,max,hypot,atan2,floor,round,random,ceil}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)),wrap=a=>atan2(sin(a),cos(a)),pick=a=>a[floor(random()*a.length)];
 const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e;};
@@ -103,6 +103,6 @@ export function createPlay(X){const{W,S,T,scene,nav,H,wallDist,wetAt,level,tileA
   row('Land it','Three landings by hand on a target. Closer, softer, straighter.',landing,l?'Best '+l:'');
   if(!X.air.on)aces.list(B,row,head);
   const C=get('city-courses',[]).filter(c=>c.city==cityKey()&&c.best).slice(0,3);if(C.length){B.append(el('h3','Beat your own time'));for(const c of C)row(c.name,(c.L/1000).toFixed(1)+' km, against your ghost',()=>race(c),clock(c.best));}
-  friends?.list(B,row);}
+  X.doors()?.list(row,head);friends?.list(B,row);}
  $('bPlay').onclick=e=>{e.currentTarget.blur();panel();};$('playX').onclick=()=>panel(false);$('jobX').onclick=e=>{e.currentTarget.blur();quit();};
  return{sim,update,arrive,quit,panel,race,delivery,landing,near,aces,jet:(c,at)=>aces.fly(c,at),mark:(g,z)=>{if(J?.kind=='jet')aces.mark(g,z);else if(J?.job)jobs.mark(g,z,J);},progress:()=>J?.kind=='jet'?aces.progress(J):J?J.i*1e4-min(9e3,nav.R?nav.R.L-nav.prog:0):0,get hold(){return(J?.kind=='race'||J?.kind=='jet')&&J.phase=='set';},idle,get on(){return!!J;},jobs,get siren(){return!!J?.siren;},get J(){return J;},get open(){return open;},set friends(f){friends=f;aces.friends=f;},list};}
