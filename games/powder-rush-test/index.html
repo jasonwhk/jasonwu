@@ -10,11 +10,11 @@
     <meta name="theme-color" content="#172232" />
     <title>Val d’Aube · Powder Rush</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <script type="importmap">
       { "imports": { "three": "../first-drop/vendor/three.module.js" } }
     </script>
-    <script type="module" src="game.js?v=4"></script>
+    <script type="module" src="game.js?v=5"></script>
   </head>
   <body>
     <canvas
@@ -53,7 +53,12 @@
       </div>
       <div class="foot">
         <button class="go" id="start">Start descent &nbsp; ↗</button>
-        <div><button id="help">How to ski</button><a id="swap"></a></div>
+        <nav id="runs" aria-label="Runs">
+          <a id="day" href="./">Val d’Aube</a>
+          <a id="dark" href="?run=night">Col Bleu</a>
+          <a id="long" href="?run=forest">Combe Noire</a>
+        </nav>
+        <div><button id="help">How to ski</button></div>
       </div>
     </section>
     <section id="race" hidden>
@@ -62,6 +67,7 @@
       </div>
       <div class="progress"><div id="bar"></div></div>
       <div id="split"></div>
+      <div id="snow"></div>
       <div id="call"></div>
       <div id="guides" aria-hidden="true"><span>‹</span><span>›</span></div>
       <div id="edge"></div>
@@ -93,7 +99,7 @@
             <option value="2">High</option>
           </select></label
         >
-        <label>Sound effects<input id="audio" type="checkbox" /></label>
+        <label>Sound effects<input id="audio" type="checkbox" checked /></label>
         <label
           >Best-run ghost<input id="ghost" type="checkbox" checked
         /></label>
@@ -102,6 +108,7 @@
         /></label>
       </div>
       <button class="go" id="primary"></button>
+      <button id="camp" hidden>From the checkpoint · +5 s</button>
       <button id="restart">Restart</button>
       <button id="exit">Back to start</button>
     </dialog>

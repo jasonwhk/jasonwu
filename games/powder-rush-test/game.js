@@ -1,4 +1,4 @@
-import { makeWorld } from "./world.js?v=4";
+import { makeWorld } from "./world.js?v=5";
 import {
   clamp,
   gates,
@@ -10,18 +10,27 @@ import {
   elevation,
   gap,
   night,
+  forest,
+  corners,
+  cornerAt,
+  cornerSpeed,
+  checkpoints,
+  raceLine,
   height,
   heading,
-} from "./piste.js?v=4";
-import { raceSound } from "./wind.js?v=4";
+} from "./piste.js?v=5";
+import { raceSound } from "./wind.js?v=5";
 const $ = (id) => document.getElementById(id);
 const canvas = $("slope"),
   panel = $("panel");
-const key = night
-  ? "powder-rush.col-bleu.plunge"
-  : "powder-rush.val-daube.plunge";
+// The courses changed with the sharp corners, so they keep new records.
+const key = forest
+  ? "powder-rush.combe-noire.sharp"
+  : night
+    ? "powder-rush.col-bleu.sharp"
+    : "powder-rush.val-daube.sharp";
 const settingsKey = "powder-rush.controls";
-const title = night ? "Col Bleu" : "Val d’Aube";
+const title = forest ? "Combe Noire" : night ? "Col Bleu" : "Val d’Aube";
 $("course").textContent = title;
 $("name").textContent = title;
 $("stats").textContent =
@@ -31,26 +40,38 @@ $("stats").textContent =
   " gates   ·   " +
   lips.length +
   " jumps";
-$("route").textContent = night
-  ? "Powder Rush  /  Night slalom"
-  : "Powder Rush  /  Village descent";
-$("swap").href = night ? "./" : "?run=night";
-$("swap").textContent = night ? "☀   Val d’Aube" : "☾   Col Bleu";
+$("route").textContent = forest
+  ? "Powder Rush  /  Avalanche run"
+  : night
+    ? "Powder Rush  /  Night slalom"
+    : "Powder Rush  /  Village descent";
+for (const [id, here] of [
+  ["day", !night && !forest],
+  ["dark", night],
+  ["long", forest],
+])
+  if (here) $(id).setAttribute("aria-current", "page");
 document.title = title + " · Powder Rush";
 canvas.setAttribute("aria-label", "Downhill ski race through " + title);
 let best;
 const controls = new Map();
-const medals = night
+const medals = forest
   ? [
-      ["Gold", 30],
-      ["Silver", 35],
-      ["Bronze", 43],
+      ["Gold", 66],
+      ["Silver", 74],
+      ["Bronze", 90],
     ]
-  : [
-      ["Gold", 25],
-      ["Silver", 29],
-      ["Bronze", 36],
-    ];
+  : night
+    ? [
+        ["Gold", 33],
+        ["Silver", 38],
+        ["Bronze", 46],
+      ]
+    : [
+        ["Gold", 27],
+        ["Silver", 30.5],
+        ["Bronze", 37],
+      ];
 let helmet = true,
   drift = 0;
 const options = ["steering", "motion", "ghost", "guide", "quality", "audio"];
@@ -64,6 +85,7 @@ function save() {
       settingsKey,
       JSON.stringify({
         helmet,
+        version: 2,
         ...Object.fromEntries(options.map((id) => [id, preference(id)])),
       }),
     );
@@ -114,6 +136,8 @@ $("motion").checked = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 try {
   const config = JSON.parse(localStorage.getItem(settingsKey) || "{}");
   helmet = config.helmet ?? true;
+  // Sound used to be off unless asked for. Ignore that older default once.
+  if (config.version !== 2) delete config.audio;
   for (const id of options)
     if (config[id] != null) {
       const e = $(id);
@@ -143,7 +167,9 @@ function release() {
   drift = 0;
   goal = player?.x || 0;
 }
-function reset(menu) {
+let camp = null;
+function reset(menu, resume) {
+  ambience?.quiet();
   panel.close();
   state = menu ? "menu" : "run";
   $("menu").hidden = $("home").hidden = !menu;
@@ -181,7 +207,15 @@ function reset(menu) {
     line: [],
     call: "",
     until: 0,
+    fall: null,
+    slide: forest ? -46 : null,
+    lookBack: 0,
   };
+  if (resume && camp) Object.assign(player, structuredClone(camp));
+  else {
+    camp = null;
+    if (forest && !menu) player.lookBack = 1.7;
+  }
   release();
   world.reset();
   last = 0;
@@ -200,6 +234,8 @@ function popup(title, message, action, options = false) {
   $("primary").textContent = action;
   $("options").hidden = !options;
   $("restart").hidden = state !== "paused";
+  $("camp").hidden = state !== "down" || !camp;
+  opened = performance.now();
   $("exit").hidden = state === "menu";
   panel.showModal();
 }
@@ -216,9 +252,16 @@ function pause(options = false) {
     options,
   );
 }
+let opened = 0;
 function dismiss() {
+  // A key or thumb still steering must not skip the card.
+  if (
+    (state === "finish" || state === "down") &&
+    performance.now() - opened < 350
+  )
+    return;
   panel.close();
-  if (state === "finish") reset(false);
+  if (state === "finish" || state === "down") reset(false);
   else if (state === "paused") {
     state = "run";
     last = 0;
@@ -226,6 +269,7 @@ function dismiss() {
 }
 function end() {
   state = "finish";
+  if ($("audio").checked) ambience?.finish();
   const { elapsed, penalty, hits, line, splits } = player;
   const time = elapsed + penalty;
   const record = !best || time < best.time;
@@ -300,6 +344,91 @@ function steer() {
     braking: !skid && ((left && right) || down || (drag && controls.size > 1)),
   };
 }
+// A fall ends the run. The racer tumbles on for a moment, then a card offers
+// another go; any tap or key skips straight to it.
+const falls = {
+  ravine: [
+    "Into the ravine",
+    "Too slow for the gap. Keep your speed up before the edge.",
+  ],
+  rock: ["Wiped out", "You hit a rock at full speed."],
+  tree: ["Wiped out", "You hit a fir at full speed."],
+  fence: [
+    "Off the corner",
+    "Too fast. Brake or skid before the red and white boards.",
+  ],
+  slide: ["Caught", "The avalanche got you. Clean turns keep you ahead of it."],
+};
+function fall(p, kind) {
+  p.fall = {
+    kind,
+    time: 0,
+    spin: 0,
+    rate: 4 + p.speed * 0.16,
+    hop: 2.2 + p.speed * 0.06,
+  };
+  p.airborne = 0;
+  p.tuckUntil = p.tuck = 0;
+  p.impact = 1;
+  p.call = "";
+  state = "fall";
+  release();
+  if ($("audio").checked) ambience?.crash();
+}
+function tumble(dt) {
+  const p = player,
+    f = p.fall;
+  f.time += dt;
+  p.impact = Math.max(0, 1 - f.time * 0.8);
+  if (f.kind === "ravine") {
+    // Strike the ice face, then drop along it.
+    p.vy -= 9.81 * dt;
+    p.alt += p.vy * dt;
+    p.s = Math.min(p.s + p.airPace * dt, bigJump + gap - 0.9);
+    p.y = p.alt - height(p.s, p.x);
+    f.spin += dt * 3.2;
+  } else {
+    p.speed = Math.max(0.5, p.speed - dt * 19);
+    const stop = p.s < bigJump ? bigJump - 1.5 : Infinity;
+    p.s = Math.min(stop, p.s + p.speed * dt * 0.8);
+    p.x = clamp(p.x + p.v * dt * 0.3, -6.3, 6.3);
+    f.hop -= 9.81 * dt;
+    p.y += f.hop * dt;
+    if (p.y < 0) {
+      p.y = 0;
+      f.hop *= -0.42;
+      if (Math.abs(f.hop) < 0.6) f.hop = 0;
+    }
+    f.rate *= Math.exp(-dt * 1.1);
+    f.spin += f.rate * dt;
+    if (p.slide != null) p.slide = Math.min(p.s + 4, p.slide + dt * 30);
+  }
+  if (f.time > 1.35) fallen();
+}
+function fallen() {
+  const [name, why] = falls[player.fall.kind];
+  state = "down";
+  popup(
+    name,
+    why +
+      "\n" +
+      format(player.elapsed + player.penalty) +
+      "  ·  " +
+      Math.ceil(finish - player.s) +
+      " m to go",
+    "Go again",
+  );
+}
+// The slowest speed that carries the racer across the ravine.
+const ravineSpeed = 21;
+// Keep just ahead of a clean run, and close in quickly after a mistake.
+function rollSlide(p, dt) {
+  const gap = p.s - p.slide;
+  const pace = 23 + 15 * clamp((gap - 34) / 52, 0, 1);
+  p.slide += dt * pace * clamp(p.elapsed / 2.5, 0.3, 1);
+  p.slide = Math.max(p.slide, p.s - 96);
+  if (gap < 2.5) fall(p, "slide");
+}
 function breakStreak(p) {
   p.streak = 0;
   p.tuckUntil = 0;
@@ -308,10 +437,7 @@ function takeOff(p, lip) {
   // Keep momentum along the piste while the skis clear the snow. The
   // kicker redirects the vertical velocity relative to its landing face.
   const grade = (elevation(lip + 28) - elevation(lip)) / 28;
-  const pace = Math.max(
-    lip === bigJump ? 17 : 0,
-    p.speed / Math.hypot(1, grade, Math.tan(heading(lip))),
-  );
+  const pace = p.speed / Math.hypot(1, grade, Math.tan(heading(lip)));
   p.airborne = 0;
   p.launch = lip;
   p.airPace = pace;
@@ -319,7 +445,7 @@ function takeOff(p, lip) {
   p.vy =
     pace * grade +
     (lip === bigJump
-      ? Math.max(5.65, Math.min(6.75, 0.285 * pace))
+      ? Math.min(6.75, 0.285 * pace)
       : Math.min(5.25, 0.285 * pace));
   p.airPitch = Math.atan2(p.vy, pace);
 }
@@ -340,15 +466,27 @@ function advance(dt) {
   p.brake += (Number(!!braking) - p.brake) * dt * 10;
   p.slip += (skid - p.slip) * dt * 9;
   const curvature = heading(p.s + 5) - heading(p.s);
-  const targetV = useDrag
-    ? clamp((goal - p.x) * 8, -11, 11)
-    : turn * (skid ? 13.4 : 9.1) - curvature * p.speed * (turn ? 0.47 : 0.82);
+  // In a sharp corner the edges only hold up to a certain speed. Skidding
+  // holds better and scrubs speed off. Braking early works best.
+  const bend = cornerAt(p.s);
+  const loose = bend
+    ? Math.max(0, p.speed - cornerSpeed) * (skid ? 0.06 : 0.3)
+    : 0;
+  const pull = curvature * p.speed;
+  const targetV =
+    (useDrag
+      ? clamp((goal - p.x) * 8, -11, 11)
+      : turn * (skid ? 13.4 : 9.1) -
+        curvature * p.speed * (turn ? 0.47 : 0.82)) -
+    pull * loose;
   const grip = p.y > 0.04 ? 2.45 : skid ? 12 : turn || useDrag ? 9.8 : 6.3;
   p.v += (targetV - p.v) * dt * grip;
   p.x += dt * p.v;
   if (Math.abs(p.x) > 6.55) {
     const side = Math.sign(p.x);
     p.x = side * 6.55;
+    if (loose && p.speed > 31 && p.v * side > 2 && pull * side < 0)
+      return fall(p, "fence");
     if (p.v * side > 2 && p.y < 0.2) {
       p.impact = 0.85;
       breakStreak(p);
@@ -395,6 +533,8 @@ function advance(dt) {
     p.vy -= 9.81 * flight;
     p.airPitch = Math.atan2(p.vy, p.airPace);
     p.y = p.alt - height(p.s, p.x);
+    if (p.launch === bigJump && p.s < bigJump + gap && p.y < -0.25)
+      return fall(p, "ravine");
     if (
       p.y <= 0 &&
       p.airborne > 0.08 &&
@@ -402,21 +542,22 @@ function advance(dt) {
     ) {
       const distance = p.s - p.launch;
       p.longest = Math.max(p.longest, distance);
-      p.alt = null;
       p.impact = Math.min(1, 0.53 + p.airborne * 0.29);
       p.runout = p.elapsed + 0.78;
       p.jump = distance;
-      sound(92);
+      if ($("audio").checked) ambience?.land(p.impact);
+      p.alt = null;
     }
-    p.y = Math.max(0, p.y);
+    if (p.alt == null || p.launch !== bigJump) p.y = Math.max(0, p.y);
   }
   for (const h of world.hazards)
     if (
       before < h.s &&
       p.s >= h.s &&
       Math.abs(p.x - h.x) < (h.tree ? 0.86 : 1.04) &&
-      (h.tree || p.y < 1.1)
+      p.y < (h.tree ? 3.5 : 1.1)
     ) {
+      if (p.speed > 20) return fall(p, h.tree ? "tree" : "rock");
       breakStreak(p);
       p.speed *= 0.57;
       p.impact = 1;
@@ -460,6 +601,41 @@ function advance(dt) {
     p.ahead = diff <= 0;
     p.splitUntil = p.elapsed + 1.2;
   }
+  if (p.slide != null) {
+    rollSlide(p, dt);
+    if (p.fall) return;
+  }
+  for (const s of checkpoints)
+    if (before < s && p.s >= s) {
+      call("Checkpoint", 880);
+      const {
+        splits,
+        line,
+        elapsed,
+        penalty,
+        hits,
+        clean,
+        gate,
+        peak,
+        longest,
+      } = p;
+      camp = structuredClone({
+        splits,
+        line,
+        elapsed,
+        penalty: penalty + 5,
+        hits,
+        clean,
+        gate,
+        peak,
+        longest,
+        s: p.s,
+        x: raceLine(p.s),
+        speed: 24,
+        guided: true,
+        slide: p.s - 60,
+      });
+    }
   if (p.s >= finish) end();
 }
 function hud() {
@@ -503,12 +679,38 @@ function hud() {
   $("split").textContent = p.elapsed < p.splitUntil ? p.split : "";
   $("split").style.color = p.ahead ? "#90ffca" : "#ffba99";
   const approach = bigJump - p.s;
+  if (p.fall) {
+    for (const id of ["call", "edge", "cue", "tip", "snow"])
+      $(id).textContent = "";
+    $("call").classList.remove("alarm");
+    return;
+  }
+  const near = corners.find((c) => c.s - p.s < 80 && p.s < c.s + 14);
+  const slow = approach > 3 && approach < 70 && p.speed < ravineSpeed + 2.5;
+  const fast = near && p.speed > cornerSpeed + 2;
+  $("call").classList.toggle("alarm", !!(slow || fast));
+  const snow = p.slide == null ? 999 : p.s - p.slide;
+  $("snow").textContent =
+    snow < 90 ? "Avalanche  " + Math.max(0, Math.round(snow)) + " m" : "";
+  $("snow").classList.toggle("alarm", snow < 28);
   $("call").textContent =
-    approach > 3 && approach < 46
-      ? "Ravine  ↓  " + Math.ceil(approach) + " m"
-      : p.elapsed < p.until
-        ? p.call
-        : "";
+    approach > 3 && approach < 70
+      ? "Ravine  " +
+        Math.ceil(approach) +
+        " m  ·  " +
+        (slow ? "Too slow, need " : "Hold ") +
+        Math.ceil((ravineSpeed * 3.6) / 5) * 5 +
+        " km/h"
+      : near
+        ? (near.shift > 0 ? "→" : "←") +
+          "  Sharp " +
+          (near.shift > 0 ? "right" : "left") +
+          (fast ? "  ·  Brake to " : "  ·  ") +
+          Math.round((cornerSpeed * 3.6) / 5) * 5 +
+          " km/h"
+        : p.elapsed < p.until
+          ? p.call
+          : "";
   const gate = gates[p.gate],
     cue = $("cue");
   const x = gate ? world.turnCue(gate, p) : 0;
@@ -523,29 +725,38 @@ function frame(now) {
   }
   const dt = last ? Math.min(0.12, (now - last) * 0.001) : 1 / 60;
   last = now;
-  if (state === "run" || state === "menu") {
-    const run = state === "run";
-    if (run) {
+  const falling = state === "fall";
+  if (state === "run" || state === "menu" || falling) {
+    const run = state === "run" || falling;
+    if (player.lookBack) {
+      player.lookBack = Math.max(0, player.lookBack - dt);
+      player.slide += dt * 6;
+    } else if (run) {
       const steps = Math.ceil(dt * 120);
-      for (let i = 0; i < steps && state === "run"; i++) advance(dt / steps);
+      for (let i = 0; i < steps; i++)
+        if (state === "run") advance(dt / steps);
+        else if (state === "fall") tumble(dt / steps);
     }
     player.helmet = helmet;
     player.guide = $("guide").checked;
     player.motion = $("motion").checked;
-    world.render(player, !run, dt, run && replay(player));
+    world.render(player, !run, dt, state === "run" && replay(player));
     if (run) hud();
-    if (state === "run" && $("audio").checked) ambience?.(player);
+    if ((state === "run" || state === "fall") && $("audio").checked)
+      ambience?.(player);
   }
   requestAnimationFrame(frame);
 }
 $("start").onclick = $("restart").onclick = () => reset(false);
 $("exit").onclick = () => reset(true);
+$("camp").onclick = () =>
+  performance.now() - opened > 350 && reset(false, true);
 $("pause").onclick = () => pause();
 $("settings").onclick = () => pause(true);
 $("primary").onclick = dismiss;
 panel.oncancel = (e) => {
   e.preventDefault();
-  if (state === "finish") reset(true);
+  if (state === "finish" || state === "down") reset(true);
   else dismiss();
 };
 $("quality").onchange = (e) => world.detail(e.target.value);
@@ -559,17 +770,26 @@ $("audio").onchange = () => {
   if ($("audio").checked) {
     openAudio();
     sound(520);
-  }
+  } else ambience?.(null);
 };
 $("help").onclick = () =>
   popup(
     "How to ski",
-    "Hold the left or right side to turn. Lift to glide. Hold both sides together to brake. To skid, lean into a turn, tap the other side and release your first thumb to straighten.\n\nFollow the blue line. Centre three gates in a row to tuck and gain speed. Aim between the orange markers to jump. Miss a gate and lose two seconds.\n\nUse ← → to turn, Shift to skid, Space to brake and C to switch views. Drag steering is in Settings.",
+    "Hold the left or right side to turn. Hold both sides together to brake. To skid, lean into a turn, tap the other side and release your first thumb to straighten.\n\nFollow the blue line. Centre three gates in a row to tuck and gain speed. Aim between the orange markers to jump. Miss a gate and lose two seconds.\n\nBrake or skid before the red and white boards, or you fly off the corner. Reach the ravine fast, or you fall in. Rocks and firs end the run.\n\nUse ← → to turn, Shift to skid, Space to brake, R to start again and C to switch views. Drag steering is in Settings.",
     "Got it",
   );
 window.addEventListener("keydown", (e) => {
-  if (e.repeat || panel.open || !world) return;
   const key = e.key.toLowerCase();
+  // A held brake key must not press the button on the card.
+  if (e.repeat && panel.open && (key === " " || key === "enter"))
+    e.preventDefault();
+  if (e.repeat || !world || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (key === "r" && state !== "menu") {
+    reset(false);
+    return;
+  }
+  if (panel.open) return;
+  if (skip()) return;
   if (key === "escape" && state === "run") pause();
   else if (key === "c") changeView();
   else if (state === "run") {
@@ -579,7 +799,17 @@ window.addEventListener("keydown", (e) => {
   }
 });
 window.addEventListener("keyup", (e) => pressed.delete(e.key.toLowerCase()));
+// Skip the look uphill, or the rest of a tumble.
+function skip() {
+  if (state === "run" && player.lookBack) player.lookBack = 0;
+  else if (state === "fall" && player.fall.time > 0.45) {
+    if (camp) fallen();
+    else reset(false);
+  } else return false;
+  return true;
+}
 canvas.onpointerdown = (e) => {
+  if (skip()) return;
   if (state !== "run") return;
   canvas.setPointerCapture(e.pointerId);
   if ($("steering").value === "drag") {

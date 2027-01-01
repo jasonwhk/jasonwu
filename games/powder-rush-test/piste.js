@@ -1,22 +1,55 @@
 import * as T from "three";
 export const clamp = (v, l, h) => Math.max(l, Math.min(v, h));
 const { sin } = Math;
-export const night =
-  new URLSearchParams(location.search).get("run") === "night";
-export const finish = night ? 840 : 720;
-const spacing = night ? 36 : 38;
-export const gates = Array.from({ length: night ? 22 : 18 }, (_, i) => ({
-  s: 32 + spacing * i,
-  x: night
+const run = new URLSearchParams(location.search).get("run");
+export const night = run === "night";
+export const forest = run === "forest";
+export const finish = forest ? 1800 : night ? 840 : 720;
+const spacing = forest ? 60 : night ? 36 : 38;
+// Sharp corners: where each starts, how long it is and how far the piste
+// shifts sideways (right is positive). Too fast, and the skis slide outwards.
+export const corners = (
+  forest
     ? [
-        0, -3.3, 1.9, 4.2, -2.7, -3.5, 2.4, -3.8, 2.7, 3.8, -2.9, 3.6, -2.7,
-        -4.2, 2.7, 4.2, -3.7, 2.7, -3.6, 4.3, 2.6, -2.3,
-      ][i]
-    : i === 0
-      ? 0
-      : (i % 2 ? 1 : -1) * (2.95 + 1.23 * sin(i * 1.77)),
-  width: night ? 2.45 : i < 6 ? 3.5 : 3,
-}));
+        [330, 40, 14],
+        [700, 42, -15],
+        [840, 40, 14],
+        [1180, 40, -14],
+        [1480, 40, 14],
+      ]
+    : night
+      ? [
+          [186, 44, -13],
+          [516, 44, 13],
+          [756, 44, -13],
+        ]
+      : [
+          [346, 42, 13],
+          [656, 44, -13],
+        ]
+).map(([s, length, shift]) => ({ s, length, shift }));
+export const cornerSpeed = 27;
+export const cornerAt = (s) =>
+  corners.find((c) => s > c.s - 4 && s < c.s + c.length + 2);
+// Places to carry on from after a fall. Only the long run has them.
+export const checkpoints = forest ? [480, 900, 1400] : [];
+export const gates = Array.from(
+  { length: forest ? 29 : night ? 22 : 18 },
+  (_, i) => ({
+    s: 32 + spacing * i,
+    x: night
+      ? [
+          0, -3.3, 1.9, 4.2, -2.7, -3.5, 2.4, -3.8, 2.7, 3.8, -2.9, 3.6, -2.7,
+          -4.2, 2.7, 4.2, -3.7, 2.7, -3.6, 4.3, 2.6, -2.3,
+        ][i]
+      : i === 0
+        ? 0
+        : forest
+          ? (i % 2 ? 1 : -1) * (2.3 + 1.1 * sin(i * 1.77))
+          : (i % 2 ? 1 : -1) * (2.95 + 1.23 * sin(i * 1.77)),
+    width: forest ? 2.6 : night ? 2.45 : i < 6 ? 3.5 : 3,
+  }),
+);
 // A smooth training line crosses the centre of each gate and lines up
 // the jumps. Both the snow dye and the timed practice runs use this path.
 export function raceLine(s) {
@@ -26,9 +59,23 @@ export function raceLine(s) {
   const t = clamp((s - a.s) / (b.s - a.s), 0, 1);
   return a.x + (b.x - a.x) * t * t * (3 - 2 * t);
 }
-export const lips = night ? [86, 266, 410, 590, 698] : [128, 280, 432, 584];
+export const lips = forest
+  ? [200, 560, 1010, 1330, 1620]
+  : night
+    ? [86, 266, 410, 590, 698]
+    : [128, 280, 432, 584];
 // s increases downhill, x is the skier's displacement from the local centre line.
 export function centre(s) {
+  let x = 0;
+  for (const c of corners) {
+    const t = clamp((s - c.s) / c.length, 0, 1);
+    x += c.shift * t * t * (3 - 2 * t);
+  }
+  return x + sway(s);
+}
+function sway(s) {
+  if (forest)
+    return 9 * sin(s * 0.019) - 4.5 * sin(s * 0.034) + 1.6 * sin(s * 0.058);
   if (night)
     return 10.3 * sin(s * 0.041) - 5.8 * sin(s * 0.058) + 1.4 * sin(s * 0.094);
   return 9 * sin(s * 0.022) - 5 * sin(s * 0.039) + 2.4 * sin(s * 0.061);
@@ -38,70 +85,89 @@ export function heading(s) {
 }
 // Signed vertical fall per metre of downhill progress. Each jump has a
 // long landing face before the next compression and change of direction.
-const pitches = night
-  ? [
-      [-42, 0.43],
-      [0, 0.54],
-      [24, 0.86],
-      [51, 0.39],
-      [79, 0.64],
-      [112, 0.69],
-      [147, 0.28],
-      [180, 0.77],
-      [202, 0.87],
-      [228, 0.25],
-      [258, 0.61],
-      [301, 0.66],
-      [324, 0.23],
-      [354, 0.78],
-      [372, 0.82],
-      [390, 0.46],
-      [406, 0.76],
-      [448, 0.82],
-      [472, 0.28],
-      [507, 0.91],
-      [550, 0.35],
-      [582, 0.63],
-      [626, 0.66],
-      [652, 0.24],
-      [690, 0.74],
-      [739, 0.76],
-      [761, 0.31],
-      [807, 0.88],
-      [833, 0.25],
-      [845, 0.12],
-      [1050, 0.12],
-    ]
-  : [
-      [-42, 0.38],
-      [0, 0.57],
-      [23, 0.81],
-      [47, 0.59],
-      [74, 0.24],
-      [91, 0.32],
-      [121, 0.62],
-      [157, 0.66],
-      [182, 0.25],
-      [215, 0.84],
-      [247, 0.32],
-      [273, 0.69],
-      [314, 0.74],
-      [335, 0.28],
-      [370, 0.92],
-      [406, 0.39],
-      [427, 0.78],
-      [472, 0.82],
-      [501, 0.23],
-      [527, 0.55],
-      [545, 0.32],
-      [579, 0.65],
-      [621, 0.7],
-      [646, 0.25],
-      [685, 0.82],
-      [715, 0.32],
-      [730, 0.14],
-      [930, 0.14],
-    ];
+function forestPitches() {
+  const list = [[-42, 0.4]];
+  for (let s = 0; s < finish - 20; s += 30) {
+    let fall = 0.5 + 0.2 * sin(s * 0.021) + 0.13 * sin(s * 0.053 + 1);
+    lips.forEach((lip, i) => {
+      if (s > lip - 20 && s < lip + 52)
+        fall = Math.max(fall, i === 2 ? 0.8 : 0.66);
+    });
+    list.push([s, fall]);
+  }
+  return [
+    ...list,
+    [finish - 4, 0.3],
+    [finish + 12, 0.13],
+    [finish + 260, 0.13],
+  ];
+}
+const pitches = forest
+  ? forestPitches()
+  : night
+    ? [
+        [-42, 0.43],
+        [0, 0.54],
+        [24, 0.86],
+        [51, 0.39],
+        [79, 0.64],
+        [112, 0.69],
+        [147, 0.28],
+        [180, 0.77],
+        [202, 0.87],
+        [228, 0.25],
+        [258, 0.61],
+        [301, 0.66],
+        [324, 0.23],
+        [354, 0.78],
+        [372, 0.82],
+        [390, 0.46],
+        [406, 0.76],
+        [448, 0.82],
+        [472, 0.28],
+        [507, 0.91],
+        [550, 0.35],
+        [582, 0.63],
+        [626, 0.66],
+        [652, 0.24],
+        [690, 0.74],
+        [739, 0.76],
+        [761, 0.31],
+        [807, 0.88],
+        [833, 0.25],
+        [845, 0.12],
+        [1050, 0.12],
+      ]
+    : [
+        [-42, 0.38],
+        [0, 0.57],
+        [23, 0.81],
+        [47, 0.59],
+        [74, 0.24],
+        [91, 0.32],
+        [121, 0.62],
+        [157, 0.66],
+        [182, 0.25],
+        [215, 0.84],
+        [247, 0.32],
+        [273, 0.69],
+        [314, 0.74],
+        [335, 0.28],
+        [370, 0.92],
+        [406, 0.39],
+        [427, 0.78],
+        [472, 0.82],
+        [501, 0.23],
+        [527, 0.55],
+        [545, 0.32],
+        [579, 0.65],
+        [621, 0.7],
+        [646, 0.25],
+        [685, 0.82],
+        [715, 0.32],
+        [730, 0.14],
+        [930, 0.14],
+      ];
 // Integrate once so the skis, scenery, physics and both cameras sample
 // the same continuous terrain. Store the banking at each metre as well.
 const descent = new Float64Array(finish + 256),
@@ -184,7 +250,7 @@ export function ground(s, x = 0) {
 }
 export function section(first, length, material, coarse = false) {
   const across = 144,
-    along = length * (coarse ? 1 : 4);
+    along = length * (coarse ? 1 : forest ? 2 : 4);
   const geometry = new T.PlaneGeometry(1, 1, across, along);
   const attr = geometry.attributes.position;
   const line = new Float32Array(attr.count);

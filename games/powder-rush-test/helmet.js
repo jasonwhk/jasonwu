@@ -9,7 +9,7 @@ import {
   banking,
   elevation,
   night,
-} from "./piste.js?v=4";
+} from "./piste.js?v=5";
 
 // Build a higher-detail pair of skis for close focus. Each cross-section
 // has a shaped sidecut, a steel edge, camber and a curled shovel.

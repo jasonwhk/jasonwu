@@ -3,6 +3,11 @@ import { mergeGeometries } from "../any-city/vendor/utils/BufferGeometryUtils.js
 import {
   centre,
   night,
+  forest,
+  raceLine,
+  corners,
+  cornerAt,
+  checkpoints,
   ground,
   height,
   finish,
@@ -12,7 +17,7 @@ import {
   gap,
   section,
   clamp,
-} from "./piste.js?v=4";
+} from "./piste.js?v=5";
 const { sin, cos, PI } = Math;
 let seed = 71;
 const rand = () =>
@@ -255,6 +260,7 @@ export function buildVillage(
     bulbs = cubes.clone(),
     roof = new T.ConeGeometry(1, 1, 4),
     trunk = new T.CylinderGeometry(0.13, 1, 1, 7),
+    round = new T.SphereGeometry(1, 10, 8),
     granite = new T.IcosahedronGeometry(1, 3);
   const verts = granite.attributes.position;
   for (let i = 0; i < verts.count; i++) {
@@ -341,11 +347,22 @@ export function buildVillage(
   const ice = 0xfcfdff,
     iron = 0x252737;
   const hazards = [];
-  for (let i = 2; i < gates.length; i++) {
+  // The forest run threads pairs of firs that stand on the piste itself.
+  if (forest)
+    for (let s = 92; s < finish - 60; s += 30) {
+      if (gates.some((g) => Math.abs(g.s - s) < 12)) continue;
+      if (lips.some((l) => s > l - 26 && s < l + 62)) continue;
+      if (cornerAt(s - 8) || cornerAt(s + 8)) continue;
+      for (const d of [-1, 1]) {
+        const x = raceLine(s) + d * 3.7;
+        if (Math.abs(x) < 6.2) hazards.push({ s, x, tree: true });
+      }
+    }
+  for (let i = 2; i < gates.length && !forest; i++) {
     const a = gates[i - 1],
       b = gates[i],
       s = a.s + 18;
-    if (lips.some((l) => Math.abs(l - s) < 16)) continue;
+    if (lips.some((l) => Math.abs(l - s) < 16) || cornerAt(s)) continue;
     hazards.push({
       s,
       x: (a.x + b.x) * 0.5 + (i % 2 ? 1 : -1) * 3.95,
@@ -372,6 +389,8 @@ export function buildVillage(
       return node;
     }
     function tree(x, s, h) {
+      // Leave the fences by the finish to the spectators.
+      if (s > finish - 74 && s < finish + 26 && Math.abs(x) < 11.5) return;
       if (s > bigJump - 3 && s < bigJump + gap + 4) return;
       const foot = ground(s, clamp(x, -8.6, 8.6));
       foot.x = centre(s) + x;
@@ -484,13 +503,15 @@ export function buildVillage(
     }
     const block = (first + 36) / 36;
     for (const side of [-1, 1]) {
-      const town = night
-        ? side < 0
-          ? [0, 1, 2, 5, 6, 9, 10, 14, 16, 17, 18, 19, 23, 24].includes(block)
-          : [1, 2, 3, 7, 8, 11, 12, 16, 18, 20, 22, 23].includes(block)
-        : side > 0
-          ? [0, 1, 2, 3, 7, 8, 10, 13, 14, 15, 19, 20, 21, 22].includes(block)
-          : [3, 4, 5, 9, 10, 11, 14, 17, 18, 19, 20, 22].includes(block);
+      const town = forest
+        ? false
+        : night
+          ? side < 0
+            ? [0, 1, 2, 5, 6, 9, 10, 14, 16, 17, 18, 19, 23, 24].includes(block)
+            : [1, 2, 3, 7, 8, 11, 12, 16, 18, 20, 22, 23].includes(block)
+          : side > 0
+            ? [0, 1, 2, 3, 7, 8, 10, 13, 14, 15, 19, 20, 21, 22].includes(block)
+            : [3, 4, 5, 9, 10, 11, 14, 17, 18, 19, 20, 22].includes(block);
       for (let j = 0; j < 3; j++) {
         const s = first + 6 + 12 * j,
           // Leave sight lines to flags on the outside of tight bends.
@@ -504,11 +525,12 @@ export function buildVillage(
                 6 * (1 / cos(yaw) - 1) +
                 rand() * 1.25);
         if (s > bigJump - 10 && s < bigJump + gap + 13) continue;
-        if (block % 7 === 2 && j === 2 && side === 1) {
+        if (!forest && block % 7 === 2 && j === 2 && side === 1) {
           church(centre(s) + 13.4, s);
           continue;
         }
-        if (!town) continue;
+        // Keep the view through a sharp corner open.
+        if (!town || cornerAt(s - 8) || cornerAt(s + 8)) continue;
         const model =
           (block * 5 + j + (side > 0 ? 1 : 0)) % 3 === 2 ? inn : lodge;
         const h = (model === inn ? 0.73 : 0.82) + 0.32 * rand(),
@@ -551,16 +573,17 @@ export function buildVillage(
         boundary(side, block === 1 || block === 2 || block === 14);
       for (let k = 0; k < 2; k++)
         lampPost(side, first + (side > 0 ? 5 : 12) + 18 * k);
-      for (let i = 0; i < (town ? 5 : 13); i++)
+      for (let i = 0; i < (town ? 5 : forest ? 19 : 13); i++)
         tree(
-          side * (town ? 18 + rand() * 8 : 8.6 + rand() ** 2 * 11),
+          side *
+            (town ? 18 + rand() * 8 : (forest ? 8 : 8.6) + rand() ** 2 * 11),
           first + rand() * 36,
-          4 + rand() * 9,
+          (forest ? 7 : 4) + rand() * 9,
         );
     }
     for (const { x, s, tree: isTree } of hazards)
       if (within(s)) {
-        if (isTree) tree(x, s, 4.6);
+        if (isTree) tree(x, s, forest ? 7.4 : 4.6);
         else {
           const p = ground(s, x);
           add(
@@ -672,6 +695,97 @@ export function buildVillage(
           box(0xe66515, p.x, p.y + 0.34, p.z, 0.12, 1.05, 0.12);
           box(0xff9a32, p.x, p.y + 0.76, p.z, 0.51, 0.26, 0.08);
         }
+      }
+    // Red and white boards stand on the outside of each half of a corner.
+    for (const c of corners)
+      for (let j = 0; j < 8; j++) {
+        const s = c.s - 3 + (j * (c.length + 2)) / 7;
+        if (!within(s)) continue;
+        const side = (j < 4 ? -1 : 1) * Math.sign(c.shift);
+        const p = ground(s, side * 7.05),
+          yaw = -Math.atan(centre(s + 0.5) - centre(s - 0.5));
+        box(iron, p.x, p.y + 0.7, p.z - 0.1, 0.1, 1.7, 0.1, 0, yaw);
+        for (let k = -2; k <= 2; k++)
+          box(
+            k % 2 ? ice : 0xe0221b,
+            p.x + k * 0.34 * cos(yaw),
+            p.y + 1.5,
+            p.z - k * 0.34 * sin(yaw),
+            0.345,
+            0.85,
+            0.09,
+            0,
+            yaw,
+          );
+      }
+    for (const s of checkpoints)
+      if (within(s))
+        for (const d of [-1, 1]) {
+          const p = ground(s, 7.1 * d);
+          box(iron, p.x, p.y + 1.7, p.z, 0.16, 3.9, 0.16);
+          add(bulbs, lamp, 0x9dffc4, p.x, p.y + 3.8, p.z, 0.5, 0.5, 0.5);
+          halos.push(sprite(halo, p.x, p.y + 3.8, p.z + 0.3, 4.4));
+        }
+    // Spectators crowd the fences on the way to the line.
+    for (const side of [-1, 1])
+      for (let j = 0; j < 46; j++) {
+        const s = finish - 66 + j * 1.9 + rand();
+        const lane = 7.75 + (j % 2) * 0.8 + rand() * 0.3,
+          size = 0.9 + rand() * 0.2,
+          tint = [0xd8352a, 0x2a62b8, 0xe9b52f, 0x2f8f63, 0xe8e4da, 0x7a3f8f][
+            Math.floor(rand() * 6)
+          ],
+          cheer = rand() < 0.55;
+        if (!within(s)) continue;
+        const p = ground(s, side * lane);
+        const y = p.y - 0.12;
+        box(iron, p.x, y + 0.4 * size, p.z, 0.3, 0.85 * size, 0.22);
+        add(
+          round,
+          standard,
+          tint,
+          p.x,
+          y + 1.12 * size,
+          p.z,
+          0.27,
+          0.42 * size,
+          0.2,
+        );
+        add(
+          round,
+          standard,
+          0xd9a583,
+          p.x,
+          y + 1.66 * size,
+          p.z,
+          0.125,
+          0.15,
+          0.13,
+        );
+        add(
+          round,
+          standard,
+          tint,
+          p.x,
+          y + 1.76 * size,
+          p.z,
+          0.14,
+          0.11,
+          0.145,
+        );
+        for (const d of [-1, 1])
+          box(
+            tint,
+            p.x + d * 0.3,
+            y + (cheer ? 1.66 : 1.1) * size,
+            p.z + 0.03,
+            0.1,
+            0.62 * size,
+            0.11,
+            0,
+            0,
+            (cheer ? -1 : 1) * d * 0.3,
+          );
       }
     if (within(finish)) {
       const { x, y, z } = ground(finish);

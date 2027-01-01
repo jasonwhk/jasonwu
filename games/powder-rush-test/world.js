@@ -1,4 +1,4 @@
-import { helmetView } from "./helmet.js?v=4";
+import { helmetView } from "./helmet.js?v=5";
 import * as T from "three";
 import { GLTFLoader } from "../any-city/vendor/loaders/GLTFLoader.js";
 import {
@@ -13,9 +13,11 @@ import {
   ground,
   snowSurface,
   night,
-} from "./piste.js?v=4";
-import { buildVillage } from "./village.js?v=4";
-import { makeLens } from "./lens.js?v=4";
+  forest,
+} from "./piste.js?v=5";
+import { buildVillage } from "./village.js?v=5";
+import { avalanche } from "./slide.js?v=5";
+import { makeLens } from "./lens.js?v=5";
 const { sin, cos } = Math;
 const amber = 0xffd098;
 function backdrop(ridge, fog, cloud) {
@@ -252,8 +254,8 @@ export async function makeWorld(canvas) {
     ]);
   for (const t of [ridge, firs, bough]) t.colorSpace = T.SRGBColorSpace;
   scene.fog = new T.FogExp2(
-    night ? 0x465581 : 0xd3c6c6,
-    night ? 0.012 : 0.0093,
+    night ? 0x465581 : forest ? 0xb4c2d6 : 0xd3c6c6,
+    night ? 0.012 : forest ? 0.0125 : 0.0093,
   );
   const sky = backdrop(ridge, scene.fog.color, cord);
   scene.add(sky);
@@ -275,7 +277,12 @@ export async function makeWorld(canvas) {
     bounce.color.setHex(0x809cff);
     bounce.intensity = 0.2;
   }
+  if (forest) {
+    sun.intensity = 3.3;
+    dome.intensity = 1.75;
+  }
   scene.add(sun, sun.target, dome, bounce);
+  const slide = forest ? avalanche(scene) : null;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   sun.castShadow = true;
@@ -456,11 +463,19 @@ export async function makeWorld(canvas) {
     const at = ground(s, x);
     surface.progress.value = s;
     surface.guide.value = !menu && p.guide ? 1 : 0;
-    surface.contact.value.set(x, y, Math.atan2(p.v, p.speed));
-    if (!menu && dt) surface.carve(s, x, y, lean);
-    const firstPerson = !menu && p.helmet;
+    surface.contact.value.set(x, y < 0 ? 9 : y, Math.atan2(p.v, p.speed));
+    const fall = p.fall;
+    if (!menu && dt && !fall) surface.carve(s, x, y, lean);
+    // A fall is watched from behind, whichever camera was in use.
+    const firstPerson = !menu && p.helmet && !fall && !p.lookBack;
     skierRoot.visible = !firstPerson;
     if (!firstPerson) pose(p, menu, skierRoot, joints);
+    if (fall) {
+      skierRoot.position.y += 0.55;
+      skierRoot.rotateX(-fall.spin);
+      skierRoot.rotateZ(fall.spin * 0.37);
+      skierRoot.translateY(-0.55);
+    }
     ghost.visible = !!other && (!firstPerson || other.s > p.s + 1.6);
     if (other) pose(other, false, ghost, echoJoints);
     spray(p, menu ? 0 : dt);
@@ -472,7 +487,8 @@ export async function makeWorld(canvas) {
     const behind = centre(s - back) + x * 0.87;
     const base = elevation(s - back) - elevation(s);
     const ramp = height(s) - elevation(s);
-    const cy = at.y + base + (menu ? 2.45 : 2.86) + 0.68 * y - 0.56 * ramp;
+    const cy =
+      at.y + base + (menu ? 2.45 : 2.86) + 0.68 * Math.max(0, y) - 0.56 * ramp;
     const desiredYaw = Math.atan2(behind - aim.x, 21 + back);
     const focus =
       Math.atan2(at.y + y + 0.64 - cy, back / Math.cos(desiredYaw)) + 0.157;
@@ -508,6 +524,14 @@ export async function makeWorld(canvas) {
       (aspect > 1 ? 48 : 54) +
       (p.motion ? speed * 8.5 + 2.8 * (p.tuck || 0) : 4);
     helmet(firstPerson, p, dt, time, speed);
+    if (p.lookBack) {
+      // Turn uphill, past the racer, to face the snow coming down.
+      const eye = ground(s + 7.5, x * 0.5 + 1.5);
+      camera.position.set(eye.x, eye.y + 1.9, eye.z);
+      camera.lookAt(at.x, at.y + 3.1, at.z + 9);
+      camera.fov = 62;
+    }
+    slide?.(p, menu, time, camera);
     camera.updateProjectionMatrix();
     const width = Math.min(0.94, aspect * (firstPerson ? 0.86 : 0.585));
     sky.material.uniforms.tilt.value = camera.rotation.z;
