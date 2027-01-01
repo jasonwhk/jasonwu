@@ -1,6 +1,6 @@
 // The jet: a twin-engined fighter with the paint of the car, nose towards -z, wheels at y=0; its flames, its vapour and its roar.
 import * as THREE from 'three';
-import {join,loft,wing,bar} from './hull.js?v=62';
+import {join,loft,wing,bar} from './hull.js?v=63';
 const {PI,sin,cos,min,max,abs,exp}=Math,clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 export const BOOM=340;
 

@@ -210,7 +210,7 @@ Steer under the parachute and a roof is a place to land; let go of the stick abo
 
 ## v62: places where another game begins
 
-Three real places lead to other games of the site: the Effelsberg telescope (Lost in the Noise, pulsar simulator), an arcade on Münsterplatz in Bonn (Snake, Tetris, Multiball, Sokoban, Gravity duel; the arcade itself is invented) and a ski start below the Hahnenkamm in Kitzbühel (Powder Rush). They are on the start page, in Play under "Where other games begin", and as a pink dot on the small map. At the pink light a button (key E) opens them; the way back leads to the same spot.
+Three real places lead to other games of the site: the Effelsberg telescope (Lost in the Noise, pulsar simulator), an arcade on Münsterplatz in Bonn (Snake, Tetris, Multiball, Sokoban, Gravity duel; the arcade itself is invented) and a ski start below the Hahnenkamm in Kitzbühel (the steep Val d’Aube and Col Bleu of powder-rush-test, since v63, and Powder Rush). They are on the start page, in Play under "Where other games begin", and as a pink dot on the small map. At the pink light a button (key E) opens them; the way back leads to the same spot.
 
 - `places.js`: one entry per place, with its shape, its door and its games. **A new place is a new entry in `PLACES`, nothing else.** The shape follows the rules of marks2.js. `also` is a second building with a ground height of its own (the control room at Effelsberg, because the land falls away there). `square` starts exactly at `at`, for places without a street.
 - `doors.js`: the light at the door, the button, the sheet with the games, and the way back. `world.js` stops drawing and sound while `doors.on`.

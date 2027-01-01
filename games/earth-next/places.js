@@ -2,7 +2,7 @@
 // The first part is the same as in marks2.js (n name, a and o where it stands, r degrees clockwise from north, hide, solid, f its shape).
 // Then: id, cc country, at [lat, lon] a point on the street where one starts (with square: exactly there, looking at the place), s one line for the lists, go the word on the button,
 // also: a second thing with a ground height of its own, which then has the door. door [x, z]: where one goes in, in metres from the middle;
-// reach: how near one has to be; back: how the way back is called; games: t title, s a line about it,
+// reach: how near one has to be; back: how the way back is called; ask: the line above the games; games: t title, s a line about it,
 // u its address, i its picture, big: too heavy to keep a city in memory beside it on a phone.
 // No document in here: the worker reads this file too.
 const {PI,sin,cos,hypot,min,max}=Math;
@@ -68,9 +68,9 @@ export const PLACES=[
  also:{n:'Effelsberg control room',a:50.52468,o:6.88277,r:-28,hide:[7,6],solid:[[0,0,9,6]],foot:1,mute:1,made:['concrete'],f:control},back:'the telescope',
  games:[{t:'Lost in the Noise',s:'Find pulsars and radio bursts with Pip the raccoon',u:'/games/lost-in-the-noise/',i:'/games/app/icons/lost-in-the-noise.webp'},{t:'Pulsar simulator',s:'Tilt the magnet and watch where the pulse comes from',u:'/simulators/pulsar/',i:'/simulators/pulsar/magnetosphere.webp'}]},
 {id:'arcade',n:'Bonn Arcade',a:50.73408,o:7.09955,r:90,hide:[11,8],solid:[[0,-5.2,16,.4],[-7.9,0,.4,10.6],[7.9,0,.4,10.6],[0,-4.3,12.6,1.2]],foot:1,made:['paint'],f:arcade,cc:'de',at:[50.73410,7.09888],square:1,short:'Bonn arcade',
- s:'Neon on Münsterplatz, with five machines.',go:'Walk in',door:[0,3.4],reach:8,back:'Münsterplatz',
+ s:'Neon on Münsterplatz, with five machines.',ask:'Pick a machine',go:'Walk in',door:[0,3.4],reach:8,back:'Münsterplatz',
  games:[{t:'Snake',s:'The classic, in a sunny garden',u:'/games/snake/'},{t:'Tetris',s:'From sunrise into space',u:'/games/tetris/'},{t:'Multiball',s:'Pinball with uranium',u:'/games/multiball/'},{t:'Sokoban',s:'Push the crates home',u:'/games/Sokoban/'},{t:'Gravity duel',s:'Rockets that bend around planets',u:'/games/gravity-duel/'}]},
 {id:'kitz',n:'Kitzbühel Ski Start',a:47.44165,o:12.38552,r:-60,hide:[17,13],solid:[[-7.5,0,8.4,6.4],[4.3,-1,7.4,12.5]],foot:1,made:['paint'],f:slope,cc:'at',at:[47.44160,12.38600],short:'Alpine ski slope',
- s:'Below the Hahnenkamm. Skis on for Powder Rush.',go:'Put on skis',door:[-2,12],reach:9,back:'Kitzbühel',
- games:[{t:'Powder Rush',s:'Three downhill runs through the Alps',u:'/games/powder-rush/',big:1}]},
+ s:'Below the Hahnenkamm. Three ways down, two of them steep.',ask:'Pick a run',go:'Put on skis',door:[-2,12],reach:9,back:'Kitzbühel',
+ games:[{t:'Val d’Aube',s:'Steep and fast: 409 m down through the village',u:'/games/powder-rush-test/',i:'doors/val-daube.webp',big:1},{t:'Col Bleu',s:'Steeper still: a slalom by night, with five jumps',u:'/games/powder-rush-test/?run=night',i:'doors/col-bleu.webp',big:1},{t:'Powder Rush',s:'The gentler one, with three courses',u:'/games/powder-rush/',big:1}]},
 ];

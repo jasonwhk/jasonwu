@@ -1,8 +1,8 @@
 // Doors to the other games (v62): finds out when the player stands at one of the PLACES, shows what can be played there,
 // plays it over the sleeping city and puts the player back on the same spot. What the places are is in places.js.
 import * as THREE from 'three';
-import {PLACES} from './places.js?v=62';
-import {stage} from './stage.js?v=62';
+import {PLACES} from './places.js?v=63';
+import {stage} from './stage.js?v=63';
 const $=id=>document.getElementById(id),{hypot,round,cos,sin,PI}=Math,KEY='city-back';
 const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e;};
 const keep=v=>{try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY);}catch{}};
@@ -23,7 +23,7 @@ export function createDoors(X){const{S,LM,MARKS,scene,show,note,touch}=X;let nea
   if(b&&b.d<b.p.reach&&Math.abs(X.H(b.x,b.z)-S.y)<5&&free())best=b.p;if(best!=near){near=best;if(near)$('enter').textContent=near.go+(touch?'':'  (E)');show('enter',!!near);}}
  const hush=()=>{near=null;show('enter',false);};
  // ---------- what can be played here
- function enter(){if(!near||leave||!free())return;const p=near;hush();if(p.games.length==1)return play(p,0);open=p;X.closeOthers();X.pause(true);$('insideN').textContent=p.n;$('insideS').textContent=p.games.length>2?'Pick a machine':'Pick one';
+ function enter(){if(!near||leave||!free())return;const p=near;hush();if(p.games.length==1)return play(p,0);open=p;X.closeOthers();X.pause(true);$('insideN').textContent=p.n;$('insideS').textContent=p.ask||'Pick one';
   $('insideL').replaceChildren(...p.games.map((g,i)=>{const b=el('button'),im=el('img');b.type='button';im.src=g.i||'/games/app/icons/'+g.u.split('/')[2]+'.webp';im.alt='';b.append(im,el('b',g.t),el('span',g.s));b.onclick=()=>play(p,i);return b;}));show('inside',true);$('insideL').firstChild.focus({preventScroll:true});}
  function shut(){if(!open)return;open=null;show('inside',false);X.pause(false);wait=0;}
  // ---------- playing, and coming back

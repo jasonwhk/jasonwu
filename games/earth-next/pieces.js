@@ -3,10 +3,10 @@
 // The wall itself opens up near the player: its material (openings()) leaves out the painting and cuts the holes, but only as far as parts
 // stand ready all around (uCut), so there is never a hole without its window. Beyond that, and on phones, the paintings and fronts.js remain.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=62';
-import {relief,close,AGE} from './scans.js?v=62';
-import {FRONT_N,KINDS} from './fronts.js?v=62';
-import {createRooms,opened} from './rooms.js?v=62';
+import {snowy} from './sky.js?v=63';
+import {relief,close,AGE} from './scans.js?v=63';
+import {FRONT_N,KINDS} from './fronts.js?v=63';
+import {createRooms,opened} from './rooms.js?v=63';
 const {floor,min,max,hypot,round,abs,ceil}=Math,hash=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-floor(s);};
 const GF=3.7,lin=h=>new THREE.Color(h).toArray();
 // ---------- openings: for each kind of front the hole in every one of the 16 cells of its painting (4 columns, 4 rows from the top), in 256ths:
@@ -48,7 +48,7 @@ float jn(float x,float gap,float w,out float s){float f=max(fwidth(x),1e-4),q=(f
 
 // ---------- the parts
 const STRIDE=18,got={};
-async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=62',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
+async function load(){const r=await fetch(new URL('pieces/pieces.bin?v=63',import.meta.url));if(!r.ok)throw Error('pieces');const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),O=l+4,A=(C,[o,k])=>new C(b,O+o,k),S=H.meta.size,G={};
  for(const k in H){if(k=='meta')continue;const q=H[k],[W,h]=S[k.replace('-','')],p=A(Uint16Array,q.p),n=p.length/3,P=new Float32Array(p.length),E=new Float32Array(n*2),g=new THREE.InstancedBufferGeometry();for(let i=0;i<p.length;i++)P[i]=q.lo[i%3]+p[i]/65535*q.d[i%3];
   // how much of a change in size each corner follows: those at an edge all of it
   for(let i=0;i<n;i++){E[i*2]=max(-1,min(1,P[i*3]/(W/2)));E[i*2+1]=h?max(0,min(1,P[i*3+1]/h)):0;}
