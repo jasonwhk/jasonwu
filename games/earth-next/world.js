@@ -5,50 +5,51 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as LK from './looks.js?v=60';
-import {createGarage,CARS} from './garage.js?v=60';
-import {createNav,norm,FAR} from './nav.js?v=60';
-import {createStreets} from './streets.js?v=60';
-import {createSight} from './sight.js?v=60';
-import {createPeople} from './people.js?v=60';
-import {loadCars} from './cars.js?v=60';
-import {createProps} from './props.js?v=60';
-import {createTrip} from './trip.js?v=60';
-import {styleOf} from './style.js?v=60';
-import * as LO from './local.js?v=60';
-import {MARKS,Shape} from './marks.js?v=60';
-import {markMaterial,masonry} from './marble.js?v=60';
-import {CLASSICS,landAt} from './classics.js?v=60';
-import {RIDES,about,createRides} from './rides.js?v=60';
-import {createAtlas} from './atlas.js?v=60';
-import * as SK from './sky.js?v=60';
-import * as SN from './snow.js?v=60';
-import {createSound} from './sound.js?v=60';
-import {createNames} from './names.js?v=60';
-import {createPlane} from './plane.js?v=60';
-import {createSpace} from './space.js?v=60';
-import {createWarm} from './warm.js?v=60';
-import {createJump,HAND,TOP as TOP_} from './jump.js?v=60';
-import {scanned,relief} from './scans.js?v=60';
-import * as LA from './land.js?v=60';
-import {AirPass} from './clouds.js?v=60';
-import {Mirror} from './light.js?v=60';
-import {createTrees} from './trees.js?v=60';
-import {createFronts} from './fronts.js?v=60';
-import {createCanyon} from './canyon.js?v=60';
-import {createPieces,openings} from './pieces.js?v=60';
-import {createPlay,clock} from './play.js?v=60';
-import {flash as beacons} from './extras.js?v=60';
-import {createRoar,BOOM} from './jet.js?v=60';
-import {createFriends} from './friends.js?v=60';
-import {createMoto} from './moto.js?v=60';
-import {createPuffs} from './puffs.js?v=60';
-import {createLights} from './lights.js?v=60';
-import {busy as traffic_} from './rush.js?v=60';
-import {createVoice} from './voice.js?v=60';
-import {createRadio,STATIONS} from './music.js?v=60';
-import * as GL from './glass.js?v=60';
-import {createPalm,palmTime} from './palms.js?v=60';
+import * as LK from './looks.js?v=61';
+import {createGarage,CARS} from './garage.js?v=61';
+import {createNav,norm,FAR} from './nav.js?v=61';
+import {createStreets} from './streets.js?v=61';
+import {createSight} from './sight.js?v=61';
+import {createPeople} from './people.js?v=61';
+import {loadCars} from './cars.js?v=61';
+import {createProps} from './props.js?v=61';
+import {createTrip} from './trip.js?v=61';
+import {styleOf} from './style.js?v=61';
+import * as LO from './local.js?v=61';
+import {MARKS,Shape} from './marks.js?v=61';
+import {markMaterial,masonry} from './marble.js?v=61';
+import {CLASSICS,landAt} from './classics.js?v=61';
+import {RIDES,about,createRides} from './rides.js?v=61';
+import {createAtlas} from './atlas.js?v=61';
+import * as SK from './sky.js?v=61';
+import * as SN from './snow.js?v=61';
+import {createSound} from './sound.js?v=61';
+import {createNames} from './names.js?v=61';
+import {createPlane} from './plane.js?v=61';
+import {createSpace} from './space.js?v=61';
+import {createWarm} from './warm.js?v=61';
+import {createJump,HAND,TOP as TOP_} from './jump.js?v=61';
+import {scanned,relief} from './scans.js?v=61';
+import * as LA from './land.js?v=61';
+import {AirPass} from './clouds.js?v=61';
+import {Mirror} from './light.js?v=61';
+import {createTrees} from './trees.js?v=61';
+import {createFronts} from './fronts.js?v=61';
+import {createCanyon} from './canyon.js?v=61';
+import {createPieces,openings} from './pieces.js?v=61';
+import {createPlay,clock} from './play.js?v=61';
+import {flash as beacons} from './extras.js?v=61';
+import {createRoar,BOOM} from './jet.js?v=61';
+import {createFriends} from './friends.js?v=61';
+import {createMoto} from './moto.js?v=61';
+import {createPuffs} from './puffs.js?v=61';
+import {createLights} from './lights.js?v=61';
+import {busy as traffic_} from './rush.js?v=61';
+import * as RF from './roofs.js?v=61';
+import {createVoice} from './voice.js?v=61';
+import {createRadio,STATIONS} from './music.js?v=61';
+import * as GL from './glass.js?v=61';
+import {createPalm,palmTime} from './palms.js?v=61';
 let jump=null,falling=null,space=null,planet=null,city3=null,air=null,trip=null,nav=null,streets=null,people=null,fast=1,left=false;const side=()=>left?-1:1;let film=null,glb=null,paused=false,night=false,playing=false,camSnap=true;
 const $=id=>document.getElementById(id), V3=THREE.Vector3, {PI,sin,cos,hypot,atan2,abs,min,max,exp,floor,round}=Math;
 const clamp=(v,a,b)=>min(b,max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, wrap=a=>atan2(sin(a),cos(a));
@@ -175,7 +176,7 @@ const wrap1=u=>u-floor(u),mx=lon=>(lon+180)/360*Z14,my=lat=>(1-Math.asinh(Math.t
 const LOAD=touch?620:1100,DROP=LOAD+700,near=(X,Y,x=S.x,z=S.z)=>{const a=(X-W.X)*W.ts-W.fx,b=(Y-W.Y)*W.ts-W.fy;return hypot(max(0,a-x,x-a-W.ts),max(0,b-z,z-b-W.ts));};
 const S={x:0,z:0,y:0,vy:0,h:0,vx:0,vz:0,steer:0,yaw:0,pitch:0,roll:0,sunk:0,shake:0,rev:0,slip:0},key_={up:0,down:0,left:0,right:0,hand:0};let ctl=key_;
 const tileAt=(x,z)=>T.get(floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y));
-function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=60',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
+function workers(){if(WK.length)return;for(let i=0;i<(navigator.hardwareConcurrency>5?3:2);i++){const w=new Worker(new URL('./worker.js?v=61',import.meta.url),{type:'module'});w.busy=null;w.onerror=e=>{console.error('worker',e.message);fail('This browser could not start the city builder.');};w.onmessage=e=>{const d=e.data;if(d.long){const f=NL.get(d.long);NL.delete(d.long);f?.(d.err?(console.warn('trip',d.err),undefined):d.r);return;}if(d.net){const f=NR.get(d.net);NR.delete(d.net);f?.(d.g);return;}if('probe'in d){w.pr?.(d.probe);return;}const b=w.busy;w.busy=null;const t=T.get(b?.k);if(!(b&&b.gen==gen&&t&&t.st=='load')||d.err)shut(d.o);if(b&&b.gen==gen&&t&&t.st=='load'){if(d.err){console.warn('square',b.k,d.err);t.st='err';t.try=(t.try||0)+1;t.again=performance.now()+1500*t.try;}else{t.st='got';t.ms=performance.now()-b.t0;accept(t,d.o);}}pump();};WK.push(w);}}
 const shut=o=>{o?.paint?.close();o?.map?.close();};
 const NR=new Map(),NQ=new Map(),NL=new Map();let nr=0,nl=0;const long=q=>new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[WK.length-1].postMessage({long:i,...q});});
 // the map ends at the date line, the world does not: of a place on the far side, the nearer copy counts
@@ -215,6 +216,17 @@ const level=(t,h)=>{let b=-1e9,l=1e9;for(const y of t.o.wet){if(y<=h-.3)b=max(b,
 function groundY(x,z,y){const t=tileAt(x,z);if(!t?.HG)return y;const h=grid(t,t.HG,x,z);const r=road(x,z,y);if(r&&r.br&&r.d<.9){const b=grid(t,t.HB,x,z)+.08;if(b-y<1.4&&b>h-.3)return max(b,h);}if(wetAt(x,z)&&!(r&&r.d<1.5&&!(S.float&&r.br&&y<h-.3)))return S.float?level(t,h)-.42:h-3.2;return h+(r&&r.d<0?.08:0);}
 function walls(x,z,f){const t=tileAt(x,z);if(!t?.o)return;const X=x-t.ox,Z=z-t.oz,C=t.o.CN,c=floor(Z/32)*C+floor(X/32),s=t.o.wall,[a,L]=t.o.wg;for(let k=a[c];k<a[c+1];k++)f(s,L[k]*8,X,Z);}
 
+// the highest roof here that is not above y: the houses' and the landmarks'
+const RO={y:0,nx:0,ny:1,nz:0};
+function roofAt(x,z,y){RO.y=-1e9;RO.nx=RO.nz=0;RO.ny=1;const t=tileAt(x,z),R=t?.o?.roofs;if(R)RF.under(R,x-t.ox,z-t.oz,y,RO);
+ for(const q of LM.values()){const m=q.m;if(!m?.visible)continue;if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const X=x-m.position.x,Z=z-m.position.z,b=m.geometry.boundingSphere,c=cos(m.rotation.y),s=sin(m.rotation.y),lx=X*c-Z*s,lz=X*s+Z*c;if(hypot(lx-b.center.x,lz-b.center.z)>b.radius)continue;if(q.roof===undefined){const g=m.geometry;q.roof=RF.pack([{p:g.attributes.position.array,n:g.attributes.normal.array}],()=>true);}
+  if(q.roof){const o=RF.under(q.roof,lx,lz,y-m.position.y,{y:-1e9});if(o.y>-1e8&&o.y+m.position.y>RO.y){RO.y=o.y+m.position.y;RO.nx=o.nx*c+o.nz*s;RO.ny=o.ny;RO.nz=-o.nx*s+o.nz*c;}}}
+ return RO.y>-1e8?RO:null;}
+// where a foot stands: the ground or, for whoever came by parachute, the roof
+const footY=(x,z,y)=>{const g=groundY(x,z,y-.4);return jump?.suited?max(g,roofAt(x,z,y+.62)?.y??g):g;};
+// something stands here higher than one can step: seen from a roof that is a wall
+const overhead=(x,z)=>{const r=roofAt(x,z,S.y+60);return!!r&&r.y>S.y+.62;};
+const onRoof=()=>S.foot&&!S.chute&&!!jump?.suited&&S.y-groundY(S.x,S.z,S.y-.4)>2.6;
 // how far to the nearest wall; nothing inside a building
 const wallDist=(x,z)=>{let b=9,sd=1;walls(x,z,(s,i,X,Z)=>{if(s[i+6]>H(x,z)+3)return;const dx=s[i+2]-s[i],dz=s[i+3]-s[i+1],t=clamp(((X-s[i])*dx+(Z-s[i+1])*dz)/(dx*dx+dz*dz||1),0,1),d=hypot(X-s[i]-dx*t,Z-s[i+1]-dz*t);if(d<b){b=d;sd=(X-s[i])*s[i+4]+(Z-s[i+1])*s[i+5];}});return sd<-.05?0:b;};
 const surf=(r,x,z)=>{const t=tileAt(x,z);if(r.wild)return t?.o?groundY(x,z,H(x,z))+.05:S.y;return t?.HG?(r.b?grid(t,t.HB,x,z):grid(t,t.HG,x,z))+.08:S.y;};
@@ -297,7 +309,7 @@ function camera(dt){if(S.chute){jump.camera(cam);cl.copy(jump.look());camH=S.h;c
  else if(camMode==2){const[ey,ef,ex]=CAR.eye;carBody.updateWorldMatrix(true,false);{const l=clamp(abs(orbit)-.9,0,1);cam.position.set(ex-Math.sign(ex)*.2*l,ey,-ef-.1*l);}cam.position.applyMatrix4(carBody.matrixWorld);ct.set(-sin(orbit),(cam.aspect<.9?-.1:-.035)+S.pitch*cos(orbit),-cos(orbit)).applyQuaternion(car.quaternion);cam.lookAt(ct.add(cam.position));if(!calmM)cam.rotateZ(S.roll*.6*cos(orbit));garage.ride(dt,max(weather.P.ra,weather.P.sn*.4));}
  else{const ft=S.foot,R=camMode?5.6:3.5,mv=v>4&&!S.sunk?atan2(-S.vx,-S.vz):S.h,th=v>4&&!rev?S.h+wrap(mv-S.h)*.45:S.h;if(!ft)camH+=wrap(th-camH)*(camSnap?1:1-exp(-5.5*dt));const a=ft?camH:camH+orbit,D=ft?R*cos(footP):(camMode?8.6:5.7)+CAR.cd+sp*1.3,HC=ft?1.45+R*sin(footP):(camMode?3.1:1.85)+CAR.ch;cp.set(S.x+sin(a)*D,S.y+HC,S.z+cos(a)*D);if(ft)ct.set(S.x-sin(a)*.4,S.y+1.45,S.z-cos(a)*.4);else ct.set(S.x-sin(a)*2.5,S.y+1.15,S.z-cos(a)*2.5);
   let k=1;const X=cp.x-S.x,Z=cp.z-S.z;for(const q of[.3,.65,1])walls(S.x+X*q,S.z+Z*q,(s,i,px,pz)=>{if(S.y>s[i+7]||S.y<s[i+6]-3)return;const ox=S.x+X*q-px,oz=S.z+Z*q-pz,den=X*s[i+4]+Z*s[i+5];if(den>-1e-6)return;const wx=s[i]+ox,wz=s[i+1]+oz,t=((wx-S.x)*s[i+4]+(wz-S.z)*s[i+5])/den;if(t<=0||t>=k)return;const dx=s[i+2]-s[i],dz=s[i+3]-s[i+1],l=hypot(dx,dz),u=((S.x+X*t-wx)*dx+(S.z+Z*t-wz)*dz)/l;if(u>-.3&&u<l+.3)k=t;});if(k<1){k=max(.28,k-.07);cp.x=S.x+X*k;cp.z=S.z+Z*k;cp.y+=(1-k)*1.1;}
-  if(!S.sunk)cp.y=max(cp.y,min(S.y+7,H(cp.x,cp.z)+(ft?.3:.75)));if(ft)for(const q of streets.boxes(cp.x,cp.z,3))if(boxDist(q,cp.x,cp.z)<.35)cp.y=max(cp.y,q.y+2.15);cam.position.lerp(cp,camSnap?1:1-exp(-16*dt));cl.lerp(ct,camSnap?1:1-exp(-20*dt));cam.lookAt(cl);if(CAR.bike&&!ft&&!calmM)cam.rotateZ(moto.L()*.22);}
+  if(!S.sunk)cp.y=max(cp.y,min(S.y+7,H(cp.x,cp.z)+(ft?.3:.75)));if(ft&&onRoof()&&!overhead(S.x,S.z))for(const k of[1,.8,.62,.46,.32]){const x=S.x+(cp.x-S.x)*k,z=S.z+(cp.z-S.z)*k;if(k>.33&&overhead(x,z))continue;if(k<1){cp.x=S.x+(cp.x-S.x)*(k-.08);cp.z=S.z+(cp.z-S.z)*(k-.08);}break;}if(ft&&jump?.suited){const r=roofAt(cp.x,cp.z,S.y+5);if(r)cp.y=max(cp.y,r.y+.45);}if(ft)for(const q of streets.boxes(cp.x,cp.z,3))if(boxDist(q,cp.x,cp.z)<.35)cp.y=max(cp.y,q.y+2.15);cam.position.lerp(cp,camSnap?1:1-exp(-16*dt));cl.lerp(ct,camSnap?1:1-exp(-20*dt));cam.lookAt(cl);if(CAR.bike&&!ft&&!calmM)cam.rotateZ(moto.L()*.22);}
  camSnap=false;S.shake*=exp(-5*dt);shT+=dt*40;const j=S.shake*.14+sp*sp*.008;cam.position.x+=sin(shT*1.3)*j;cam.position.y+=sin(shT*1.7)*j;cam.fov=lerp(cam.fov,(innerWidth<innerHeight?72:58)+(S.plane?clamp((air.v-50)/85,0,1)*10+4+(air.jet?clamp((air.burn-.5)*2,0,1)*7-6:0):sp*17),1-exp(-4*dt));cam.near=garage.closed?.12:.3;cam.updateProjectionMatrix();}
 // ---------- on the screen
 const show=(id,on)=>$(id).classList.toggle('off',!on);let noteT=0;function note(a,b,t=3.5){$('card').children[0].textContent=a;$('card').children[1].textContent=b;show('card',true);noteT=t;}
@@ -322,7 +334,7 @@ function under(dt){const tn=nav.tube(nav.prog,60);if(!tn||!nav.active||nav.prog>
 function mouth(){const tn=nav.active&&!S.deep?nav.tube(nav.prog,420):null;TB.gate.visible=!!tn;if(!tn)return;const d=tn.a-nav.prog,p=nav.ahead(d+.5);TB.gate.position.set(p.x,H(p.x,p.z)-.2,p.z);TB.gate.rotation.y=atan2(-p.dx,-p.dz);const a=hypot(S.x-p.x,S.z-p.z);if((d<max(2,hypot(S.vx,S.vz)*.04)||flying()&&d<flyV*.05)&&a<16&&!S.foot&&!S.sunk){dig(true);nav.advance(max(.6,d+.6));}}
 // ---------- controls
 const KM={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'hand'};
-addEventListener('keydown',e=>{if(!playing||e.ctrlKey||e.metaKey||garage?.open||nav?.open)return;if(e.key=='Shift')runK=1;if(e.code=='KeyT'&&!e.repeat)wing();if(e.code=='KeyJ'&&!e.repeat&&S.plane)air.change();if(KM[e.code]){key_[KM[e.code]]=1;e.preventDefault();}else if(!e.repeat){if(e.code=='KeyC')$('bCam').click();if(e.code=='KeyR')rescue();if(e.code=='KeyN'){weather.choose('time',night?'day':'night');weather.mark_time();}if(e.code=='KeyK')skyPanel();if(e.code=='KeyM')tuneIn('all',muted?'on':'off');if(e.code=='KeyL')play.panel();if(e.code=='Escape'){play.panel(false);skyPanel(false);soundPanel(false);}if(e.code=='KeyF')useDoor();if(e.code=='KeyV'&&!S.foot&&!S.plane)garage.show();if(e.code=='KeyG'){e.preventDefault();nav.show();}if(e.code=='KeyP'&&(nav.active||air.dest)&&!S.foot)$('auto').click();if(/^Digit[124]$/.test(e.code)&&!S.foot)speed(+e.code[5]);}});addEventListener('keyup',e=>{if(e.key=='Shift')runK=0;if(KM[e.code])key_[KM[e.code]]=0;});addEventListener('blur',()=>{runK=0;for(const k in key_)key_[k]=0;});
+addEventListener('keydown',e=>{if(!playing||e.ctrlKey||e.metaKey||garage?.open||nav?.open)return;if(e.key=='Shift')runK=1;if(e.code=='Space'&&!e.repeat&&onRoof()){e.preventDefault();useDoor();return;}if(e.code=='KeyT'&&!e.repeat)wing();if(e.code=='KeyJ'&&!e.repeat&&S.plane)air.change();if(KM[e.code]){key_[KM[e.code]]=1;e.preventDefault();}else if(!e.repeat){if(e.code=='KeyC')$('bCam').click();if(e.code=='KeyR')rescue();if(e.code=='KeyN'){weather.choose('time',night?'day':'night');weather.mark_time();}if(e.code=='KeyK')skyPanel();if(e.code=='KeyM')tuneIn('all',muted?'on':'off');if(e.code=='KeyL')play.panel();if(e.code=='Escape'){play.panel(false);skyPanel(false);soundPanel(false);}if(e.code=='KeyF')useDoor();if(e.code=='KeyV'&&!S.foot&&!S.plane)garage.show();if(e.code=='KeyG'){e.preventDefault();nav.show();}if(e.code=='KeyP'&&(nav.active||air.dest)&&!S.foot)$('auto').click();if(/^Digit[124]$/.test(e.code)&&!S.foot)speed(+e.code[5]);}});addEventListener('keyup',e=>{if(e.key=='Shift')runK=0;if(KM[e.code])key_[KM[e.code]]=0;});addEventListener('blur',()=>{runK=0;for(const k in key_)key_[k]=0;});
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k,set=v=>{key_[k]=v;b.classList.toggle('on',!!v);};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch{}set(1);});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>set(0));b.addEventListener('contextmenu',e=>e.preventDefault());});
 let drag=null;$('view').addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};});addEventListener('pointermove',e=>{if(drag?.id==e.pointerId&&playing){const dx=e.clientX-drag.x;if(S.foot){camH-=dx*.0062;footP=clamp(footP+(e.clientY-drag.y)*.0045,-.35,1.1);footT=1.8;}else{orbit-=dx*.007;orbitT=1.6;}drag.x=e.clientX;drag.y=e.clientY;}});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(drag?.id==e.pointerId)drag=null;});
 $('bCam').onclick=e=>{camMode=(camMode+1)%3;camSnap=true;e.currentTarget.blur();};$('bReset').onclick=e=>{rescue();e.currentTarget.blur();};$('bCar').onclick=e=>{e.currentTarget.blur();garage.show();};$('bSound').onclick=e=>{e.currentTarget.blur();soundPanel();};
@@ -387,7 +399,7 @@ async function go(name,lat,lon,cc,keep,leap){let my_=++gen;const dark=!playing;i
  try{W.url??=(await(await fetch(TILES)).json()).tiles[0];}catch{return fail('The map server is not answering. Try again in a moment.');}
  if(!cc)try{const a=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=5&accept-language=en&lat=${lat}&lon=${lon}`)).json();cc=land(a);}catch{cc='-';}if(my_!=gen)return;left=LEFT.has(cc);W.cc=cc;rushT=0;
  // how high does this place lie? without the height map everything is flat
- const base={tiles:W.url,ts:W.ts,touch,left,e0:0,arid:landAt(lat,lon)?.arid?1:0,dem:DEM,style:styleOf(cc,lat,lon)};await dress(base.style);try{await growing();}catch{return my_==gen?fail('Some of the pictures could not be loaded. Try again in a moment.'):undefined;}if(my_!=gen)return;WK[0].postMessage({cfg:base});const e0=await new Promise(r=>{WK[0].pr=r;WK[0].postMessage({probe:[X/4,Y/4]});});if(my_!=gen)return;W.dem=e0!=null;W.e0=e0||0;soil(lat,lon,e0||0);const cfg={...base,e0:e0||0,dem:e0==null?null:DEM};W.cfg=cfg;for(const w of WK)w.postMessage({cfg});
+ const base={tiles:W.url,ts:W.ts,touch,left,e0:0,arid:landAt(lat,lon)?.arid?1:0,roofs:jump.on?[X,Y,touch?560:800]:null,dem:DEM,style:styleOf(cc,lat,lon)};await dress(base.style);try{await growing();}catch{return my_==gen?fail('Some of the pictures could not be loaded. Try again in a moment.'):undefined;}if(my_!=gen)return;WK[0].postMessage({cfg:base});const e0=await new Promise(r=>{WK[0].pr=r;WK[0].postMessage({probe:[X/4,Y/4]});});if(my_!=gen)return;W.dem=e0!=null;W.e0=e0||0;soil(lat,lon,e0||0);const cfg={...base,e0:e0||0,dem:e0==null?null:DEM};W.cfg=cfg;for(const w of WK)w.postMessage({cfg});
  Object.assign(S,{x:0,z:0,y:0,vx:0,vz:0,vy:0,roll:0,pitch:0,h:keep?.h??0,sunk:0,nr:null,g:0,wet:false,float:!!trip.floats});stream();
  const t=()=>tileAt(0,0);for(;;){await new Promise(r=>setTimeout(r,space?.on?16:60));if(my_!=gen)return;{const q=performance.now();while(jobs.length&&(!space?.on||performance.now()-q<8))jobs.shift()();}const q=t();if(q?.st=='err'&&q.try>3)return fail('This part of the map could not be loaded. Try again in a moment.');if(q?.solid)break;stream();}
  // start on the nearest proper street
@@ -429,17 +441,20 @@ function getIn(q){const o=S.own;if(!S.foot)return;let c=o;if(q.own)forget(o);els
 // the car comes to the nearest street
 function bring(){const c=S.own,n=nav.snaps(S.x,S.z,e=>e.r.k<1||e.r.k>5||e.r.b?60:0,1)[0];if(!n)return;const N=nav.nodes,a=N[n.e.a],b=N[n.e.b],ux=(b.x-a.x)/n.e.l,uz=(b.z-a.z)/n.e.l,o=side()*max(0,n.e.r.w/2-1.05);streets.lift(c);c.x=n.x-uz*o;c.z=n.z+ux*o;c.y=surf(n.e.r,c.x,c.z);c.h=atan2(-ux,-uz);c.tilt=null;for(const t of streets.TR)if(hypot(t.x-c.x,t.z-c.z)<6)streets.lose(t);if(boxDist(c)<.5)beside(c);streets.put(c);thud(.4);note('Here is your car','');}
 function findCar(){let b=null,bd=1.5;const t=(c,q,m=1.5)=>{if(abs((c.y??S.y)-S.y)>2)return;const d=boxDist(c);if(d<min(bd,m)){bd=d;b=q;}};t(S.own,{own:1},1.9);if(b)return b;for(const c of stood)t(c,{c,stood:1});for(const c of streets.boxes(S.x,S.z,5))if(c.M&&c.k)t(c,{c,park:1});for(const c of streets.TR)if(c.e&&c.v<2&&abs(c.x-S.x)<5&&abs(c.z-S.z)<5)t(c,{c},1.3);return b;}
-function doorway(dt){if(S.chute)return;if((doorT-=dt)>0)return;doorT=.15;show('wing',!S.plane&&!S.foot&&!S.deep&&!S.sunk);let s='';if(S.plane)s=air.phase=='down'||air.phase=='up'?'':'Land';else if(S.foot){const q=findCar();s=q?q.own||q.stood?(q.own?CAR.bike:q.c.id=='nachtigall')?'Get on':'Get in':'Take this car':boxDist(S.own)>45?'Bring my car':jump.suited&&!jump.run?'Run to the car':'';}else if(!S.sunk&&!S.wet&&!S.deep&&!nav.auto&&hypot(S.vx,S.vz)<2.2)s=CAR.bike?'Get off':'Get out';if(s)$('door').textContent=s;show('door',!!s);}
-function useDoor(){if(!playing||S.chute)return;if(S.plane){air.land();return;}if(!S.foot)getOut();else{const q=findCar();if(q)getIn(q);else if(boxDist(S.own)>45)bring();else if(jump.suited)jump.run=true;}doorT=0;}
+function doorway(dt){if(S.chute)return;if((doorT-=dt)>0)return;doorT=.15;show('wing',!S.plane&&!S.foot&&!S.deep&&!S.sunk);let s='';if(S.plane)s=air.phase=='down'||air.phase=='up'?'':'Land';else if(onRoof())s='Jump off';else if(S.foot){const q=findCar();s=q?q.own||q.stood?(q.own?CAR.bike:q.c.id=='nachtigall')?'Get on':'Get in':'Take this car':boxDist(S.own)>45?'Bring my car':jump.suited&&!jump.run?'Run to the car':'';}else if(!S.sunk&&!S.wet&&!S.deep&&!nav.auto&&hypot(S.vx,S.vz)<2.2)s=CAR.bike?'Get off':'Get out';if(s)$('door').textContent=s;show('door',!!s);}
+function useDoor(){if(!playing||S.chute)return;if(S.plane){air.land();return;}if(!S.foot)getOut();else if(onRoof())jump.leap(true);else{const q=findCar();if(q)getIn(q);else if(boxDist(S.own)>45)bring();else if(jump.suited)jump.run=true;}doorT=0;}
 function walk(dt){footT-=dt;let x=stick.x+(key_.right-key_.left),z=stick.y+(key_.up-key_.down),m=hypot(x,z);if(m>1){x/=m;z/=m;m=1;}let run=runK||runB;if(jump.run){if(m>.1)jump.run=false;else{const d=jump.dash(),q=findCar();if(d?.go||q?.own){jump.run=false;getIn({own:1});return;}if(d){const f=-sin(camH)*d.x-cos(camH)*d.z,r=cos(camH)*d.x-sin(camH)*d.z;x=r;z=f;m=1;run=1;}}}const want=m<.08?0:run?6.6:m<.62?1.7:3.4,wx=-sin(camH)*z+cos(camH)*x,wz=-cos(camH)*z-sin(camH)*x,k=1-exp(-9*dt);
  if(want){const h=atan2(-wx,-wz);S.h+=wrap(h-S.h)*(1-exp(-11*dt));if(footT<0&&camMode!=2){const d=wrap(S.h-camH);if(abs(d)<2.2)camH+=d*(1-exp(-(run?1.3:.8)*dt));}if(camMode==2&&footT<0)camH-=x*.9*dt*m;}
  const q=m>.08?want/m:0;S.vx=lerp(S.vx,wx*q,k);S.vz=lerp(S.vz,wz*q,k);const n=max(1,ceil(hypot(S.vx,S.vz)*dt/.12)),ox=S.x,oz=S.z;for(let i=0;i<n;i++)stride(S.vx*dt/n,S.vz*dt/n);
- const g=groundY(S.x,S.z,S.y-.4);if(S.y>g+.06){S.vy-=20*dt;S.y=max(g,S.y+S.vy*dt);if(S.y==g)S.vy=0;}else{S.y=lerp(S.y,g,1-exp(-22*dt));S.vy=0;}
+ const g=footY(S.x,S.z,S.y);if(S.y>g+.06){S.vy-=20*dt;S.y=max(g,S.y+S.vy*dt);if(S.y==g)S.vy=0;}else{S.y=lerp(S.y,g,1-exp(-22*dt));S.vy=0;}
  S.vf=hypot(S.x-ox,S.z-oz)/max(dt,.001);S.nr=road(S.x,S.z,S.y);}
-function stride(dx,dz){const l=hypot(dx,dz);if(l<1e-6)return;const okay=(x,z)=>{const g=groundY(x,z,S.y-.4),h=groundY(x+dx/l*.3,z+dz/l*.3,S.y-.4);return h-S.y<.62&&g-S.y<.62&&S.y-g<1.6&&S.y-h<1.6;};
+function stride(dx,dz){const l=hypot(dx,dz);if(l<1e-6)return;const up=onRoof(),lid=up&&overhead(S.x,S.z);let edge=false;const okay=(x,z)=>{const g=footY(x,z,S.y),h=footY(x+dx/l*.3,z+dz/l*.3,S.y);if(S.y-h>2.2)edge=true;
+  if(up&&!lid&&overhead(x+dx/l*.35,z+dz/l*.35))return false;return h-S.y<.62&&g-S.y<.62&&S.y-g<1.6&&S.y-h<1.6;};
  if(okay(S.x+dx,S.z+dz)){S.x+=dx;S.z+=dz;}else if(okay(S.x+dx,S.z))S.x+=dx;else if(okay(S.x,S.z+dz))S.z+=dz;else{S.vx=S.vz=0;}
+ // whoever runs over the edge of a roof jumps off it
+ if(up&&edge&&(runK||runB)){jump.leap(false);return;}
  const r=.36,push=(nx,nz,d)=>{S.x+=nx*d;S.z+=nz*d;};
- for(let k=0;k<2;k++)walls(S.x,S.z,(s,i)=>{const t0=tileAt(S.x,S.z);if(!t0||S.y>s[i+7]||S.y<s[i+6]-3)return;const ax=s[i]+t0.ox,az=s[i+1]+t0.oz,L=hypot(s[i+2]-s[i],s[i+3]-s[i+1])||1,ux=(s[i+2]-s[i])/L,uz=(s[i+3]-s[i+1])/L,px=S.x-ax,pz=S.z-az,t=px*ux+pz*uz,q=clamp(t,0,L),ex=px-ux*q,ez=pz-uz*q,d=hypot(ex,ez);if(d>=1)return;const sd=px*s[i+4]+pz*s[i+5];if(q!=t||sd>0){if(d<r&&d>1e-4)push(ex/d,ez/d,r-d);}else if(sd>-1)push(s[i+4],s[i+5],r-sd);});
+ for(let k=0;k<2;k++)walls(S.x,S.z,(s,i)=>{const t0=tileAt(S.x,S.z);if(!t0||S.y>s[i+7]-(up?.5:0)||S.y<s[i+6]-3)return;const ax=s[i]+t0.ox,az=s[i+1]+t0.oz,L=hypot(s[i+2]-s[i],s[i+3]-s[i+1])||1,ux=(s[i+2]-s[i])/L,uz=(s[i+3]-s[i+1])/L,px=S.x-ax,pz=S.z-az,t=px*ux+pz*uz,q=clamp(t,0,L),ex=px-ux*q,ez=pz-uz*q,d=hypot(ex,ez);if(d>=1)return;const sd=px*s[i+4]+pz*s[i+5];if(q!=t||sd>0){if(d<r&&d>1e-4)push(ex/d,ez/d,r-d);}else if(sd>-1&&!(up&&S.y>s[i+7]-9))push(s[i+4],s[i+5],r-sd);});
  const solid=(x,z,c,s,w,d)=>{const X=S.x-x,Z=S.z-z,lx=X*c-Z*s,lz=X*s+Z*c,a=w+r-abs(lx),b=d+r-abs(lz);if(a<=0||b<=0)return false;if(a<b){const q=Math.sign(lx)||1;push(q*c,-q*s,a);}else{const q=Math.sign(lz)||1;push(q*s,q*c,b);}return true;};
  for(const q of streets.boxes(S.x,S.z,4))if(abs(S.y-q.y)<1.8)solid(q.x,q.z,q.c,q.s,q.hw||.9,q.l);
  for(const c of streets.TR)if(c.e&&abs(c.x-S.x)<6&&abs(c.z-S.z)<6&&abs(c.y-S.y)<2)if(solid(c.x,c.z,cos(c.h),sin(c.h),.92,streets.LEN[c.kind]/2)&&c.v>3){S.shake=.5;thud(.5);c.v*=.3;}}
@@ -516,20 +531,20 @@ let fleet=null,props=null;async function boot(){const fleetP=loadCars(touch);fle
  const moving=[];nav=createNav({onArrive:to=>rides?.arrive()||play?.arrive(to),onQuit:()=>rides?.quit()||play?.on&&(play.quit(),true),air:()=>air?.on,onFly:it=>air.flyTo(it),onSelf:()=>air.self(),onForget:()=>air.forget(),flight:()=>air?.saved(),W,S,scene,H,surf,wallDist,net,note,chime,side,find,lights:()=>lights,onRoute:(n,l,off)=>l?voice.begin(n,l):voice.arrive(n,off),onGuide(R,m,d,then,to){if(!flying()&&!S.foot&&!S.plane)voice.guide(R,m,d,then,to,hypot(S.vx,S.vz)*min(fast,4));},far:(x,z,k)=>floor((x+W.fx)/W.ts)+W.X+','+(floor((z+W.fy)/W.ts)+W.Y)!=k,TR:moving,cars:moving,trip:()=>trip,onMap:openMap,onMystery(){pickCar();trip.mystery();},onClassics:()=>CLASSICS.map(c=>({name:c.t,sub:c.s,run(){pickCar();trip.classic(c);}})),onRides:()=>RIDES.map(r=>({name:rides.title(r),sub:about(r),run(){rides.start(r);}})),onFar(it,drive){if(drive){pickCar();trip.start(it);}else{$('bCity').click();enter(it.name,it.lat,it.lon,it.cc);}},onPick:pickCar,onAuto:on=>{if(!on)setFast(1);},onPlace:(x,z,y,h)=>{Object.assign(S,{x,z,y,h,vx:0,vz:0,vy:0,yaw:0,sunk:0});camSnap=true;},onOpen:o=>{paused=o;for(const k in key_)key_[k]=0;if(ac)o?ac.suspend():ac.resume();}});
  trip=createTrip({touch,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},W,S,nav,long,toW,toU,mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,lon:u=>lonOf(u*Z14),lat:v=>latOf(v*Z14),go,land,LEFT,isLeft:()=>left,note,chime,mood,flying,setFast,getFast:()=>fast,place:()=>place,snap(){camSnap=true;},show,isPlaying:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;}});
  lights=createLights({S,scene,nav,H,touch,side,style:()=>STY,wet:wetAt,wallDist});sight=createSight({T,W,cam,sun});streets=createStreets({sight,lights,share:()=>rush.cars,S,scene,LK,fleet,H,surf,nav,wallDist,road,hit,ready:(x,z)=>!!tileAt(x,z)?.solid,touch,side,wet:wetAt});people=createPeople({renderer,H,scene,S,nearRoad:nav.walkway,wallDist,TR:streets.TR,count:touch?64:130,small:touch,where:()=>{const[u,v]=toU(S.x,S.z),lat=latOf(v*Z14),lon=lonOf(u*Z14),mo=weather.P.mo??6;return{lat,lon,cold:(weather.P.sn||0)>.15||abs(lat)>30&&(lat>0?mo<2.6||mo>9.8:mo>4.2&&mo<8)};},sound:()=>0});streets.people=people.P;car.add(streets.ownDark,streets.bikeDark);props=createProps({S,scene,nav,H,wallDist,wet:wetAt,road,style:()=>STY,cc:()=>W.cc||'',small:touch});props.side=side;names=createNames({scene,renderer,touch});moving.push(...streets.TR);air=createPlane({season:SK.U,waves:waterN,space:()=>space,W,S,T,scene,touch,key_,stick,nav,streets,H,wetAt,level,walls,surf,long,toW,toU,tileAt,groundY,glow,note,chime,show,thud,splash,go,side,setFast,pickCar,lat:v=>latOf(v*Z14),lon:u=>lonOf(u*Z14),mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,paint:()=>paint,car:()=>car,trip:()=>trip,shiftKey:()=>runK,region,shift,mood,place:()=>place,playing:()=>playing,pause(o){paused=o;for(const k in key_)key_[k]=0;},time:()=>TT,fog:haze,snap(){camSnap=true;},street(n){lastN=n;},boom:()=>roar?.boom(),racing:()=>play?.J?.kind=='jet',soil:()=>landU.uDry.value.w?{c:landU.uDry.value.toArray().slice(0,3),a:landU.uDry.value.w}:null,title(){const m=$('msg').textContent;$('bCity').click();$('msg').textContent=m;},onStreet(x,z,y,h,v){Object.assign(S,{x,z,y,g:y,h,vx:-sin(h)*v,vz:-cos(h)*v,vf:v,vy:0,wet:false});S.nr=road(x,z,y);safe={x,z,y,h};camH=h;acc=0;S.ease=2;lastN='';}});
- const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)});comp=new EffectComposer(renderer,rt);space=createSpace({cov:SK.U.uCov,touch,scene,cam,S,v:'?v=60',view:$('view'),set:()=>cityOK,pixels:()=>innerHeight*dpr,work(q){workers();return new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[i%WK.length].postMessage({long:i,...q});});},async url(){for(let i=0;i<4;i++){if(await ready())return W.url;await new Promise(r=>setTimeout(r,1500));}return null;},
+ const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)});comp=new EffectComposer(renderer,rt);space=createSpace({cov:SK.U.uCov,touch,scene,cam,S,v:'?v=61',view:$('view'),set:()=>cityOK,pixels:()=>innerHeight*dpr,work(q){workers();return new Promise(ok=>{const i=++nl;NL.set(i,ok);WK[i%WK.length].postMessage({long:i,...q});});},async url(){for(let i=0;i<4;i++){if(await ready())return W.url;await new Promise(r=>setTimeout(r,1500));}return null;},
   focus:o=>o.set(S.x,S.y+1.2,S.z),here(){const[u,v]=toU(S.x,S.z);return{la:latOf(v*Z14)*PI/180,lo:lonOf(u*Z14)*PI/180,gh:(W.e0||0)+S.y+1.2,e0:W.e0||0};},sun:()=>SUN,leave:leaveCity,landed,
   // how far out the city is finished, and the light it stands in
   reach(){let m=1e9;const cx=floor((S.x+W.fx)/W.ts)+W.X,cy=floor((S.z+W.fy)/W.ts)+W.Y;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(!T.get(cx+a+','+(cy+b))?.done)m=min(m,near(cx+a,cy+b));return max(120,m);},
   look(){lookO.haze.copy(scene.fog.color);lookO.tint.copy(hemi.color).lerp(tintC.set(.62,.6,.74),.5).multiplyScalar(hemi.intensity*1.25);return lookO;},picked:onPick,
   state(m){if(m!='dive')$('diveN').textContent='';document.body.classList.toggle('space',true);document.body.classList.toggle('orbit',m=='free');if(m!='free'){document.body.classList.remove('picked');$('diveS').textContent=m=='dive'?'':'Up to orbit';}}});
- jump=createJump({scene,cam,S,key_,stick,touch,renderer,show,note,calm:calmM,view:$('view'),audio(){audio();ac?.resume();},ac:()=>ac,burst,walls,wallDist,wet:wetAt,city:()=>playing&&cityOK,light:()=>({sun,hemi,night:NK}),ready:(x,z)=>!!tileAt(x,z)?.solid,ground:(x,z)=>groundY(x,z,99),
+ jump=createJump({scene,cam,S,key_,stick,touch,renderer,show,note,calm:calmM,view:$('view'),audio(){audio();ac?.resume();},ac:()=>ac,burst,walls,wallDist,wet:wetAt,city:()=>playing&&cityOK,light:()=>({sun,hemi,night:NK}),ready:(x,z)=>!!tileAt(x,z)?.solid,ground:(x,z)=>groundY(x,z,99),roof:roofAt,heading:()=>camH,jet:(x,y,z,a)=>{for(let i=0;i<2;i++)puffs?.add('smoke',x+(rr()-.5)*.3,y,z+(rr()-.5)*.3,(rr()-.5)*2,-7-rr()*4,(rr()-.5)*2,a);},
   compile(r){const t=renderer.getRenderTarget();renderer.setRenderTarget(comp.renderTarget1);renderer.compile(r,cam,scene);renderer.setRenderTarget(t);},
   soaked(w){if(w)splash();beside(S.own);S.h=S.own.h;},
-  down(d,own){S.nr=road(S.x,S.z,S.y);camH=S.h;footT=1;doorT=0;S.shake=calmM?0:.25;chime();note(!own?'Touchdown':d<2?'Perfect landing':'Landed '+(d<10?d.toFixed(1):round(d))+' m from the mark',(boxDist(S.own)>45?'Your car can come to you':'Your car is right there')+(touch?'':'. Press F'),6);},
+  down(d,own,roof){S.nr=road(S.x,S.z,S.y);camH=S.h;footT=1;doorT=0;S.shake=calmM?0:.25;chime();if(roof){note('On the roof',(touch?'Walk about, then tap Jump off':'Walk about. F jumps off')+' to glide to your car',6);return;}note(!own?'Touchdown':d<2?'Perfect landing':'Landed '+(d<10?d.toFixed(1):round(d))+' m from the mark',(boxDist(S.own)>45?'Your car can come to you':'Your car is right there')+(touch?'':'. Press F'),6);},
   skip(){greet=playing&&space.on;if(playing)getIn({own:1});jump.drop();if(space.on)space.skip();else{camSnap=true;hello();}}});jump.top=TOP_;
  comp.addPass(planet=new RenderPass(space.ps,space.pc));planet.enabled=false;comp.addPass(city3=new RenderPass(scene,cam));comp.addPass(falling=new RenderPass(jump.scene,jump.cam));falling.clear=false;falling.clearDepth=true;falling.enabled=false;puffs=createPuffs({scene,touch});tracks=SN.createTracks({scene,U:SK.U,touch,at:groundY});fronts=touch?createFronts({scene,touch,T,glow:frontGlow}):createPieces({scene,T,glow:frontGlow,sight,sun:()=>weather.LD,light:()=>dayIn.copy(hemi.color).multiplyScalar(hemi.intensity*.22*(1-NK))});comp.addPass(airPass=new AirPass({touch,noise:async()=>{await ready();return long({noise:touch?48:64});}}));if(!touch){canyon=createCanyon({renderer,T,sun,weather});airPass.canyon=canyon;airPass.sun=sun;}bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.34,.65,1.05);comp.addPass(bloom);film=new ShaderPass(LK.filmShader);airPass.film=film;{const u=airPass.lay.material.uniforms;u.tW.value=waterN;u.uWo.value=waterN.offset;}comp.addPass(film);warm=createWarm({renderer,scene,cam,comp,touch,also:()=>touch||tier?null:street});weather.settle();sky_(0);size();addEventListener('resize',size);
  $('pickGo').onclick=diveIn;$('pickX').onclick=()=>space.pick(null);
- tuneIn();window.W_={get jump(){return jump;},key_,below,cam_(m){camMode=m;},press(o){runK=o?1:0;},get garage(){return garage;},get play(){return play;},get rides(){return rides;},RIDES,get friends(){return friends;},get moto(){return moto;},get car(){return CAR;},get lights(){return lights;},get rush(){return rush;},radio,voice,heard,soundPanel,tuneIn,get space(){return space;},get warm(){return warm;},spaceStep(dt){if(playing){camSnap=true;update(dt);}prepare();return space.frame(dt);},spaceFrame,onPick,diveIn,get air(){return air;},atlas,openMap,CLASSICS,mood,weather,relight,skyPanel,LM,MARKS,LOC,sights,get style(){return STY;},get trip(){return trip;},get fast(){return fast;},get playing(){return playing;},getOut,getIn,useDoor,findCar,bring,boxDist,PK,stood,stick,foot(o){if('run'in o)runK=o.run;if('h'in o)camH=o.h;},get nav(){return nav;},get streets(){return streets;},get people(){return people;},get city(){return city;},get names(){return names;},get ac(){return ac;},get left(){return left;},setFast,find,wallDist,get film(){return film;},get comp(){return comp;},get bloom(){return bloom;},S,T,W,get canyon(){return canyon;},get puffs(){return puffs;},get airPass(){return airPass;},get street(){return street;},get fronts(){return fronts;},get wood(){return wood;},get sight(){return sight;},get wood(){return wood;},jobs,key_,update,scene,cam,renderer,go:enter,stats,road,groundY,H,wetAt,WK,setTime,render(){draw3();},snap(){camSnap=true;},cull,stream,get camMode(){return camMode;},set camMode(v){camMode=v;}};
+ tuneIn();window.W_={roofAt,walls_:walls,tileAt,onRoof,get jump(){return jump;},key_,below,cam_(m){camMode=m;},press(o){runK=o?1:0;},get garage(){return garage;},get play(){return play;},get rides(){return rides;},RIDES,get friends(){return friends;},get moto(){return moto;},get car(){return CAR;},get lights(){return lights;},get rush(){return rush;},radio,voice,heard,soundPanel,tuneIn,get space(){return space;},get warm(){return warm;},spaceStep(dt){if(playing){camSnap=true;update(dt);}prepare();return space.frame(dt);},spaceFrame,onPick,diveIn,get air(){return air;},atlas,openMap,CLASSICS,mood,weather,relight,skyPanel,LM,MARKS,LOC,sights,get style(){return STY;},get trip(){return trip;},get fast(){return fast;},get playing(){return playing;},getOut,getIn,useDoor,findCar,bring,boxDist,PK,stood,stick,foot(o){if('run'in o)runK=o.run;if('h'in o)camH=o.h;},get nav(){return nav;},get streets(){return streets;},get people(){return people;},get city(){return city;},get names(){return names;},get ac(){return ac;},get left(){return left;},setFast,find,wallDist,get film(){return film;},get comp(){return comp;},get bloom(){return bloom;},S,T,W,get canyon(){return canyon;},get puffs(){return puffs;},get airPass(){return airPass;},get street(){return street;},get fronts(){return fronts;},get wood(){return wood;},get sight(){return sight;},get wood(){return wood;},jobs,key_,update,scene,cam,renderer,go:enter,stats,road,groundY,H,wetAt,WK,setTime,render(){draw3();},snap(){camSnap=true;},cull,stream,get camMode(){return camMode;},set camMode(v){camMode=v;}};
  busy(false);$('msg').textContent='';space.open();requestAnimationFrame(t=>{last=t;frame(t);});const h=location.hash.slice(1).split('/');if(h.length>1&&isFinite(h[0])&&isFinite(h[1])&&abs(h[0])<80&&abs(h[1])<=180){let n='Here';try{n=decodeURIComponent(h[2]||'Here').slice(0,60);}catch{}$('last').hidden=false;$('last').textContent='Drive in '+n;$('last').onclick=()=>enter(n,+h[0],+h[1],/^[a-z]{2}$|^-$/.test(h[3])?h[3]:'');}
  trip.offer();air.offer();
  play=createPlay({W,S,T,scene,nav,H,groundY,wallDist,wetAt,level,tileAt,toU,toW,note,chime,thud,show,touch,side,air,cam,go,long,mood,jet:()=>air.build(paint.clone(),glow,1),relist:()=>play.open&&play.list(),lat:v=>latOf(v*Z14),lon:u=>lonOf(u*Z14),mx:l=>mx(l)/Z14,my:l=>my(l)/Z14,trip:()=>trip,pickCar,playing:()=>playing,setFast,getFast:()=>fast,twin:(...a)=>garage.twin(...a),carId:()=>CAR.id,now:()=>friends.now(),beep,onPlace:(x,z,y,h)=>{Object.assign(S,{x,z,y,h,vx:0,vz:0,vy:0,vf:0,yaw:0,sunk:0,steer:0});S.nr=road(x,z,y);camSnap=true;},pause(o){paused=o;for(const k in key_)key_[k]=0;},closeOthers(){skyPanel(false);soundPanel(false);},say:t=>voice.say(t,'',true),walls,hit,road,streets,people,lend:k=>garage.lend(k),car:()=>CAR,garage:()=>garage.show(),puffs:()=>puffs,slab:()=>streets.ownDark,cc:()=>W.cc||'',ready:(x,z)=>!!tileAt(x,z)?.solid,audio:()=>ac&&{ac,out:master,noise:eng?.nb}});

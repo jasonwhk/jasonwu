@@ -1,8 +1,9 @@
 // Turns one map square (OpenStreetMap vector tile, zoom 14) and the height map into ready-made geometry, away from the main thread.
+import {pack} from './roofs.js?v=61';
 import earcut from './earcut.js';
-import {plan,pick,nameOf} from './plan.js?v=60';
-import {choose} from './style.js?v=60';
-import {MARKS,turn} from './marks.js?v=60';
+import {plan,pick,nameOf} from './plan.js?v=61';
+import {choose} from './style.js?v=61';
+import {MARKS,turn} from './marks.js?v=61';
 const {floor,ceil,min,max,abs,hypot,round,PI,sin,cos,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t;
 let CFG=null;
 // ---------- vector tile reader
@@ -218,7 +219,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  for(const b of B){for(const R_ of b.P)for(let i=0;i<R_.length;i++){const k=ek(R_[i],R_[(i+1)%R_.length]);let q=EK.get(k);if(!q)EK.set(k,q=[]);q.push(b);}}
  for(const l of LM)for(const[x,z,w,d]of l.m.solid){const C=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>turn(l.m,x+i*w/2,z+j*d/2)),g=H(l.x,l.z);for(let i=0;i<4;i++){const a=C[i],e=C[(i+1)%4],L=hypot(e[0]-a[0],e[1]-a[1]);const Q=t=>[l.x+lerp(a[0],e[0],t),l.z+lerp(a[1],e[1],t)];for(const[t0,t1,open]of gates(...Q(0),...Q(1))||WHOLE)if(!open)WL.push([...Q(t0),...Q(t1),(e[1]-a[1])/L,-(e[0]-a[0])/L,g-2,g+9]);}}
  // these keep cars out of landmarks but are not drawn: nothing hides behind them
- const posts=WL.length;
+ let posts=WL.length;const HI=[];
  // houses of worship, and the steep roofs of cities like Paris: a ring drawn in from the street side, straight up along the neighbours
  const at_=(x,z)=>{const u=x/TS,v=z/TS;return holy.find(q=>u>=q[1]&&u<=q[2]&&v>=q[3]&&v<=q[4]&&PIP([q[0]],u,v));},parted=new Set();for(const b of B){b.ch=at_(b.cx,b.cz);if(b.ch&&b.m)parted.add(b.ch);}
  const inset=(R_,D)=>{const n=R_.length,o=[],p=R_.map(q=>[q[0]*TS,q[1]*TS]),N_=p.map((a,i)=>{const e=p[(i+1)%n],l=hypot(e[0]-a[0],e[1]-a[1])||1;return[-(e[1]-a[1])/l,(e[0]-a[0])/l,l];});for(let i=0;i<n;i++){const j=(i+n-1)%n,a=N_[j],b=N_[i],d=a[0]*b[1]-a[1]*b[0],u=D[j],v=D[i];let x,z;if(abs(d)<.12){const w=max(u,v);x=b[0]*w;z=b[1]*w;}else{x=(u*b[1]-v*a[1])/d;z=(v*a[0]-u*b[0])/d;}if(hypot(x,z)>6.5)return null;o.push([p[i][0]+x,p[i][1]+z]);}for(let i=0;i<n;i++){const a=o[i],e=o[(i+1)%n];if((e[0]-a[0])*N_[i][1]-(e[1]-a[1])*N_[i][0]<(N_[i][2]>1?.15:-.05))return null;}return o;};
@@ -266,7 +267,7 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
    let from=yb,gone=false;const same=EK.get(ek(a,e));if(same.length>1)for(const q of same)if(q!=b&&q.m<=b.m&&(q.h>b.h||q.h==b.h&&(q.id<b.id||q.id==b.id&&B.indexOf(q)<B.indexOf(b))))gone=true;const drop=q=>q.h>=b.h-.05&&(!q.mans||b.mans)?1e9:base+q.h-(q.mans?q.mans.dr:q.row||q.h<15&&q.a<420?3.9:0);let nb=0;for(const q of EK.get(ek(e,a))||[])if(q!=b&&q.m<=b.m+.1){nb=1;from=max(from,drop(q));}
    // the neighbour's corners need not match: look through the wall in three places
    if(!nb&&!shed&&l>1.2){let f=1e9;for(const t of[.15,.5,.85]){const q=next(b,lerp(ax,ex,t)+nx*.4,lerp(az,ez,t)+nz*.4);f=min(f,q&&q.h>3.6?drop(q):-1e9);if(f<0)break;}if(f>from)from=f;}
-   const open=!nb&&from<=yb;if(gate)from=max(from,max(base,H((ax+ex)/2,(az+ez)/2))+4.7);if(gone||from>=top-.1)continue;if(b.m<3&&!pier&&!gate)WL.push([ax,az,ex,ez,nx,nz,yb,top]);
+   const open=!nb&&from<=yb;if(gate)from=max(from,max(base,H((ax+ex)/2,(az+ez)/2))+4.7);if(gone||from>=top-.1)continue;if((b.m<3||CFG.roofs)&&!pier&&!gate)(b.m<3?WL:HI).push([ax,az,ex,ez,nx,nz,yb,top]);
    const wall=(m,ya,y1,u0,u1,v0,v1,tone=col)=>geo(m,ax,az).quad([ex,ya,ez],[ax,ya,az],[ax,y1,az],[ex,y1,ez],[nx,0,nz],[u0,v0,u1,v0,u1,v1,u0,v1],tone);
    let gk=0,home=0;const small=l<1.7||shed||hh<2.2,u=small?.03:max(1,round(l/3.1))/4;let ys=max(yb,from),gyy=0;const flatTop=!ridge&&!b.mans&&R_==r0&&open&&!b.m&&!small,lipH=ch?0:kd=='D'||kd=='Q'||kd=='K'||kd=='J'||kd=='T'?.75:.45;let up=0;
    // here and there one house of the block stands a floor higher than the others
@@ -307,6 +308,8 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
   for(const[f,L]of by){L.sort((a,b)=>a[0]-b[0]);L.length=min(L.length,max(1,floor(f[7]/2.2)));const n=L.length,w=min(6.4,f[7]/n-.3);L.forEach(([t,s],i)=>{const lo=w/2/f[7]+.01,c=n>1?(i+.5)/n:min(1-lo,max(lo,t));let h=7;for(const q of s)h=(h*31+q.codePointAt(0))%9973;shops.push([f[0]+(f[2]-f[0])*c,f[6]+3.36,f[1]+(f[3]-f[1])*c,f[4],f[5],w,s,h]);});}}
  // upright signs stick out from the wall, to be read from both directions
  for(const[x,z,nx,nz,y,h,k]of TOP){const w=h/4,g=geo('sign',x,z),u=k/8;for(const s of[-1,1]){const N_=[-nz*s,nx*s],R_=[N_[1],-N_[0]],i=R_[0]*nx+R_[1]*nz>0,A=[x+nx*.25+N_[0]*.09,z+nz*.25+N_[1]*.09],E=[A[0]+nx*w,A[1]+nz*w],[p,q]=i?[A,E]:[E,A];g.quad([p[0],y,p[1]],[q[0],y,q[1]],[q[0],y+h,q[1]],[p[0],y+h,p[1]],[N_[0],0,N_[1]],[u,0,u+.125,0,u+.125,1,u,1],[1,1,1]);}}
+ // the upper parts of towers stop whoever walks on the roof below, but they hide nothing (sight.js)
+ WL.unshift(...HI);posts+=HI.length;
  const wg=csr(WL,s=>sb(s,3));
  const wallNear=(x,z,d)=>{const a=floor(x/32),b=floor(z/32);if(a<0||b<0||a>=CN||b>=CN)return true;for(let k=wg[0][b*CN+a];k<wg[0][b*CN+a+1];k++){const s=WL[wg[1][k]],dx=s[2]-s[0],dz=s[3]-s[1],t=min(1,max(0,((x-s[0])*dx+(z-s[1])*dz)/(dx*dx+dz*dz||1)));if(hypot(x-s[0]-dx*t,z-s[1]-dz*t)<d)return true;}return false;};
  // ---------- trees in woods and parks, and along some of the wider streets
@@ -322,9 +325,11 @@ async function build(X,Y){const T0=performance.now(),TS=CFG.ts,at0=CFG;const[buf
  const MR=512,mc=new OffscreenCanvas(MR,MR),m=mc.getContext('2d');m.fillStyle='#4a2f55';m.fillRect(0,0,MR,MR);m.fillStyle='#5f8a5a';for(const k of['park','landcover'])for(const f of F(k))if(f.t==3)for(const P of polys(f)){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#3f7fb4';for(const P of WP){path(m,P,MR);m.fill('evenodd');}m.fillStyle='#6d4a78';for(const b of B){path(m,b.P,MR);m.fill('evenodd');}m.lineCap=m.lineJoin='round';for(const[c,e]of[['#2a1532',1.6],['',0]])for(const r of roads){if(e&&!r.r)continue;m.strokeStyle=c||(r.r?'#fff1e4':'#a58aa6');m.lineWidth=max(r.r?1.6:.8,r.w*(r.r?.9:.6)/TS*MR)+e;m.beginPath();r.g.forEach((p,i)=>m[i?'lineTo':'moveTo'](p[0]*MR,p[1]*MR));m.stroke();}
  // ---------- ground
  const gp=new Float32Array((N+1)**2*3),gn=new Int8Array((N+1)**2*3),st=TS/N;for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,c=(j+MG)*PW+i+MG,y=HG[k];gp.set([i*st,y,j*st],k*3);const X_=(A0[c-1]-A0[c+1])/(2*st),Z_=(A0[c-PW]-A0[c+PW])/(2*st),l=hypot(X_,1,Z_);gn.set([round(X_/l*127),round(127/l),round(Z_/l*127)],k*3);}
- const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),sub=blocks(parts,TS),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
- const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,18),rooms:flat(RM,8),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
- const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.sub.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i','s'])if(p[k])tf.push(p[k].buffer);return[o,tf];}
+ const parts=[...cells.values()].map(([g,m,c])=>g.out(m,c)).filter(g=>g.i.length),sub=blocks(parts,TS),roofs=roofy(parts,X,Y,TS),flat=(L,n)=>{const o=new Float32Array(L.length*n);L.forEach((s,i)=>o.set(s.slice(0,n),i*n));return o;};
+ const o={X,Y,parts,gp,gn,HG,HB,mask,R,paint:pc.transferToImageBitmap(),map:mc.transferToImageBitmap(),roofs,net:graph(roads.concat(deep),nameAt,TS,urban,walk),seg:flat(SEG,11),sg:rg,names,wall:flat(WL,8),wg,open:posts,sub,fronts:flat(FA,18),rooms:flat(RM,8),CN,trees:new Float32Array(tr),parkTrees,shops,wet:levels,stat:{kb:round(buf.length/1024),net:round(T1-T0),read:round(T2-T1),make:round(performance.now()-T2),b:B.length,est:nd,md:round(md*10)/10,roads:SEG.length,trees:tr.length/4,tri:parts.reduce((s,p)=>s+p.i.length/3,0),tall}};
+ const tf=[o.gp.buffer,o.gn.buffer,o.HG.buffer,o.HB.buffer,o.mask.buffer,o.paint,o.map,o.net.n.buffer,o.net.e.buffer,o.seg.buffer,o.wall.buffer,o.sub.buffer,o.fronts.buffer,o.trees.buffer,...rg.map(a=>a.buffer),...wg.map(a=>a.buffer)];for(const p of parts)for(const k of['p','n','u','c','t','i','s'])if(p[k])tf.push(p[k].buffer);if(roofs)tf.push(roofs.v.buffer,roofs.a.buffer,roofs.L.buffer);return[o,tf];}
+// what a parachute can come down on, near the place somebody jumps to (roofs.js)
+function roofy(parts,X,Y,TS){const r=CFG.roofs;if(!r)return null;const x=(r[0]-X)*TS,z=(r[1]-Y)*TS;if(x<-r[2]||z<-r[2]||x>TS+r[2]||z>TS+r[2])return null;return pack(parts.filter(p=>!/^(r\d|b0|water|snow|Y)$/.test(p.m)),(a,b)=>hypot(a-x,b-z)<r[2]);}
 self.onmessage=async e=>{const d=e.data;if(d.cfg){CFG=d.cfg;dem.clear();return;}if(d.probe){try{const a=await demTile(floor(d.probe[0]),floor(d.probe[1]));postMessage({probe:a[floor(d.probe[1]%1*256)*256+floor(d.probe[0]%1*256)]});}catch(x){postMessage({probe:null});}return;}
  if(d.long){try{const r=await long(d);postMessage({long:d.long,r},r?.img?[r.img]:r?.x?.buffer?[r.c.buffer,r.x.buffer,r.h.buffer]:[]);}catch(x){postMessage({long:d.long,err:String(x.stack||x)});}return;}
  if(d.net){try{const g=await net(d.X,d.Y);postMessage({net:d.net,g},[g.n.buffer,g.e.buffer]);}catch(x){postMessage({net:d.net,err:String(x)});}return;}

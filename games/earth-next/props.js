@@ -1,7 +1,7 @@
 // What stands on the pavements: lamps, benches, bins, café tables, bicycles, hydrants, power boxes, signs, poles and their wires.
 // The map does not say where they are; they are set out along the streets in the manner of the place.
 import * as THREE from 'three';
-import {snowy} from './sky.js?v=60';
+import {snowy} from './sky.js?v=61';
 const {PI,sin,cos,min,max,abs,floor,hypot,atan2,random}=Math,pick=a=>a[floor(random()*a.length)];
 const MOST={lamp:130,lampold:80,bench:40,table:46,hydrant:24,boxblue:22,boxgreen:22,board:24,can:30,bin:44,pole:44,polet:18,bollard:120,rack:50,bike:70,bike2:70,sign0:16,sign1:24,sign2:24,sign3:16,sign4:20,sign5:14};
 const FAR={lamp:1,lampold:1,pole:1,polet:1};

@@ -198,3 +198,12 @@ Choosing a place in orbit (list, search or a click on the globe) no longer flies
 - `world.js`: the pass `falling` draws the figure over planet and city with the eye as origin, so that nothing trembles at 420 km. `waiting()` parks the car and picks the landing mark.
 - Keys: Space or Enter jumps and opens the parachute, arrows or WASD or the stick steer, F runs to the car, Esc or Skip goes straight to the car.
 - Tests: project files earth/tools/jump (drop.cjs takes pictures of one whole jump, sc.cjs runs single cases: skip1 skip2 skip3 walls water slow moto ride again base leave).
+
+### v61: roofs
+
+Steer under the parachute and a roof is a place to land; let go of the stick above one and you come straight down. Without any steering it still glides over the roofs to the car.
+
+- `roofs.js`: `pack()` (in the worker) collects the triangles that look up, within 560 m (phone) or 800 m of the place, into squares of 6 m; `under()` gives the highest surface below a height and its slope. Only made when somebody jumps (`CFG.roofs`), 1 to 4 MB.
+- `world.js`: `roofAt()` asks houses and landmarks, `footY()` is where a foot stands, `overhead()` is the wall test on roofs, `onRoof()` decides about the button. Steeper than about 53 degrees cannot be stood on: one slides off.
+- Down again: "Jump off" (F or Space) lifts off with the jets of the suit, as high as the way to the car needs (`leap(true)`, phase `lift`); running over the edge jumps (`leap(false)`); walking stops at the edge.
+- Tests: project files earth/tools/jump/roof.cjs (land, walk, jump off; JET=1 uses the button) and lm.cjs (landmarks).
