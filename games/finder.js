@@ -18,7 +18,7 @@
         ? "Hard"
         : "Medium";
     const age =
-      slug === "doomish" || slug === "dead-rail"
+      ["doomish", "dead-rail", "after-you"].includes(slug)
         ? 13
         : slug === "goat-in-a-coat"
         ? 3

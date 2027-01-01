@@ -20,7 +20,7 @@ CROP = {
     'give-peas-a-chance': (.5, .6, .8), 'no-vacancy': (.45, .5, .8), 'small-game': (.5, .55, .85), 'who-goes-there': (.5, .6, .8),
     'cold-feet': (.5, .45, .9), 'good-as-gold': (.38, .68, .64), 'moonslide': (.5, .56, .6), 'mud-comet': (.5, .5, .85),
     'bonn-madness': (.58, .68, .62), 'piece-of-cake': (.49, .74, .52), 'gravity-duel': (.5, .45, .9), 'pop-goes-the-weasel': (.28, .5, 1),
-    'dead-rail': (.5, .45, .9), 'brass-racket': (.76, .45, .9), 'the-understudy': (.5, .5, .8), 'ebb-and-iron': (.34, .5, .8),
+    'after-you': (.43, .63, .62), 'dead-rail': (.5, .45, .9), 'brass-racket': (.76, .45, .9), 'the-understudy': (.5, .5, .8), 'ebb-and-iron': (.34, .5, .8),
     'doomish': (.52, .5, .8), 'pie-in-the-sky': (.5, .7, .6), 'keep-off-the-grass': (.77, .55, .9), 'snug-as-a-bug': (.58, .55, .9),
     'rough-cut': (.42, .68, .64), 'rain-check': (.34, .4, .8), 'hold-the-pickles': (.72, .5, 1), 'nine-lives': (.48, .48, .5),
     'sweet-revenge': (.57, .56, .88), 'block-party': (.47, .6, .8), 'paint-the-town-red': (.5, .58, .84), 'keep-it-down': (.66, .68, .64),

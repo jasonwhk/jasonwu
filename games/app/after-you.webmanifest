@@ -1,0 +1,23 @@
+{
+ "id": "/games/after-you/",
+ "name": "After You",
+ "short_name": "After You",
+ "description": "Lead a rescue squad dressed as hotel doormen. Look under the door, stack up and go in together. Six missions and endless night calls.",
+ "start_url": "/games/after-you/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#0c1713",
+ "theme_color": "#0c1713",
+ "icons": [
+  {
+   "src": "/games/app/icons/after-you.webp",
+   "sizes": "512x512",
+   "type": "image/webp"
+  },
+  {
+   "src": "/games/app/icons/after-you.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
