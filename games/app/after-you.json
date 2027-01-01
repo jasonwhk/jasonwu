@@ -1,5 +1,5 @@
 {
-"bytes": 12485233,
+"bytes": 12488923,
 "files": {
 "/games/after-you/art/anselm-face.webp": "a390d47e24",
 "/games/after-you/art/anselm.bin": "0cc505468f",
@@ -40,17 +40,18 @@
 "/games/after-you/art/surfn.webp": "f3fc625ed1",
 "/games/after-you/art/things.bin": "0e83b91a9e",
 "/games/after-you/cast.js": "440889ef78",
-"/games/after-you/game.js": "a6630fc664",
+"/games/after-you/game.js": "bdd4ca6c5c",
 "/games/after-you/gfx.js": "a730097877",
 "/games/after-you/haptic.js": "14efc40333",
 "/games/after-you/hold.js": "84208d1f83",
-"/games/after-you/": "c39a404db1",
+"/games/after-you/": "002445ffae",
 "/games/after-you/jost.woff2": "180347d9f2",
 "/games/after-you/levels.js": "bb3bfd3cc2",
 "/games/after-you/limelight.woff2": "f2a9c01bfd",
 "/games/after-you/shade.js": "7ef846814b",
 "/games/after-you/sim.js": "bebe30347c",
 "/games/after-you/sound.js": "876117fed0",
+"/games/after-you/thumbs.js": "890d657c45",
 "/games/app/app.js": "29735eb2cc"
 }
 }
